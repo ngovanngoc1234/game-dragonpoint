@@ -1,0 +1,867 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<include>
+	<service>
+		<id>0x5d</id>
+		<name>shareService</name>
+		<class>hero.share.service.ShareServiceImpl</class>
+		<version>1.0.0</version>
+		<description>Dịch vụ dùng chung không thuộc mô-đun riêng</description>
+		<author>DingChu</author>
+	</service>
+	<clientprocesses>
+	    <clientprocess id="0x5d03">hero.share.clienthandler.RequestExchange</clientprocess>
+	    <clientprocess id="0x5d06">hero.share.clienthandler.RequestLetterList</clientprocess>
+	    <clientprocess id="0x5d07">hero.share.clienthandler.PostLetter</clientprocess>
+	    <clientprocess id="0x5d08">hero.share.clienthandler.OperateLetter</clientprocess>
+        <clientprocess id="0x5d16">hero.share.clienthandler.ReplayExchangeAsk</clientprocess>
+        <clientprocess id="0x5d17">hero.share.clienthandler.PostByPlayer</clientprocess>
+        <clientprocess id="0x5d18">hero.share.clienthandler.RequestDownload</clientprocess>
+        <clientprocess id="0x5d19">hero.share.clienthandler.RequestRank</clientprocess>
+        <clientprocess id="0x5d22">hero.share.clienthandler.RequestOffLineHook</clientprocess>
+        <clientprocess id="0x5d23">hero.share.clienthandler.RequestIndexNoticeTitle</clientprocess>
+        <clientprocess id="0x5d24">hero.share.clienthandler.RequestIndexNoticeContent</clientprocess>
+        <clientprocess id="0x5d27">hero.share.clienthandler.RequestSendOffLineHookExp</clientprocess>
+	</clientprocesses>
+	<messages>
+		<message id="0x5d01">hero.share.message.Warning</message><!-- 12289 -->
+		<message id="0x5d04">hero.share.message.ResponseExchange</message>
+		<message id="0x5d05">hero.share.message.ResponseExchangeGoodsList</message>
+		<message id="0x5d09">hero.share.message.ResponseLetterList</message>
+		<message id="0x5d11">hero.share.message.MailStatusChanges</message>
+		<message id="0x5d12">hero.share.message.FullScreenTip</message>
+		<message id="0x5d13">hero.share.message.RefreshObjectViewValue</message>
+		<message id="0x5d14">hero.share.message.ResultFeeTip</message>
+        <message id="0x5d15">hero.share.message.AskExchange</message>
+        <message id="0x5d16">hero.share.message.ExchangeLockedGoodsList</message>
+        <message id="0x5d17">hero.share.message.ResponseDownload</message>
+        <message id="0x5d20">hero.share.message.ResponseRankData</message>
+        <message id="0x5d21">hero.share.message.ResponseRankMenu</message>
+        <message id="0x5d25">hero.share.message.ResponseIndexNoticeList</message>
+        <message id="0x5d26">hero.share.message.ResponseIndexNoticeContent</message>
+	</messages>
+	
+	<resource_DB_config>
+		<resource_DB_name>xj_resource</resource_DB_name>
+		<resource_DB_url>127.0.0.1:3306</resource_DB_url>
+		<resource_DB_username>root</resource_DB_username>
+		<resource_DB_password>123456</resource_DB_password>
+	</resource_DB_config>
+	
+	<data>
+		<monetary_unit>Vàng</monetary_unit>
+		<sign_line_break>#HH</sign_line_break>
+		<picture_data_path>downloads</picture_data_path>
+		<high_path>downloads/highend</high_path>
+		<middle_path>downloads/middleend</middle_path>
+		<low_path>downloads/lowend</low_path>
+		<rmb_fee_point_convert>10</rmb_fee_point_convert>
+	</data>
+	
+	<para>
+        <hook_exp_id>340086</hook_exp_id>
+        <hook_hours>1</hook_hours><!--开始计算离线经验的时间(小时)-->
+		<high_path></high_path>
+		<middle_path></middle_path>
+		<low_path></low_path>
+		
+		<rank_types>
+            <rank_type>
+                <id>1</id>
+                <name>Diệt Địch</name>
+                <fields>Hạng, Nhân Vật, Phái, Lượt Giết</fields>
+                <menu_level>1</menu_level>
+                <show_type_menus>
+                    <menu>
+                        <id>1</id>
+                        <name>Thêm Bạn Bè</name>
+                        <menu_level>2</menu_level>
+                    </menu>
+                    <menu>
+                        <id>2</id>
+                        <name>Chỉ Hiển Thị Lực Sỹ</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                                <vocation>1</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Kim Cang, La Sát Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                                <vocation>5,7</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Kình Thiên, La Sát Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                                <vocation>6,8</vocation>
+                            </child_menu>
+                           <!-- <child_menu>
+                                <id>4</id>
+                                <name>La Sát Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Tu La Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>3</id>
+                        <name>Chỉ Hiển Thị Sái Hầu</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                                <vocation>2</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Lệ Kiếm, Huyết Nhẫn Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                                <vocation>9,11</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Thần Tiễn, Quỷ Nghệ Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                                <vocation>10,12</vocation>
+                            </child_menu>
+                            <!--<child_menu>
+                                <id>4</id>
+                                <name>Huyết Nhẫn Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Quỷ Nghệ Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>4</id>
+                        <name>Chỉ Hiển Thị Pháp Sư</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                                <vocation>3</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Dục Hỏa, Viêm Ma Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                                <vocation>13,15</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Thiên Cơ, Huyền Minh Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                                <vocation>14,16</vocation>
+                            </child_menu>
+                            <!--<child_menu>
+                                <id>4</id>
+                                <name>Viêm Ma Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Huyền Minh Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>5</id>
+                        <name>Chỉ Hiển Thị Phù Thủy</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Vu Y</name>
+                                <menu_level>3</menu_level>
+                                <vocation>4</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Diệu Thủ, Huyết Tế Vu Y</name>
+                                <menu_level>3</menu_level>
+                                <vocation>17,19</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Linh Tuyền, Âm Dương Vu Y</name>
+                                <menu_level>3</menu_level>
+                                <vocation>18,20</vocation>
+                            </child_menu>
+                            <!--<child_menu>
+                                <id>4</id>
+                                <name>Huyết Tế Vu Y</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Âm Dương Vu Y</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>6</id>
+                        <name>Hiện Thị Tất Cả Phái</name>
+                        <menu_level>2</menu_level>
+                    </menu>
+            </show_type_menus>
+            </rank_type>
+            <rank_type>
+                <id>2</id>
+                <name>Cấp Độ</name>
+                <fields>Hạng,Nhân Vật, Phái, Cấp</fields>
+                <menu_level>1</menu_level>
+                <show_type_menus>
+                    <menu>
+                        <id>1</id>
+                        <name>Thêm Làm Bạn</name>
+                        <menu_level>2</menu_level>
+                    </menu>
+                    <menu>
+                        <id>2</id>
+                        <name>Chỉ Hiển Thị Lực Sỹ</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                                <vocation>1</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Kim Cang, La Sát Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                                <vocation>5,7</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Kình Thiên, La Sát Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                                <vocation>6,8</vocation>
+                            </child_menu>
+                           <!-- <child_menu>
+                                <id>4</id>
+                                <name>La Sát Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Tu La Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>3</id>
+                        <name>Chỉ Hiển Thị Sái Hầu</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                                <vocation>2</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Lệ Kiếm, Huyết Nhẫn Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                                <vocation>9,11</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Thần Tiễn, Quỷ Nghệ Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                                <vocation>10,12</vocation>
+                            </child_menu>
+                            <!--<child_menu>
+                                <id>4</id>
+                                <name>Huyết Nhẫn Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Quỷ Nghệ Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>4</id>
+                        <name>Chỉ Hiển Thị Pháp Sư</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                                <vocation>3</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Dục Hỏa, Viêm Ma Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                                <vocation>13,15</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Thiên Cơ, Huyền Minh Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                                <vocation>14,16</vocation>
+                            </child_menu>
+                            <!--<child_menu>
+                                <id>4</id>
+                                <name>Viêm Ma Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Huyền Minh Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>5</id>
+                        <name>Chỉ Hiển Thị Phù Thủy</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Vu Y</name>
+                                <menu_level>3</menu_level>
+                                <vocation>4</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Diệu Thủ, Huyết Tế Vu Y</name>
+                                <menu_level>3</menu_level>
+                                <vocation>17,19</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Linh Tuyền, Âm Dương Vu Y</name>
+                                <menu_level>3</menu_level>
+                                <vocation>18,20</vocation>
+                            </child_menu>
+                            <!--<child_menu>
+                                <id>4</id>
+                                <name>Huyết Tế Vu Y</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Âm Dương Vu Y</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>6</id>
+                        <name>Hiển Thị Tất Cả Phái</name>
+                        <menu_level>2</menu_level>
+                    </menu>
+            </show_type_menus>
+            </rank_type>
+            <rank_type>
+                <id>3</id>
+                <name>Phú Ông</name>
+                <fields>Hạng, Nhân Vật, Phái, Vàng</fields>
+                <menu_level>1</menu_level>
+                <show_type_menus>
+                    <menu>
+                        <id>1</id>
+                        <name>Thêm Bạn Bè</name>
+                        <menu_level>2</menu_level>
+                    </menu>
+                    <menu>
+                        <id>2</id>
+                        <name>Chỉ Hiển Thị Lực Sỹ</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                                <vocation>1</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Kim Cang, La Sát Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                                <vocation>5,7</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Kình Thiên, La Sát Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                                <vocation>6,8</vocation>
+                            </child_menu>
+                           <!-- <child_menu>
+                                <id>4</id>
+                                <name>La Sát Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Tu La Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>3</id>
+                        <name>Chỉ Hiển Thị Sái Hầu</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                                <vocation>2</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Lệ Kiếm, Huyết Nhẫn Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                                <vocation>9,11</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Thần Tiễn, Quỷ Nghệ Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                                <vocation>10,12</vocation>
+                            </child_menu>
+                            <!--<child_menu>
+                                <id>4</id>
+                                <name>Huyết Nhẫn Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Quỷ Nghệ Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>4</id>
+                        <name>Chỉ Hiển Thị Pháp Sư</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                                <vocation>3</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Dục Hỏa, Viêm Ma Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                                <vocation>13,15</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Thiên Cơ, Huyền Minh Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                                <vocation>14,16</vocation>
+                            </child_menu>
+                            <!--<child_menu>
+                                <id>4</id>
+                                <name>Viêm Ma Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Huyền Minh Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>5</id>
+                        <name>Chỉ Hiển Thị Phù Thủy</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Vu Y</name>
+                                <menu_level>3</menu_level>
+                                <vocation>4</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Diệu Thủ, Huyết Tế Vu Y</name>
+                                <menu_level>3</menu_level>
+                                <vocation>17,19</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Linh Tuyền, Âm Dương Vu Y</name>
+                                <menu_level>3</menu_level>
+                                <vocation>18,20</vocation>
+                            </child_menu>
+                            <!--<child_menu>
+                                <id>4</id>
+                                <name>Huyết Tế Vu Y</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Âm Dương Vu Y</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>6</id>
+                        <name>Hiển Thị Tất Cả Phái</name>
+                        <menu_level>2</menu_level>
+                    </menu>
+                </show_type_menus>
+            </rank_type>
+            <rank_type>
+                <id>4</id>
+                <name>Lực Chiến</name>
+                <fields>Hạng,Nhân Vật,Phái, Lực Chiến</fields>
+                <menu_level>1</menu_level>
+                <show_type_menus>
+                    <menu>
+                        <id>1</id>
+                        <name>Thêm Bạn Bè</name>
+                        <menu_level>2</menu_level>
+                    </menu>
+                    <menu>
+                        <id>2</id>
+                        <name>Chỉ Hiển Thị Lực Sỹ</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                                <vocation>1</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Kim Cang, La Sát Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                                <vocation>5,7</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Kình Thiên, La Sát Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                                <vocation>6,8</vocation>
+                            </child_menu>
+                           <!-- <child_menu>
+                                <id>4</id>
+                                <name>La Sát Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Tu La Lực Sĩ</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>3</id>
+                        <name>Chỉ Hiển Thị Sái Hầu</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                                <vocation>2</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Lệ Kiếm, Huyết Nhẫn Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                                <vocation>9,11</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Thần Tiễn, Quỷ Nghệ Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                                <vocation>10,12</vocation>
+                            </child_menu>
+                            <!--<child_menu>
+                                <id>4</id>
+                                <name>Huyết Nhẫn Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Quỷ Nghệ Trinh Sát</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>4</id>
+                        <name>Chỉ Hiển Thị Pháp Sư</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                                <vocation>3</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Dục Hỏa, Viêm Ma Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                                <vocation>13,15</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Thiên Cơ, Huyền Minh Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                                <vocation>14,16</vocation>
+                            </child_menu>
+                            <!--<child_menu>
+                                <id>4</id>
+                                <name>Viêm Ma Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Huyền Minh Pháp Sư</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>5</id>
+                        <name>Chỉ Hiển Thị Phù Thủy</name>
+                        <menu_level>2</menu_level>
+                        <child_menus>
+                            <child_menu>
+                                <id>1</id>
+                                <name>Vu Y</name>
+                                <menu_level>3</menu_level>
+                                <vocation>4</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>2</id>
+                                <name>Diệu Thủ, Huyết Tế Vu Y</name>
+                                <menu_level>3</menu_level>
+                                <vocation>17,19</vocation>
+                            </child_menu>
+                            <child_menu>
+                                <id>3</id>
+                                <name>Linh Tuyền, Âm Dương Vu Y</name>
+                                <menu_level>3</menu_level>
+                                <vocation>18,20</vocation>
+                            </child_menu>
+                            <!--<child_menu>
+                                <id>4</id>
+                                <name>Huyết Tế Vu Y</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>
+                            <child_menu>
+                                <id>5</id>
+                                <name>Âm Dương Vu Y</name>
+                                <menu_level>3</menu_level>
+                            </child_menu>-->
+                        </child_menus>
+                    </menu>
+                    <menu>
+                        <id>6</id>
+                        <name>Hiển Thị Tất Cả Phái</name>
+                        <menu_level>2</menu_level>
+                    </menu>
+                </show_type_menus>
+            </rank_type>
+            <rank_type>
+                <id>5</id>
+                <name>Tình Ái</name>
+                <fields>Hạng,Nhân Vật,Phái,Tình Ái</fields>
+                <menu_level>1</menu_level>
+                <show_type_menus>
+                        <menu>
+                            <id>1</id>
+                            <name>Thêm Bạn Bè</name>
+                            <menu_level>2</menu_level>
+                        </menu>
+                        <menu>
+                            <id>2</id>
+                            <name>Chỉ Hiển Thị Lực Sỹ</name>
+                            <menu_level>2</menu_level>
+                            <child_menus>
+                                <child_menu>
+                                    <id>1</id>
+                                    <name>Lực Sĩ</name>
+                                    <menu_level>3</menu_level>
+                                    <vocation>1</vocation>
+                                </child_menu>
+                                <child_menu>
+                                    <id>2</id>
+                                    <name>Kim Cang, La Sát Lực Sĩ</name>
+                                    <menu_level>3</menu_level>
+                                    <vocation>5,7</vocation>
+                                </child_menu>
+                                <child_menu>
+                                    <id>3</id>
+                                    <name>Kình Thiên, La Sát Lực Sĩ</name>
+                                    <menu_level>3</menu_level>
+                                    <vocation>6,8</vocation>
+                                </child_menu>
+                               <!-- <child_menu>
+                                    <id>4</id>
+                                    <name>La Sát Lực Sĩ</name>
+                                    <menu_level>3</menu_level>
+                                </child_menu>
+                                <child_menu>
+                                    <id>5</id>
+                                    <name>Tu La Lực Sĩ</name>
+                                    <menu_level>3</menu_level>
+                                </child_menu>-->
+                            </child_menus>
+                        </menu>
+                        <menu>
+                            <id>3</id>
+                            <name>Chỉ Hiển Thị Sái Hầu</name>
+                            <menu_level>2</menu_level>
+                            <child_menus>
+                                <child_menu>
+                                    <id>1</id>
+                                    <name>Trinh Sát</name>
+                                    <menu_level>3</menu_level>
+                                    <vocation>2</vocation>
+                                </child_menu>
+                                <child_menu>
+                                    <id>2</id>
+                                    <name>Lệ Kiếm, Huyết Nhẫn Trinh Sát</name>
+                                    <menu_level>3</menu_level>
+                                    <vocation>9,11</vocation>
+                                </child_menu>
+                                <child_menu>
+                                    <id>3</id>
+                                    <name>Thần Tiễn, Quỷ Nghệ Trinh Sát</name>
+                                    <menu_level>3</menu_level>
+                                    <vocation>10,12</vocation>
+                                </child_menu>
+                                <!--<child_menu>
+                                    <id>4</id>
+                                    <name>Huyết Nhẫn Trinh Sát</name>
+                                    <menu_level>3</menu_level>
+                                </child_menu>
+                                <child_menu>
+                                    <id>5</id>
+                                    <name>Quỷ Nghệ Trinh Sát</name>
+                                    <menu_level>3</menu_level>
+                                </child_menu>-->
+                            </child_menus>
+                        </menu>
+                        <menu>
+                            <id>4</id>
+                            <name>Chỉ Hiển Thị Pháp Sư</name>
+                            <menu_level>2</menu_level>
+                            <child_menus>
+                                <child_menu>
+                                    <id>1</id>
+                                    <name>Pháp Sư</name>
+                                    <menu_level>3</menu_level>
+                                    <vocation>3</vocation>
+                                </child_menu>
+                                <child_menu>
+                                    <id>2</id>
+                                    <name>Dục Hỏa, Viêm Ma Pháp Sư</name>
+                                    <menu_level>3</menu_level>
+                                    <vocation>13,15</vocation>
+                                </child_menu>
+                                <child_menu>
+                                    <id>3</id>
+                                    <name>Thiên Cơ, Huyền Minh Pháp Sư</name>
+                                    <menu_level>3</menu_level>
+                                    <vocation>14,16</vocation>
+                                </child_menu>
+                                <!--<child_menu>
+                                    <id>4</id>
+                                    <name>Viêm Ma Pháp Sư</name>
+                                    <menu_level>3</menu_level>
+                                </child_menu>
+                                <child_menu>
+                                    <id>5</id>
+                                    <name>Huyền Minh Pháp Sư</name>
+                                    <menu_level>3</menu_level>
+                                </child_menu>-->
+                            </child_menus>
+                        </menu>
+                        <menu>
+                            <id>5</id>
+                            <name>Chỉ Hiển Thị Phù Thủy</name>
+                            <menu_level>2</menu_level>
+                            <child_menus>
+                                <child_menu>
+                                    <id>1</id>
+                                    <name>Vu Y</name>
+                                    <menu_level>3</menu_level>
+                                    <vocation>4</vocation>
+                                </child_menu>
+                                <child_menu>
+                                    <id>2</id>
+                                    <name>Diệu Thủ, Huyết Tế Vu Y</name>
+                                    <menu_level>3</menu_level>
+                                    <vocation>17,19</vocation>
+                                </child_menu>
+                                <child_menu>
+                                    <id>3</id>
+                                    <name>Linh Tuyền, Âm Dương Vu Y</name>
+                                    <menu_level>3</menu_level>
+                                    <vocation>18,20</vocation>
+                                </child_menu>
+                                <!--<child_menu>
+                                    <id>4</id>
+                                    <name>Huyết Tế Vu Y</name>
+                                    <menu_level>3</menu_level>
+                                </child_menu>
+                                <child_menu>
+                                    <id>5</id>
+                                    <name>Âm Dương Vu Y</name>
+                                    <menu_level>3</menu_level>
+                                </child_menu>-->
+                            </child_menus>
+                        </menu>
+                        <menu>
+                            <id>6</id>
+                            <name>Hiển Thị Tất Cả Phái</name>
+                            <menu_level>2</menu_level>
+                        </menu>
+                </show_type_menus>
+            </rank_type>
+            <rank_type>
+                <id>6</id>
+                <name>Bang Hội</name>
+                <fields>Hạng, Bang, Cấp, Số Lượng TV</fields>
+                <menu_level>1</menu_level>
+            </rank_type>
+        </rank_types>
+		
+	</para>
+</include>

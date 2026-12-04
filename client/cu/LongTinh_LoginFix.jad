@@ -1,0 +1,9 @@
+MIDlet-1: Long Tinh,/icon.png,game.CMidlet
+MIDlet-Jar-Size: 1543932
+MIDlet-Jar-URL: LongTinh_LoginFix.jar
+MIDlet-Name: Long Tinh
+MIDlet-Vendor: Long Tinh
+MIDlet-Version: 3.0.1
+MicroEdition-Configuration: CLDC-1.1
+MicroEdition-Profile: MIDP-2.0
+EMU_LANDURL: 127.0.0.1:7000/xj_login/xj_login

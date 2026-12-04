@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <vocation>Lực sĩ</vocation>
+    <toolID>330095</toolID>
+  </data>
+  <data>
+    <vocation>Sái hầu</vocation>
+    <toolID>330095</toolID>
+  </data>
+  <data>
+    <vocation>Pháp sư</vocation>
+    <toolID>330095</toolID>
+  </data>
+  <data>
+    <vocation>Phù thủy</vocation>
+    <toolID>330095</toolID>
+  </data>
+</include>

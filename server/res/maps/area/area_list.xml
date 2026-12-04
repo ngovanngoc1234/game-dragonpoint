@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <areaID>10001</areaID>
+    <areaName>Thiểm Quang</areaName>
+  </data>
+  <data>
+    <areaID>10002</areaID>
+    <areaName>Nguyệt Quế</areaName>
+  </data>
+  <data>
+    <areaID>10003</areaID>
+    <areaName>Lô Vĩ</areaName>
+  </data>
+  <data>
+    <areaID>10004</areaID>
+    <areaName>Nhiệt Sa</areaName>
+  </data>
+  <data>
+    <areaID>10005</areaID>
+    <areaName>Minh Sa</areaName>
+  </data>
+  <data>
+    <areaID>10006</areaID>
+    <areaName>Long Cốt</areaName>
+  </data>
+  <data>
+    <areaID>10007</areaID>
+    <areaName>Lạc Nhật</areaName>
+  </data>
+  <data>
+    <areaID>10008</areaID>
+    <areaName>Băng Tinh</areaName>
+  </data>
+  <data>
+    <areaID>10009</areaID>
+    <areaName>Cực Địa</areaName>
+  </data>
+  <data>
+    <areaID>10010</areaID>
+    <areaName>Long Vĩ</areaName>
+  </data>
+  <data>
+    <areaID>10011</areaID>
+    <areaName>Long Thành</areaName>
+  </data>
+  <data>
+    <areaID>10012</areaID>
+    <areaName>Bàn Long</areaName>
+  </data>
+  <data>
+    <areaID>10013</areaID>
+    <areaName>Cự Thạch Cương</areaName>
+  </data>
+  <data>
+    <areaID>10014</areaID>
+    <areaName>Lạc Hà</areaName>
+  </data>
+  <data>
+    <areaID>10015</areaID>
+    <areaName>Tự Do Mật Lâm</areaName>
+  </data>
+  <data>
+    <areaID>10016</areaID>
+    <areaName>Tà Cốc</areaName>
+  </data>
+  <data>
+    <areaID>10017</areaID>
+    <areaName>Bích Tỉ</areaName>
+  </data>
+  <data>
+    <areaID>10018</areaID>
+    <areaName>Nguyệt Ảnh</areaName>
+  </data>
+  <data>
+    <areaID>10019</areaID>
+    <areaName>Đoạn Hồn</areaName>
+  </data>
+  <data>
+    <areaID>10020</areaID>
+    <areaName>Ám Mộc</areaName>
+  </data>
+  <data>
+    <areaID>10021</areaID>
+    <areaName>Mạt Nhật</areaName>
+  </data>
+  <data>
+    <areaID>10022</areaID>
+    <areaName>Ám Nguyệt</areaName>
+  </data>
+  <data>
+    <areaID>10023</areaID>
+    <areaName>Thiết Quan</areaName>
+  </data>
+  <data>
+    <areaID>10024</areaID>
+    <areaName>Tà Niệm</areaName>
+  </data>
+  <data>
+    <areaID>10025</areaID>
+    <areaName>Tử Vong</areaName>
+  </data>
+  <data>
+    <areaID>10026</areaID>
+    <areaName>Bất Dạ</areaName>
+  </data>
+  <data>
+    <areaID>10027</areaID>
+    <areaName>Tà Long</areaName>
+  </data>
+  <data>
+    <areaID>10028</areaID>
+    <areaName>Ma Thành</areaName>
+  </data>
+  <data>
+    <areaID>10029</areaID>
+    <areaName>Huyết Sắc</areaName>
+  </data>
+  <data>
+    <areaID>10030</areaID>
+    <areaName>Loạn Táng Cương</areaName>
+  </data>
+  <data>
+    <areaID>10031</areaID>
+    <areaName>Ám Sắc</areaName>
+  </data>
+  <data>
+    <areaID>10032</areaID>
+    <areaName>Cấm Cố Mật Lâm</areaName>
+  </data>
+  <data>
+    <areaID>10033</areaID>
+    <areaName>Quỷ Linh</areaName>
+  </data>
+  <data>
+    <areaID>10034</areaID>
+    <areaName>Ma Ngân</areaName>
+  </data>
+  <data>
+    <areaID>10035</areaID>
+    <areaName>U Hồn</areaName>
+  </data>
+  <data>
+    <areaID>10036</areaID>
+    <areaName>Tử Vân</areaName>
+  </data>
+  <data>
+    <areaID>10037</areaID>
+    <areaName>Thần Hà</areaName>
+  </data>
+  <data>
+    <areaID>10038</areaID>
+    <areaName>Vân Hải</areaName>
+  </data>
+  <data>
+    <areaID>10039</areaID>
+    <areaName>Vân Tiên</areaName>
+  </data>
+  <data>
+    <areaID>10040</areaID>
+    <areaName>Tiên Vũ</areaName>
+  </data>
+  <data>
+    <areaID>10041</areaID>
+    <areaName>Đan Lô</areaName>
+  </data>
+</include>

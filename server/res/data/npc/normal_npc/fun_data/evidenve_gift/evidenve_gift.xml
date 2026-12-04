@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+<!--
+  <data>
+    <id>1</id>
+    <name>Nhận Thưởng Nội Test</name>
+    <isOpen>是</isOpen>
+    <awardID>1</awardID>
+    <tableName>receive_gift_for_tester</tableName>
+    <columnSum>2</columnSum>
+    <column1Name>account_id</column1Name>
+    <column2Name>password</column2Name>
+    <wrongByInput>您的输入有误,请重试</wrongByInput>
+    <wrongByJoinIt>您的账号之前已经参与过该活动，不能重复领取</wrongByJoinIt>
+    <wrongByUse>您的输入的账号已经领取过，不能重复领取</wrongByUse>
+    <inputBoxSum>2</inputBoxSum>
+    <inputBox1Lenght>8</inputBox1Lenght>
+    <inputBox1Name>请输入您的内测账号</inputBox1Name>
+    <inputBox2Lenght>8</inputBox2Lenght>
+    <inputBox2Name>请输入您的内测账号密码</inputBox2Name>
+  </data>
+  -->
+  <data>
+    <id>2</id>
+    <name>GiftCode</name>
+    <isOpen>YES</isOpen>
+    <awardID>2</awardID>
+    <tableName>receive_gift_for_key_number</tableName>
+    <columnSum>1</columnSum>
+    <column1Name>key_number</column1Name>
+    <wrongByInput>GiftCode bạn nhập vào không đúng, vui lòng thử lại!</wrongByInput>
+    <wrongByJoinIt>Bạn đã sử dụng GiftCode này rồi!</wrongByJoinIt>
+    <wrongByUse>GiftCode đã nhập đã hết hạn và không thể được yêu cầu lại</wrongByUse>
+    <inputBoxSum>1</inputBoxSum>
+    <inputBox1Lenght>8</inputBox1Lenght>
+    <inputBox1Name>Nhập GiftCode</inputBox1Name>
+  </data>
+  <!--
+  <data>
+    <id>3</id>
+    <name>Nhận Thưởng Mã Hoàng Kim</name>
+    <isOpen>是</isOpen>
+    <awardID>3</awardID>
+    <tableName>receive_gift_for_key_number_2</tableName>
+    <columnSum>1</columnSum>
+    <column1Name>key_number</column1Name>
+    <wrongByInput>您的输入有误,请重试</wrongByInput>
+    <wrongByJoinIt>您的账号之前已经参与过该活动，不能重复领取</wrongByJoinIt>
+    <wrongByUse>您的输入的兑换码已失效，不能重复领取</wrongByUse>
+    <inputBoxSum>1</inputBoxSum>
+    <inputBox1Lenght>8</inputBox1Lenght>
+    <inputBox1Name>请输入您的兑换码</inputBox1Name>
+  </data>
+  <data>
+    <id>4</id>
+    <name>Nhận Thưởng Mã Kim Cương</name>
+    <isOpen>是</isOpen>
+    <awardID>4</awardID>
+    <tableName>receive_gift_for_key_number_3</tableName>
+    <columnSum>1</columnSum>
+    <column1Name>key_number</column1Name>
+    <wrongByInput>您的输入有误,请重试</wrongByInput>
+    <wrongByJoinIt>您的账号之前已经参与过该活动，不能重复领取</wrongByJoinIt>
+    <wrongByUse>您的输入的兑换码已失效，不能重复领取</wrongByUse>
+    <inputBoxSum>1</inputBoxSum>
+    <inputBox1Lenght>8</inputBox1Lenght>
+    <inputBox1Name>请输入您的兑换码</inputBox1Name>
+  </data>
+  <data>
+    <id>5</id>
+    <name>Nhận Thưởng Close Beta</name>
+    <isOpen>是</isOpen>
+    <awardID>5</awardID>
+    <tableName>receive_gift_for_tester_2</tableName>
+    <columnSum>2</columnSum>
+    <column1Name>account_id</column1Name>
+    <column2Name>password</column2Name>
+    <wrongByInput>您的输入有误,请重试</wrongByInput>
+    <wrongByJoinIt>您的账号之前已经参与过该活动，不能重复领取</wrongByJoinIt>
+    <wrongByUse>您的输入的账号已经领取过，不能重复领取</wrongByUse>
+    <inputBoxSum>2</inputBoxSum>
+    <inputBox1Lenght>8</inputBox1Lenght>
+    <inputBox1Name>请输入您的封测账号</inputBox1Name>
+    <inputBox2Lenght>8</inputBox2Lenght>
+    <inputBox2Name>请输入您的封测账号密码</inputBox2Name>
+  </data>
+    -->
+</include>

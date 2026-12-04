@@ -1,0 +1,50 @@
+DANH SACH FILE - THU MUC LONG TINH (cap nhat 02/12/2026)
+=========================================================
+Ban MOI NHAT dang dung danh dau [DUNG]. Chay DonRac.bat de gom ban cu vao thu muc _rac.
+
+CHAY / QUAN LY
+  QuanLyServer.bat      [DUNG] menu: khoi dong, dung an toan, khoi dong lai, cap nhat code, trang thai, log
+  ChayServer.bat        [DUNG] chay server trong cua so hien (Ctrl+C de dung an toan) - chi dung 1 trong 2 cach
+  CapNhatMaNguon.bat    [DUNG] = QuanLyServer -> 4
+  CaiDat_Database.bat   [DUNG] tao database lan dau / ghi cau hinh MySQL
+  SaoLuuDuLieu.bat      [DUNG] dump database vao thu muc backups
+  KiemTra_Server.bat    [DUNG] client gia lap kiem tra dang nhap
+  DoiIP_Client.bat      [DUNG] tao client tro toi IP khac (choi qua LAN / dien thoai)
+  TaoAnhHD.bat          [DUNG] tao anh HD roi build client
+  DonRac.bat            gom file cu vao _rac (chay bao nhieu lan cung duoc)
+  HUONG_DAN.txt         huong dan day du
+  BACKUP_GHI_CHU.txt    ghi chu ve ban sao luu nay
+
+CLIENT (client\)
+  LongTinh.jar + .jad   [DUNG] ban moi nhat: menu moi, chu to, mua nhieu, nut Menu, di chuyen muot, HD
+  backup\LongTinh_TruocHD_20261202.jar   ban nhe 1.5MB khong anh HD (giu de choi tren may yeu)
+  backup\source_client_20261202.zip      ma nguon client truoc khi lam HD
+  cu\LongTinh_20261201.jar               ban goc - TaoAnhHD.bat dung lam nguon anh, KHONG xoa
+  cu\LongTinh_ReadableUI / UIThemePreview  ban thu nghiem cu, giu de doi chieu
+  -> vao _rac: LongTinh_PhimTat, LongTinh_moi, LongTinh_test.jad, LongTinh_truoc_hd2,
+               LongTinh_truoc_sua_tim, LongTinh_LoginFix (deu la ban build cu hon LongTinh.jar)
+
+ANH HD
+  client_hd\    [DUNG] anh HD x3 (nguon)     client_hd2\, client_hd15\  [DUNG] tu tao khi build client
+
+SERVER (server\)
+  xjGameServer.jar      [DUNG] game server (da Viet hoa)
+  lib\                  [DUNG] thu vien + longtinh-login/ext/compat.jar (ban moi nhat)
+  lib_backup\           jar cu tu dong sao luu moi lan cap nhat (giu 5 ban)
+  lib_backup\ban_goc\   xjGameServer.jar.goc (ban goc chua sua), longtinh-ext.jar.truoc_noi_map
+  conf\, service\, res\, rmi\, downloads\  [DUNG] cau hinh va du lieu server
+  log\                  nhat ky (console.log = lan chay gan nhat qua QuanLyServer)
+
+DATABASE
+  db\           [DUNG] script cai dat (CaiDat_Database.bat dung)
+  database\     ban dump du lieu luc sao luu 02/12 (de khoi phuc)
+
+MA NGUON (source\)
+  client_src\, login_src\, server_ext_src\, compat_src\  [DUNG]
+  lib\, tools\, XemTruocGiaoDien.bat, BUILD.txt, vscode_settings.json
+  -> vao _rac: .vscode-bin\ (class tam cua VS Code), tools\__pycache__\, SkillFx_v1.java.bak
+
+TOOLS (tools\)  [DUNG] cac script PowerShell ma cac file .bat goi toi
+
+ANH XEM TRUOC (anh_xem_truoc\)  anh minh hoa giao dien/hieu ung, khong anh huong game
+ZIP: LongTinh_HieuUng.zip, LongTinh_MenuMoi.zip -> vao _rac (chi la ban nen de tai ve, trung voi client\LongTinh.jar)

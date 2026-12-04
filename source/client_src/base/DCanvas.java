@@ -1,0 +1,1833 @@
+package base;
+
+import common.Common;
+import common.DrawCarmck;
+import common.DrawBase;
+import common.GridTable;
+import common.IDefines;
+import common.IResConfig;
+import common.LayoutStyle;
+import common.Pram;
+import common.ScrollText;
+import face.MenuUI;
+import face.GameUI;
+import face.UIbase;
+import java.io.DataInputStream;
+import java.io.IOException;
+import java.util.Hashtable;
+import java.util.Vector;
+import javax.microedition.lcdui.Canvas;
+import javax.microedition.lcdui.Font;
+import javax.microedition.lcdui.Graphics;
+import means.DebugFrame;
+import means.ImageManager;
+import means.QSprite;
+import means.StringManager;
+import model.IRoleDefine;
+import model.Map;
+import model.ORPlayer;
+
+public class DCanvas extends Canvas implements Runnable {
+
+  private static DCanvas dcanvas;
+  public long startTime;
+  public long costTime;
+  public long timePerFrame;
+  public long timePerFrameLast;
+  public static boolean isCanvas = true;
+  public static long frameCount;
+  public static long frameCountMove;
+  private final long SLEEPTIME = 100L;
+  public UIbase UGameMain;
+  public UIbase UMenu;
+  public UIbase UDialog;
+  public UIbase ULoading;
+  public UIbase USystemMenu;
+  public UIbase UHandle;
+  public UIbase UCue;
+  public boolean blnIsRun;
+  public static Graphics gameG;
+  private int keyDownState;
+  private int keyReleaseState;
+  private int keyHoldState;
+  public int curKeyReleaseState;
+  private int curKeyHoldState;
+  private int curKeyDownState;
+  private boolean blnDisableKey;
+  private boolean curKeyDelete;
+  private Hashtable htTimeKeyHoldStart = new Hashtable(1);
+  public int GAME_KEY_UP = -1;
+  public int GAME_KEY_LEFT = -3;
+  public int GAME_KEY_DOWN = -2;
+  public int GAME_KEY_RIGHT = -4;
+  public int GAME_KEY_OK = -5;
+  public int GAME_KEY_SOFT_LEFT = -6;
+  public int GAME_KEY_SOFT_RIGHT = -7;
+  public int GAME_KEY_C = -8;
+  private final int GAME_KEY_POUND = 35;
+  private final int GAME_KEY_STAR = 42;
+  private final int GAME_KEY_NUM0 = 48;
+  private final int GAME_KEY_NUM1 = 49;
+  private final int GAME_KEY_NUM2 = 50;
+  private final int GAME_KEY_NUM3 = 51;
+  private final int GAME_KEY_NUM4 = 52;
+  private final int GAME_KEY_NUM5 = 53;
+  private final int GAME_KEY_NUM6 = 54;
+  private final int GAME_KEY_NUM7 = 55;
+  private final int GAME_KEY_NUM8 = 56;
+  private final int GAME_KEY_NUM9 = 57;
+  private final int KEY_MAP_LENGTH = 12;
+  public int[] KEY_MAP = new int[] {
+    GAME_KEY_NUM0,
+    GAME_KEY_NUM1,
+    GAME_KEY_NUM2,
+    GAME_KEY_NUM3,
+    GAME_KEY_NUM4,
+    GAME_KEY_NUM5,
+    GAME_KEY_NUM6,
+    GAME_KEY_NUM7,
+    GAME_KEY_NUM8,
+    GAME_KEY_NUM9,
+    GAME_KEY_STAR,
+    GAME_KEY_POUND
+  };
+  public static int[] KEY_MAP_E71 = new int[] {
+    109,
+    114,
+    116,
+    121,
+    102,
+    103,
+    104,
+    118,
+    98,
+    110,
+    117,
+    106
+  };
+  public static int[] KEY_MAP_E62 = new int[] {
+    109,
+    114,
+    116,
+    122,
+    102,
+    103,
+    104,
+    118,
+    98,
+    110,
+    117,
+    106
+  };
+  public byte buttonLeftFlash;
+  public byte buttonRightFlash;
+  private boolean blnIsFullScreen;
+  public Vector vInformation;
+  private long intTimeS;
+  public int[] intMoveKey;
+  public byte[] bytDrawKeyIndex;
+  private int PressedX = -1;
+  private int PressedY = -1;
+  private int HoldX = -1;
+  private int HoldY = -1;
+  private int ReleasedX = -1;
+  private int ReleasedY = -1;
+  public int CurPressedX = -1;
+  public int CurPressedY = -1;
+  public int CurHoldX = -1;
+  public int CurHoldY = -1;
+  private int CurReleasedX = -1;
+  private int CurReleasedY = -1;
+  public boolean blnPointerPressed;
+  public boolean blnPointerReleased;
+  public boolean blnIsTouch;
+  public boolean blsTouchEvent;
+  long currTime = 0L;
+  private short shtFillRectX;
+  private byte bytFillRectH;
+  private short shtFillRectStep;
+  public byte bytFillRectType;
+  private short shtSystemChatMove;
+  private String[] strsSystemChat;
+  public boolean blnIsShowNetLoad;
+  public short shtShowLoadX;
+  public short shtShowLoadY;
+  private QSprite spTortoise = null;
+  private int Tortoiseframe = -1;
+  private int TortoiseIndex = 0;
+  private int spTortoise_height = 28;
+  int _bottonX_L;
+  int _bottonY;
+  int _bottonX_R;
+  public boolean blnSpoolr;
+  public short shtSpoolrX;
+  public short shtSpoolrSY;
+  public short shtSpoolrEY;
+  public short shtSpoolrTH;
+  public short shtSpoolrBH;
+  public short shtSpoolrBY;
+  public byte bytSpoolrFlash;
+  public byte arrowhead_width = 15;
+  public byte arrowhead_height = 10;
+  private short MaxShowWidth;
+  private int[] fontwidtharray;
+  private int frameY = 0;
+  private int fontcolour;
+  private int pointer_LRKeyW = 50;
+  private int pointer_LRKeyH = 22;
+  public GridTable gridTable = null;
+
+  public DCanvas() {
+    this.setFullScreenMode(true);
+    this.updateScreenMetrics(this.getWidth(), this.getHeight());
+    dcanvas = this;
+    if (this.hasPointerEvents()) {
+      this.blnIsTouch = true;
+    } else {
+      this.blnIsTouch = false;
+    }
+    this.intTimeS = (long)((int) System.currentTimeMillis());
+  }
+
+  private boolean updateScreenMetrics(int width, int height) {
+    if (width <= 0 || height <= 0) {
+      return false;
+    }
+    // Phong to man hinh lon: game chay o do phan giai logic, ScreenScaler phong to net len cua so that
+    ScreenScaler.update(width, height);
+    width = ScreenScaler.logicalWidth(width);
+    height = ScreenScaler.logicalHeight(height);
+    short screenWidth = (short)Math.min(width, Short.MAX_VALUE);
+    short screenHeight = (short)Math.min(height, Short.MAX_VALUE);
+    if (Macro.PHONE_INFO != null && Macro.PHONE_INFO.length() > 0) {
+      String platform = Macro.PHONE_INFO.toLowerCase();
+      if (platform.indexOf("nokian70") >= 0 || platform.indexOf("nokian72") >= 0 || platform.indexOf("nokia7610") >= 0) {
+        screenWidth = 176;
+        screenHeight = 208;
+      }
+    }
+    boolean fontChanged = Macro.applyFont(screenWidth, screenHeight);
+    boolean changed;
+    if (panOn) {
+      changed = fontChanged || fullW != screenWidth || fullH != screenHeight;
+    } else {
+      changed = fontChanged || Macro.SCREEN_WIDTH != screenWidth
+              || Macro.SCREEN_HEIGHT != screenHeight
+              || Macro.SCREEN_GAME_HEIGHT != screenHeight;
+    }
+    fullW = screenWidth;
+    fullH = screenHeight;
+    Macro.SCREEN_WIDTH = screenWidth;
+    Macro.SCREEN_HEIGHT = screenHeight;
+    Macro.SCREEN_GAME_HEIGHT = screenHeight;
+    if (!changed) {
+      if (panOn) {
+        this.setPanel(true);   // menu khung giua: dat lai kich thuoc khung
+      }
+      return false;
+    }
+    Macro.bytMaxHintWidth = (byte)Math.max(0, Math.min(127, screenWidth / 16 - 2));
+    Macro.bytHintWidth = (byte)(screenWidth > 210 ? 10 : 8);
+    int frameHeight = screenHeight - 38 - 31 - 12;
+    int fontHeight = Math.max(1, Macro.FONTHEIGHT);
+    int maxFullRows = Math.max(0, Math.min(127, frameHeight / fontHeight));
+    Macro.bytMaxFullRow = (byte)maxFullRows;
+    Macro.bytMaxChatNote = (byte)Math.max(10, maxFullRows);
+    Macro.shtRectHeight = (short)Math.max(0, (screenHeight - (fontHeight * 2 + 34)) / 2);
+
+    Map map = Map.getInstance();
+    if (map != null && map.bytColumn > 0 && map.bytRow > 0) {
+      DrawCarmck.m_updateBg = true;
+      map.reSetMap(true);
+    }
+    if (this.UGameMain instanceof GameUI) {
+      ((GameUI)this.UGameMain).onScreenResize();
+    }
+    if (panWanted) {
+      this.setPanel(true);
+    }
+    return true;
+  }
+
+  // ---- Menu dang khung giua man hinh (giong tui do): menu ve trong khung PAN_W x PAN_H dat giua, canh game mo phia sau ----
+  public static int fullW, fullH, panOX, panOY;
+  public static boolean panOn, panWanted, relayoutLater;
+  public static int trX, trY;   // do lech dang ap cho Graphics lop menu
+  private static final int PAN_W = 880, PAN_H = 560;
+
+  private static void derived(int w, int h) {
+    Macro.bytMaxHintWidth = (byte)Math.max(0, Math.min(127, w / 16 - 2));
+    Macro.bytHintWidth = (byte)(w > 210 ? 10 : 8);
+    int fontHeight = Math.max(1, Macro.FONTHEIGHT);
+    int maxFullRows = Math.max(0, Math.min(127, (h - 38 - 31 - 12) / fontHeight));
+    Macro.bytMaxFullRow = (byte)maxFullRows;
+    Macro.bytMaxChatNote = (byte)Math.max(10, maxFullRows);
+    Macro.shtRectHeight = (short)Math.max(0, (h - (fontHeight * 2 + 34)) / 2);
+  }
+
+  /** Bat/tat khung menu giua man hinh: doi kich thuoc logic menu dung (Macro.SCREEN_*) va do lech ve. */
+  private static int panW = PAN_W, panH = PAN_H, panMX = 60, panMY = 40;
+
+  /** Khung giua cho man dang nhap (man logic nho hon trong game): kich thuoc rieng. */
+  public void setPanelLogin(boolean on) {
+    if (!(this.UGameMain instanceof face.LandUI)) {
+      return;   // da vao game: khong bat khung giua cua man dang nhap
+    }
+    panW = 680;
+    panH = 440;
+    panMX = 40;
+    panMY = 20;
+    this.setPanel(on);
+  }
+
+  public void setPanel(boolean on) {
+    if (!(this.UGameMain instanceof face.LandUI) || !on) {
+      if (!on || this.UGameMain instanceof GameUI) {
+        panW = PAN_W;
+        panH = PAN_H;
+        panMX = 60;
+        panMY = 40;
+      }
+    }
+    panWanted = on;
+    int fw = fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fh = fullH > 0 ? fullH : Macro.SCREEN_HEIGHT;
+    if (on && (fw >= panW + panMX || fh >= panH + panMY)) {
+      int pw = Math.min(fw, panW), ph = Math.min(fh, panH);
+      panOX = (fw - pw) / 2;
+      panOY = (fh - ph) / 2;
+      Macro.SCREEN_WIDTH = (short) pw;
+      Macro.SCREEN_HEIGHT = (short) ph;
+      Macro.SCREEN_GAME_HEIGHT = (short) ph;
+      derived(pw, ph);
+      panOn = true;
+    } else {
+      boolean was = panOn;
+      panOn = false;
+      panOX = panOY = 0;
+      if (was && this.UMenu == null && this.UGameMain instanceof GameUI) {
+        relayoutLater = true;   // khung giua bi ket khi vao game: tinh lai ban do / HUD theo man hinh that
+      }
+      Macro.SCREEN_WIDTH = (short) fw;
+      Macro.SCREEN_HEIGHT = (short) fh;
+      Macro.SCREEN_GAME_HEIGHT = (short) fh;
+      derived(fw, fh);
+    }
+  }
+
+  private short[] panSave = new short[3];
+
+  /** Tam ve kich thuoc toan man hinh (de ve/xu ly canh game khi dang mo menu khung giua). */
+  private boolean panFull() {
+    if (!panOn) return false;
+    panSave[0] = Macro.SCREEN_WIDTH;
+    panSave[1] = Macro.SCREEN_HEIGHT;
+    panSave[2] = Macro.SCREEN_GAME_HEIGHT;
+    Macro.SCREEN_WIDTH = (short) fullW;
+    Macro.SCREEN_HEIGHT = (short) fullH;
+    Macro.SCREEN_GAME_HEIGHT = (short) fullH;
+    return true;
+  }
+
+  private void panRestore(boolean did) {
+    if (!did) return;
+    Macro.SCREEN_WIDTH = panSave[0];
+    Macro.SCREEN_HEIGHT = panSave[1];
+    Macro.SCREEN_GAME_HEIGHT = panSave[2];
+  }
+
+  private static int panX(int x) {
+    if (!panOn) return x;
+    x -= panOX;
+    return x < 0 ? -1000 : x;
+  }
+
+  private static int panY(int y) {
+    if (!panOn) return y;
+    y -= panOY;
+    return y < 0 ? -1000 : y;
+  }
+
+  public static DCanvas getInstance() {
+    return dcanvas;
+  }
+
+  protected void pointerPressed(int x, int y) {
+    x = panX(ScreenScaler.toLogicalX(x));
+    y = panY(ScreenScaler.toLogicalY(y));
+    this.blnPointerPressed = true;
+    this.blnPointerReleased = false;
+    this.PressedX = x;
+    this.PressedY = y;
+    this.HoldX = x;
+    this.HoldY = y;
+  }
+
+  protected void pointerReleased(int x, int y) {
+    x = panX(ScreenScaler.toLogicalX(x));
+    y = panY(ScreenScaler.toLogicalY(y));
+    this.blnPointerPressed = false;
+    this.blnPointerReleased = true;
+    this.ReleasedX = x;
+    this.ReleasedY = y;
+    this.HoldX = -1;
+    this.HoldY = -1;
+  }
+
+  protected void pointerDragged(int x, int y) {
+    x = panX(ScreenScaler.toLogicalX(x));
+    y = panY(ScreenScaler.toLogicalY(y));
+    this.blnPointerPressed = true;
+    this.blnPointerReleased = false;
+    this.ReleasedX = x;
+    this.ReleasedY = y;
+    this.HoldX = -1;
+    this.HoldY = -1;
+  }
+
+  private void getPointer() {
+    this.CurPressedX = this.PressedX;
+    this.CurPressedY = this.PressedY;
+    this.CurHoldX = this.HoldX;
+    this.CurHoldY = this.HoldY;
+    this.CurReleasedX = this.ReleasedX;
+    this.CurReleasedY = this.ReleasedY;
+    this.PressedX = -1;
+    this.PressedY = -1;
+    this.ReleasedX = -1;
+    this.ReleasedY = -1;
+    this.blsTouchEvent = true;
+  }
+
+  public void clearPointerKey() {
+    this.CurPressedX = -1;
+    this.CurPressedY = -1;
+    this.CurHoldX = -1;
+    this.CurHoldY = -1;
+    this.CurReleasedX = -1;
+    this.CurReleasedY = -1;
+    this.blsTouchEvent = false;
+  }
+
+  /** Dich toa do con tro theo X (dung khi giao dien ve trong khung hep canh giua). -1 = khong co su kien. */
+  public void shiftPointerY(int d) {
+    if (this.CurPressedY >= 0) this.CurPressedY += d;
+    if (this.CurHoldY >= 0) this.CurHoldY += d;
+    if (this.CurReleasedY >= 0) this.CurReleasedY += d;
+  }
+
+  public void shiftPointerX(int d) {
+    if (this.CurPressedX >= 0) this.CurPressedX += d;
+    if (this.CurHoldX >= 0) this.CurHoldX += d;
+    if (this.CurReleasedX >= 0) this.CurReleasedX += d;
+  }
+
+  public boolean isPointerDownInSide(int x, int y, int w, int h) {
+    return this.blsTouchEvent && this.CurPressedX >= x && this.CurPressedX <= x + w && this.CurPressedY >= y && this.CurPressedY <= y + h;
+  }
+
+  public boolean IsPointerDown(int x, int y, int w, int h) {
+    if (this.blsTouchEvent && this.CurPressedX >= x && this.CurPressedX <= x + w && this.CurPressedY >= y && this.CurPressedY <= y + h) {
+      this.blsTouchEvent = false;
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  public boolean IsPointerHold(int x, int y, int w, int h) {
+    if (this.blsTouchEvent && this.CurHoldX >= x && this.CurHoldX <= x + w && this.CurHoldY >= y && this.CurHoldY <= y + h) {
+      this.blsTouchEvent = false;
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  public boolean IsPointerRelease(int x, int y, int w, int h) {
+    if (this.blsTouchEvent && this.CurReleasedX >= x && this.CurReleasedX <= x + w && this.CurReleasedY >= y && this.CurReleasedY <= y + h) {
+      this.blsTouchEvent = false;
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  public boolean IsPointerDragged(int x, int y, int w, int h) {
+    if (this.blsTouchEvent && this.CurReleasedX >= x && this.CurReleasedX <= x + w && this.CurReleasedY >= y && this.CurReleasedY <= y + h) {
+      this.blsTouchEvent = false;
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  public byte[] getPointerMap(boolean _isDown) {
+    int _x;
+    int _y;
+    if (_isDown) {
+      _x = this.CurPressedX;
+      _y = this.CurPressedY;
+    } else {
+      _x = this.CurReleasedX;
+      _y = this.CurReleasedY;
+    }
+    if (_x == -1) {
+      return null;
+    } else {
+      byte[] _xy = new byte[] { (byte)((_x + Param.getInstance().CAMERAX) / 16),
+        (byte)((_y + Param.getInstance().CAMERAY) / 16)
+      };
+      return _xy;
+    }
+  }
+
+  public void keyPressed(int keyCode) {
+    // Phim chu cai tu ban phim PC (emulator): dung lam phim tat HUD, khong trung phim so cua dien thoai
+    if ((keyCode >= 'a' && keyCode <= 'z') || (keyCode >= 'A' && keyCode <= 'Z')) {
+      if (isCanvas && this.UMenu == null && this.UGameMain instanceof face.GameUI) {
+        face.ModernHud.pendingKey = keyCode;
+      }
+    }
+    if (!this.blnDisableKey) {
+      int Code = this.GetKeyValue(keyCode);
+      this.keyHoldState = 0;
+      this.htTimeKeyHoldStart.clear();
+      this.keyDownState |= Code;
+      this.keyHoldState |= Code;
+      this.htTimeKeyHoldStart.put(new Integer(Code), new Long(System.currentTimeMillis()));
+    }
+  }
+
+  public void keyReleased(int keyCode) {
+    if (!this.blnDisableKey) {
+      if (this.curKeyDelete) {
+        this.curKeyDelete = false;
+        return;
+      }
+      int Code = this.GetKeyValue(keyCode);
+      this.keyReleaseState |= Code;
+      this.keyHoldState &= ~Code;
+      this.htTimeKeyHoldStart.remove(new Integer(Code));
+    }
+  }
+
+  public void disableKey(boolean disable) {
+    this.blnDisableKey = disable;
+  }
+
+  private void getKey() {
+    this.curKeyDownState = this.keyDownState;
+    this.curKeyHoldState = this.keyHoldState;
+    this.curKeyReleaseState = this.keyReleaseState;
+    this.keyDownState = 0;
+    this.keyReleaseState = 0;
+  }
+
+  public void deleteKey() {
+    this.curKeyDelete = true;
+  }
+
+  public void clearKey() {
+    this.keyDownState = 0;
+    this.curKeyDownState = 0;
+    this.keyReleaseState = 0;
+    this.curKeyReleaseState = 0;
+    this.keyHoldState = 0;
+    this.curKeyHoldState = 0;
+  }
+
+  private int mapKeyIndex(int key) {
+    for (int i = 0; i < KEY_MAP_LENGTH; ++i) {
+      if (this.KEY_MAP[i] == key || key == KEY_MAP_E71[i] || key == KEY_MAP_E62[i]) {
+        return this.KEY_MAP[i];
+      }
+    }
+    return key;
+  }
+
+  private int GetKeyValue(int keyCode) {
+    keyCode = this.mapKeyIndex(keyCode);
+    switch (keyCode) {
+    case 35:
+      return 1024;
+    case 36:
+    case 37:
+    case 38:
+    case 39:
+    case 40:
+    case 41:
+    case 43:
+    case 44:
+    case 45:
+    case 46:
+    case 47:
+    default:
+      if (keyCode == this.GAME_KEY_SOFT_LEFT) {
+        return 65536;
+      } else if (keyCode == this.GAME_KEY_SOFT_RIGHT) {
+        return 131072;
+      } else if (keyCode == this.GAME_KEY_OK) {
+        return 262144;
+      } else if (keyCode == this.GAME_KEY_C) {
+        return 524288;
+      } else if (keyCode == this.GAME_KEY_UP) {
+        return 4096;
+      } else if (keyCode == this.GAME_KEY_DOWN) {
+        return 8192;
+      } else if (keyCode == this.GAME_KEY_LEFT) {
+        return 16384;
+      } else {
+        if (keyCode == this.GAME_KEY_RIGHT) {
+          return 32768;
+        }
+        return 0;
+      }
+    case 42:
+      return 2048;
+    case 48:
+      return 1;
+    case 49:
+      return 2;
+    case 50:
+      return 4;
+    case 51:
+      return 8;
+    case 52:
+      return 16;
+    case 53:
+      return 32;
+    case 54:
+      return 64;
+    case 55:
+      return 128;
+    case 56:
+      return 256;
+    case 57:
+      return 512;
+    }
+  }
+
+  public boolean isKeyDown(int keyCode) {
+    return (this.curKeyDownState & keyCode) != 0;
+  }
+
+  public boolean IsKeyRelease(int keyCode) {
+    return (this.curKeyReleaseState & keyCode) != 0;
+  }
+
+  public boolean IsKeyHold(int keyCode) {
+    return (this.curKeyHoldState & keyCode) != 0;
+  }
+
+  public boolean IsKeyHold(int keyCode, long durTime) {
+    boolean isHoldDur = false;
+    if (this.IsKeyHold(keyCode)) {
+      long curTime = System.currentTimeMillis();
+      if (this.htTimeKeyHoldStart.containsKey(new Integer(keyCode))) {
+        Long startTime = (Long) this.htTimeKeyHoldStart.get(new Integer(keyCode));
+        if (curTime - startTime.longValue() >= durTime) {
+          isHoldDur = true;
+        }
+      }
+    }
+    return isHoldDur;
+  }
+
+  public int getKeyDown() {
+    return this.curKeyDownState;
+  }
+
+  public int getKeyRelease() {
+    return this.curKeyReleaseState;
+  }
+
+  public boolean getCanvasState() {
+    return isCanvas;
+  }
+
+  public void setCanvasState(boolean state) {
+    if (isCanvas != state) {
+      this.clearKey();
+    }
+    isCanvas = state;
+  }
+
+  protected void paint(Graphics screenG) {
+    // khung giua chi khi: dang nhap (LandUI) hoac dang mo menu trong game; khong de ket lai khi da vao game
+    if ((panOn || panWanted) && this.UGameMain instanceof GameUI && this.UMenu == null) {
+      this.setPanel(false);
+    }
+    if (relayoutLater && this.UGameMain instanceof GameUI) {
+      relayoutLater = false;
+      try {
+        Map map = Map.getInstance();
+        if (map != null && map.bytColumn > 0 && map.bytRow > 0) {
+          DrawCarmck.m_updateBg = true;
+          map.reSetMap(true);
+        }
+        ((GameUI) this.UGameMain).onScreenResize();
+      } catch (Throwable t) {
+      }
+    }
+    ScreenScaler.setInGame(this.UGameMain instanceof GameUI);   // trong game: thu nho (zoom out), man dang nhap/menu: giu x1.5
+    this.updateScreenMetrics(this.getWidth(), this.getHeight());
+    ScreenScaler.dim = this.UMenu != null && this.blnIsFullScreen && this.UGameMain instanceof GameUI;
+    Graphics g = ScreenScaler.begin(screenG);
+    gameG = g;
+    try {
+      gameG.setFont(Macro.font);
+      gameG.setColor(ScreenScaler.clearColor());   // che do HD: mau khoa = trong suot de lo the gioi HD
+      gameG.setClip(0, 0, fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fullH > 0 ? fullH : Macro.SCREEN_HEIGHT);
+      gameG.fillRect(0, 0, fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fullH > 0 ? fullH : Macro.SCREEN_HEIGHT);
+      boolean hasMain = false;
+      for (int i = 0; i < GameControl.getInstance().bytGamePaint.length; ++i) {
+        byte st = GameControl.getInstance().bytGamePaint[i];
+        if (st == 1 || st == 2) hasMain = true;
+      }
+      boolean _tr = false;
+      for (int i = 0; i < GameControl.getInstance().bytGamePaint.length; ++i) {
+        byte _st = GameControl.getInstance().bytGamePaint[i];
+        if (panOn && !_tr && _st != 1 && _st != 2) {
+          _tr = true;
+          gameG.translate(panOX, panOY);
+          trX = panOX;
+          trY = panOY;
+          gameG.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+        }
+        switch (GameControl.getInstance().bytGamePaint[i]) {
+        case 1:
+        case 2:
+          if (this.UGameMain != null && panOn && this.UGameMain instanceof face.LandUI) {
+            // man dang nhap: nen = man hinh dang nhap (troi, may, logo) ca man hinh, bang chon dat giua
+            boolean _pf = this.panFull();
+            gameG.setClip(0, 0, fullW, fullH);
+            try {
+              ((face.LandUI) this.UGameMain).drawLoginBack(gameG);
+            } catch (Throwable t) {
+            } finally {
+              this.panRestore(_pf);
+            }
+            gameG.translate(panOX, panOY);
+            trX = panOX;
+            trY = panOY;
+            gameG.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+            try {
+              this.UGameMain.paint(gameG);
+            } finally {
+              gameG.translate(-panOX, -panOY);
+              trX = trY = 0;
+              gameG.setClip(0, 0, fullW, fullH);
+            }
+          } else if (this.UGameMain != null && (!this.blnIsFullScreen || this.UGameMain instanceof GameUI)) {
+            boolean _pf = this.UGameMain instanceof GameUI && this.panFull();
+            try {
+              this.UGameMain.paint(gameG);   // mo menu van ve canh game phia sau
+            } finally {
+              this.panRestore(_pf);
+              gameG.setClip(0, 0, fullW, fullH);
+            }
+          }
+          break;
+        case 3:
+        case 9:
+          if (this.UMenu != null) {
+            this.UMenu.paint(gameG);
+          }
+          break;
+        case 4:
+          if (this.USystemMenu != null) {
+            this.USystemMenu.paint(gameG);
+          }
+          break;
+        case 5:
+        case 8:
+        case 10:
+          if (this.UHandle != null) {
+            this.UHandle.paint(gameG);
+          }
+          break;
+        case 6:
+          if (this.ULoading != null) {
+            this.ULoading.paint(gameG);
+          }
+          break;
+        case 7:
+          if (this.UDialog != null) {
+            this.UDialog.paint(gameG);
+          }
+          break;
+        case 11:
+          if (this.UCue != null) {
+            this.UCue.paint(gameG);
+          }
+        }
+      }
+      if (this.vInformation != null) {
+        this.drawWarnFrame();
+      }
+      if (this.bytFillRectType != 0) {
+        this.drawSystemChat(gameG);
+      }
+      if (this.blnIsShowNetLoad) {
+        this.showNetLoad(gameG);
+      }
+      if (_tr) {
+        gameG.translate(-panOX, -panOY);
+        trX = trY = 0;
+        gameG.setClip(0, 0, fullW, fullH);
+      }
+    } catch(Exception var3) {
+      var3.printStackTrace();
+    }
+    try {
+      long _ts = System.currentTimeMillis();
+      ScreenScaler.end(screenG);
+      Prof.add(Prof.SCALE, System.currentTimeMillis() - _ts);
+    } catch (Throwable t) {
+      t.printStackTrace();
+    }
+  }
+
+  private void paintinfo(Graphics g) {
+    g.setColor(16711680);
+    if (Macro.BLN_NET_DATA_COUNT) {
+      g.setColor(255);
+      g.fillRect(0, 0, 120, 50);
+      g.setColor(16711680);
+      g.drawString("Tốc độ: Upload/Download(byte): ", 0, 0, 20);
+      g.drawString(Macro.sendDataCount + "/" + Macro.recvDataCount, 0, 15, 20);
+      g.drawString("Thời gian: " + (System.currentTimeMillis() - Macro.proStartTime) / 1000L + "(s)", 0, 30, 20);
+    }
+  }
+
+  private void paintDOS(Graphics g) {
+    int oldColor = g.getColor();
+    if (Macro.netUseInfoVector != null) {
+      g.setColor(255);
+      g.fillRect(0, 0, Macro.SCREEN_WIDTH, 5 + Macro.FONTHEIGHT + Macro.netUseInfoVector.size() * Macro.FONTHEIGHT);
+      g.setColor(16711680);
+      g.drawString("DOS-RESPONSE-TIME：", 5, 5, 20);
+      int size = Macro.netUseInfoVector.size();
+      for (int i = 0; i < size; ++i) {
+        int y = 5 + Macro.FONTHEIGHT + i * Macro.FONTHEIGHT;
+        g.drawString(i + ":" + Macro.netUseInfoVector.elementAt(i).toString(), 5, y, 20);
+      }
+    }
+    g.setColor(oldColor);
+  }
+
+  public void drawContent(Graphics g, String[] string, int _x, int _y, short _move, byte _maxh, byte _modi) {
+    if (string != null) {
+      Font oldFont = g.getFont();
+      g.setFont(Macro.font);
+      g.setColor(16762434);
+      byte i;
+      if (string.length > _maxh) {
+        for (i = 0; i < _maxh; ++i) {
+          g.drawString(string[i + _move], _x, _y + i * Macro.FONTHEIGHT, _modi);
+        }
+      } else {
+        for (i = 0; i < string.length; ++i) {
+          g.drawString(string[i], _x, _y + i * Macro.FONTHEIGHT, _modi);
+        }
+      }
+      g.setFont(oldFont);
+    }
+  }
+
+  private void logicRectIn() {
+    this.shtFillRectX -= this.shtFillRectStep;
+    if (this.shtFillRectX <= 0) {
+      this.shtFillRectX = 0;
+      this.bytFillRectH = (byte)(this.bytFillRectH + 4);
+      if (this.bytFillRectH >= Macro.FONTHEIGHT) {
+        this.bytFillRectH = Macro.FONTHEIGHT;
+        this.bytFillRectType = 2;
+      }
+    }
+  }
+
+  private void logicRectGo() {
+    this.bytFillRectH = (byte)(this.bytFillRectH - 4);
+    if (this.bytFillRectH <= 0) {
+      this.bytFillRectH = 1;
+      this.shtFillRectX = (short)(this.shtFillRectX - this.shtFillRectStep * 2);
+      if (this.shtFillRectX <= -Macro.SCREEN_WIDTH) {
+        this.bytFillRectType = 0;
+        this.shtFillRectX = (short)( - Macro.SCREEN_WIDTH);
+        this.strsSystemChat = null;
+      }
+    }
+  }
+
+  private void drawSystemChat(Graphics g) {
+    short _y = (short)(Param.getInstance().shtMapMaxWidth / 16);
+    if (this.bytFillRectType == 1) {
+      this.logicRectIn();
+    } else if (this.bytFillRectType == 3) {
+      this.logicRectGo();
+    }
+    DrawBase.drawRGB(g, (byte) 3, this.shtFillRectX, _y + (Macro.FONTHEIGHT - this.bytFillRectH) / 2, Macro.SCREEN_WIDTH, this.bytFillRectH);
+    Font oldFont = g.getFont();
+    g.setFont(Macro.font);
+    if (this.bytFillRectType == 2) {
+      g.setColor(16711680);
+      g.drawString(this.strsSystemChat[0], Macro.SCREEN_WIDTH + this.shtSystemChatMove, _y, 20);
+    }
+    g.setFont(oldFont);
+  }
+
+  public void setSystemChat(String _string) {
+    if (this.strsSystemChat == null) {
+      this.strsSystemChat = new String[1];
+      this.strsSystemChat[0] = _string;
+    } else {
+      String[] _temp = this.strsSystemChat;
+      this.strsSystemChat = new String[_temp.length + 1];
+      System.arraycopy(_temp, 0, this.strsSystemChat, 0, _temp.length);
+      this.strsSystemChat[_temp.length] = _string;
+    }
+    this.shtFillRectStep = (short)(Macro.SCREEN_WIDTH / 5);
+    if (this.bytFillRectType == 0 || this.bytFillRectType == 3) {
+      this.bytFillRectType = 1;
+      this.bytFillRectH = 1;
+      this.shtFillRectX = Macro.SCREEN_WIDTH;
+    }
+  }
+
+  public void addSystemChatNote(String _string) {
+    if (Param.getInstance().vSystemNote == null) {
+      Param.getInstance().vSystemNote = new Vector(1, 1);
+      Param.getInstance().vSystemNote.addElement(_string);
+    } else {
+      Param.getInstance().vSystemNote.addElement(_string);
+      if (Param.getInstance().vSystemNote.size() > Macro.bytMaxChatNote) {
+        Param.getInstance().vSystemNote.removeElementAt(0);
+      }
+    }
+    if (this.UMenu != null && MenuUI.getInstance().getState() == 42) {
+      MenuUI.getInstance().blnSetChatNote = false;
+      MenuUI.getInstance().setChatNote();
+      MenuUI.getInstance().setChatIndex((byte) 5);
+    }
+  }
+
+  private void delSystemChat() {
+    if (this.strsSystemChat.length <= 1) {
+      this.bytFillRectType = 3;
+    } else {
+      String[] _temp = this.strsSystemChat;
+      this.strsSystemChat = new String[_temp.length - 1];
+      System.arraycopy(_temp, 1, this.strsSystemChat, 0, this.strsSystemChat.length);
+    }
+  }
+
+  public void setNetLoad(boolean _bln) {
+    if (_bln) {
+      this.spTortoise = ImageManager.loadSpriteById(0, ImageManager.EncodespriteId("tortoise", "tortoise"), "tortoise", "tortoise", "ingame");
+      if (Macro.bytGameType == 1) {
+        this.shtShowLoadX = (short)(Macro.SCREEN_WIDTH / 2);
+        this.shtShowLoadY = (short)(DrawBase.GetBottomBoxY - (this.spTortoise_height >> 1));
+      } else {
+        this.shtShowLoadX = (short)(Macro.SCREEN_WIDTH / 2);
+        this.shtShowLoadY = (short)(DrawBase.GetBottomBoxY - (this.spTortoise_height >> 1));
+      }
+    } else if (this.spTortoise != null) {
+      this.spTortoise = null;
+    }
+    this.blnIsShowNetLoad = _bln;
+  }
+
+  public void showNetLoad(Graphics g) {
+    this.drawSpriteFram(g, this.spTortoise, this.Tortoiseframe, this.TortoiseIndex, this.shtShowLoadX, this.shtShowLoadY);
+  }
+
+  public void drawSpriteFram(Graphics g, QSprite spritename, int frame, int frameindex, int drawx, int drawy) {
+    this.updateSprite(spritename, frame, frameindex);
+    if (spritename != null) {
+      spritename.drawFrame(g, drawx, drawy);
+    }
+  }
+
+  private void updateSprite(QSprite spritename, int frame, int spritechange) {
+    if (spritename != null && spritechange != -1) {
+      if (spritename.getAnimation() != spritechange) {
+        spritename.setAnimation(spritechange);
+      }
+      if (!Smooth.subFrame) spritename.update();   // khung hinh trung gian: khong day hoat anh nhanh hon
+    } else if (spritename == null) {
+      return;
+    }
+  }
+
+  public void run() {
+    while (true) {
+      try {
+        if (GameControl.blnIsRun) {
+          this.startTime = System.currentTimeMillis();
+          int _time = (int)(this.startTime - this.intTimeS);
+          if ((long) _time < SLEEPTIME) {
+            continue;
+          }++frameCount; ++frameCountMove;
+          if (frameCount < 0L) {
+            frameCount = 0L;
+          }
+          if (frameCountMove < 0L) {
+            frameCountMove = 0L;
+          }
+          this.getKey();
+          if (this.blnIsTouch) {
+            this.getPointer();
+          }
+          if (this.bytFillRectType == 2) {
+            if (this.shtSystemChatMove >= -(Macro.font.stringWidth(this.strsSystemChat[0]) + Macro.SCREEN_WIDTH)) {
+              this.shtSystemChatMove = (short)(this.shtSystemChatMove - 4);
+            } else {
+              this.shtSystemChatMove = 0;
+              this.delSystemChat();
+            }
+          }
+          Smooth.beforeLogic();   // nho vi tri truoc nhip logic de noi suy khi ve
+          try {
+            boolean _type1 = true;
+            boolean _type2 = true;
+            for (int i = GameControl.getInstance().bytGamePaint.length - 1; i >= 0 && i < GameControl.getInstance().bytGamePaint.length; --i) {
+              switch (GameControl.getInstance().bytGamePaint[i]) {
+              case 1:
+              case 2:
+                if (_type2 && this.UGameMain != null) {
+                  boolean _pf = this.UGameMain instanceof GameUI && this.panFull();
+                  try {
+                    this.UGameMain.logic(_time);
+                  } finally {
+                    this.panRestore(_pf);
+                  }
+                }
+                break;
+              case 3:
+              case 9:
+                if (_type1 && this.UMenu != null) {
+                  this.UMenu.logic(_time);
+                }
+                break;
+              case 4:
+                if (this.USystemMenu != null) {
+                  this.USystemMenu.logic(_time);
+                }
+                break;
+              case 5:
+              case 8:
+              case 10:
+                if (this.UHandle != null) {
+                  this.UHandle.logic(_time);
+                  _type1 = false;
+                }
+                break;
+              case 6:
+                if (this.ULoading != null) {
+                  this.ULoading.logic(_time);
+                  _type2 = false;
+                }
+                break;
+              case 7:
+                if (_type1 && this.UDialog != null) {
+                  this.UDialog.logic(_time);
+                }
+                break;
+              case 11:
+                if (this.UCue != null) {
+                  this.UCue.logic(_time);
+                }
+              }
+            }
+            long _tp = System.currentTimeMillis();
+            Prof.add(Prof.LOGIC, _tp - this.startTime);
+            // Ve: o man hinh choi (khong mo menu toan man hinh) ve them khung hinh trung gian co noi suy vi tri
+            // trong thoi gian con lai cua nhip 100 ms -> di lai muot; menu van ve 1 lan/nhip nhu cu.
+            boolean _smooth = Smooth.enabled && this.UGameMain != null && this.UMenu == null && this.USystemMenu == null
+                && this.ULoading == null && this.UHandle == null && !this.blnIsFullScreen;
+            int _sub = 0;
+            while (true) {
+              long _ps = System.currentTimeMillis();
+              int _a = _smooth ? (int) Math.min(256L, (_ps - this.startTime) * 256L / 100L) : 256;
+              if (_smooth) Smooth.apply(_a);
+              Smooth.subFrame = _sub > 0;
+              try {
+                this.repaint();
+                this.serviceRepaints();
+              } finally {
+                Smooth.restore();
+                Smooth.subFrame = false;
+              }
+              long _pe = System.currentTimeMillis();
+              if (_sub == 0) Prof.add(Prof.PAINT, _pe - _tp);
+              _sub++;
+              if (!_smooth || _sub >= 6) break;
+              long _cost = Math.max(8L, _pe - _ps);
+              long _nextAt = Math.max(_pe, _ps + 16L);           // toi da ~60 khung/giay
+              if (_nextAt + _cost + 6L >= this.startTime + 100L) break;   // khong du thoi gian cho them 1 khung
+              if (_nextAt > _pe) Thread.sleep(_nextAt - _pe);
+            }
+          } catch(Exception var5) {
+            var5.printStackTrace();
+          }
+          if (this.vInformation != null) {
+            for (int i = 0; i < Math.min(this.vInformation.size(), 3); ++i) {
+              DCanvas.cInformation cf = (DCanvas.cInformation) this.vInformation.elementAt(i); --cf.bytTime;
+              if (cf.bytTime < 0 || (getInstance().IsPointerRelease(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT) || getInstance().isKeyDown()) && cf.bytTime < 10) {
+                this.vInformation.removeElementAt(i);
+                break;
+              }
+            }
+            if (this.vInformation.isEmpty()) {
+              this.vInformation = null;
+            }
+          }
+          long tmpTime = System.currentTimeMillis();
+          this.intTimeS = this.startTime;
+          this.costTime = tmpTime - this.startTime;
+          this.timePerFrame = (long)((int)(tmpTime - this.timePerFrameLast));
+          this.timePerFrameLast = tmpTime;
+          Prof.add(Prof.FRAME, this.timePerFrame);
+          Prof.frameDone();
+          if (this.costTime < 100L) {
+            Thread.sleep(100L - this.costTime);
+          }
+          continue;
+        }
+      } catch(InterruptedException var6) {
+        var6.printStackTrace();
+      }
+      return;
+    }
+  }
+
+  public void setFullScreen(boolean _is) {
+    this.blnIsFullScreen = _is;
+  }
+
+  public byte getTwoShortcut(byte[] _byts, boolean _bln) {
+    if (_bln) {
+      for (byte i = 0; i < 4; ++i) {
+        if (this.getIntShortcutKey(_byts[i]) == this.curKeyDownState) {
+          return - 1;
+        }
+      }
+    }
+    return this.getKey(this.curKeyDownState);
+  }
+
+  public byte getShortcut(boolean _bln) {
+    if (_bln) {
+      for (byte i = 0; i < 4; ++i) {
+        if (this.intMoveKey[i] == this.curKeyDownState) {
+          return - 1;
+        }
+      }
+    }
+    return this.getKey(this.curKeyDownState);
+  }
+
+  public byte getKey(int _key) {
+    byte key = -1;
+    switch (_key) {
+    case 2:
+      key = 0;
+      break;
+    case 4:
+      key = 1;
+      break;
+    case 8:
+      key = 2;
+      break;
+    case 16:
+      key = 3;
+      break;
+    case 32:
+      key = 4;
+      break;
+    case 64:
+      key = 5;
+      break;
+    case 128:
+      key = 6;
+      break;
+    case 256:
+      key = 7;
+      break;
+    case 512:
+      key = 8;
+      break;
+    case 4096:
+      key = 9;
+      break;
+    case 8192:
+      key = 12;
+      break;
+    case 16384:
+      key = 10;
+      break;
+    case 32768:
+      key = 11;
+    }
+    return key;
+  }
+
+  public byte getFullKey() {
+    byte key = -1;
+    switch (this.curKeyDownState) {
+    case 1:
+      key = 9;
+      break;
+    case 2:
+      key = 0;
+      break;
+    case 4:
+      key = 1;
+      break;
+    case 8:
+      key = 2;
+      break;
+    case 16:
+      key = 3;
+      break;
+    case 32:
+      key = 4;
+      break;
+    case 64:
+      key = 5;
+      break;
+    case 128:
+      key = 6;
+      break;
+    case 256:
+      key = 7;
+      break;
+    case 512:
+      key = 8;
+      break;
+    case 1024:
+      key = 11;
+      break;
+    case 2048:
+      key = 10;
+    }
+    return key;
+  }
+
+  public int getIntShortcutKey(byte _key) {
+    int key = -1;
+    switch (_key) {
+    case 0:
+      key = 2;
+      break;
+    case 1:
+      key = 4;
+      break;
+    case 2:
+      key = 8;
+      break;
+    case 3:
+      key = 16;
+      break;
+    case 4:
+      key = 32;
+      break;
+    case 5:
+      key = 64;
+      break;
+    case 6:
+      key = 128;
+      break;
+    case 7:
+      key = 256;
+      break;
+    case 8:
+      key = 512;
+      break;
+    case 9:
+      key = 4096;
+      break;
+    case 10:
+      key = 16384;
+      break;
+    case 11:
+      key = 32768;
+      break;
+    case 12:
+      key = 8192;
+    }
+    return key;
+  }
+
+  public byte checkKeyPress() {
+    if (this.IsKeyHold(4096)) {
+      return 9;
+    } else if (this.IsKeyHold(16384)) {
+      return 10;
+    } else if (this.IsKeyHold(32768)) {
+      return 11;
+    } else if (this.IsKeyHold(8192)) {
+      return 12;
+    } else if (this.IsKeyHold(2)) {
+      return 0;
+    } else if (this.IsKeyHold(4)) {
+      return 1;
+    } else if (this.IsKeyHold(8)) {
+      return 2;
+    } else if (this.IsKeyHold(16)) {
+      return 3;
+    } else if (this.IsKeyHold(32)) {
+      return 4;
+    } else if (this.IsKeyHold(64)) {
+      return 5;
+    } else if (this.IsKeyHold(128)) {
+      return 6;
+    } else if (this.IsKeyHold(256)) {
+      return 7;
+    } else {
+      return (byte)(this.IsKeyHold(512) ? 8 : -1);
+    }
+  }
+
+  public byte checkKeyDown() {
+    if (this.isKeyDown(4096)) {
+      return 9;
+    } else if (this.isKeyDown(16384)) {
+      return 10;
+    } else if (this.isKeyDown(32768)) {
+      return 11;
+    } else if (this.isKeyDown(8192)) {
+      return 12;
+    } else if (this.isKeyDown(2)) {
+      return 0;
+    } else if (this.isKeyDown(4)) {
+      return 1;
+    } else if (this.isKeyDown(8)) {
+      return 2;
+    } else if (this.isKeyDown(16)) {
+      return 3;
+    } else if (this.isKeyDown(32)) {
+      return 4;
+    } else if (this.isKeyDown(64)) {
+      return 5;
+    } else if (this.isKeyDown(128)) {
+      return 6;
+    } else if (this.isKeyDown(256)) {
+      return 7;
+    } else {
+      return (byte)(this.isKeyDown(512) ? 8 : -1);
+    }
+  }
+
+  public byte getKeyShortcut() {
+    byte key = -1;
+    switch (this.curKeyDownState) {
+    case 1:
+      key = 0;
+      break;
+    case 2:
+      key = 1;
+      break;
+    case 4:
+      key = 2;
+      break;
+    case 8:
+      key = 3;
+      break;
+    case 16:
+      key = 4;
+      break;
+    case 32:
+      key = 5;
+      break;
+    case 64:
+      key = 6;
+      break;
+    case 128:
+      key = 7;
+      break;
+    case 256:
+      key = 8;
+      break;
+    case 512:
+      key = 9;
+    }
+    return key;
+  }
+
+  public boolean isKeyDown() {
+    return this.curKeyDownState != 0;
+  }
+
+  public boolean isKeyRelease() {
+    return this.curKeyReleaseState != 0;
+  }
+
+  public void drawSoftkey(Graphics g, byte _wordtype, byte _wordL, byte _wordR, boolean _type) {
+    if (_type && common.UiSkin.enabled()) {
+      // nut Xac Nhan / Tro Ve kieu moi: nut vang to, de bam
+      int h = Macro.FONTHEIGHT + 10;
+      int y = Macro.SCREEN_HEIGHT - h - 5;
+      int wl = 0, wr = 0;
+      if (_wordL != 100) {
+        wl = Math.max(84, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL]) + 30);
+        common.UiSkin.button(8, y, wl, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], this.buttonLeftFlash != 0);
+      }
+      if (_wordR != 100) {
+        wr = Math.max(84, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 30);
+        common.UiSkin.button(Macro.SCREEN_WIDTH - 8 - wr, y, wr, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], this.buttonRightFlash != 0);
+      }
+      if (_wordL != 100 || _wordR != 100) {
+        this.setPointerLRkey(Math.max(wl, wr) + 12, h + 10);
+      }
+      return;
+    }
+    if (_type) {
+      short _bottonW_L = 0;
+      short _bottonW_R = 0;
+      short _bottonH = (short)(Macro.FONTHEIGHT + 6);
+      short _WordY = (short)(Macro.SCREEN_HEIGHT - _bottonH - 7);
+      if (_wordL != 100) {
+        _bottonW_L = (short) Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL] + 10);
+        short _WordX_L = 10;
+        DrawBase.drawBox(_WordX_L, _WordY, _bottonW_L, _bottonH, this.buttonLeftFlash == 0 ? new int[] {
+          IDefines.UI_THEME_WINE,
+          IDefines.UI_THEME_PANEL_DARK,
+          IDefines.UI_THEME_PANEL
+        }: new int[] {
+          IDefines.UI_THEME_GOLD,
+          IDefines.UI_THEME_PANEL_DARK
+        },
+        true);
+        DrawBase.drawString(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], _WordX_L + 8, _WordY + (_bottonH - Macro.FONTHEIGHT) / 2, IDefines.UI_THEME_TEXT, 20);
+      }
+      if (_wordR != 100) {
+        _bottonW_R = (short) Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR] + 10);
+        short _WordX_R = (short)(Macro.SCREEN_WIDTH - 10 - _bottonW_R);
+        DrawBase.drawBox(_WordX_R, _WordY, _bottonW_R, _bottonH, this.buttonRightFlash == 0 ? new int[] {
+          IDefines.UI_THEME_WINE,
+          IDefines.UI_THEME_PANEL_DARK,
+          IDefines.UI_THEME_PANEL
+        }: new int[] {
+          IDefines.UI_THEME_GOLD,
+          IDefines.UI_THEME_PANEL_DARK
+        },
+        true);
+        DrawBase.drawString(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], _WordX_R + 8, _WordY + (_bottonH - Macro.FONTHEIGHT) / 2, IDefines.UI_THEME_TEXT, 20);
+      }
+      if (_wordL != 100 || _wordR != 100) {
+        int _bottonW = Math.max(_bottonW_L, _bottonW_R);
+        this.setPointerLRkey(_bottonW + 12, _bottonH + 10);
+      }
+    }
+  }
+
+  public void drawSoftkey2(Graphics g, byte _wordtype, byte _wordL, byte _wordR, boolean _type, int x, int y, int w) {
+    //CANGOTERROR
+    if (_type) {
+      this._bottonY = y - 2;
+      this.setPointerLRkey(w / 2, Macro.FONTHEIGHT + 4);
+      short _WordY = (short)(this._bottonY + 2);
+      if (_wordL != 100) {
+        this._bottonX_L = x + 3;
+        int _WordX_L = (short)(this._bottonX_L + 4);
+        DrawBase.drawBox(this._bottonX_L, this._bottonY, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL]) + 9, Macro.FONTHEIGHT + 2, new int[] {
+          IDefines.UI_THEME_WINE,
+          IDefines.UI_THEME_PANEL_DARK,
+          IDefines.UI_THEME_PANEL
+        },
+        true);
+        DrawBase.drawString(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], _WordX_L + 1, _WordY - 1, IDefines.UI_THEME_TEXT, 20);
+      }
+      if (_wordR != 100) {
+        this._bottonX_R = x + w - Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) - 12;
+        short _WordX_R = (short)(this._bottonX_R + 4);
+        DrawBase.drawBox(this._bottonX_R, this._bottonY, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 9, Macro.FONTHEIGHT + 2, new int[] {
+          IDefines.UI_THEME_WINE,
+          IDefines.UI_THEME_PANEL_DARK,
+          IDefines.UI_THEME_PANEL
+        },
+        true);
+        DrawBase.drawString(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], _WordX_R + 1, _WordY - 1, IDefines.UI_THEME_TEXT, 20);
+      }
+    }
+  }
+
+  public void drawCueRect(Graphics g, int _w, int _h) {
+    //CANGOTERROR
+    //8537383, 16776433, 16765114, 12424807
+    short _tempx0 = (short)((Macro.SCREEN_WIDTH - _w) / 2);
+    short _tempy = (short)((Macro.SCREEN_HEIGHT - _h) / 2);
+    DrawBase.drawBoxInMenu(_tempx0, _tempy, _w, _h, new int[] {
+      78678,
+      3577293,
+      144471,
+      1067115,
+      13098726
+    },
+    true, (byte) 1);
+  }
+
+  public void drawCueRect(Graphics g, int _y, int _w, int _h) {
+    //CANGOTERROR
+    //8537383, 16776433, 16765114, 12424807
+    short _tempx0 = (short)((Macro.SCREEN_WIDTH - _w) / 2);
+    short _tempy = (short) _y;
+    DrawBase.drawBoxInMenu(_tempx0, _tempy, _w, _h, new int[] {
+      78678,
+      3577293,
+      144471,
+      1067115,
+      13098726
+    },
+    true, (byte) 1);
+  }
+
+  public void setFullSeeSpoolr(Graphics g, int _maxh, int _length, int _move) {
+    if (_maxh >= _length) {
+      this.blnSpoolr = false;
+    } else {
+      this.blnSpoolr = true;
+      short _startY = (short)(Macro.FONTHEIGHT + 5 + 13);
+      short _endY = (short)(Macro.SCREEN_HEIGHT - 17 - 3 - 13);
+      this.shtSpoolrX = (short)(Macro.SCREEN_WIDTH - 12);
+      this.shtSpoolrSY = _startY;
+      this.shtSpoolrEY = _endY;
+      this.shtSpoolrTH = (short)(_endY - _startY - 20);
+      this.shtSpoolrBH = (short)(this.shtSpoolrTH * _maxh / _length);
+      this.shtSpoolrBY = (short)(_move * (this.shtSpoolrTH - this.shtSpoolrBH) / (_length - _maxh));
+      this.drawScrollFrame(this.shtSpoolrX, _startY, _endY, (short)(this.shtSpoolrBH - 1), this.shtSpoolrBY);
+    }
+  }
+
+  public void setOptionSpoolr(Graphics g, int _x, int _startY, int _endY, int _maxh, int _length, int _move, boolean _type) {
+    if (_maxh >= _length) {
+      this.blnSpoolr = false;
+    } else {
+      this.blnSpoolr = true;
+      this.shtSpoolrX = (short) _x;
+      this.shtSpoolrSY = (short) _startY;
+      this.shtSpoolrEY = (short) _endY;
+      this.shtSpoolrTH = (short)(_endY - _startY - 20);
+      short _blockH = (short)(this.shtSpoolrTH * _maxh / _length);
+      short _tempH = (short)(this.shtSpoolrTH - _blockH);
+      short _Y = (short)((_length - 1) * _tempH / _length);
+      this.shtSpoolrBH = (short)(this.shtSpoolrTH - _Y - 1);
+      this.shtSpoolrBY = (short)(_move * _tempH / _length);
+      this.drawScrollFrame((short) _x, (short) _startY, (short) _endY, this.shtSpoolrBH, this.shtSpoolrBY);
+    }
+  }
+
+  private void drawScrollFrame(short _startDrawX, short _startDrawY, short _endDrawY, short _blockH, short _blockY) {
+    byte arrowhead_width = ScrollText.arrowhead_width;
+    byte arrowhead_height = ScrollText.arrowhead_height;
+    int height = _endDrawY - _startDrawY;
+    int StartY = _startDrawY - 2;
+    ScrollText.arrowhead.drawAnimationFrame(gameG, 0, 0, _startDrawX, StartY + (arrowhead_height >> 1) + arrowhead_height);
+    ScrollText.arrowhead.drawAnimationFrame(gameG, 0, 1, _startDrawX, StartY + height - arrowhead_height);
+    DrawBase.drawBox(_startDrawX - (arrowhead_width - 4 >> 1) - 1, StartY + (arrowhead_height >> 1) + arrowhead_height, arrowhead_width - 2, height - (arrowhead_height >> 1) - (arrowhead_height << 1), new int[] {
+      IDefines.UI_THEME_PANEL_DARK,
+      IDefines.UI_THEME_GOLD,
+      IDefines.UI_THEME_PANEL
+    },
+    true);
+    DrawBase.drawBox(_startDrawX - (arrowhead_width - 4 >> 1), StartY + 6 + _blockY + arrowhead_height, arrowhead_width - 4, _blockH - (arrowhead_height << 1) + arrowhead_width, new int[] {
+      IDefines.UI_THEME_GOLD,
+      IDefines.UI_THEME_PANEL,
+      IDefines.UI_THEME_BACKGROUND
+    },
+    true);
+  }
+
+  public void addInformation(String _str, int _y, int _colour) {
+    this.frameY = _y;
+    this.fontcolour = _colour;
+    this.addInformation(_str);
+  }
+
+  public void addInformation(String _str, int _colour) {
+    this.fontcolour = _colour;
+    this.addInformation(_str);
+  }
+
+  public void addInformation(String _str) {
+    DCanvas.cInformation cf = new DCanvas.cInformation((DCanvas.cInformation) null);
+    cf.fontcolour = 16642234;
+    cf.strInfo = new String[_str.length()];
+    this.MaxShowWidth = (short)(Macro.SCREEN_WIDTH - 24 - (Macro.FONTW << 1));
+    cf.strInfo = StringManager.wenZi(_str, this.MaxShowWidth);
+    this.fontwidtharray = new int[_str.length()];
+    for (int i = 0; i < cf.strInfo.length; ++i) {
+      this.fontwidtharray[i] = Macro.font.stringWidth(cf.strInfo[i]);
+    }
+    if (Common.Max(this.fontwidtharray) <= this.MaxShowWidth) {
+      cf.shtDrawx = (short)(Macro.SCREEN_WIDTH - Common.Max(this.fontwidtharray) >> 1);
+      cf.frameW = Common.Max(this.fontwidtharray);
+    } else {
+      cf.shtDrawx = (short)(Macro.SCREEN_WIDTH - this.MaxShowWidth >> 1);
+      cf.frameW = (byte)(Macro.SCREEN_WIDTH - this.MaxShowWidth >> 1);
+    }
+    cf.shtDrawy = this.frameY == 0 ? (short)(Macro.SCREEN_HEIGHT / 3) : this.frameY;
+    cf.frameH = (short)(cf.strInfo.length * Macro.FONTHEIGHT);
+    cf.bytTime = 30;
+    if (this.vInformation == null) {
+      this.vInformation = new Vector(1, 1);
+    }
+    this.vInformation.addElement(cf);
+  }
+
+  private void drawWarnFrame() {
+    //CANGOTERROR
+    //6494722, 16777215, 16763066, 11370322
+    synchronized(this.vInformation) {
+      int posYOff = 0;
+      for (int i = 0; i < Math.min(this.vInformation.size(), 3); ++i) {
+        DCanvas.cInformation cf = (DCanvas.cInformation) this.vInformation.elementAt(i);
+        DrawBase.drawBoxInMenu(cf.shtDrawx - (Macro.FONTW >> 1), cf.shtDrawy - 4 + posYOff, cf.frameW + Macro.FONTW, cf.frameH + 8, new int[] {
+          7220,
+          14873343,
+          5549025
+        },
+        true, (byte) 1);
+        for (byte j = 0; j < cf.strInfo.length; ++j) {
+          DrawBase.drawString(cf.strInfo[j], cf.shtDrawx, cf.shtDrawy + j * Macro.FONTHEIGHT + posYOff, cf.fontcolour, 20);
+        }
+        posYOff += cf.frameH + 8 + 2;
+      }
+    }
+  }
+
+  public void setPointerLRkey(int i, int j) {
+    this.pointer_LRKeyW = i;
+    this.pointer_LRKeyH = j;
+  }
+
+  public int getLRKeyW() {
+    return this.pointer_LRKeyW;
+  }
+
+  public boolean PointerDwonSoftKey_Left() {
+    return this.IsPointerDown(0, Macro.SCREEN_HEIGHT - this.pointer_LRKeyH, this.pointer_LRKeyW, this.pointer_LRKeyH);
+  }
+
+  public boolean PointerDwonSoftKey_Right() {
+    return this.IsPointerDown(Macro.SCREEN_WIDTH - this.pointer_LRKeyW, Macro.SCREEN_HEIGHT - this.pointer_LRKeyH, this.pointer_LRKeyW, this.pointer_LRKeyH);
+  }
+
+  public boolean IsPointerDownOutSideFrame(int x, int y, int w, int h) {
+    if (!this.blsTouchEvent || (this.CurPressedX <= 0 || this.CurPressedX >= x) && (this.CurPressedX <= x + w || this.CurPressedX >= Macro.SCREEN_WIDTH) && (this.CurPressedY >= y || this.CurPressedY <= 0) && (this.CurPressedY >= Macro.SCREEN_HEIGHT || this.CurPressedY <= y + h)) {
+      return false;
+    } else {
+      this.blsTouchEvent = false;
+      return true;
+    }
+  }
+
+  public boolean PointerDwonSoftKey_Left1() {
+    return this.IsPointerDown(this._bottonX_L, this._bottonY, this.pointer_LRKeyW, this.pointer_LRKeyH);
+  }
+
+  public boolean PointerDwonSoftKey_Right1() {
+    return this.IsPointerDown(Macro.SCREEN_WIDTH - this.pointer_LRKeyW - this._bottonX_L, this._bottonY, this.pointer_LRKeyW, this.pointer_LRKeyH);
+  }
+
+  public void clearScreen() {
+    DrawBase.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+  }
+
+  public void updateMoveKey() {
+    this.intMoveKey = new int[4];
+    byte[] _bytDrawKeyIndex = new byte[9];
+    int[] _index = new int[] {
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      4096,
+      16384,
+      32768,
+      8192
+    };
+    byte i;
+    for (i = 0; i < 13; ++i) {
+      boolean b = false;
+      if (Param.getInstance().intShortcutKeys[i][4] == 1) {
+        if (Param.getInstance().intShortcutKeys[i][0] == 1) {
+          this.intMoveKey[0] = _index[i];
+          b = true;
+        } else if (Param.getInstance().intShortcutKeys[i][0] == 2) {
+          this.intMoveKey[1] = _index[i];
+          b = true;
+        } else if (Param.getInstance().intShortcutKeys[i][0] == 3) {
+          this.intMoveKey[2] = _index[i];
+          b = true;
+        } else if (Param.getInstance().intShortcutKeys[i][0] == 4) {
+          this.intMoveKey[3] = _index[i];
+          b = true;
+        }
+      }
+      if (i < 9) {
+        if (!b) {
+          _bytDrawKeyIndex[i] = i;
+        } else {
+          _bytDrawKeyIndex[i] = -1;
+        }
+      }
+    }
+    i = 0;
+    for (i = 0; i < 9; ++i) {
+      if (_bytDrawKeyIndex[i] == -1) {
+        while (i < 4) {
+          if (Param.getInstance().intShortcutKeys[i + 9][0] != 1 && Param.getInstance().intShortcutKeys[i + 9][0] != 4 && Param.getInstance().intShortcutKeys[i + 9][0] != 2 && Param.getInstance().intShortcutKeys[i + 9][0] != 3) {
+            _bytDrawKeyIndex[i] = (byte)(i + 9); ++i;
+            break;
+          }++i;
+        }
+      }
+    }
+    this.bytDrawKeyIndex = _bytDrawKeyIndex;
+  }
+
+  public void drawmenuBack(Graphics g, int _strlength, int _recth, int _move, int _maxh) {
+    LayoutStyle.getInstance().drawFullBackGround(IDefines.UI_THEME_BACKGROUND);
+    this.setOptionSpoolr(g, Macro.SCREEN_WIDTH - 12, _recth + 16, Macro.SCREEN_HEIGHT - 35, _maxh, _strlength, _move, false);
+  }
+
+  public void drawFullSee(Graphics g, String _title, int _color, int _length, int _move, int _max) {
+    this.drawmenuBack(g, 0, Macro.FONTHEIGHT, _move, _max);
+    g.setColor(_color);
+    g.drawString(_title, Macro.SCREEN_WIDTH / 2, 10, 17);
+    this.setFullSeeSpoolr(g, _max, _length, _move);
+  }
+
+  public void drawTitleFullsee(Graphics g, String _title, int _color, int _length, int _move, int _max) {
+    this.drawTileTextBG(g, _title);
+    this.setOptionSpoolr(g, Macro.SCREEN_WIDTH - 12, Macro.FONTHEIGHT + 16, Macro.SCREEN_HEIGHT - 35, _max, 0, _move, false);
+    g.setColor(_color);
+    this.setFullSeeSpoolr(g, _max, _length, _move);
+  }
+
+  public void drawTileTextBG(Graphics g, String _title) {
+    LayoutStyle.getInstance().drawFullBackGround(IDefines.UI_THEME_BACKGROUND);
+    int framePosX = 0;
+    int framePosY = 38;
+    int frameW = Macro.SCREEN_WIDTH;
+    int frameH = Macro.SCREEN_HEIGHT - framePosY - 31;
+    LayoutStyle.getInstance().drawEarBox(g, _title, IDefines.GLOBAL_UI_MAIN_FONT_COLOUR_BROWN, IDefines.GLOBAL_UI_MAIN_TITLEBOX_X, 0, IDefines.GLOBAL_UI_MAIN_TITLEBOX_WIDTH, 30);
+    LayoutStyle.getInstance().drawBeforeBackGround(framePosX, framePosY, frameW, frameH, new int[] {
+      IDefines.UI_THEME_GOLD,
+      IDefines.UI_THEME_WINE,
+      IDefines.UI_THEME_PANEL
+    });
+  }
+
+  public void showNotify() {}
+
+  public void hideNotify() {}
+
+  public boolean isRoleDefaultPartExist() {
+    return Param.intRoleDefaultParts != null && Param.intRoleDefaultParts[0] != null && Param.intRoleDefaultParts[0][15] != null;
+  }
+
+  public void initRoleDefaultPart() {
+    if (Param.intRoleDefaultParts == null) {
+      Param.intRoleDefaultParts = new int[2][2][IRoleDefine.ROLE_DEFUALT_PARTS.length][2];
+    }
+    for (int cIndex = 0; cIndex < 2; ++cIndex) {
+      for (int mIndex = 0; mIndex < 2; ++mIndex) {
+        for (int pIndex = 0; pIndex < IRoleDefine.ROLE_DEFUALT_PARTS.length; ++pIndex) {
+          Param.intRoleDefaultParts[cIndex][mIndex][pIndex][0] = -1;
+          Param.intRoleDefaultParts[cIndex][mIndex][pIndex][1] = -1;
+        }
+      }
+    }
+  }
+
+  public void readRoleDefaultPart(DataInputStream dis) throws IOException {
+    byte countryCount = dis.readByte();
+    for (int cIndex = 0; cIndex < 4; ++cIndex) {
+      byte male = (byte)(dis.readByte() - 1);
+      byte country = (byte)(dis.readByte() - 1);
+      for (int pIndex = 0; pIndex < IRoleDefine.ROLE_DEFUALT_PARTS.length; ++pIndex) {
+        Param.intRoleDefaultParts[country][male][pIndex][0] = dis.readShort();
+        Param.intRoleDefaultParts[country][male][pIndex][1] = dis.readShort();
+      }
+    }
+  }
+
+  public void setCreateRole(ORPlayer player) {
+    if (player != null) {
+      for (int partIndex = 0; partIndex < IRoleDefine.ROLE_DEFUALT_PARTS.length; ++partIndex) {
+        int partId = IRoleDefine.ROLE_DEFUALT_PARTS[partIndex];
+        player.addRoleRes((short) partId, (short) Param.intRoleDefaultParts[player.bytCountry - 1][player.bytIsMale - 1][partIndex][0], (short) Param.intRoleDefaultParts[player.bytCountry - 1][player.bytIsMale - 1][partIndex][1]);
+      }
+    }
+  }
+
+  public void initRoleFoundationPart() {
+    int roleOcc = 5;
+    if (Param.intRoleFoundationtParts == null) {
+      Param.intRoleFoundationtParts = new int[roleOcc][IRoleDefine.ROLE_FOUNDATION_PARTS.length][2];
+    }
+    for (int cIndex = 0; cIndex < roleOcc; ++cIndex) {
+      for (int pIndex = 0; pIndex < IRoleDefine.ROLE_FOUNDATION_PARTS.length; ++pIndex) {
+        Param.intRoleFoundationtParts[cIndex][pIndex][0] = -1;
+        Param.intRoleFoundationtParts[cIndex][pIndex][1] = -1;
+      }
+    }
+  }
+
+  public void readRoleFoundationPart(DataInputStream dis) throws IOException {
+    int roleOcc = dis.readByte();
+    for (int cIndex = 0; cIndex < roleOcc; ++cIndex) {
+      int roleOccType = dis.readByte();
+      for (int pIndex = 0; pIndex < IRoleDefine.ROLE_FOUNDATION_PARTS.length; ++pIndex) {
+        Param.intRoleFoundationtParts[roleOccType - 1][pIndex][0] = dis.readShort();
+        Param.intRoleFoundationtParts[roleOccType - 1][pIndex][1] = dis.readShort();
+        if (IRoleDefine.ROLE_FOUNDATION_PARTS[pIndex] == -1 || IRoleDefine.ROLE_FOUNDATION_PARTS[pIndex] == 2) {
+          dis.readByte();
+        }
+      }
+    }
+  }
+
+  public void setFoundationRole(ORPlayer player) {
+    if (player != null) {
+      for (int partIndex = 0; partIndex < IRoleDefine.ROLE_FOUNDATION_PARTS.length; ++partIndex) {
+        int partId = IRoleDefine.ROLE_FOUNDATION_PARTS[partIndex];
+        player.addRoleRes((short) partId, (short) Param.intRoleFoundationtParts[player.bytOccupation - 1][partIndex][0], (short) Param.intRoleFoundationtParts[player.bytOccupation - 1][partIndex][1]);
+      }
+    }
+  }
+
+  public String[] getResConfigAt(short elementIndex) {
+    if (elementIndex >= 0 && elementIndex < IResConfig.RES_CONFIG.length) {
+      return IResConfig.RES_CONFIG[elementIndex];
+    } else {
+      DebugFrame.getInstance().logIn("Error!! 获取资源列表参数错误");
+      return null;
+    }
+  }
+
+  private class cInformation {
+    String[] strInfo;
+    byte bytTime;
+    short shtDrawx;
+    int shtDrawy;
+    int frameH;
+    int frameW;
+    int fontcolour;
+
+    private cInformation() {}
+
+    cInformation(DCanvas.cInformation var2) {
+      this();
+    }
+  }
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<include>
+  <data>
+    <id>355001</id>
+    <type>1</type>
+    <name>Thức Ăn Thường</name>
+    <iconID>1</iconID>
+  </data>
+  <data>
+    <id>355002</id>
+    <type>2</type>
+    <name>Thức Ăn Trưởng Thành (Ăn Cỏ)</name>
+    <iconID>2</iconID>
+  </data>
+  <data>
+    <id>355003</id>
+    <type>3</type>
+    <name>Thức Ăn Trưởng Thành (Ăn Thịt)</name>
+    <iconID>3</iconID>
+  </data>
+  <data>
+    <id>355004</id>
+    <type>4</type>
+    <name>Tinh Hoa Đại Địa</name>
+    <iconID>4</iconID>
+  </data>
+  <data>
+    <id>355005</id>
+    <type>5</type>
+    <name>Nước Cỏ Long Diên</name>
+    <iconID>5</iconID>
+  </data>
+  <data>
+    <id>355006</id>
+    <type>1</type>
+    <name>Thức Ăn Thường</name>
+    <iconID>1</iconID>
+  </data>
+  <data>
+    <id>355007</id>
+    <type>1</type>
+    <name>Thức Ăn Trưởng Thành</name>
+    <iconID>1</iconID>
+  </data>
+</include>

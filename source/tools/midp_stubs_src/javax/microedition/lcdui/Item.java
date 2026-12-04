@@ -1,0 +1,1 @@
+package javax.microedition.lcdui;public abstract class Item{public static final int LAYOUT_DEFAULT=0;public void setLabel(String s){}public String getLabel(){return null;}public void setLayout(int l){}public void addCommand(Command c){}public void setItemCommandListener(ItemCommandListener l){}}

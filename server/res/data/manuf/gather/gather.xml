@@ -1,0 +1,763 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <id>350001</id>
+    <name>Sơ cấp lực lượng bảo thạch chế tạo </name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>5</money>
+    <icon>93</icon>
+	
+  </data>
+  <data>
+    <id>350002</id>
+    <name>Trung cấp lực lượng bảo thạch chế tạo </name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>12</money>
+    <icon>93</icon>
+  </data>
+  <!--
+  <data>
+    <id>350003</id>
+    <name>Cao cấp lực lượng bảo thạch chế tạo </name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350004</id>
+    <name>Cao cấp lực lượng bảo thạch chế tạo sơ cấp nhanh nhẹn bảo thạch chế tạo </name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>12</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350005</id>
+    <name>Trung cấp nhanh nhẹn bảo thạch chế tạo </name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350006</id>
+    <name>Cao cấp nhanh nhẹn bảo thạch chế tạo </name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>54</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350007</id>
+    <name>Sơ cấp sức chịu đựng bảo thạch chế tạo </name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350008</id>
+    <name>Trung cấp sức chịu đựng bảo thạch chế tạo </name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>54</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350009</id>
+    <name>Cao Cấp Nại Lực Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>110</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350010</id>
+    <name>Sơ Cấp Tinh Thần Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>5</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350011</id>
+    <name>Trung Cấp Tinh Thần Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>12</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350012</id>
+    <name>Cao Cấp Tinh Thần Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350013</id>
+    <name>Sơ Cấp Hạnh Vận Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>12</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350014</id>
+    <name>Trung Cấp Hạnh Vận Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350015</id>
+    <name>Cao Cấp Hạnh Vận Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>54</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350016</id>
+    <name>Sơ Cấp Sinh Mệnh Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350017</id>
+    <name>Trung Cấp Sinh Mệnh Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>54</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350018</id>
+    <name>Cao Cấp Sinh Mệnh Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>110</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350019</id>
+    <name>Sơ Cấp Ma Pháp Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>5</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350020</id>
+    <name>Trung Cấp Ma Pháp Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>12</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350021</id>
+    <name>Cao Cấp Ma Pháp Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350022</id>
+    <name>Sơ Cấp Bạo Kích Vật Lý Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>12</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350023</id>
+    <name>Trung Cấp Bạo Kích Vật Lý Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350024</id>
+    <name>Cao Cấp Bạo Kích Vật Lý Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>54</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350025</id>
+    <name>Sơ Cấp Bạo Kích Ma Pháp Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350026</id>
+    <name>Trung Cấp Bạo Kích Ma Pháp Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>54</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350027</id>
+    <name>Cao Cấp Bạo Kích Ma Pháp Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>110</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350028</id>
+    <name>Sơ Cấp Mệnh Trung Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>5</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350029</id>
+    <name>Trung Cấp Mệnh Trung Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>12</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350030</id>
+    <name>Cao Cấp Mệnh Trung Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350031</id>
+    <name>Sơ Cấp Phòng Ngự Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>12</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350032</id>
+    <name>Trung Cấp Phòng Ngự Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350033</id>
+    <name>Cao Cấp Phòng Ngự Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>54</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350034</id>
+    <name>Sơ Cấp Thiểm Tị Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350035</id>
+    <name>Trung Cấp Thiểm Tị Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>54</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350036</id>
+    <name>Cao Cấp Thiểm Tị Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>110</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350037</id>
+    <name>Sơ Cấp Thần Thánh Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>5</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350038</id>
+    <name>Trung Cấp Thần Thánh Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>12</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350039</id>
+    <name>Cao Cấp Thần Thánh Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350040</id>
+    <name>Sơ Cấp Ám Ảnh Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>12</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350041</id>
+    <name>Trung Cấp Ám Ảnh Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350042</id>
+    <name>Cao Cấp Ám Ảnh Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>54</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350043</id>
+    <name>Sơ Cấp Tự Nhiên Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350044</id>
+    <name>Trung Cấp Tự Nhiên Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>54</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350045</id>
+    <name>Cao Cấp Tự Nhiên Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>110</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350046</id>
+    <name>Sơ Cấp Hỏa Diễm Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>5</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350047</id>
+    <name>Trung Cấp Hỏa Diễm Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>12</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350048</id>
+    <name>Cao Cấp Hỏa Diễm Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350049</id>
+    <name>Sơ Cấp Băng Sương Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>12</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350050</id>
+    <name>Trung Cấp Băng Sương Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350051</id>
+    <name>Cao Cấp Băng Sương Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>54</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350052</id>
+    <name>Sơ Cấp Tốc Đánh Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>10</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>20</stage2GetPoint>
+    <stage2GetPointOdd>100</stage2GetPointOdd>
+    <stage3GetPoint>25</stage3GetPoint>
+    <stage3GetPointOdd>10</stage3GetPointOdd>
+    <money>26</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350053</id>
+    <name>Trung Cấp Tốc Đánh Bảo Thạch Chế Tạo</name>
+    <npcStudy>YES</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>20</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>30</stage2GetPoint>
+    <stage2GetPointOdd>83</stage2GetPointOdd>
+    <stage3GetPoint>35</stage3GetPoint>
+    <stage3GetPointOdd>20</stage3GetPointOdd>
+    <money>54</money>
+    <icon>93</icon>
+  </data>
+  <data>
+    <id>350054</id>
+    <name>Cao Cấp Tốc Đánh Bảo Thạch Chế Tạo</name>
+    <npcStudy>NO</npcStudy>
+    <category>bao thach</category>
+    <stage1GetPoint>35</stage1GetPoint>
+    <stage1GetPointOdd>100</stage1GetPointOdd>
+    <stage2GetPoint>45</stage2GetPoint>
+    <stage2GetPointOdd>71</stage2GetPointOdd>
+    <stage3GetPoint>50</stage3GetPoint>
+    <stage3GetPointOdd>35</stage3GetPointOdd>
+    <money>110</money>
+    <icon>93</icon>
+  </data>
+  -->
+</include>

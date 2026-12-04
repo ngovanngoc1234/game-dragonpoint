@@ -1,0 +1,751 @@
+<?xml version="1.0" encoding="utf-8"?>
+<include>
+	<data>
+		<id>1</id>
+		<content>Khục... Khục... Hoan nghênh đi vào Nguyệt Quế bình nguyên!</content>
+	</data>
+	<data>
+		<id>2</id>
+		<content>Người trẻ tuổi, hoan nghênh ghé thăm Nguyệt Quế thôn! Ngươi tìm ta có chuyện gì?</content>
+	</data>
+	<data>
+		<id>3</id>
+		<content>Haiz! Là một tuyệt đỉnh cao thủ, thật sự là cô quạnh, buồn bã!</content>
+	</data>
+	<data>
+		<id>4</id>
+		<content>Đến ta đây là mua đồ phòng ngự sao? Mọi thứ ta bán đều là hàng chất lượng cao nhưng giá lại rất rẻ!</content>
+	</data>
+	<data>
+		<id>5</id>
+		<content>Không biết thanh kiếm này đến bao giờ mới tìm được một đối thủ xứng tầm đây?</content>
+	</data>
+	<data>
+		<id>6</id>
+		<content>A ha~ Ở chỗ cao không khỏi rét vì lạnh. Anh hùng ngươi thật khiến người khác ngưỡng mộ!</content>
+	</data>
+	<data>
+		<id>7</id>
+		<content>Thời buổi binh hoang mã loạn! Cũng không biết năm nay thu hoạch thế nào.</content>
+	</data>
+	<data>
+		<id>8</id>
+		<content>Người anh hùng trẻ tuổi, ngươi hẳn là tới mua dược phẩm a? Chỗ ta cái gì cũng có!</content>
+	</data>
+	<data>
+		<id>9</id>
+		<content>Tất cả chỗ vũ khí này đều là do ta tỉ mỉ chế tạo, đến xem đi!</content>
+	</data>
+	<data>
+		<id>10</id>
+		<content>Thủ hộ nóng cát bình nguyên là ta quang vinh mà gian khổ trách nhiệm.</content>
+	</data>
+	<data>
+		<id>11</id>
+		<content>Hôm nay khí trời tốt, ngươi tới tìm ta có chuyện gì không?</content>
+	</data>
+	<data>
+		<id>12</id>
+		<content>Ngươi đi lạc đường sao?</content>
+	</data>
+	<data>
+		<id>13</id>
+		<content>Người anh hùng trẻ tuổi, tới đây mua thuốc hồi phục sao? Thuốc chỗ ta toàn là thuốc quý do ta tự bào chế, đảm bảo hiệu quả.</content>
+	</data>
+	<data>
+		<id>14</id>
+		<content>Thời buổi loạn lạc, dân chúng lầm than, ma vật tác yêu tác quái, thật không biết phải sống làm sao a?!</content>
+	</data>
+	<data>
+		<id>15</id>
+		<content>Ha ha, ngươi tới bái phỏng ta sao?</content>
+	</data>
+	<data>
+		<id>16</id>
+		<content>Tìm đến lão phu có chuyện gì?</content>
+	</data>
+	<data>
+		<id>17</id>
+		<content>Người trẻ tuổi, hoan nghênh ghé thăm Minh Sa thành.</content>
+	</data>
+	<data>
+		<id>18</id>
+		<content>Ta là thủ vệ nơi này, có gì cần trợ giúp sao?</content>
+	</data>
+	<data>
+		<id>19</id>
+		<content>Hoan nghênh quang lâm hàn xá, nhất định là đến mua đồ phòng ngự a!</content>
+	</data>
+	<data>
+		<id>20</id>
+		<content>Ta là thị vệ nơi này, có gì cần trợ giúp sao?</content>
+	</data>
+	<data>
+		<id>21</id>
+		<content>Vị khách quan kia, ngài tới chỗ này là mua vũ khí a, tiến đến xem một chút đi!</content>
+	</data>
+	<data>
+		<id>22</id>
+		<content>Ai! Cái này chiến hỏa khi nào mới có thể lắng lại a.</content>
+	</data>
+	<data>
+		<id>23</id>
+		<content>Cái này Minh Sa hẻm núi thế nhưng là bờ nguy cơ tứ phía, người trẻ tuổi cần phải khắp nơi hành sự cẩn thận a!</content>
+	</data>
+	<data>
+		<id>24</id>
+		<content>Hoan nghênh đi vào Minh Sa thành, có gì cần trợ giúp sao?</content>
+	</data>
+	<data>
+		<id>25</id>
+		<content>Ta là thủ vệ nơi này, có gì cần trợ giúp sao?</content>
+	</data>
+	<data>
+		<id>26</id>
+		<content>Ta là nghề mộc Tiểu Cường, ngươi sẽ không là tới tìm ta đi sửa chữa cầu nối a.</content>
+	</data>
+	<data>
+		<id>27</id>
+		<content>Đầu năm nay, lương thực luôn không đủ ăn a, ta cái này vận lương quan áp lực lớn a.</content>
+	</data>
+	<data>
+		<id>28</id>
+		<content>Ta nhìn thấy thế gian khởi nguyên, lại tìm không thấy nơi trở về của mình......</content>
+	</data>
+	<data>
+		<id>29</id>
+		<content>Cái này cổ mộ thật sự là thần bí khó dò! Phảng phất có cường đại ma lực.</content>
+	</data>
+	<data>
+		<id>30</id>
+		<content>Ngươi đi lạc đường sao?</content>
+	</data>
+	<data>
+		<id>31</id>
+		<content>Nghe nói qua thanh sư đi, ta chính là thanh sư thủ hộ giả, trách nhiệm trọng đại a!</content>
+	</data>
+	<data>
+		<id>32</id>
+		<content>Người anh hùng trẻ tuổi, ta là thủ vệ nơi này, có gì cần trợ giúp sao?</content>
+	</data>
+	<data>
+		<id>33</id>
+		<content>Hoan nghênh đi vào Xương Rồng Tuyệt Lĩnh, có gì cần trợ giúp sao?</content>
+	</data>
+	<data>
+		<id>34</id>
+		<content>Cái mạng già này không biết có thể chống cự đến lúc nào a!</content>
+	</data>
+	<data>
+		<id>35</id>
+		<content>Vị huynh đệ kia, Long Môn Thạch Quật là một nơi cực kỳ nguy hiểm, nghiêm cấm tự tiện thâm nhập!</content>
+	</data>
+	<data>
+		<id>36</id>
+		<content>Cũng không biết phu quân ta thế nào, từ khi đi tiền tuyến tới giờ không có một chút tin tức!</content>
+	</data>
+	<data>
+		<id>37</id>
+		<content>Rất muốn ôm vợ ta một cái nha~</content>
+	</data>
+	<data>
+		<id>38</id>
+		<content>Ta đi rất nhiều nơi, sưu tầm được rất nhiều vị thuốc quý. Người anh hùng trẻ tuổi, ngươi muốn mua thuốc hồi phục gì?</content>
+	</data>
+	<data>
+		<id>39</id>
+		<content>Tới tìm ta có chuyện gì không?</content>
+	</data>
+	<data>
+		<id>40</id>
+		<content>Đương kim trên đời chỉ có Ngự Phong Kiếm truyền nhân kiếm thuật có thể cùng ta so sánh, cao thủ thật tịch mịch a!</content>
+	</data>
+	<data>
+		<id>41</id>
+		<content>Hôm nay khí trời tốt, muốn cùng ta luyện võ một chút không?</content>
+	</data>
+	<data>
+		<id>42</id>
+		<content>Ngươi tốt, người trẻ tuổi! Hoan nghênh đi vào Phổ Đà thôn.</content>
+	</data>
+	<data>
+		<id>43</id>
+		<content>Hoan nghênh gia nhập thế giới ảo, ngươi cần trợ giúp gì sao?</content>
+	</data>
+	<data>
+		<id>44</id>
+		<content>Người trẻ tuổi, hoan nghênh đi vào thôn Huyền Lôi! Tìm ta có chuyện gì a?</content>
+	</data>
+	<data>
+		<id>45</id>
+		<content>Ngươi là đến mở ra dưới mặt đất lăng mộ cửa vào sao?</content>
+	</data>
+	<data>
+		<id>46</id>
+		<content>Từ nơi này đi về phía đông chính là Nguyệt Quế thôn, ngươi nhất định có thể tại kia tìm tới muốn đồ vật.</content>
+	</data>
+	<data>
+		<id>47</id>
+		<content>Từ đây đi về hướng đông chính là Phổ Đà thôn, làm ngươi chán ghét giết chóc có lẽ có thể tại đó tìm một nơi nghỉ ngơi.</content>
+	</data>
+	<data>
+		<id>48</id>
+		<content>Tay nghề rèn sắt của ta nổi tiếng gần xa.</content>
+	</data>
+	<data>
+		<id>49</id>
+		<content>Vật phẩm cứ an tâm gửi lại chỗ ta a.</content>
+	</data>
+	<data>
+		<id>50</id>
+		<content>Gia nhập bang phái, cùng bạn bè vẫy vùng thế giới ảo đi!</content>
+	</data>
+	<data>
+		<id>51</id>
+		<content>Đối nguyệt hình đơn nhìn tương hỗ, chỉ ao ước uyên ương không ao ước tiên.</content>
+	</data>
+	<data>
+		<id>52</id>
+		<content>Chỗ ta bán đủ loại trang sức tinh xảo, đẹp mắt. Đảm bảo ngươi hài lòng.</content>
+	</data>
+	<data>
+		<id>53</id>
+		<content>Vị hào kiệt, ta là nhân viên quản lý nhà kho, có gì cần gửi sao?</content>
+	</data>
+	<data>
+		<id>54</id>
+		<content>Bắc hành thông hướng tia chớp cõi yên vui. Chú ý thường xuyên xem xét biển báo giao thông, nó sẽ để cho ngươi lữ hành càng thêm nhẹ nhõm!</content>
+	</data>
+	<data>
+		<id>55</id>
+		<content>Đông Nam bước đi hướng tia chớp ven hồ, đi về phía nam thông hướng thôn Huyền Lôi.</content>
+	</data>
+	<data>
+		<id>56</id>
+		<content>Bắc hành đi hướng tia chớp cõi yên vui, đi về phía đông thông hướng chỉ riêng quế bụi cây.</content>
+	</data>
+	<data>
+		<id>57</id>
+		<content>Đi về phía tây thông hướng Nguyệt Quế sơn lĩnh, đi về phía nam thông hướng Nguyệt Quế thảo nguyên.</content>
+	</data>
+	<data>
+		<id>58</id>
+		<content>Đi về phía đông thông hướng Nguyệt Quế sơn lĩnh, đi về phía nam đến Minh Sa thành.</content>
+	</data>
+	<data>
+		<id>59</id>
+		<content>Đi về phía tây thông hướng cỏ lau ven hồ, đi về phía đông đến Lạc Nhật thành.</content>
+	</data>
+	<data>
+		<id>60</id>
+		<content>Bắc hành thông hướng Nguyệt Quế bình nguyên, đi về phía nam thông hướng lục sắc vùng quê, đi về phía tây thông hướng Minh Sa sương mù lĩnh, đi về phía đông thông hướng nóng cát đường mòn.</content>
+	</data>
+	<data>
+		<id>61</id>
+		<content>Bắc hành thông hướng cực địa sương lĩnh, đi về phía nam thông hướng thâm hàn cánh đồng tuyết, đi về phía tây thông hướng hỏa long cổ mộ, đi về phía đông thông hướng Minh Sa sương mù lĩnh.</content>
+	</data>
+	<data>
+		<id>62</id>
+		<content>Bắc hành thông hướng cực địa đất đông cứng, đi về phía nam thông hướng cực địa băng sơn, đi về phía tây thông hướng cực địa ám huyệt.</content>
+	</data>
+	<data>
+		<id>63</id>
+		<content>Bắc hành thông hướng Xương Rồng Tuyệt Lĩnh, đi về phía nam thông hướng xương rồng nhìn sườn núi, đi về phía đông thông hướng Long Môn thạch quật.</content>
+	</data>
+	<data>
+		<id>64</id>
+		<content>Đi về phía tây thông hướng Lạc Nhật thành, đi về phía đông thông hướng mặt trời lặn vùng quê.</content>
+	</data>
+	<data>
+		<id>65</id>
+		<content>Bắc hành thông hướng băng tinh tiểu đạo, đi về phía tây thông hướng mặt trời lặn thềm đá.</content>
+	</data>
+	<data>
+		<id>66</id>
+		<content>Bắc hành thông hướng đuôi rồng đường dốc, đi về phía tây thông hướng lạnh Băng Thành hạ, đi về phía đông thông hướng băng tinh tiểu đạo.</content>
+	</data>
+	<data>
+		<id>67</id>
+		<content>Đi về phía nam thông hướng đuôi rồng đường dốc, đi về phía đông thông hướng đuôi rồng hang động.</content>
+	</data>
+	<data>
+		<id>68</id>
+		<content>Bắc hành thông hướng Trấn Yêu Tháp, đi về phía đông thông hướng Man tộc thôn xóm.</content>
+	</data>
+	<data>
+		<id>69</id>
+		<content>Bắc hành thông hướng Minh Sa thành, đi về phía nam thông hướng quang mang cấm địa, đi về phía tây thông hướng Long thành.</content>
+	</data>
+	<data>
+		<id>70</id>
+		<content>Đi về phía tây thông hướng thần long đầm, đi về phía đông thông hướng Hỏa Long Cốc.</content>
+	</data>
+	<data>
+		<id>71</id>
+		<content>Bắc hành thông hướng thần long đầm, đi về phía tây thông hướng Lạc Hà doanh địa.</content>
+	</data>
+	<data>
+		<id>72</id>
+		<content>Đi về phía tây thông hướng quang mang cấm địa, đi về phía nam thông hướng Bàn Long thánh địa.</content>
+	</data>
+	<data>
+		<id>73</id>
+		<content>Bắc hành thông hướng tự do rừng rậm, đi về phía đông thông hướng Tà cốc khe núi.</content>
+	</data>
+	<data>
+		<id>74</id>
+		<content>Bắc hành thông hướng ánh trăng trấn, đi về phía tây thông hướng Tà cốc khe núi, đi về phía đông thông hướng biển cây.</content>
+	</data>
+	<data>
+		<id>75</id>
+		<content>Bắc hành thông hướng biển cây, đi về phía tây thông hướng bích tỉ bia đình, đi về phía đông thông hướng bích tỉ cổ đạo.</content>
+	</data>
+	<data>
+		<id>76</id>
+		<content>Bắc hành tiến về tiên giới (Trung lập địa đồ), đi về phía nam thông hướng bích tỉ Long bậc thang.</content>
+	</data>
+	<data>
+		<id>77</id>
+		<content>Bắc hành thông hướng ánh trăng cõi yên vui. Chú ý thường xuyên xem xét biển báo giao thông, nó sẽ để cho ngươi lữ hành càng thêm nhẹ nhõm!</content>
+	</data>
+	<data>
+		<id>78</id>
+		<content>Đông Nam bước đi hướng ánh trăng ven hồ, đi về phía nam thông hướng ánh trăng thôn.</content>
+	</data>
+	<data>
+		<id>79</id>
+		<content>Bắc hành đi hướng ánh trăng cõi yên vui, đi về phía đông thông hướng mất hồn bụi cây.</content>
+	</data>
+	<data>
+		<id>80</id>
+		<content>Đi về phía tây thông hướng mất hồn bụi cây, đi về phía nam thông hướng mất hồn thảo nguyên.</content>
+	</data>
+	<data>
+		<id>81</id>
+		<content>Đi về phía đông thông hướng mất hồn bụi cây, đi về phía nam đến ngầm Nguyệt Cổ thành.</content>
+	</data>
+	<data>
+		<id>82</id>
+		<content>Đi về phía tây thông hướng ngầm mộc ven hồ, đi về phía đông đến tà niệm cổ thành.</content>
+	</data>
+	<data>
+		<id>83</id>
+		<content>Bắc hành thông hướng mất hồn chi địa, đi về phía nam thông hướng u hồn bình nguyên, đi về phía tây thông hướng ám nguyệt sương mù lĩnh, đi về phía đông thông hướng tận thế đường mòn.</content>
+	</data>
+	<data>
+		<id>84</id>
+		<content>Bắc hành thông hướng bất dạ sương lĩnh, đi về phía nam thông hướng bất dạ cánh đồng tuyết, đi về phía tây thông hướng ác long cổ mộ, đi về phía đông thông hướng ám nguyệt sương mù lĩnh.</content>
+	</data>
+	<data>
+		<id>85</id>
+		<content>Bắc hành thông hướng bất dạ đất đông cứng, đi về phía nam thông hướng bất dạ băng sơn, đi về phía tây thông hướng bất dạ ám huyệt.</content>
+	</data>
+	<data>
+		<id>86</id>
+		<content>Bắc hành thông hướng quan tài sắt tuyệt lĩnh, đi về phía nam thông hướng quan tài sắt nhìn sườn núi, đi về phía đông thông hướng Ma Long hang đá.</content>
+	</data>
+	<data>
+		<id>87</id>
+		<content>Đi về phía tây thông hướng tà niệm cổ thành, đi về phía đông thông hướng vô vọng vùng quê.</content>
+	</data>
+	<data>
+		<id>88</id>
+		<content>Bắc hành thông hướng tử vong băng đạo, đi về phía tây thông hướng tuyệt vọng thềm đá.</content>
+	</data>
+	<data>
+		<id>89</id>
+		<content>Bắc hành thông hướng Tà Long sơn lĩnh, đi về phía tây thông hướng băng phong dưới thành, đi về phía đông thông hướng tử vong băng đạo.</content>
+	</data>
+	<data>
+		<id>90</id>
+		<content>Đi về phía nam thông hướng Tà Long sơn lĩnh, đi về phía đông thông hướng Tà Long hang động.</content>
+	</data>
+	<data>
+		<id>91</id>
+		<content>Bắc hành thông hướng người chết chi tháp, đi về phía đông thông hướng cương thi thôn xóm.</content>
+	</data>
+	<data>
+		<id>92</id>
+		<content>Bắc hành thông hướng ngầm Nguyệt Cổ thành, đi về phía nam thông hướng huyết sắc cấm địa, đi về phía tây thông hướng ma thành.</content>
+	</data>
+	<data>
+		<id>93</id>
+		<content>Đi về phía tây thông hướng Ma Long đầm, đi về phía đông thông hướng ma diễm cốc.</content>
+	</data>
+	<data>
+		<id>94</id>
+		<content>Bắc hành thông hướng Ma Long đầm, đi về phía tây thông hướng hài cốt doanh địa.</content>
+	</data>
+	<data>
+		<id>95</id>
+		<content>Đi về phía tây thông hướng huyết sắc cấm địa, đi về phía nam thông hướng ác ma tế đàn.</content>
+	</data>
+	<data>
+		<id>96</id>
+		<content>Bắc hành thông hướng giam cầm rừng rậm, đi về phía đông thông hướng u Linh Sơn thung lũng.</content>
+	</data>
+	<data>
+		<id>97</id>
+		<content>Bắc hành thông hướng u hồn trấn, đi về phía tây thông hướng u Linh Sơn thung lũng, đi về phía đông thông hướng âm u biển cây.</content>
+	</data>
+	<data>
+		<id>98</id>
+		<content>Bắc hành thông hướng biển cây, đi về phía tây thông hướng ma văn bia đình, đi về phía đông thông hướng ma ngấn cổ đạo.</content>
+	</data>
+	<data>
+		<id>99</id>
+		<content>Bắc hành tiến về tiên giới (Trung lập địa đồ), đi về phía nam thông hướng Ma Long thang mây.</content>
+	</data>
+	<data>
+		<id>100</id>
+		<content>Bắc hành tiến về nắng sớm sườn núi.</content>
+	</data>
+	<data>
+		<id>101</id>
+		<content>Đi về phía nam thông hướng tử vân bướm rừng, đi về phía đông thông hướng Tử Vi Thánh Điện.</content>
+	</data>
+	<data>
+		<id>102</id>
+		<content>Bắc hành thông hướng Tử Vi Thánh Điện, đi về phía đông thông hướng trong mây biển hoa.</content>
+	</data>
+	<data>
+		<id>103</id>
+		<content>Bắc hành thông hướng tiên giới cấm địa, đi về phía nam thông hướng trong mây vườn hoa, đi về phía tây thông hướng ráng mây đường mòn, đi về phía đông thông hướng mây tiên cốc.</content>
+	</data>
+	<data>
+		<id>104</id>
+		<content>Bắc hành thông hướng mặt trời mới mọc biển mây, đi về phía tây thông hướng Thần hà điện, đi về phía đông thông hướng Thần hà thánh địa.</content>
+	</data>
+	<data>
+		<id>105</id>
+		<content>Đi về phía nam tiến về Thần hà tiên cốc.</content>
+	</data>
+	<data>
+		<id>106</id>
+		<content>Đi về phía tây thông hướng trong mây khê cốc, đi về phía đông thông hướng trong mây vườn hoa.</content>
+	</data>
+	<data>
+		<id>107</id>
+		<content>Đi về phía tây thông hướng trời Kính Hồ, đi về phía đông thông hướng trong mây biển cây.</content>
+	</data>
+	<data>
+		<id>108</id>
+		<content>Bắc hành thông hướng trong mây vườn hoa, đi về phía nam thông hướng Tiên Vụ lĩnh.</content>
+	</data>
+	<data>
+		<id>109</id>
+		<content>Bắc hành thông hướng Tiên Vụ lĩnh, đi về phía đông thông hướng mặt trời mới mọc tiên đạo.</content>
+	</data>
+	<data>
+		<id>110</id>
+		<content>Bắc hành thông hướng tiên rừng mưa, đi về phía nam thông hướng mặt trời mới mọc tiên đạo, đi về phía đông thông hướng tà dương sườn núi.</content>
+	</data>
+	<data>
+		<id>111</id>
+		<content>Đi về phía nam thông hướng tà dương sườn núi, đi về phía tây thông hướng tiên rừng mưa, đi về phía đông thông hướng tiên mưa cổ đạo.</content>
+	</data>
+	<data>
+		<id>112</id>
+		<content>Đi về phía nam thông hướng Đan Lô Phong, đi về phía tây thông hướng tà dương phá.</content>
+	</data>
+	<data>
+		<id>113</id>
+		<content>Đi về phía nam thông hướng Tiên Dược Lâm, đi về phía tây thông hướng Phòng Luyện Đan, đi về phía đông thông hướng Đan Lô Phong.</content>
+	</data>
+	<data>
+		<id>114</id>
+		<content>Bắc hành thông hướng Vân Khê Cốc (Trung lập địa đồ), đi về phía nam thông hướng Minh Sa sương mù lĩnh, đi về phía tây thông hướng cực địa sương lĩnh.</content>
+	</data>
+	<data>
+		<id>115</id>
+		<content>Bắc hành thông hướng Vân Khê Cốc (Trung lập địa đồ), đi về phía nam thông hướng ám nguyệt sương mù lĩnh, đi về phía tây thông hướng bất dạ sương lĩnh.</content>
+	</data>
+	<data>
+		<id>150</id>
+		<content>Ta có được đại lượng chế tạo cừu hận cùng tự thân phòng ngự hệ kỹ năng, là tới tìm ta học tập sao?</content>
+	</data>
+	<data>
+		<id>151</id>
+		<content>Ta có rất mạnh lực công kích vật lý, đặc biệt là thủ đoạn công kích cùng cường hóa lực công kích kỹ năng càng là không thể tưởng tượng!</content>
+	</data>
+	<data>
+		<id>152</id>
+		<content>Nơi này là lấy chủy thủ làm chủ trinh sát hệ tiến giai nghề nghiệp huấn luyện, cao bạo phát năng lực cận chiến kỹ năng là của sở trường của chúng ta!</content>
+	</data>
+	<data>
+		<id>153</id>
+		<content>Sử dụng cung tiễn đồng thời lấy cường lực viễn trình kỹ năng vì đả kích thủ đoạn là chúng ta bẩm sinh.</content>
+	</data>
+	<data>
+		<id>154</id>
+		<content>Có được cường đại pháp thuật lực công kích, hơn nữa có thể điều khiển lửa cùng nguyên tố tự nhiên là sở trường của ta!</content>
+	</data>
+	<data>
+		<id>155</id>
+		<content>Ta có thể khống chế băng cùng bóng đen nguyên tố, đồng thời pháp thuật thiên hướng về lực khống chế cùng sinh tồn lực, hoan nghênh đến đây học tập!</content>
+	</data>
+	<data>
+		<id>156</id>
+		<content>Ta có được cường đại trị liệu kỹ năng cùng đột xuất phụ trợ kỹ năng, hoan nghênh đến chỗ của ta học tập!</content>
+	</data>
+	<data>
+		<id>157</id>
+		<content>Ta không chỉ có nắm giữ trị liệu kỹ năng, đồng thời tăng lên chút ít bóng đen hệ ma pháp kỹ năng, hoan nghênh đến chỗ của ta học tập!</content>
+	</data>
+	<data>
+		<id>158</id>
+		<content>Ngươi tốt, ta là Viêm Đế nữ nhi Vu Sơn thần nữ, hiện tại thanh minh nghĩ cố nhân thưởng kim tệ hoạt động đã mở ra, hoan nghênh đến đây nhận lấy nhiệm vụ! (Yêu cầu đẳng cấp: 15 Cấp)</content>
+	</data>
+	<data>
+		<id>159</id>
+		<content>Ngươi tốt, ta là Hà Bá vợ băng di, hiện tại thanh minh nghĩ cố nhân thưởng kim tệ hoạt động đã mở ra, hoan nghênh đến đây nhận lấy nhiệm vụ! (Yêu cầu đẳng cấp: 15 Cấp)</content>
+	</data>
+	<data>
+		<id>160</id>
+		<content>Người trẻ tuổi, hoan nghênh lại tới đây!</content>
+	</data>
+	<data>
+		<id>161</id>
+		<content>Làm việc cao cả, danh trấn giang hồ!</content>
+	</data>
+	<data>
+		<id>162</id>
+		<content>Trên đời không việc khó, chỉ sợ người hữu tâm a!</content>
+	</data>
+	<data>
+		<id>163</id>
+		<content>Trên thế giới nhất xa xôi khoảng cách chính là ta ở trước mặt ngươi, ngươi nhưng lại không biết ta yêu ngươi.</content>
+	</data>
+	<data>
+		<id>164</id>
+		<content>Sinh hoạt mà, chính là sinh ra tới, sống sót.</content>
+	</data>
+	<data>
+		<id>165</id>
+		<content>Làm người nhất định phải làm một cái nhảy nhảy nhót nhót người.</content>
+	</data>
+	<data>
+		<id>166</id>
+		<content>Ta ta cảm giác rơi vào bể tình!</content>
+	</data>
+	<data>
+		<id>167</id>
+		<content>Thích một người nên làm cái gì a!</content>
+	</data>
+	<data>
+		<id>168</id>
+		<content>Chờ ta có tiền, ta liền mua một chiếc xe ngựa, chuyên môn phóng tới dịch trạm bên cạnh, đợi có người muốn lên xe, ta liền nói: Thật xin lỗi, đây là xe cá nhân.</content>
+	</data>
+	<data>
+		<id>169</id>
+		<content>May mắn tỉnh kịp thời, cũng bị người nhìn thấy ta đứng gác lúc trộm ngủ vậy liền quá thật mất mặt, còn tốt không có bị người phát hiện, hắc hắc!</content>
+	</data>
+	<data>
+		<id>170</id>
+		<content>Ta thật đói a!</content>
+	</data>
+	<data>
+		<id>171</id>
+		<content>Sắc tức là không, không tức là sắc, A Di Đà Phật!</content>
+	</data>
+	<data>
+		<id>172</id>
+		<content>Thật muốn ăn thịt heo, ta mấy tháng nay chưa động tới chất béo, đêm qua còn nằm mơ thấy thịt heo hầm a.</content>
+	</data>
+	<data>
+		<id>173</id>
+		<content>Cơm trưa nay đều bị vợ ta ăn sạch, không biết ta còn đủ sức làm công việc nông vụ nặng nhọc này đến bao giờ đây? Haizz...</content>
+	</data>
+	<data>
+		<id>174</id>
+		<content>Phòng cụ là một trong những thứ không thể thiếu giúp bảo vệ ngươi khi du ngoạn giang hồ!</content>
+	</data>
+	<data>
+		<id>175</id>
+		<content>Tối về liền có thể ăn bánh nướng do lão bà tự tay làm!</content>
+	</data>
+	<data>
+		<id>176</id>
+		<content>Sáng sớm rửa mặt lúc không cẩn thận đem ngón tay cắm đến trong lỗ mũi, đến bây giờ đều rất khó chịu, người trẻ tuổi, về sau rửa mặt nhưng phải cẩn thận a!</content>
+	</data>
+	<data>
+		<id>177</id>
+		<content>Mệt mỏi chết còn đứng đặc biệt mãnh, muội ai còn bắt trâu.</content>
+	</data>
+	<data>
+		<id>200</id>
+		<content>Thông hướng vứt bỏ di chỉ phó bản, thích hợp đẳng cấp 23-25.</content>
+	</data>
+	<data>
+		<id>201</id>
+		<content>Thông hướng hỏa long cổ mộ phó bản, thích hợp đẳng cấp 18-20.</content>
+	</data>
+	<data>
+		<id>202</id>
+		<content>Thông hướng Long Môn thạch quật phó bản, thích hợp đẳng cấp 28-30.</content>
+	</data>
+	<data>
+		<id>203</id>
+		<content>Thông hướng Lạc Nhật thành phó bản, thích hợp đẳng cấp 32-35.</content>
+	</data>
+	<data>
+		<id>204</id>
+		<content>Thông hướng đuôi rồng hang động phó bản, thích hợp đẳng cấp 37-40.</content>
+	</data>
+	<data>
+		<id>205</id>
+		<content>Thông hướng Trấn Yêu Tháp phó bản, thích hợp đẳng cấp 37-39.</content>
+	</data>
+	<data>
+		<id>206</id>
+		<content>Thông hướng Lạc Hà bộ lạc phó bản, thích hợp đẳng cấp 46-49.</content>
+	</data>
+	<data>
+		<id>207</id>
+		<content>Thông hướng ánh trăng hang động phó bản, thích hợp đẳng cấp 52-55.</content>
+	</data>
+	<data>
+		<id>208</id>
+		<content>Thông hướng bích tỉ chi đỉnh phó bản, thích hợp đẳng cấp 58-60.</content>
+	</data>
+	<data>
+		<id>209</id>
+		<content>Thông hướng Tàn Tích Tận Thế phó bản, thích hợp đẳng cấp 22-25.</content>
+	</data>
+	<data>
+		<id>210</id>
+		<content>Thông hướng ác long cổ mộ phó bản, thích hợp đẳng cấp 17-20.</content>
+	</data>
+	<data>
+		<id>211</id>
+		<content>Thông hướng Ma Long hang đá phó bản, thích hợp đẳng cấp 28-30.</content>
+	</data>
+	<data>
+		<id>212</id>
+		<content>Thông hướng tà niệm cổ thành phó bản, thích hợp đẳng cấp 31-35.</content>
+	</data>
+	<data>
+		<id>213</id>
+		<content>Thông hướng Tà Long hang động phó bản, thích hợp đẳng cấp 38-40.</content>
+	</data>
+	<data>
+		<id>214</id>
+		<content>Thông hướng người chết chi tháp phó bản, thích hợp đẳng cấp 37-39.</content>
+	</data>
+	<data>
+		<id>215</id>
+		<content>Thông hướng thi quỷ bộ lạc phó bản, thích hợp đẳng cấp 46-49.</content>
+	</data>
+	<data>
+		<id>216</id>
+		<content>Thông hướng ma diễm hang động phó bản, thích hợp đẳng cấp 52-55.</content>
+	</data>
+	<data>
+		<id>217</id>
+		<content>Thông hướng Ma Giới chi đỉnh phó bản, thích hợp đẳng cấp 58-60.</content>
+	</data>
+	<data>
+		<id>218</id>
+		<content>Thông hướng Tử Vi Thánh Điện phó bản, thích hợp đẳng cấp 55-60.</content>
+	</data>
+	<data>
+		<id>219</id>
+		<content>Thông hướng Thần hà điện phó bản, thích hợp đẳng cấp 55-60.</content>
+	</data>
+	<data>
+		<id>220</id>
+		<content>Thông hướng trong mây khê cốc phó bản, thích hợp đẳng cấp 59-60.</content>
+	</data>
+	<data>
+		<id>221</id>
+		<content>Thông hướng bàn đào Lâm phó bản, thích hợp đẳng cấp 60-60.</content>
+	</data>
+	<data>
+		<id>222</id>
+		<content>Thông hướng vũ tiên đình phó bản, thích hợp đẳng cấp 60-60.</content>
+	</data>
+	<data>
+		<id>223</id>
+		<content>Thông hướng tiên dược Lâm phó bản, thích hợp đẳng cấp 60-60.</content>
+	</data>
+	<data>
+		<id>224</id>
+		<content>Thông hướng Phòng Luyện Đan phó bản, thích hợp đẳng cấp 60-60.</content>
+	</data>
+	<data>
+		<id>225</id>
+		<content>Thông hướng nô dịch Thánh Điện phó bản, thích hợp đẳng cấp 15-20.</content>
+	</data>
+	<data>
+		<id>230</id>
+		<content>Kim cương lực sĩ có được đại lượng chế tạo cừu hận cùng tự thân phòng ngự hệ kỹ năng; Kình thiên lực sĩ thì có rất mạnh lực công kích vật lý, đặc biệt là thủ đoạn công kích cùng cường hóa lực công kích kỹ năng càng là không thể tưởng tượng!</content>
+	</data>
+	<data>
+		<id>231</id>
+		<content>Lệ kiếm trinh sát là lấy chủy thủ làm chủ trinh sát hệ tiến giai nghề nghiệp huấn luyện, cao bạo phát năng lực cận chiến kỹ năng là sở trường của bọn hắn; Thần tiễn trinh sát am hiểu sử dụng cung tiễn đồng thời lấy cường lực viễn trình kỹ năng vì đả kích thủ đoạn là bọn hắn bẩm sinh.</content>
+	</data>
+	<data>
+		<id>232</id>
+		<content>Dục hỏa pháp sư có được cường đại pháp thuật lực công kích, hơn nữa có thể điều khiển lửa cùng nguyên tố tự nhiên; Thiên cơ pháp sư có thể khống chế băng cùng bóng đen nguyên tố, đồng thời pháp thuật thiên hướng về lực khống chế cùng sinh tồn lực!</content>
+	</data>
+	<data>
+		<id>233</id>
+		<content>Diệu thủ vu y có được cường đại trị liệu kỹ năng cùng đột xuất phụ trợ kỹ năng; Linh tuyền vu y không chỉ có nắm giữ trị liệu kỹ năng, đồng thời tăng lên chút ít bóng đen hệ ma pháp kỹ năng!</content>
+	</data>
+	<data>
+		<id>234</id>
+		<content>La Sát lực sĩ có được đại lượng chế tạo cừu hận cùng tự thân phòng ngự hệ kỹ năng; Tu La lực sĩ thì có rất mạnh lực công kích vật lý, đặc biệt là thủ đoạn công kích cùng cường hóa lực công kích kỹ năng càng là không thể tưởng tượng!</content>
+	</data>
+	<data>
+		<id>235</id>
+		<content>Huyết nhận trinh sát là lấy chủy thủ làm chủ trinh sát hệ tiến giai nghề nghiệp huấn luyện, cao bạo phát năng lực cận chiến kỹ năng là sở trường của bọn hắn; Quỷ Nghệ trinh sát am hiểu sử dụng cung tiễn đồng thời lấy cường lực viễn trình kỹ năng vì đả kích thủ đoạn là bọn hắn bẩm sinh.</content>
+	</data>
+	<data>
+		<id>236</id>
+		<content>Viêm Ma pháp sư có được cường đại pháp thuật lực công kích, hơn nữa có thể điều khiển lửa cùng nguyên tố tự nhiên; Huyền Minh pháp sư có thể khống chế băng cùng bóng đen nguyên tố, đồng thời pháp thuật thiên hướng về lực khống chế cùng sinh tồn lực!</content>
+	</data>
+	<data>
+		<id>237</id>
+		<content>Huyết tế vu y có được cường đại trị liệu kỹ năng cùng đột xuất phụ trợ kỹ năng; Âm dương vu y không chỉ có nắm giữ trị liệu kỹ năng, đồng thời tăng lên chút ít bóng đen hệ ma pháp kỹ năng!</content>
+	</data>
+	<data>
+		<id>240</id>
+		<content>Nội trắc anh hùng người chơi Tiểu Đường Hỏa.</content>
+	</data>
+	<data>
+		<id>241</id>
+		<content>Tới chỗ ta đổi bộ đồ.</content>
+	</data>
+	<data>
+		<id>242</id>
+		<content>Nội trắc anh hùng người chơi Tiểu Quỷ Quỷ.</content>
+	</data>
+	<data>
+		<id>243</id>
+		<content>Nội trắc anh hùng người chơi Niên Thiếu.</content>
+	</data>
+	<data>
+		<id>244</id>
+		<content>Nội trắc anh hùng người chơi Lan San Chủ Tửu Hồ.</content>
+	</data>
+	<data>
+		<id>245</id>
+		<content>Cứ có Event là tìm đến ta!</content>
+	</data>
+	<data>
+		<id>246</id>
+		<content>Nội trắc anh hùng người chơi Bằng hữu • Hỏa Thố.</content>
+	</data>
+	<data>
+		<id>247</id>
+		<content>Nội trắc anh hùng người chơi Yêu Hậu.</content>
+	</data>
+	<data>
+		<id>248</id>
+		<content>Ta là Ông già Noel, ngươi tìm ta có chuyện gì sao?</content>
+	</data>
+	<data>
+		<id>249</id>
+		<content>Hãy cùng cả thế giới tôn vinh tình yêu đôi lứa, tình cảm giữa các đôi tình nhân, và bạn bè khác phái, họ bày tỏ tình cảm của mình bằng cách gửi cho nhau thiệp Valentine, hoa hồng, sô-cô-la và một số loại quà tặng đặc biệt khác nhé!</content>
+	</data>
+</include>

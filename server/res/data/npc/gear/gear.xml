@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <id>g1</id>
+    <name>Lối Vào Hầm Mộ</name>
+    <taskID>800</taskID>
+    <optionDesc>Khởi động</optionDesc>
+    <imageID>68</imageID>
+    <description>Hãy cùng nhau bảo vệ vong linh tổ tiên.</description>
+  </data>
+</include>

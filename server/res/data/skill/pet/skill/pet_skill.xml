@@ -1,0 +1,5967 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<include>
+  <data>
+    <id>1</id>
+    <name>Duyệt Động Chi Minh</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>1</publicVar>
+    <time>20</time>
+    <useMp>22</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>11</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>763</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 20 giây, tiêu hao 22 ma pháp, hồi 11 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>2</id>
+    <name>Duyệt Động Chi Minh</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>1</publicVar>
+    <time>20</time>
+    <useMp>31</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>14</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>763</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 20 giây, tiêu hao 31 ma pháp, hồi 14 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>3</id>
+    <name>Duyệt Động Chi Minh</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>22</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>1</publicVar>
+    <time>20</time>
+    <useMp>43</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>28</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>763</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 20 giây, tiêu hao 43 ma pháp, hồi 28 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>4</id>
+    <name>Duyệt Động Chi Minh</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>1</publicVar>
+    <time>20</time>
+    <useMp>56</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>36</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>763</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 20 giây, tiêu hao 56 ma pháp, hồi 36 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>5</id>
+    <name>Duyệt Động Chi Minh</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>1</publicVar>
+    <time>20</time>
+    <useMp>70</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>44</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>763</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 20 giây, tiêu hao 70 ma pháp, hồi 44 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>6</id>
+    <name>Duyệt Động Chi Minh</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>1</publicVar>
+    <time>20</time>
+    <useMp>85</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>55</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>763</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 20 giây, tiêu hao 85 ma pháp, hồi 55 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>7</id>
+    <name>Duyệt Động Chi Minh</name>
+    <level>7</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>46</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>1</publicVar>
+    <time>20</time>
+    <useMp>102</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>67</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>763</actImageId>
+    <description>Kỹ năng cấp 7, hồi chiêu 20 giây, tiêu hao 102 ma pháp, hồi 67 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>8</id>
+    <name>Duyệt Động Chi Minh</name>
+    <level>8</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>52</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>1</publicVar>
+    <time>20</time>
+    <useMp>121</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>98</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>763</actImageId>
+    <description>Kỹ năng cấp 8, hồi chiêu 20 giây, tiêu hao 121 ma pháp, hồi 98 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>9</id>
+    <name>Duyệt Động Chi Minh</name>
+    <level>9</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>1</publicVar>
+    <time>20</time>
+    <useMp>141</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>107</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>763</actImageId>
+    <description>Kỹ năng cấp 9, hồi chiêu 20 giây, tiêu hao 141 ma pháp, hồi 107 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>10</id>
+    <name>Trường Minh</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>12</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>2</publicVar>
+    <time>60</time>
+    <useMp>77</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>18</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>736</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 60 giây, tiêu hao 77 ma pháp, hồi 18 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>11</id>
+    <name>Trường Minh</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>2</publicVar>
+    <time>60</time>
+    <useMp>143</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>46</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>736</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 60 giây, tiêu hao 143 ma pháp, hồi 46 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>12</id>
+    <name>Trường Minh</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>36</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>2</publicVar>
+    <time>60</time>
+    <useMp>225</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>72</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>736</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 60 giây, tiêu hao 225 ma pháp, hồi 72 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>13</id>
+    <name>Trường Minh</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>2</publicVar>
+    <time>60</time>
+    <useMp>325</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>108</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>736</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 60 giây, tiêu hao 325 ma pháp, hồi 108 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>14</id>
+    <name>Trường Minh</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>2</publicVar>
+    <time>60</time>
+    <useMp>443</useMp>
+    <targetType>主人</targetType>
+    <resumeHp>166</resumeHp>
+    <fireImageId>904</fireImageId>
+    <actImageId>736</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 60 giây, tiêu hao 443 ma pháp, hồi 166 sinh lực cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>15</id>
+    <name>Tiêm Khiếu</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>3</publicVar>
+    <time>120</time>
+    <useMp>29</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>4</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>5</rangeY>
+    <magicHarmType>神圣</magicHarmType>
+    <magicAtkValue>6</magicAtkValue>
+    <fireImageId>904</fireImageId>
+    <actImageId>736</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 120 giây, tiêu hao 29 ma pháp, gây 6 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>16</id>
+    <name>Tiêm Khiếu</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>3</publicVar>
+    <time>120</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>4</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>5</rangeY>
+    <magicHarmType>神圣</magicHarmType>
+    <magicAtkValue>15</magicAtkValue>
+    <fireImageId>904</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 120 giây, tiêu hao 48 ma pháp, gây 15 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>17</id>
+    <name>Tiêm Khiếu</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>3</publicVar>
+    <time>120</time>
+    <useMp>70</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>4</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>5</rangeY>
+    <magicHarmType>神圣</magicHarmType>
+    <magicAtkValue>24</magicAtkValue>
+    <fireImageId>904</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 120 giây, tiêu hao 70 ma pháp, gây 24 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>18</id>
+    <name>Tiêm Khiếu</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>44</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>3</publicVar>
+    <time>120</time>
+    <useMp>96</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>4</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>5</rangeY>
+    <magicHarmType>神圣</magicHarmType>
+    <magicAtkValue>36</magicAtkValue>
+    <fireImageId>904</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 120 giây, tiêu hao 96 ma pháp, gây 36 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>19</id>
+    <name>Tiêm Khiếu</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>54</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>3</publicVar>
+    <time>120</time>
+    <useMp>127</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>4</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>5</rangeY>
+    <magicHarmType>神圣</magicHarmType>
+    <magicAtkValue>55</magicAtkValue>
+    <fireImageId>904</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 120 giây, tiêu hao 127 ma pháp, gây 55 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>20</id>
+    <name>Tê Liệt Chi Giảo</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>4</publicVar>
+    <time>15</time>
+    <useMp>19</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>4</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>3</physicsHarmValue>
+    <fireImageId>904</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 19 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 3 sát thương.</description>
+  </data>
+  <data>
+    <id>21</id>
+    <name>Tê Liệt Chi Giảo</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>4</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>4</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>4</physicsHarmValue>
+    <fireImageId>904</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 28 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 4 sát thương.</description>
+  </data>
+  <data>
+    <id>22</id>
+    <name>Tê Liệt Chi Giảo</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>32</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>4</publicVar>
+    <time>15</time>
+    <useMp>37</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>4</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>8</physicsHarmValue>
+    <fireImageId>904</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 37 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 8 sát thương.</description>
+  </data>
+  <data>
+    <id>23</id>
+    <name>Tê Liệt Chi Giảo</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>4</publicVar>
+    <time>15</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>4</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>11</physicsHarmValue>
+    <fireImageId>904</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 48 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 11 sát thương.</description>
+  </data>
+  <data>
+    <id>24</id>
+    <name>Tê Liệt Chi Giảo</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>4</publicVar>
+    <time>15</time>
+    <useMp>60</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>4</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>13</physicsHarmValue>
+    <fireImageId>904</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 60 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 13 sát thương.</description>
+  </data>
+  <data>
+    <id>25</id>
+    <name>Tê Liệt Chi Giảo</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>咕噜鸟</petKind>
+    <publicVar>4</publicVar>
+    <time>15</time>
+    <useMp>73</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>4</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>16</physicsHarmValue>
+    <fireImageId>904</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 73 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 16 sát thương.</description>
+  </data>
+  <data>
+    <id>30</id>
+    <name>Hàn Băng Chi Thứ</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>5</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>7</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>712</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 28 ma pháp, gây 7 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>31</id>
+    <name>Hàn Băng Chi Thứ</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>5</publicVar>
+    <time>15</time>
+    <useMp>40</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>8</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>712</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 40 ma pháp, gây 8 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>32</id>
+    <name>Hàn Băng Chi Thứ</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>22</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>5</publicVar>
+    <time>15</time>
+    <useMp>54</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>17</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>712</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 54 ma pháp, gây 17 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>33</id>
+    <name>Hàn Băng Chi Thứ</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>5</publicVar>
+    <time>15</time>
+    <useMp>70</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>21</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>712</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 70 ma pháp, gây 21 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>34</id>
+    <name>Hàn Băng Chi Thứ</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>5</publicVar>
+    <time>15</time>
+    <useMp>87</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>27</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>712</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 87 ma pháp, gây 27 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>35</id>
+    <name>Hàn Băng Chi Thứ</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>5</publicVar>
+    <time>15</time>
+    <useMp>107</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>33</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>712</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 107 ma pháp, gây 33 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>36</id>
+    <name>Hàn Băng Chi Thứ</name>
+    <level>7</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>46</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>5</publicVar>
+    <time>15</time>
+    <useMp>128</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>40</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>712</actImageId>
+    <description>Kỹ năng cấp 7, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 128 ma pháp, gây 40 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>37</id>
+    <name>Hàn Băng Chi Thứ</name>
+    <level>8</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>52</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>5</publicVar>
+    <time>15</time>
+    <useMp>151</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>59</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>712</actImageId>
+    <description>Kỹ năng cấp 8, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 151 ma pháp, gây 59 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>38</id>
+    <name>Hàn Băng Chi Thứ</name>
+    <level>9</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>5</publicVar>
+    <time>15</time>
+    <useMp>176</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>64</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>712</actImageId>
+    <description>Kỹ năng cấp 9, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 176 ma pháp, gây 64 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>39</id>
+    <name>Băng Sương Chấn Kích</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>12</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>6</publicVar>
+    <time>120</time>
+    <useMp>29</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>8</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>4</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>6</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>723</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 120 giây, tiêu hao 29 ma pháp, mọi kẻ địch trong bán kính 4 quanh bản thân chịu 6 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>40</id>
+    <name>Băng Sương Chấn Kích</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>6</publicVar>
+    <time>120</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>8</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>4</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>15</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>723</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 120 giây, tiêu hao 48 ma pháp, mọi kẻ địch trong bán kính 4 quanh bản thân chịu 15 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>41</id>
+    <name>Băng Sương Chấn Kích</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>36</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>6</publicVar>
+    <time>120</time>
+    <useMp>70</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>8</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>4</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>24</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>723</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 120 giây, tiêu hao 70 ma pháp, mọi kẻ địch trong bán kính 4 quanh bản thân chịu 24 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>42</id>
+    <name>Băng Sương Chấn Kích</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>6</publicVar>
+    <time>120</time>
+    <useMp>96</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>8</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>4</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>36</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>723</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 120 giây, tiêu hao 96 ma pháp, mọi kẻ địch trong bán kính 4 quanh bản thân chịu 36 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>43</id>
+    <name>Băng Sương Chấn Kích</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>6</publicVar>
+    <time>120</time>
+    <useMp>127</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>8</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>4</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>55</magicAtkValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>723</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 120 giây, tiêu hao 127 ma pháp, mọi kẻ địch trong bán kính 4 quanh bản thân chịu 55 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>44</id>
+    <name>Năng Nguyên</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>7</publicVar>
+    <time>30</time>
+    <useMp>62</useMp>
+    <targetType>主人</targetType>
+    <resumeMp>108</resumeMp>
+    <fireImageId>910</fireImageId>
+    <actImageId>759</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 30 giây, tiêu hao 62 ma pháp, hồi 108 ma pháp cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>45</id>
+    <name>Năng Nguyên</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>7</publicVar>
+    <time>30</time>
+    <useMp>101</useMp>
+    <targetType>主人</targetType>
+    <resumeMp>178</resumeMp>
+    <fireImageId>910</fireImageId>
+    <actImageId>759</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 30 giây, tiêu hao 101 ma pháp, hồi 178 ma pháp cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>46</id>
+    <name>Năng Nguyên</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>7</publicVar>
+    <time>30</time>
+    <useMp>150</useMp>
+    <targetType>主人</targetType>
+    <resumeMp>262</resumeMp>
+    <fireImageId>910</fireImageId>
+    <actImageId>759</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 30 giây, tiêu hao 150 ma pháp, hồi 262 ma pháp cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>47</id>
+    <name>Năng Nguyên</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>44</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>7</publicVar>
+    <time>30</time>
+    <useMp>207</useMp>
+    <targetType>主人</targetType>
+    <resumeMp>362</resumeMp>
+    <fireImageId>910</fireImageId>
+    <actImageId>759</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 30 giây, tiêu hao 207 ma pháp, hồi 362 ma pháp cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>48</id>
+    <name>Năng Nguyên</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>54</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>7</publicVar>
+    <time>30</time>
+    <useMp>272</useMp>
+    <targetType>主人</targetType>
+    <resumeMp>477</resumeMp>
+    <fireImageId>910</fireImageId>
+    <actImageId>759</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 30 giây, tiêu hao 272 ma pháp, hồi 477 ma pháp cho chủ nhân.</description>
+  </data>
+  <data>
+    <id>49</id>
+    <name>Hàn Băng Ngưng Tụ</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>8</publicVar>
+    <time>15</time>
+    <useMp>19</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>3</physicsHarmValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>713</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 19 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 3 sát thương.</description>
+  </data>
+  <data>
+    <id>50</id>
+    <name>Hàn Băng Ngưng Tụ</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>8</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>4</physicsHarmValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>713</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 28 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 4 sát thương.</description>
+  </data>
+  <data>
+    <id>51</id>
+    <name>Hàn Băng Ngưng Tụ</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>32</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>8</publicVar>
+    <time>15</time>
+    <useMp>37</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>8</physicsHarmValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>713</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 37 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 8 sát thương.</description>
+  </data>
+  <data>
+    <id>52</id>
+    <name>Hàn Băng Ngưng Tụ</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>8</publicVar>
+    <time>15</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>11</physicsHarmValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>713</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 48 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 11 sát thương.</description>
+  </data>
+  <data>
+    <id>53</id>
+    <name>Hàn Băng Ngưng Tụ</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>8</publicVar>
+    <time>15</time>
+    <useMp>60</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>13</physicsHarmValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>713</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 60 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 13 sát thương.</description>
+  </data>
+  <data>
+    <id>54</id>
+    <name>Hàn Băng Ngưng Tụ</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>独角兽</petKind>
+    <publicVar>8</publicVar>
+    <time>15</time>
+    <useMp>73</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>16</physicsHarmValue>
+    <fireImageId>910</fireImageId>
+    <actImageId>713</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 73 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 16 sát thương.</description>
+  </data>
+  <data>
+    <id>59</id>
+    <name>Mãnh Hổ Kích</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>9</publicVar>
+    <time>15</time>
+    <useMp>19</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>3</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 19 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 3 sát thương.</description>
+  </data>
+  <data>
+    <id>60</id>
+    <name>Mãnh Hổ Kích</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>9</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>4</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 28 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 4 sát thương.</description>
+  </data>
+  <data>
+    <id>61</id>
+    <name>Mãnh Hổ Kích</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>22</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>9</publicVar>
+    <time>15</time>
+    <useMp>37</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>8</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 37 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 8 sát thương.</description>
+  </data>
+  <data>
+    <id>62</id>
+    <name>Mãnh Hổ Kích</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>9</publicVar>
+    <time>15</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>11</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 48 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 11 sát thương.</description>
+  </data>
+  <data>
+    <id>63</id>
+    <name>Mãnh Hổ Kích</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>9</publicVar>
+    <time>15</time>
+    <useMp>60</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>13</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 60 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 13 sát thương.</description>
+  </data>
+  <data>
+    <id>64</id>
+    <name>Mãnh Hổ Kích</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>9</publicVar>
+    <time>15</time>
+    <useMp>73</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>16</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 73 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 16 sát thương.</description>
+  </data>
+  <data>
+    <id>65</id>
+    <name>Mãnh Hổ Kích</name>
+    <level>7</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>46</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>9</publicVar>
+    <time>15</time>
+    <useMp>88</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>20</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 7, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 88 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 20 sát thương.</description>
+  </data>
+  <data>
+    <id>66</id>
+    <name>Mãnh Hổ Kích</name>
+    <level>8</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>52</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>9</publicVar>
+    <time>15</time>
+    <useMp>103</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>29</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 8, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 103 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 29 sát thương.</description>
+  </data>
+  <data>
+    <id>67</id>
+    <name>Mãnh Hổ Kích</name>
+    <level>9</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>9</publicVar>
+    <time>15</time>
+    <useMp>121</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>32</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 9, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 121 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 32 sát thương.</description>
+  </data>
+  <data>
+    <id>68</id>
+    <name>Đoạn Cân Chi Giảo</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>12</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>10</publicVar>
+    <time>25</time>
+    <useMp>38</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>6</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 38 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 6 sát thương.</description>
+  </data>
+  <data>
+    <id>69</id>
+    <name>Đoạn Cân Chi Giảo</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>10</publicVar>
+    <time>25</time>
+    <useMp>71</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>18</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 71 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 18 sát thương.</description>
+  </data>
+  <data>
+    <id>70</id>
+    <name>Đoạn Cân Chi Giảo</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>36</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>10</publicVar>
+    <time>25</time>
+    <useMp>112</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>32</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 112 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 32 sát thương.</description>
+  </data>
+  <data>
+    <id>71</id>
+    <name>Đoạn Cân Chi Giảo</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>10</publicVar>
+    <time>25</time>
+    <useMp>162</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>49</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 162 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 49 sát thương.</description>
+  </data>
+  <data>
+    <id>72</id>
+    <name>Đoạn Cân Chi Giảo</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>10</publicVar>
+    <time>25</time>
+    <useMp>222</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>64</physicsHarmValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 222 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 64 sát thương.</description>
+  </data>
+  <data>
+    <id>73</id>
+    <name>Mộng Yểm</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>11</publicVar>
+    <time>120</time>
+    <useMp>29</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>暗影</magicHarmType>
+    <magicAtkValue>6</magicAtkValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>710</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 120 giây, tiêu hao 29 ma pháp, mọi kẻ địch trong vùng 5x4 phía trước chịu 6 sát thương Ám Ảnh.</description>
+  </data>
+  <data>
+    <id>74</id>
+    <name>Mộng Yểm</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>11</publicVar>
+    <time>120</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>暗影</magicHarmType>
+    <magicAtkValue>15</magicAtkValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>710</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 120 giây, tiêu hao 48 ma pháp, mọi kẻ địch trong vùng 5x4 phía trước chịu 15 sát thương Ám Ảnh.</description>
+  </data>
+  <data>
+    <id>75</id>
+    <name>Mộng Yểm</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>11</publicVar>
+    <time>120</time>
+    <useMp>70</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>暗影</magicHarmType>
+    <magicAtkValue>24</magicAtkValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>710</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 120 giây, tiêu hao 70 ma pháp, mọi kẻ địch trong vùng 5x4 phía trước chịu 24 sát thương Ám Ảnh.</description>
+  </data>
+  <data>
+    <id>76</id>
+    <name>Mộng Yểm</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>44</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>11</publicVar>
+    <time>120</time>
+    <useMp>96</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>暗影</magicHarmType>
+    <magicAtkValue>36</magicAtkValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>710</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 120 giây, tiêu hao 96 ma pháp, mọi kẻ địch trong vùng 5x4 phía trước chịu 36 sát thương Ám Ảnh.</description>
+  </data>
+  <data>
+    <id>77</id>
+    <name>Mộng Yểm</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>54</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>11</publicVar>
+    <time>120</time>
+    <useMp>127</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>暗影</magicHarmType>
+    <magicAtkValue>55</magicAtkValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>710</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 120 giây, tiêu hao 127 ma pháp, mọi kẻ địch trong vùng 5x4 phía trước chịu 55 sát thương Ám Ảnh.</description>
+  </data>
+  <data>
+    <id>78</id>
+    <name>Hổ Khiếu</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>12</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <magicHarmType>暗影</magicHarmType>
+    <magicAtkValue>7</magicAtkValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>708</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 28 ma pháp, gây 7 sát thương Ám Ảnh.</description>
+  </data>
+  <data>
+    <id>79</id>
+    <name>Hổ Khiếu</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>12</publicVar>
+    <time>15</time>
+    <useMp>40</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <magicHarmType>暗影</magicHarmType>
+    <magicAtkValue>8</magicAtkValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>708</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 40 ma pháp, gây 8 sát thương Ám Ảnh.</description>
+  </data>
+  <data>
+    <id>80</id>
+    <name>Hổ Khiếu</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>32</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>12</publicVar>
+    <time>15</time>
+    <useMp>54</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <magicHarmType>暗影</magicHarmType>
+    <magicAtkValue>17</magicAtkValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>708</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 54 ma pháp, gây 17 sát thương Ám Ảnh.</description>
+  </data>
+  <data>
+    <id>81</id>
+    <name>Hổ Khiếu</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>12</publicVar>
+    <time>15</time>
+    <useMp>70</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <magicHarmType>暗影</magicHarmType>
+    <magicAtkValue>21</magicAtkValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>708</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 70 ma pháp, gây 21 sát thương Ám Ảnh.</description>
+  </data>
+  <data>
+    <id>82</id>
+    <name>Hổ Khiếu</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>12</publicVar>
+    <time>15</time>
+    <useMp>87</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <magicHarmType>暗影</magicHarmType>
+    <magicAtkValue>27</magicAtkValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>708</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 87 ma pháp, gây 27 sát thương Ám Ảnh.</description>
+  </data>
+  <data>
+    <id>83</id>
+    <name>Hổ Khiếu</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>梦魇虎</petKind>
+    <publicVar>12</publicVar>
+    <time>15</time>
+    <useMp>107</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <magicHarmType>暗影</magicHarmType>
+    <magicAtkValue>33</magicAtkValue>
+    <fireImageId>907</fireImageId>
+    <actImageId>708</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 107 ma pháp, gây 33 sát thương Ám Ảnh.</description>
+  </data>
+  <data>
+    <id>88</id>
+    <name>Giác Thứ</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>13</publicVar>
+    <time>15</time>
+    <useMp>11</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>7</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 11 ma pháp, gây sát thương đánh thường cộng thêm 7 sát thương.</description>
+  </data>
+  <data>
+    <id>89</id>
+    <name>Giác Thứ</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>13</publicVar>
+    <time>15</time>
+    <useMp>16</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>8</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 16 ma pháp, gây sát thương đánh thường cộng thêm 8 sát thương.</description>
+  </data>
+  <data>
+    <id>90</id>
+    <name>Giác Thứ</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>22</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>13</publicVar>
+    <time>15</time>
+    <useMp>22</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>17</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 22 ma pháp, gây sát thương đánh thường cộng thêm 17 sát thương.</description>
+  </data>
+  <data>
+    <id>91</id>
+    <name>Giác Thứ</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>13</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>21</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 28 ma pháp, gây sát thương đánh thường cộng thêm 21 sát thương.</description>
+  </data>
+  <data>
+    <id>92</id>
+    <name>Giác Thứ</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>13</publicVar>
+    <time>15</time>
+    <useMp>35</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>27</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 35 ma pháp, gây sát thương đánh thường cộng thêm 27 sát thương.</description>
+  </data>
+  <data>
+    <id>93</id>
+    <name>Giác Thứ</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>13</publicVar>
+    <time>15</time>
+    <useMp>43</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>33</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 43 ma pháp, gây sát thương đánh thường cộng thêm 33 sát thương.</description>
+  </data>
+  <data>
+    <id>94</id>
+    <name>Giác Thứ</name>
+    <level>7</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>46</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>13</publicVar>
+    <time>15</time>
+    <useMp>51</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>40</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 7, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 51 ma pháp, gây sát thương đánh thường cộng thêm 40 sát thương.</description>
+  </data>
+  <data>
+    <id>95</id>
+    <name>Giác Thứ</name>
+    <level>8</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>52</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>13</publicVar>
+    <time>15</time>
+    <useMp>60</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>59</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 8, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 60 ma pháp, gây sát thương đánh thường cộng thêm 59 sát thương.</description>
+  </data>
+  <data>
+    <id>96</id>
+    <name>Giác Thứ</name>
+    <level>9</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>13</publicVar>
+    <time>15</time>
+    <useMp>70</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>64</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 9, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 70 ma pháp, gây sát thương đánh thường cộng thêm 64 sát thương.</description>
+  </data>
+  <data>
+    <id>97</id>
+    <name>Chiến Lật</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>12</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>14</publicVar>
+    <time>120</time>
+    <useMp>29</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>自然</magicHarmType>
+    <magicAtkValue>6</magicAtkValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>707</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 120 giây, tiêu hao 29 ma pháp, mọi kẻ địch trong vùng 5x4 phía trước chịu 6 sát thương Tự Nhiên.</description>
+  </data>
+  <data>
+    <id>98</id>
+    <name>Chiến Lật</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>14</publicVar>
+    <time>120</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>自然</magicHarmType>
+    <magicAtkValue>15</magicAtkValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>707</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 120 giây, tiêu hao 48 ma pháp, mọi kẻ địch trong vùng 5x4 phía trước chịu 15 sát thương Tự Nhiên.</description>
+  </data>
+  <data>
+    <id>99</id>
+    <name>Chiến Lật</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>36</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>14</publicVar>
+    <time>120</time>
+    <useMp>70</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>自然</magicHarmType>
+    <magicAtkValue>24</magicAtkValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>707</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 120 giây, tiêu hao 70 ma pháp, mọi kẻ địch trong vùng 5x4 phía trước chịu 24 sát thương Tự Nhiên.</description>
+  </data>
+  <data>
+    <id>100</id>
+    <name>Chiến Lật</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>14</publicVar>
+    <time>120</time>
+    <useMp>96</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>自然</magicHarmType>
+    <magicAtkValue>36</magicAtkValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>707</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 120 giây, tiêu hao 96 ma pháp, mọi kẻ địch trong vùng 5x4 phía trước chịu 36 sát thương Tự Nhiên.</description>
+  </data>
+  <data>
+    <id>101</id>
+    <name>Chiến Lật</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>14</publicVar>
+    <time>120</time>
+    <useMp>127</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>自然</magicHarmType>
+    <magicAtkValue>55</magicAtkValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>707</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 120 giây, tiêu hao 127 ma pháp, mọi kẻ địch trong vùng 5x4 phía trước chịu 55 sát thương Tự Nhiên.</description>
+  </data>
+  <data>
+    <id>102</id>
+    <name>Liệt Văn</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>15</publicVar>
+    <time>25</time>
+    <useMp>38</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>6</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>709</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 38 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 6 sát thương.</description>
+  </data>
+  <data>
+    <id>103</id>
+    <name>Liệt Văn</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>15</publicVar>
+    <time>25</time>
+    <useMp>71</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>18</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>709</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 71 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 18 sát thương.</description>
+  </data>
+  <data>
+    <id>104</id>
+    <name>Liệt Văn</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>15</publicVar>
+    <time>25</time>
+    <useMp>112</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>32</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>709</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 112 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 32 sát thương.</description>
+  </data>
+  <data>
+    <id>105</id>
+    <name>Liệt Văn</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>44</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>15</publicVar>
+    <time>25</time>
+    <useMp>162</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>49</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>709</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 162 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 49 sát thương.</description>
+  </data>
+  <data>
+    <id>106</id>
+    <name>Liệt Văn</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>54</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>15</publicVar>
+    <time>25</time>
+    <useMp>222</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>64</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>709</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 222 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 64 sát thương.</description>
+  </data>
+  <data>
+    <id>107</id>
+    <name>Linh Động</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>16</publicVar>
+    <time>15</time>
+    <useMp>19</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>3</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>776</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 19 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 3 sát thương.</description>
+  </data>
+  <data>
+    <id>108</id>
+    <name>Linh Động</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>16</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>4</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>776</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 28 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 4 sát thương.</description>
+  </data>
+  <data>
+    <id>109</id>
+    <name>Linh Động</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>32</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>16</publicVar>
+    <time>15</time>
+    <useMp>37</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>8</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>776</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 37 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 8 sát thương.</description>
+  </data>
+  <data>
+    <id>110</id>
+    <name>Linh Động</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>16</publicVar>
+    <time>15</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>11</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>776</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 48 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 11 sát thương.</description>
+  </data>
+  <data>
+    <id>111</id>
+    <name>Linh Động</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>16</publicVar>
+    <time>15</time>
+    <useMp>60</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>13</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>776</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 60 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 13 sát thương.</description>
+  </data>
+  <data>
+    <id>112</id>
+    <name>Linh Động</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>灵纹羊</petKind>
+    <publicVar>16</publicVar>
+    <time>15</time>
+    <useMp>73</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>16</physicsHarmValue>
+    <fireImageId>919</fireImageId>
+    <actImageId>776</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 73 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 16 sát thương.</description>
+  </data>
+  <data>
+    <id>117</id>
+    <name>Đương Khang Xung Kích</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>当康</petKind>
+    <publicVar>17</publicVar>
+    <time>15</time>
+    <useMp>11</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>7</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 11 ma pháp, gây sát thương đánh thường cộng thêm 7 sát thương.</description>
+  </data>
+  <data>
+    <id>118</id>
+    <name>Đương Khang Xung Kích</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>当康</petKind>
+    <publicVar>17</publicVar>
+    <time>15</time>
+    <useMp>16</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>8</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 16 ma pháp, gây sát thương đánh thường cộng thêm 8 sát thương.</description>
+  </data>
+  <data>
+    <id>119</id>
+    <name>Đương Khang Xung Kích</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>22</lev>
+    <petKind>当康</petKind>
+    <publicVar>17</publicVar>
+    <time>15</time>
+    <useMp>22</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>17</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 22 ma pháp, gây sát thương đánh thường cộng thêm 17 sát thương.</description>
+  </data>
+  <data>
+    <id>120</id>
+    <name>Đương Khang Xung Kích</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>当康</petKind>
+    <publicVar>17</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>21</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 28 ma pháp, gây sát thương đánh thường cộng thêm 21 sát thương.</description>
+  </data>
+  <data>
+    <id>121</id>
+    <name>Đương Khang Xung Kích</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>当康</petKind>
+    <publicVar>17</publicVar>
+    <time>15</time>
+    <useMp>35</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>27</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 35 ma pháp, gây sát thương đánh thường cộng thêm 27 sát thương.</description>
+  </data>
+  <data>
+    <id>122</id>
+    <name>Đương Khang Xung Kích</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>当康</petKind>
+    <publicVar>17</publicVar>
+    <time>15</time>
+    <useMp>43</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>33</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 43 ma pháp, gây sát thương đánh thường cộng thêm 33 sát thương.</description>
+  </data>
+  <data>
+    <id>123</id>
+    <name>Đương Khang Xung Kích</name>
+    <level>7</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>46</lev>
+    <petKind>当康</petKind>
+    <publicVar>17</publicVar>
+    <time>15</time>
+    <useMp>51</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>40</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 7, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 51 ma pháp, gây sát thương đánh thường cộng thêm 40 sát thương.</description>
+  </data>
+  <data>
+    <id>124</id>
+    <name>Đương Khang Xung Kích</name>
+    <level>8</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>52</lev>
+    <petKind>当康</petKind>
+    <publicVar>17</publicVar>
+    <time>15</time>
+    <useMp>60</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>59</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 8, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 60 ma pháp, gây sát thương đánh thường cộng thêm 59 sát thương.</description>
+  </data>
+  <data>
+    <id>125</id>
+    <name>Đương Khang Xung Kích</name>
+    <level>9</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>当康</petKind>
+    <publicVar>17</publicVar>
+    <time>15</time>
+    <useMp>70</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>64</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 9, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 70 ma pháp, gây sát thương đánh thường cộng thêm 64 sát thương.</description>
+  </data>
+  <data>
+    <id>126</id>
+    <name>Đương Khang Chi Giảo</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>12</lev>
+    <petKind>当康</petKind>
+    <publicVar>18</publicVar>
+    <time>25</time>
+    <useMp>38</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>6</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 38 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 6 sát thương.</description>
+  </data>
+  <data>
+    <id>127</id>
+    <name>Đương Khang Chi Giảo</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>当康</petKind>
+    <publicVar>18</publicVar>
+    <time>25</time>
+    <useMp>71</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>18</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 71 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 18 sát thương.</description>
+  </data>
+  <data>
+    <id>128</id>
+    <name>Đương Khang Chi Giảo</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>36</lev>
+    <petKind>当康</petKind>
+    <publicVar>18</publicVar>
+    <time>25</time>
+    <useMp>112</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>32</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 112 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 32 sát thương.</description>
+  </data>
+  <data>
+    <id>129</id>
+    <name>Đương Khang Chi Giảo</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>当康</petKind>
+    <publicVar>18</publicVar>
+    <time>25</time>
+    <useMp>162</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>49</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 162 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 49 sát thương.</description>
+  </data>
+  <data>
+    <id>130</id>
+    <name>Đương Khang Chi Giảo</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>当康</petKind>
+    <publicVar>18</publicVar>
+    <time>25</time>
+    <useMp>222</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>64</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 222 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 64 sát thương.</description>
+  </data>
+  <data>
+    <id>131</id>
+    <name>Đương Khang Trí Tuệ</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>当康</petKind>
+    <publicVar>19</publicVar>
+    <time>120</time>
+    <useMp>29</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>5</rangeY>
+    <magicHarmType>神圣</magicHarmType>
+    <magicAtkValue>6</magicAtkValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 120 giây, tiêu hao 29 ma pháp, gây 6 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>132</id>
+    <name>Đương Khang Trí Tuệ</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>当康</petKind>
+    <publicVar>19</publicVar>
+    <time>120</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>5</rangeY>
+    <magicHarmType>神圣</magicHarmType>
+    <magicAtkValue>15</magicAtkValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 120 giây, tiêu hao 48 ma pháp, gây 15 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>133</id>
+    <name>Đương Khang Trí Tuệ</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>当康</petKind>
+    <publicVar>19</publicVar>
+    <time>120</time>
+    <useMp>70</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>5</rangeY>
+    <magicHarmType>神圣</magicHarmType>
+    <magicAtkValue>24</magicAtkValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 120 giây, tiêu hao 70 ma pháp, gây 24 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>134</id>
+    <name>Đương Khang Trí Tuệ</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>44</lev>
+    <petKind>当康</petKind>
+    <publicVar>19</publicVar>
+    <time>120</time>
+    <useMp>96</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>5</rangeY>
+    <magicHarmType>神圣</magicHarmType>
+    <magicAtkValue>36</magicAtkValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 120 giây, tiêu hao 96 ma pháp, gây 36 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>135</id>
+    <name>Đương Khang Trí Tuệ</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>54</lev>
+    <petKind>当康</petKind>
+    <publicVar>19</publicVar>
+    <time>120</time>
+    <useMp>127</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <distance>3</distance>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>5</rangeX>
+    <rangeY>5</rangeY>
+    <magicHarmType>神圣</magicHarmType>
+    <magicAtkValue>55</magicAtkValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 120 giây, tiêu hao 127 ma pháp, gây 55 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>136</id>
+    <name>Đương Khang Chi Lực</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>当康</petKind>
+    <publicVar>20</publicVar>
+    <time>15</time>
+    <useMp>19</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>3</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 19 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 3 sát thương.</description>
+  </data>
+  <data>
+    <id>137</id>
+    <name>Đương Khang Chi Lực</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>当康</petKind>
+    <publicVar>20</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>4</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 28 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 4 sát thương.</description>
+  </data>
+  <data>
+    <id>138</id>
+    <name>Đương Khang Chi Lực</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>32</lev>
+    <petKind>当康</petKind>
+    <publicVar>20</publicVar>
+    <time>15</time>
+    <useMp>37</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>8</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 37 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 8 sát thương.</description>
+  </data>
+  <data>
+    <id>139</id>
+    <name>Đương Khang Chi Lực</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>当康</petKind>
+    <publicVar>20</publicVar>
+    <time>15</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>11</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 48 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 11 sát thương.</description>
+  </data>
+  <data>
+    <id>140</id>
+    <name>Đương Khang Chi Lực</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>当康</petKind>
+    <publicVar>20</publicVar>
+    <time>15</time>
+    <useMp>60</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>13</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 60 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 13 sát thương.</description>
+  </data>
+  <data>
+    <id>141</id>
+    <name>Đương Khang Chi Lực</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>当康</petKind>
+    <publicVar>20</publicVar>
+    <time>15</time>
+    <useMp>73</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>16</physicsHarmValue>
+    <fireImageId>901</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 73 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 16 sát thương.</description>
+  </data>
+  <data>
+    <id>146</id>
+    <name>Liệt Diễm Chi Vẫn</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>26</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>7</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 28 ma pháp, gây 7 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>147</id>
+    <name>Liệt Diễm Chi Vẫn</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>26</publicVar>
+    <time>15</time>
+    <useMp>40</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>8</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 40 ma pháp, gây 8 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>148</id>
+    <name>Liệt Diễm Chi Vẫn</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>22</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>26</publicVar>
+    <time>15</time>
+    <useMp>54</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>17</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 54 ma pháp, gây 17 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>149</id>
+    <name>Liệt Diễm Chi Vẫn</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>26</publicVar>
+    <time>15</time>
+    <useMp>70</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>21</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 70 ma pháp, gây 21 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>150</id>
+    <name>Liệt Diễm Chi Vẫn</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>26</publicVar>
+    <time>15</time>
+    <useMp>87</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>27</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 87 ma pháp, gây 27 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>151</id>
+    <name>Liệt Diễm Chi Vẫn</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>26</publicVar>
+    <time>15</time>
+    <useMp>107</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>33</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 107 ma pháp, gây 33 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>152</id>
+    <name>Liệt Diễm Chi Vẫn</name>
+    <level>7</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>46</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>26</publicVar>
+    <time>15</time>
+    <useMp>128</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>40</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 7, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 128 ma pháp, gây 40 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>153</id>
+    <name>Liệt Diễm Chi Vẫn</name>
+    <level>8</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>52</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>26</publicVar>
+    <time>15</time>
+    <useMp>151</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>59</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 8, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 151 ma pháp, gây 59 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>154</id>
+    <name>Liệt Diễm Chi Vẫn</name>
+    <level>9</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>26</publicVar>
+    <time>15</time>
+    <useMp>176</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>64</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 9, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 176 ma pháp, gây 64 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>155</id>
+    <name>Liệt Diễm Phún Xạ</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>12</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>27</publicVar>
+    <time>5</time>
+    <useMp>32</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>3</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>6</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 5 giây, tiêu hao 32 ma pháp, mọi kẻ địch trong vùng 3x4 phía trước chịu 6 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>156</id>
+    <name>Liệt Diễm Phún Xạ</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>27</publicVar>
+    <time>5</time>
+    <useMp>59</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>3</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>15</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 5 giây, tiêu hao 59 ma pháp, mọi kẻ địch trong vùng 3x4 phía trước chịu 15 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>157</id>
+    <name>Liệt Diễm Phún Xạ</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>36</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>27</publicVar>
+    <time>5</time>
+    <useMp>94</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>3</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>24</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 5 giây, tiêu hao 94 ma pháp, mọi kẻ địch trong vùng 3x4 phía trước chịu 24 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>158</id>
+    <name>Liệt Diễm Phún Xạ</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>27</publicVar>
+    <time>5</time>
+    <useMp>135</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>3</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>36</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 5 giây, tiêu hao 135 ma pháp, mọi kẻ địch trong vùng 3x4 phía trước chịu 36 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>159</id>
+    <name>Liệt Diễm Phún Xạ</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>27</publicVar>
+    <time>5</time>
+    <useMp>185</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>前方矩形模式</rangeMode>
+    <rangeX>3</rangeX>
+    <rangeY>4</rangeY>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>55</magicAtkValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 5 giây, tiêu hao 185 ma pháp, mọi kẻ địch trong vùng 3x4 phía trước chịu 55 sát thương Hỏa.</description>
+  </data>
+  <data>
+    <id>165</id>
+    <name>Liệt Diễm Xung Chàng</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>29</publicVar>
+    <time>25</time>
+    <useMp>38</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>6</physicsHarmValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 38 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 6 sát thương.</description>
+  </data>
+  <data>
+    <id>166</id>
+    <name>Liệt Diễm Xung Chàng</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>29</publicVar>
+    <time>25</time>
+    <useMp>71</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>18</physicsHarmValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 71 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 18 sát thương.</description>
+  </data>
+  <data>
+    <id>167</id>
+    <name>Liệt Diễm Xung Chàng</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>32</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>29</publicVar>
+    <time>25</time>
+    <useMp>112</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>32</physicsHarmValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 112 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 32 sát thương.</description>
+  </data>
+  <data>
+    <id>168</id>
+    <name>Liệt Diễm Xung Chàng</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>29</publicVar>
+    <time>25</time>
+    <useMp>162</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>49</physicsHarmValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 162 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 49 sát thương.</description>
+  </data>
+  <data>
+    <id>169</id>
+    <name>Liệt Diễm Xung Chàng</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>29</publicVar>
+    <time>25</time>
+    <useMp>222</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>64</physicsHarmValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 222 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 64 sát thương.</description>
+  </data>
+  <data>
+    <id>170</id>
+    <name>Liệt Diễm Xung Chàng</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>29</publicVar>
+    <time>15</time>
+    <useMp>19</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>3</physicsHarmValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 19 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 3 sát thương.</description>
+  </data>
+  <data>
+    <id>171</id>
+    <name>Ngự Pháp Chi Thuật</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>12</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>30</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>4</physicsHarmValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>703</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 28 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 4 sát thương.</description>
+  </data>
+  <data>
+    <id>172</id>
+    <name>Ngự Pháp Chi Thuật</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>30</publicVar>
+    <time>15</time>
+    <useMp>37</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>8</physicsHarmValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>703</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 37 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 8 sát thương.</description>
+  </data>
+  <data>
+    <id>173</id>
+    <name>Ngự Pháp Chi Thuật</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>36</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>30</publicVar>
+    <time>15</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>11</physicsHarmValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>703</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 48 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 11 sát thương.</description>
+  </data>
+  <data>
+    <id>174</id>
+    <name>Ngự Pháp Chi Thuật</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>30</publicVar>
+    <time>15</time>
+    <useMp>60</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>13</physicsHarmValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>703</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 60 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 13 sát thương.</description>
+  </data>
+  <data>
+    <id>175</id>
+    <name>Ngự Pháp Chi Thuật</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>麒麟</petKind>
+    <publicVar>30</publicVar>
+    <time>15</time>
+    <useMp>73</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>16</physicsHarmValue>
+    <fireImageId>916</fireImageId>
+    <actImageId>703</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 73 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 16 sát thương.</description>
+  </data>
+  <data>
+    <id>175</id>
+    <name>Vũ Kiếm Thuật</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>31</publicVar>
+    <time>5</time>
+    <useMp>11</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>7</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 5 giây, tầm đánh 3, tiêu hao 11 ma pháp, gây sát thương đánh thường cộng thêm 7 sát thương.</description>
+  </data>
+  <data>
+    <id>176</id>
+    <name>Vũ Kiếm Thuật</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>31</publicVar>
+    <time>5</time>
+    <useMp>16</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>8</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 5 giây, tầm đánh 3, tiêu hao 16 ma pháp, gây sát thương đánh thường cộng thêm 8 sát thương.</description>
+  </data>
+  <data>
+    <id>177</id>
+    <name>Vũ Kiếm Thuật</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>22</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>31</publicVar>
+    <time>5</time>
+    <useMp>22</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>17</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 5 giây, tầm đánh 3, tiêu hao 22 ma pháp, gây sát thương đánh thường cộng thêm 17 sát thương.</description>
+  </data>
+  <data>
+    <id>178</id>
+    <name>Vũ Kiếm Thuật</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>31</publicVar>
+    <time>5</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>21</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 5 giây, tầm đánh 3, tiêu hao 28 ma pháp, gây sát thương đánh thường cộng thêm 21 sát thương.</description>
+  </data>
+  <data>
+    <id>179</id>
+    <name>Vũ Kiếm Thuật</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>31</publicVar>
+    <time>5</time>
+    <useMp>35</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>27</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 5 giây, tầm đánh 3, tiêu hao 35 ma pháp, gây sát thương đánh thường cộng thêm 27 sát thương.</description>
+  </data>
+  <data>
+    <id>180</id>
+    <name>Vũ Kiếm Thuật</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>31</publicVar>
+    <time>5</time>
+    <useMp>43</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>33</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 5 giây, tầm đánh 3, tiêu hao 43 ma pháp, gây sát thương đánh thường cộng thêm 33 sát thương.</description>
+  </data>
+  <data>
+    <id>181</id>
+    <name>Vũ Kiếm Thuật</name>
+    <level>7</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>46</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>31</publicVar>
+    <time>5</time>
+    <useMp>51</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>40</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 7, hồi chiêu 5 giây, tầm đánh 3, tiêu hao 51 ma pháp, gây sát thương đánh thường cộng thêm 40 sát thương.</description>
+  </data>
+  <data>
+    <id>182</id>
+    <name>Vũ Kiếm Thuật</name>
+    <level>8</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>52</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>31</publicVar>
+    <time>5</time>
+    <useMp>60</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>59</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 8, hồi chiêu 5 giây, tầm đánh 3, tiêu hao 60 ma pháp, gây sát thương đánh thường cộng thêm 59 sát thương.</description>
+  </data>
+  <data>
+    <id>183</id>
+    <name>Vũ Kiếm Thuật</name>
+    <level>9</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>31</publicVar>
+    <time>5</time>
+    <useMp>70</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>64</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>774</actImageId>
+    <description>Kỹ năng cấp 9, hồi chiêu 5 giây, tầm đánh 3, tiêu hao 70 ma pháp, gây sát thương đánh thường cộng thêm 64 sát thương.</description>
+  </data>
+  <data>
+    <id>184</id>
+    <name>Túy Kiếm Thuật</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>12</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>32</publicVar>
+    <time>30</time>
+    <useMp>22</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>3</rangeX>
+    <rangeY>3</rangeY>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>6</magicAtkValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 120 giây, tiêu hao 29 ma pháp, gây 6 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>185</id>
+    <name>Túy Kiếm Thuật</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>32</publicVar>
+    <time>30</time>
+    <useMp>41</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>3</rangeX>
+    <rangeY>3</rangeY>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>15</magicAtkValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 120 giây, tiêu hao 48 ma pháp, gây 15 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>186</id>
+    <name>Túy Kiếm Thuật</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>36</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>32</publicVar>
+    <time>30</time>
+    <useMp>64</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>3</rangeX>
+    <rangeY>3</rangeY>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>24</magicAtkValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 120 giây, tiêu hao 70 ma pháp, gây 24 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>187</id>
+    <name>Túy Kiếm Thuật</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>32</publicVar>
+    <time>30</time>
+    <useMp>93</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>3</rangeX>
+    <rangeY>3</rangeY>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>36</magicAtkValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 120 giây, tiêu hao 96 ma pháp, gây 36 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>188</id>
+    <name>Túy Kiếm Thuật</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>32</publicVar>
+    <time>30</time>
+    <useMp>127</useMp>
+    <targetType>敌方</targetType>
+    <range>群体</range>
+    <rangeBase>施放者</rangeBase>
+    <rangeMode>中心模式</rangeMode>
+    <rangeX>3</rangeX>
+    <rangeY>3</rangeY>
+    <magicHarmType>火</magicHarmType>
+    <magicAtkValue>55</magicAtkValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>706</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 120 giây, tiêu hao 127 ma pháp, gây 55 sát thương Thần Thánh cho mọi kẻ địch trong bán kính 5 quanh bản thân.</description>
+  </data>
+  <data>
+    <id>189</id>
+    <name>Như Ý Kiếm Thuật</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>33</publicVar>
+    <time>25</time>
+    <useMp>38</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>6</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 38 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 6 sát thương.</description>
+  </data>
+  <data>
+    <id>190</id>
+    <name>Như Ý Kiếm Thuật</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>33</publicVar>
+    <time>25</time>
+    <useMp>71</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>18</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 71 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 18 sát thương.</description>
+  </data>
+  <data>
+    <id>191</id>
+    <name>Như Ý Kiếm Thuật</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>33</publicVar>
+    <time>25</time>
+    <useMp>112</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>32</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 112 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 32 sát thương.</description>
+  </data>
+  <data>
+    <id>192</id>
+    <name>Như Ý Kiếm Thuật</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>44</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>33</publicVar>
+    <time>25</time>
+    <useMp>162</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>49</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 162 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 49 sát thương.</description>
+  </data>
+  <data>
+    <id>193</id>
+    <name>Như Ý Kiếm Thuật</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>54</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>33</publicVar>
+    <time>25</time>
+    <useMp>222</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>64</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>758</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 222 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 64 sát thương.</description>
+  </data>
+  <data>
+    <id>194</id>
+    <name>Khinh Vũ</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>34</publicVar>
+    <time>15</time>
+    <useMp>19</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>3</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>768</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 19 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 3 sát thương.</description>
+  </data>
+  <data>
+    <id>195</id>
+    <name>Khinh Vũ</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>34</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>4</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>768</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 28 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 4 sát thương.</description>
+  </data>
+  <data>
+    <id>196</id>
+    <name>Khinh Vũ</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>32</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>34</publicVar>
+    <time>15</time>
+    <useMp>37</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>8</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>768</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 37 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 8 sát thương.</description>
+  </data>
+  <data>
+    <id>197</id>
+    <name>Khinh Vũ</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>34</publicVar>
+    <time>15</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>11</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>768</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 48 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 11 sát thương.</description>
+  </data>
+  <data>
+    <id>198</id>
+    <name>Khinh Vũ</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>34</publicVar>
+    <time>15</time>
+    <useMp>60</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>13</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>768</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 60 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 13 sát thương.</description>
+  </data>
+  <data>
+    <id>199</id>
+    <name>Khinh Vũ</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>熊猫</petKind>
+    <publicVar>34</publicVar>
+    <time>15</time>
+    <useMp>73</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>16</physicsHarmValue>
+    <fireImageId>913</fireImageId>
+    <actImageId>768</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 73 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 16 sát thương.</description>
+  </data>
+  <data>
+    <id>204</id>
+    <name>Chư Hoài Nộ Kích</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>36</publicVar>
+    <time>15</time>
+    <useMp>19</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>3</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 19 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 3 sát thương.</description>
+  </data>
+  <data>
+    <id>205</id>
+    <name>Chư Hoài Nộ Kích</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>36</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>4</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 28 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 4 sát thương.</description>
+  </data>
+  <data>
+    <id>206</id>
+    <name>Chư Hoài Nộ Kích</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>22</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>36</publicVar>
+    <time>15</time>
+    <useMp>37</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>8</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 37 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 8 sát thương.</description>
+  </data>
+  <data>
+    <id>207</id>
+    <name>Chư Hoài Nộ Kích</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>36</publicVar>
+    <time>15</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>11</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 48 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 11 sát thương.</description>
+  </data>
+  <data>
+    <id>208</id>
+    <name>Chư Hoài Nộ Kích</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>36</publicVar>
+    <time>15</time>
+    <useMp>60</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>13</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 60 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 13 sát thương.</description>
+  </data>
+  <data>
+    <id>209</id>
+    <name>Chư Hoài Nộ Kích</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>36</publicVar>
+    <time>15</time>
+    <useMp>73</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>16</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 73 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 16 sát thương.</description>
+  </data>
+  <data>
+    <id>210</id>
+    <name>Chư Hoài Nộ Kích</name>
+    <level>7</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>46</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>36</publicVar>
+    <time>15</time>
+    <useMp>88</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>20</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 7, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 88 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 20 sát thương.</description>
+  </data>
+  <data>
+    <id>211</id>
+    <name>Chư Hoài Nộ Kích</name>
+    <level>8</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>52</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>36</publicVar>
+    <time>15</time>
+    <useMp>103</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>29</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 8, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 103 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 29 sát thương.</description>
+  </data>
+  <data>
+    <id>212</id>
+    <name>Chư Hoài Nộ Kích</name>
+    <level>9</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>36</publicVar>
+    <time>15</time>
+    <useMp>121</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>32</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>724</actImageId>
+    <description>Kỹ năng cấp 9, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 121 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 32 sát thương.</description>
+  </data>
+  <data>
+    <id>213</id>
+    <name>Chư Hoài Tê Liệt</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>12</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>37</publicVar>
+    <time>25</time>
+    <useMp>38</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>6</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 38 ma pháp, gây sát thương đánh thường cộng thêm 6 sát thương.</description>
+  </data>
+  <data>
+    <id>214</id>
+    <name>Chư Hoài Tê Liệt</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>37</publicVar>
+    <time>25</time>
+    <useMp>71</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>15</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 71 ma pháp, gây sát thương đánh thường cộng thêm 15 sát thương.</description>
+  </data>
+  <data>
+    <id>215</id>
+    <name>Chư Hoài Tê Liệt</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>36</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>37</publicVar>
+    <time>25</time>
+    <useMp>112</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>24</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 112 ma pháp, gây sát thương đánh thường cộng thêm 24 sát thương.</description>
+  </data>
+  <data>
+    <id>216</id>
+    <name>Chư Hoài Tê Liệt</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>37</publicVar>
+    <time>25</time>
+    <useMp>162</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>36</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 162 ma pháp, gây sát thương đánh thường cộng thêm 36 sát thương.</description>
+  </data>
+  <data>
+    <id>217</id>
+    <name>Chư Hoài Tê Liệt</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>37</publicVar>
+    <time>25</time>
+    <useMp>222</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>1</atkMult>
+    <physicsHarmValue>55</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>711</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 25 giây, tầm đánh 3, tiêu hao 222 ma pháp, gây sát thương đánh thường cộng thêm 55 sát thương.</description>
+  </data>
+  <data>
+    <id>218</id>
+    <name>Chư Hoài Chi Cuồng</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>16</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>39</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>7</magicAtkValue>
+    <code>20121</code>
+    <odds>100</odds>
+    <fireImageId>922</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 1, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 28 ma pháp, gây 7 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>219</id>
+    <name>Chư Hoài Chi Cuồng</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>24</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>39</publicVar>
+    <time>15</time>
+    <useMp>40</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>8</magicAtkValue>
+    <code>20122</code>
+    <odds>100</odds>
+    <fireImageId>922</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 40 ma pháp, gây 8 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>220</id>
+    <name>Chư Hoài Chi Cuồng</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>32</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>39</publicVar>
+    <time>15</time>
+    <useMp>54</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>17</magicAtkValue>
+    <code>20123</code>
+    <odds>100</odds>
+    <fireImageId>922</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 54 ma pháp, gây 17 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>221</id>
+    <name>Chư Hoài Chi Cuồng</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>39</publicVar>
+    <time>15</time>
+    <useMp>70</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>21</magicAtkValue>
+    <code>20124</code>
+    <odds>100</odds>
+    <fireImageId>922</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 70 ma pháp, gây 21 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>222</id>
+    <name>Chư Hoài Chi Cuồng</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>48</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>39</publicVar>
+    <time>15</time>
+    <useMp>87</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>27</magicAtkValue>
+    <code>20125</code>
+    <odds>100</odds>
+    <fireImageId>922</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 87 ma pháp, gây 27 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>223</id>
+    <name>Chư Hoài Chi Cuồng</name>
+    <level>6</level>
+    <type>1</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>39</publicVar>
+    <time>15</time>
+    <useMp>107</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>8</distance>
+    <magicHarmType>冰</magicHarmType>
+    <magicAtkValue>33</magicAtkValue>
+    <code>20126</code>
+    <odds>100</odds>
+    <fireImageId>922</fireImageId>
+    <actImageId>702</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 8, tiêu hao 107 ma pháp, gây 33 sát thương Băng.</description>
+  </data>
+  <data>
+    <id>224</id>
+    <name>Chư Hoài Chi Nộ</name>
+    <level>1</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>18</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>40</publicVar>
+    <time>15</time>
+    <useMp>28</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>4</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 2, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 28 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 4 sát thương.</description>
+  </data>
+  <data>
+    <id>225</id>
+    <name>Chư Hoài Chi Nộ</name>
+    <level>2</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>30</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>40</publicVar>
+    <time>15</time>
+    <useMp>37</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>8</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 3, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 37 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 8 sát thương.</description>
+  </data>
+  <data>
+    <id>226</id>
+    <name>Chư Hoài Chi Nộ</name>
+    <level>3</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>40</publicVar>
+    <time>15</time>
+    <useMp>48</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>11</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 4, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 48 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 11 sát thương.</description>
+  </data>
+  <data>
+    <id>227</id>
+    <name>Chư Hoài Chi Nộ</name>
+    <level>4</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>54</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>40</publicVar>
+    <time>15</time>
+    <useMp>60</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>13</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 5, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 60 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 13 sát thương.</description>
+  </data>
+  <data>
+    <id>228</id>
+    <name>Chư Hoài Chi Nộ</name>
+    <level>5</level>
+    <type>1</type>
+    <skillType>物理</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>54</lev>
+    <petKind>诸怀</petKind>
+    <publicVar>40</publicVar>
+    <time>15</time>
+    <useMp>73</useMp>
+    <targetType>敌方</targetType>
+    <range>单体</range>
+    <distance>3</distance>
+    <atkMult>2</atkMult>
+    <physicsHarmValue>16</physicsHarmValue>
+    <fireImageId>922</fireImageId>
+    <actImageId>766</actImageId>
+    <description>Kỹ năng cấp 6, hồi chiêu 15 giây, tầm đánh 3, tiêu hao 73 ma pháp, gây 2 lần sát thương đánh thường cộng thêm 16 sát thương.</description>
+  </data>
+  <data>
+    <id>10001</id>
+    <name>Thanh Tỉnh</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>咕噜鸟</petKind>
+    <targetType>自身</targetType>
+    <calMode>乘</calMode>
+    <spi>1.01</spi>
+    <description>Kỹ năng cấp 1, bị động, tăng Tinh Thần thêm 1%.</description>
+  </data>
+  <data>
+    <id>10002</id>
+    <name>Thanh Tỉnh</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>20</lev>
+    <petKind>咕噜鸟</petKind>
+    <targetType>自身</targetType>
+    <calMode>乘</calMode>
+    <spi>1.02</spi>
+    <description>Kỹ năng cấp 2, bị động, tăng Tinh Thần thêm 2%.</description>
+  </data>
+  <data>
+    <id>10003</id>
+    <name>Thanh Tỉnh</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>30</lev>
+    <petKind>咕噜鸟</petKind>
+    <targetType>主人</targetType>
+    <calMode>乘</calMode>
+    <spi>1.03</spi>
+    <description>Kỹ năng cấp 3, bị động, tăng Tinh Thần thêm 3%.</description>
+  </data>
+  <data>
+    <id>10004</id>
+    <name>Thanh Tỉnh</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>咕噜鸟</petKind>
+    <targetType>主人</targetType>
+    <calMode>乘</calMode>
+    <spi>1.04</spi>
+    <description>Kỹ năng cấp 4, bị động, tăng Tinh Thần thêm 4%.</description>
+  </data>
+  <data>
+    <id>10005</id>
+    <name>Thanh Tỉnh</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>咕噜鸟</petKind>
+    <calMode>乘</calMode>
+    <spi>1.05</spi>
+    <description>Kỹ năng cấp 5, bị động, tăng Tinh Thần thêm 5%.</description>
+  </data>
+  <data>
+    <id>10006</id>
+    <name>Thanh Tỉnh</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>咕噜鸟</petKind>
+    <calMode>乘</calMode>
+    <spi>1.06</spi>
+    <description>Kỹ năng cấp 6, bị động, tăng Tinh Thần thêm 6%.</description>
+  </data>
+  <data>
+    <id>10007</id>
+    <name>Linh Tính</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>咕噜鸟</petKind>
+    <calMode>乘</calMode>
+    <maxMp>1.02</maxMp>
+    <description>Kỹ năng cấp 1, bị động, tăng giới hạn Ma Pháp thêm 2%.</description>
+  </data>
+  <data>
+    <id>10008</id>
+    <name>Linh Tính</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>咕噜鸟</petKind>
+    <calMode>乘</calMode>
+    <maxMp>1.04</maxMp>
+    <description>Kỹ năng cấp 2, bị động, tăng giới hạn Ma Pháp thêm 4%.</description>
+  </data>
+  <data>
+    <id>10009</id>
+    <name>Linh Tính</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>咕噜鸟</petKind>
+    <calMode>乘</calMode>
+    <maxMp>1.06</maxMp>
+    <description>Kỹ năng cấp 3, bị động, tăng giới hạn Ma Pháp thêm 6%.</description>
+  </data>
+  <data>
+    <id>10010</id>
+    <name>Linh Tính</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>咕噜鸟</petKind>
+    <calMode>乘</calMode>
+    <maxMp>1.08</maxMp>
+    <description>Kỹ năng cấp 4, bị động, tăng giới hạn Ma Pháp thêm 8%.</description>
+  </data>
+  <data>
+    <id>10011</id>
+    <name>Nhiệt Vũ</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>18</lev>
+    <petKind>咕噜鸟</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.01</magicDeathblowLevel>
+    <description>Kỹ năng cấp 1, bị động, tăng cấp Bạo Kích Ma Pháp thêm 1%.</description>
+  </data>
+  <data>
+    <id>10012</id>
+    <name>Nhiệt Vũ</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>26</lev>
+    <petKind>咕噜鸟</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.02</magicDeathblowLevel>
+    <description>Kỹ năng cấp 2, bị động, tăng cấp Bạo Kích Ma Pháp thêm 2%.</description>
+  </data>
+  <data>
+    <id>10013</id>
+    <name>Nhiệt Vũ</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>咕噜鸟</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.03</magicDeathblowLevel>
+    <description>Kỹ năng cấp 3, bị động, tăng cấp Bạo Kích Ma Pháp thêm 3%.</description>
+  </data>
+  <data>
+    <id>10014</id>
+    <name>Nhiệt Vũ</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>咕噜鸟</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.04</magicDeathblowLevel>
+    <description>Kỹ năng cấp 4, bị động, tăng cấp Bạo Kích Ma Pháp thêm 4%.</description>
+  </data>
+  <data>
+    <id>10015</id>
+    <name>Nhiệt Vũ</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>咕噜鸟</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.05</magicDeathblowLevel>
+    <description>Kỹ năng cấp 5, bị động, tăng cấp Bạo Kích Ma Pháp thêm 5%.</description>
+  </data>
+  <data>
+    <id>10016</id>
+    <name>Nhiệt Vũ</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>咕噜鸟</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.06</magicDeathblowLevel>
+    <description>Kỹ năng cấp 6, bị động, tăng cấp Bạo Kích Ma Pháp thêm 6%.</description>
+  </data>
+  <data>
+    <id>10017</id>
+    <name>Thánh Khiết Chi Quang</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <luck>1.01</luck>
+    <description>Kỹ năng cấp 1, bị động, tăng May Mắn thêm 1%.</description>
+  </data>
+  <data>
+    <id>10018</id>
+    <name>Thánh Khiết Chi Quang</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>20</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <luck>1.02</luck>
+    <description>Kỹ năng cấp 2, bị động, tăng May Mắn thêm 2%.</description>
+  </data>
+  <data>
+    <id>10019</id>
+    <name>Thánh Khiết Chi Quang</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>30</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <luck>1.03</luck>
+    <description>Kỹ năng cấp 3, bị động, tăng May Mắn thêm 3%.</description>
+  </data>
+  <data>
+    <id>10020</id>
+    <name>Thánh Khiết Chi Quang</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <luck>1.04</luck>
+    <description>Kỹ năng cấp 4, bị động, tăng May Mắn thêm 4%.</description>
+  </data>
+  <data>
+    <id>10021</id>
+    <name>Thánh Khiết Chi Quang</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <luck>1.05</luck>
+    <description>Kỹ năng cấp 5, bị động, tăng May Mắn thêm 5%.</description>
+  </data>
+  <data>
+    <id>10022</id>
+    <name>Thánh Khiết Chi Quang</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <luck>1.06</luck>
+    <description>Kỹ năng cấp 6, bị động, tăng May Mắn thêm 6%.</description>
+  </data>
+  <data>
+    <id>10023</id>
+    <name>Liệt Biến</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.02</magicDeathblowLevel>
+    <description>Kỹ năng cấp 1, bị động, tăng cấp Bạo Kích Ma Pháp thêm 2%.</description>
+  </data>
+  <data>
+    <id>10024</id>
+    <name>Liệt Biến</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.04</magicDeathblowLevel>
+    <description>Kỹ năng cấp 2, bị động, tăng cấp Bạo Kích Ma Pháp thêm 4%.</description>
+  </data>
+  <data>
+    <id>10025</id>
+    <name>Liệt Biến</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.06</magicDeathblowLevel>
+    <description>Kỹ năng cấp 3, bị động, tăng cấp Bạo Kích Ma Pháp thêm 6%.</description>
+  </data>
+  <data>
+    <id>10026</id>
+    <name>Liệt Biến</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.08</magicDeathblowLevel>
+    <description>Kỹ năng cấp 4, bị động, tăng cấp Bạo Kích Ma Pháp thêm 8%.</description>
+  </data>
+  <data>
+    <id>10027</id>
+    <name>Băng Vụ</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>18</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <magicHarmType>冰</magicHarmType>
+    <magicHarmValue>1.1</magicHarmValue>
+    <description>Kỹ năng cấp 1, bị động, tăng sát thương ma pháp Băng thêm 1%.</description>
+  </data>
+  <data>
+    <id>10028</id>
+    <name>Băng Vụ</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>26</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <magicHarmType>冰</magicHarmType>
+    <magicHarmValue>1.2</magicHarmValue>
+    <description>Kỹ năng cấp 2, bị động, tăng sát thương ma pháp Băng thêm 2%.</description>
+  </data>
+  <data>
+    <id>10029</id>
+    <name>Băng Vụ</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <magicHarmType>冰</magicHarmType>
+    <magicHarmValue>1.3</magicHarmValue>
+    <description>Kỹ năng cấp 3, bị động, tăng sát thương ma pháp Băng thêm 3%.</description>
+  </data>
+  <data>
+    <id>10030</id>
+    <name>Băng Vụ</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <magicHarmType>冰</magicHarmType>
+    <magicHarmValue>1.4</magicHarmValue>
+    <description>Kỹ năng cấp 4, bị động, tăng sát thương ma pháp Băng thêm 4%.</description>
+  </data>
+  <data>
+    <id>10031</id>
+    <name>Băng Vụ</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <magicHarmType>冰</magicHarmType>
+    <magicHarmValue>1.5</magicHarmValue>
+    <description>Kỹ năng cấp 5, bị động, tăng sát thương ma pháp Băng thêm 5%.</description>
+  </data>
+  <data>
+    <id>10032</id>
+    <name>Băng Vụ</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>独角兽</petKind>
+    <calMode>乘</calMode>
+    <magicHarmType>冰</magicHarmType>
+    <magicHarmValue>1.6</magicHarmValue>
+    <description>Kỹ năng cấp 6, bị động, tăng sát thương ma pháp Băng thêm 6%.</description>
+  </data>
+  <data>
+    <id>10033</id>
+    <name>Hổ Uy</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <str>1.01</str>
+    <description>Kỹ năng cấp 1, bị động, tăng Sức Mạnh thêm 1%.</description>
+  </data>
+  <data>
+    <id>10034</id>
+    <name>Hổ Uy</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>20</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <str>1.02</str>
+    <description>Kỹ năng cấp 2, bị động, tăng Sức Mạnh thêm 2%.</description>
+  </data>
+  <data>
+    <id>10035</id>
+    <name>Hổ Uy</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>30</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <str>1.03</str>
+    <description>Kỹ năng cấp 3, bị động, tăng Sức Mạnh thêm 3%.</description>
+  </data>
+  <data>
+    <id>10036</id>
+    <name>Hổ Uy</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <str>1.04</str>
+    <description>Kỹ năng cấp 4, bị động, tăng Sức Mạnh thêm 4%.</description>
+  </data>
+  <data>
+    <id>10037</id>
+    <name>Hổ Uy</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <str>1.05</str>
+    <description>Kỹ năng cấp 5, bị động, tăng Sức Mạnh thêm 5%.</description>
+  </data>
+  <data>
+    <id>10038</id>
+    <name>Hổ Uy</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <str>1.06</str>
+    <description>Kỹ năng cấp 6, bị động, tăng Sức Mạnh thêm 6%.</description>
+  </data>
+  <data>
+    <id>10039</id>
+    <name>Tinh Chuẩn Lợi Trảo</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <hitLevel>1.02</hitLevel>
+    <description>Kỹ năng cấp 1, bị động, tăng cấp Chính Xác thêm 2%.</description>
+  </data>
+  <data>
+    <id>10040</id>
+    <name>Tinh Chuẩn Lợi Trảo</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <hitLevel>1.04</hitLevel>
+    <description>Kỹ năng cấp 2, bị động, tăng cấp Chính Xác thêm 4%.</description>
+  </data>
+  <data>
+    <id>10041</id>
+    <name>Tinh Chuẩn Lợi Trảo</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <hitLevel>1.06</hitLevel>
+    <description>Kỹ năng cấp 3, bị động, tăng cấp Chính Xác thêm 6%.</description>
+  </data>
+  <data>
+    <id>10042</id>
+    <name>Tinh Chuẩn Lợi Trảo</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <hitLevel>1.08</hitLevel>
+    <description>Kỹ năng cấp 4, bị động, tăng cấp Chính Xác thêm 8%.</description>
+  </data>
+  <data>
+    <id>10043</id>
+    <name>Toái Liệt</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>18</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <physicsDeathblowLevel>1.01</physicsDeathblowLevel>
+    <description>Kỹ năng cấp 1, bị động, tăng Bạo Kích Vật Lý thêm 1%.</description>
+  </data>
+  <data>
+    <id>10044</id>
+    <name>Toái Liệt</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>26</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <physicsDeathblowLevel>1.02</physicsDeathblowLevel>
+    <description>Kỹ năng cấp 2, bị động, tăng Bạo Kích Vật Lý thêm 2%.</description>
+  </data>
+  <data>
+    <id>10045</id>
+    <name>Toái Liệt</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <physicsDeathblowLevel>1.03</physicsDeathblowLevel>
+    <description>Kỹ năng cấp 3, bị động, tăng Bạo Kích Vật Lý thêm 3%.</description>
+  </data>
+  <data>
+    <id>10046</id>
+    <name>Toái Liệt</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <physicsDeathblowLevel>1.04</physicsDeathblowLevel>
+    <description>Kỹ năng cấp 4, bị động, tăng Bạo Kích Vật Lý thêm 4%.</description>
+  </data>
+  <data>
+    <id>10047</id>
+    <name>Toái Liệt</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <physicsDeathblowLevel>1.05</physicsDeathblowLevel>
+    <description>Kỹ năng cấp 5, bị động, tăng Bạo Kích Vật Lý thêm 5%.</description>
+  </data>
+  <data>
+    <id>10048</id>
+    <name>Toái Liệt</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>梦魇虎</petKind>
+    <calMode>乘</calMode>
+    <physicsDeathblowLevel>1.06</physicsDeathblowLevel>
+    <description>Kỹ năng cấp 6, bị động, tăng Bạo Kích Vật Lý thêm 6%.</description>
+  </data>
+  <data>
+    <id>10049</id>
+    <name>Thổ Tức</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackInterval>0.95</physicsAttackInterval>
+    <description>Kỹ năng cấp 1, bị động, tăng tốc độ tấn công thêm 5%.</description>
+  </data>
+  <data>
+    <id>10050</id>
+    <name>Thổ Tức</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>20</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackInterval>0.92</physicsAttackInterval>
+    <description>Kỹ năng cấp 2, bị động, tăng tốc độ tấn công thêm 8%.</description>
+  </data>
+  <data>
+    <id>10051</id>
+    <name>Thổ Tức</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>30</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackInterval>0.89</physicsAttackInterval>
+    <description>Kỹ năng cấp 3, bị động, tăng tốc độ tấn công thêm 11%.</description>
+  </data>
+  <data>
+    <id>10052</id>
+    <name>Thổ Tức</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackInterval>0.86</physicsAttackInterval>
+    <description>Kỹ năng cấp 4, bị động, tăng tốc độ tấn công thêm 14%.</description>
+  </data>
+  <data>
+    <id>10053</id>
+    <name>Thổ Tức</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackInterval>0.83</physicsAttackInterval>
+    <description>Kỹ năng cấp 5, bị động, tăng tốc độ tấn công thêm 17%.</description>
+  </data>
+  <data>
+    <id>10054</id>
+    <name>Thổ Tức</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackInterval>0.8</physicsAttackInterval>
+    <description>Kỹ năng cấp 6, bị động, tăng tốc độ tấn công thêm 20%.</description>
+  </data>
+  <data>
+    <id>10055</id>
+    <name>Thánh Văn</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <spi>1.01</spi>
+    <description>Kỹ năng cấp 1, bị động, tăng Tinh Thần thêm 1%.</description>
+  </data>
+  <data>
+    <id>10056</id>
+    <name>Thánh Văn</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <spi>1.02</spi>
+    <description>Kỹ năng cấp 2, bị động, tăng Tinh Thần thêm 2%.</description>
+  </data>
+  <data>
+    <id>10057</id>
+    <name>Thánh Văn</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <spi>1.03</spi>
+    <description>Kỹ năng cấp 3, bị động, tăng Tinh Thần thêm 3%.</description>
+  </data>
+  <data>
+    <id>10058</id>
+    <name>Thánh Văn</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <spi>1.05</spi>
+    <description>Kỹ năng cấp 4, bị động, tăng Tinh Thần thêm 5%.</description>
+  </data>
+  <data>
+    <id>10059</id>
+    <name>Linh Văn</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>18</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <agile>1.01</agile>
+    <description>Kỹ năng cấp 1, bị động, tăng Nhanh Nhẹn thêm 1%.</description>
+  </data>
+  <data>
+    <id>10060</id>
+    <name>Linh Văn</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>26</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <agile>1.02</agile>
+    <description>Kỹ năng cấp 2, bị động, tăng Nhanh Nhẹn thêm 2%.</description>
+  </data>
+  <data>
+    <id>10061</id>
+    <name>Linh Văn</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <agile>1.03</agile>
+    <description>Kỹ năng cấp 3, bị động, tăng Nhanh Nhẹn thêm 3%.</description>
+  </data>
+  <data>
+    <id>10062</id>
+    <name>Linh Văn</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <agile>1.04</agile>
+    <description>Kỹ năng cấp 4, bị động, tăng Nhanh Nhẹn thêm 4%.</description>
+  </data>
+  <data>
+    <id>10063</id>
+    <name>Linh Văn</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <agile>1.05</agile>
+    <description>Kỹ năng cấp 5, bị động, tăng Nhanh Nhẹn thêm 5%.</description>
+  </data>
+  <data>
+    <id>10064</id>
+    <name>Linh Văn</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>灵纹羊</petKind>
+    <calMode>乘</calMode>
+    <agile>1.06</agile>
+    <description>Kỹ năng cấp 6, bị động, tăng Nhanh Nhẹn thêm 6%.</description>
+  </data>
+  <data>
+    <id>10065</id>
+    <name>Cự Lực</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <str>1.01</str>
+    <description>Kỹ năng cấp 1, bị động, tăng Sức Mạnh thêm 1%.</description>
+  </data>
+  <data>
+    <id>10066</id>
+    <name>Cự Lực</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>20</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <str>1.02</str>
+    <description>Kỹ năng cấp 2, bị động, tăng Sức Mạnh thêm 2%.</description>
+  </data>
+  <data>
+    <id>10067</id>
+    <name>Cự Lực</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>30</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <str>1.03</str>
+    <description>Kỹ năng cấp 3, bị động, tăng Sức Mạnh thêm 3%.</description>
+  </data>
+  <data>
+    <id>10068</id>
+    <name>Cự Lực</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <str>1.04</str>
+    <description>Kỹ năng cấp 4, bị động, tăng Sức Mạnh thêm 4%.</description>
+  </data>
+  <data>
+    <id>10069</id>
+    <name>Cự Lực</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <str>1.05</str>
+    <description>Kỹ năng cấp 5, bị động, tăng Sức Mạnh thêm 5%.</description>
+  </data>
+  <data>
+    <id>10070</id>
+    <name>Cự Lực</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <str>1.06</str>
+    <description>Kỹ năng cấp 6, bị động, tăng Sức Mạnh thêm 6%.</description>
+  </data>
+  <data>
+    <id>10071</id>
+    <name>Thiên Vận</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <luck>1.01</luck>
+    <description>Kỹ năng cấp 1, bị động, tăng May Mắn thêm 1%.</description>
+  </data>
+  <data>
+    <id>10072</id>
+    <name>Thiên Vận</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <luck>1.02</luck>
+    <description>Kỹ năng cấp 2, bị động, tăng May Mắn thêm 2%.</description>
+  </data>
+  <data>
+    <id>10073</id>
+    <name>Thiên Vận</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <luck>1.03</luck>
+    <description>Kỹ năng cấp 3, bị động, tăng May Mắn thêm 3%.</description>
+  </data>
+  <data>
+    <id>10074</id>
+    <name>Thiên Vận</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <luck>1.05</luck>
+    <description>Kỹ năng cấp 4, bị động, tăng May Mắn thêm 5%.</description>
+  </data>
+  <data>
+    <id>10075</id>
+    <name>Trọng Kích</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>18</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackHarmValue>1.01</physicsAttackHarmValue>
+    <description>Kỹ năng cấp 1, bị động, tăng sát thương vật lý thêm 1%.</description>
+  </data>
+  <data>
+    <id>10076</id>
+    <name>Trọng Kích</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>26</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackHarmValue>1.02</physicsAttackHarmValue>
+    <description>Kỹ năng cấp 2, bị động, tăng sát thương vật lý thêm 2%.</description>
+  </data>
+  <data>
+    <id>10077</id>
+    <name>Trọng Kích</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackHarmValue>1.03</physicsAttackHarmValue>
+    <description>Kỹ năng cấp 3, bị động, tăng sát thương vật lý thêm 3%.</description>
+  </data>
+  <data>
+    <id>10078</id>
+    <name>Trọng Kích</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackHarmValue>1.04</physicsAttackHarmValue>
+    <description>Kỹ năng cấp 4, bị động, tăng sát thương vật lý thêm 4%.</description>
+  </data>
+  <data>
+    <id>10079</id>
+    <name>Trọng Kích</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackHarmValue>1.05</physicsAttackHarmValue>
+    <description>Kỹ năng cấp 5, bị động, tăng sát thương vật lý thêm 5%.</description>
+  </data>
+  <data>
+    <id>10080</id>
+    <name>Trọng Kích</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>当康</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackHarmValue>1.06</physicsAttackHarmValue>
+    <description>Kỹ năng cấp 6, bị động, tăng sát thương vật lý thêm 6%.</description>
+  </data>
+  <data>
+    <id>10081</id>
+    <name>Thiên Khải</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <intel>1.01</intel>
+    <description>Kỹ năng cấp 1, bị động, tăng Trí Lực thêm 1%.</description>
+  </data>
+  <data>
+    <id>10082</id>
+    <name>Thiên Khải</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>20</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <intel>1.02</intel>
+    <description>Kỹ năng cấp 2, bị động, tăng Trí Lực thêm 2%.</description>
+  </data>
+  <data>
+    <id>10083</id>
+    <name>Thiên Khải</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>30</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <intel>1.03</intel>
+    <description>Kỹ năng cấp 3, bị động, tăng Trí Lực thêm 3%.</description>
+  </data>
+  <data>
+    <id>10084</id>
+    <name>Thiên Khải</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <intel>1.04</intel>
+    <description>Kỹ năng cấp 4, bị động, tăng Trí Lực thêm 4%.</description>
+  </data>
+  <data>
+    <id>10085</id>
+    <name>Thiên Khải</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <intel>1.05</intel>
+    <description>Kỹ năng cấp 5, bị động, tăng Trí Lực thêm 5%.</description>
+  </data>
+  <data>
+    <id>10086</id>
+    <name>Thiên Khải</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <intel>1.06</intel>
+    <description>Kỹ năng cấp 6, bị động, tăng Trí Lực thêm 6%.</description>
+  </data>
+  <data>
+    <id>10087</id>
+    <name>Sí Diễm</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <magicHarmType>火</magicHarmType>
+    <magicHarmValue>1.01</magicHarmValue>
+    <description>Kỹ năng cấp 1, bị động, tăng sát thương ma pháp Hỏa thêm 1%.</description>
+  </data>
+  <data>
+    <id>10088</id>
+    <name>Sí Diễm</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <magicHarmType>火</magicHarmType>
+    <magicHarmValue>1.02</magicHarmValue>
+    <description>Kỹ năng cấp 2, bị động, tăng sát thương ma pháp Hỏa thêm 2%.</description>
+  </data>
+  <data>
+    <id>10089</id>
+    <name>Sí Diễm</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <magicHarmType>火</magicHarmType>
+    <magicHarmValue>1.03</magicHarmValue>
+    <description>Kỹ năng cấp 3, bị động, tăng sát thương ma pháp Hỏa thêm 3%.</description>
+  </data>
+  <data>
+    <id>10090</id>
+    <name>Sí Diễm</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <magicHarmType>火</magicHarmType>
+    <magicHarmValue>1.05</magicHarmValue>
+    <description>Kỹ năng cấp 4, bị động, tăng sát thương ma pháp Hỏa thêm 5%.</description>
+  </data>
+  <data>
+    <id>10091</id>
+    <name>Lân Văn</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>18</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.01</magicDeathblowLevel>
+    <description>Kỹ năng cấp 1, bị động, tăng cấp Bạo Kích Ma Pháp thêm 1%.</description>
+  </data>
+  <data>
+    <id>10092</id>
+    <name>Lân Văn</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>26</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.02</magicDeathblowLevel>
+    <description>Kỹ năng cấp 2, bị động, tăng cấp Bạo Kích Ma Pháp thêm 2%.</description>
+  </data>
+  <data>
+    <id>10093</id>
+    <name>Lân Văn</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.03</magicDeathblowLevel>
+    <description>Kỹ năng cấp 3, bị động, tăng cấp Bạo Kích Ma Pháp thêm 3%.</description>
+  </data>
+  <data>
+    <id>10094</id>
+    <name>Lân Văn</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.04</magicDeathblowLevel>
+    <description>Kỹ năng cấp 4, bị động, tăng cấp Bạo Kích Ma Pháp thêm 4%.</description>
+  </data>
+  <data>
+    <id>10095</id>
+    <name>Lân Văn</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.05</magicDeathblowLevel>
+    <description>Kỹ năng cấp 5, bị động, tăng cấp Bạo Kích Ma Pháp thêm 5%.</description>
+  </data>
+  <data>
+    <id>10096</id>
+    <name>Lân Văn</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>麒麟</petKind>
+    <calMode>乘</calMode>
+    <magicDeathblowLevel>1.06</magicDeathblowLevel>
+    <description>Kỹ năng cấp 6, bị động, tăng cấp Bạo Kích Ma Pháp thêm 6%.</description>
+  </data>
+  <data>
+    <id>10097</id>
+    <name>Công Phu</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <agile>1.01</agile>
+    <description>Kỹ năng cấp 1, bị động, tăng Nhanh Nhẹn thêm 1%.</description>
+  </data>
+  <data>
+    <id>10098</id>
+    <name>Công Phu</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>20</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <agile>1.02</agile>
+    <description>Kỹ năng cấp 2, bị động, tăng Nhanh Nhẹn thêm 2%.</description>
+  </data>
+  <data>
+    <id>10099</id>
+    <name>Công Phu</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>30</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <agile>1.03</agile>
+    <description>Kỹ năng cấp 3, bị động, tăng Nhanh Nhẹn thêm 3%.</description>
+  </data>
+  <data>
+    <id>10100</id>
+    <name>Công Phu</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <agile>1.04</agile>
+    <description>Kỹ năng cấp 4, bị động, tăng Nhanh Nhẹn thêm 4%.</description>
+  </data>
+  <data>
+    <id>10101</id>
+    <name>Công Phu</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <agile>1.05</agile>
+    <description>Kỹ năng cấp 5, bị động, tăng Nhanh Nhẹn thêm 5%.</description>
+  </data>
+  <data>
+    <id>10102</id>
+    <name>Công Phu</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <agile>1.06</agile>
+    <description>Kỹ năng cấp 6, bị động, tăng Nhanh Nhẹn thêm 6%.</description>
+  </data>
+  <data>
+    <id>10103</id>
+    <name>Lạc Diệp Kiếm Thuật</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackInterval>0.95</physicsAttackInterval>
+    <description>Kỹ năng cấp 1, bị động, tăng tốc độ tấn công vật lý thêm 5%.</description>
+  </data>
+  <data>
+    <id>10104</id>
+    <name>Lạc Diệp Kiếm Thuật</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackInterval>0.9</physicsAttackInterval>
+    <description>Kỹ năng cấp 2, bị động, tăng tốc độ tấn công vật lý thêm 10%.</description>
+  </data>
+  <data>
+    <id>10105</id>
+    <name>Lạc Diệp Kiếm Thuật</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackInterval>0.85</physicsAttackInterval>
+    <description>Kỹ năng cấp 3, bị động, tăng tốc độ tấn công vật lý thêm 15%.</description>
+  </data>
+  <data>
+    <id>10106</id>
+    <name>Lạc Diệp Kiếm Thuật</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackInterval>0.8</physicsAttackInterval>
+    <description>Kỹ năng cấp 4, bị động, tăng tốc độ tấn công vật lý thêm 20%.</description>
+  </data>
+  <data>
+    <id>10107</id>
+    <name>Long Vận</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>18</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <luck>1.01</luck>
+    <description>Kỹ năng cấp 1, bị động, tăng May Mắn thêm 1%.</description>
+  </data>
+  <data>
+    <id>10108</id>
+    <name>Long Vận</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>26</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <luck>1.02</luck>
+    <description>Kỹ năng cấp 2, bị động, tăng May Mắn thêm 2%.</description>
+  </data>
+  <data>
+    <id>10109</id>
+    <name>Long Vận</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <luck>1.03</luck>
+    <description>Kỹ năng cấp 3, bị động, tăng May Mắn thêm 3%.</description>
+  </data>
+  <data>
+    <id>10110</id>
+    <name>Long Vận</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <luck>1.04</luck>
+    <description>Kỹ năng cấp 4, bị động, tăng May Mắn thêm 4%.</description>
+  </data>
+  <data>
+    <id>10111</id>
+    <name>Long Vận</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <luck>1.05</luck>
+    <description>Kỹ năng cấp 5, bị động, tăng May Mắn thêm 5%.</description>
+  </data>
+  <data>
+    <id>10112</id>
+    <name>Long Vận</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>熊猫</petKind>
+    <calMode>乘</calMode>
+    <luck>1.06</luck>
+    <description>Kỹ năng cấp 6, bị động, tăng May Mắn thêm 6%.</description>
+  </data>
+  <data>
+    <id>10113</id>
+    <name>Thiên Tứ Chi Lực</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>10</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <str>1.01</str>
+    <description>Kỹ năng cấp 1, bị động, tăng Sức Mạnh thêm 1%.</description>
+  </data>
+  <data>
+    <id>10114</id>
+    <name>Thiên Tứ Chi Lực</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>20</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <str>1.02</str>
+    <description>Kỹ năng cấp 2, bị động, tăng Sức Mạnh thêm 2%.</description>
+  </data>
+  <data>
+    <id>10115</id>
+    <name>Thiên Tứ Chi Lực</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>30</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <str>1.03</str>
+    <description>Kỹ năng cấp 3, bị động, tăng Sức Mạnh thêm 3%.</description>
+  </data>
+  <data>
+    <id>10116</id>
+    <name>Thiên Tứ Chi Lực</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>40</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <str>1.04</str>
+    <description>Kỹ năng cấp 4, bị động, tăng Sức Mạnh thêm 4%.</description>
+  </data>
+  <data>
+    <id>10117</id>
+    <name>Thiên Tứ Chi Lực</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <str>1.05</str>
+    <description>Kỹ năng cấp 5, bị động, tăng Sức Mạnh thêm 5%.</description>
+  </data>
+  <data>
+    <id>10118</id>
+    <name>Thiên Tứ Chi Lực</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>60</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <str>1.06</str>
+    <description>Kỹ năng cấp 6, bị động, tăng Sức Mạnh thêm 6%.</description>
+  </data>
+  <data>
+    <id>10119</id>
+    <name>Cự Đề Tiễn Đạp</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>14</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackHarmValue>1.01</physicsAttackHarmValue>
+    <description>Kỹ năng cấp 1, bị động, tăng sát thương vật lý thêm 1%.</description>
+  </data>
+  <data>
+    <id>10120</id>
+    <name>Cự Đề Tiễn Đạp</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>28</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackHarmValue>1.02</physicsAttackHarmValue>
+    <description>Kỹ năng cấp 2, bị động, tăng sát thương vật lý thêm 2%.</description>
+  </data>
+  <data>
+    <id>10121</id>
+    <name>Cự Đề Tiễn Đạp</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackHarmValue>1.03</physicsAttackHarmValue>
+    <description>Kỹ năng cấp 3, bị động, tăng sát thương vật lý thêm 3%.</description>
+  </data>
+  <data>
+    <id>10122</id>
+    <name>Cự Đề Tiễn Đạp</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>56</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <physicsAttackHarmValue>1.05</physicsAttackHarmValue>
+    <description>Kỹ năng cấp 4, bị động, tăng sát thương vật lý thêm 5%.</description>
+  </data>
+  <data>
+    <id>10123</id>
+    <name>Khai Trí</name>
+    <level>1</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>18</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <intel>1.01</intel>
+    <description>Kỹ năng cấp 1, bị động, tăng Trí Lực thêm 1%.</description>
+  </data>
+  <data>
+    <id>10124</id>
+    <name>Khai Trí</name>
+    <level>2</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>26</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <intel>1.02</intel>
+    <description>Kỹ năng cấp 2, bị động, tăng Trí Lực thêm 2%.</description>
+  </data>
+  <data>
+    <id>10125</id>
+    <name>Khai Trí</name>
+    <level>3</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>34</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <intel>1.03</intel>
+    <description>Kỹ năng cấp 3, bị động, tăng Trí Lực thêm 3%.</description>
+  </data>
+  <data>
+    <id>10126</id>
+    <name>Khai Trí</name>
+    <level>4</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>42</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <intel>1.04</intel>
+    <description>Kỹ năng cấp 4, bị động, tăng Trí Lực thêm 4%.</description>
+  </data>
+  <data>
+    <id>10127</id>
+    <name>Khai Trí</name>
+    <level>5</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>直接习得</getFrom>
+    <lev>50</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <intel>1.05</intel>
+    <description>Kỹ năng cấp 5, bị động, tăng Trí Lực thêm 5%.</description>
+  </data>
+  <data>
+    <id>10128</id>
+    <name>Khai Trí</name>
+    <level>6</level>
+    <type>2</type>
+    <skillType>魔法</skillType>
+    <getFrom>技能书习得</getFrom>
+    <lev>58</lev>
+    <petKind>诸怀</petKind>
+    <calMode>乘</calMode>
+    <intel>1.06</intel>
+    <description>Kỹ năng cấp 6, bị động, tăng Trí Lực thêm 6%.</description>
+  </data>
+</include>

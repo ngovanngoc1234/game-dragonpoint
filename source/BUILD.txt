@@ -1,0 +1,35 @@
+Build lai tu ma nguon (JDK 8 tro len). Thu muc server la ..\server.
+
+CACH NHANH: QuanLyServer.bat -> 4 (hoac CapNhatMaNguon.bat) tu lam buoc 1-3 ben duoi:
+bien dich ca 3 module vao thu muc tam, dung server an toan, sao luu jar cu vao server\lib_backup,
+thay jar, khoi dong lai va tu khoi phuc neu server moi khong len. Client: tools\BuildClient.ps1.
+Cac lenh duoi day chi de lam tay / tham khao. Luon dung "jar cf" (tao moi), khong dung "jar uf"
+(uf giu lai class cu da xoa khoi ma nguon). Dung --release 8 de jar chay duoc voi moi Java >= 8.
+
+1) Lop tuong thich (Java 11+, MySQL 8/9):
+   javac --release 8 -encoding UTF-8 -cp server/lib/mysql-connector-java-5.1.0-bin.jar -d out_compat (compat_src)
+   jar cf server/lib/longtinh-compat.jar -C out_compat .
+2) Bot + chat theo kenh, event ngay/tuan, nang cap trang bi va lich su hoat dong:
+   javac --release 8 -encoding UTF-8 -cp "server/xjGameServer.jar;server/lib/*" -d out_ext (server_ext_src)
+   jar cf server/lib/longtinh-ext.jar -C out_ext longtinh
+   Nhan vat tu luu vao DB moi 15 giay; shutdown hook luu nhan vat va xa het hang doi lich su.
+3) May chu dang nhap + dich vu diem + trang quan tri localhost:
+   javac --release 8 -encoding UTF-8 -cp "server/xjGameServer.jar;server/lib/*" -d out_login (login_src)
+   jar cf server/lib/longtinh-login.jar -C out_login longtinh
+4) Client J2ME:
+   javac --release 8 -d stubs_out (tools/midp_stubs_src)
+   javac --release 8 -encoding UTF-8 -cp stubs_out -d client_cls (client_src)
+   Dong goi client_cls + tai nguyen client goc thanh LongTinh.jar (MANIFEST co EMU_LANDURL).
+5) Kiem thu khong can MySQL that (Python 3):
+   python tools/minimysql.py --data du_lieu --port 3306 --import xj_account:db/01_xj_account.sql ...
+   (gia lap giao thuc MySQL tren SQLite; them --mysql8 --password X de gia lap MySQL 8)
+
+6) Thu vien de sua code client (thu muc lib):
+   lib\midp2-cldc11-stubs.jar  - API MIDP 2.0 / CLDC 1.1 (lcdui, rms, io, midlet, wireless) kem ma nguon.
+                                  Dung de bien dich client va de VS Code / IntelliJ goi y code:
+                                  javac --release 8 -encoding UTF-8 -cp lib\midp2-cldc11-stubs.jar -d client_cls (client_src)
+                                  (.vscode\settings.json trong thu muc source da tro san toi jar nay.)
+   lib\midp-awt-preview.jar    - MIDP gia lap bang AWT: chay code giao dien THAT tren may tinh, khong can emulator.
+   tools\UiPreview.java        - xuat anh xem truoc cac man hinh: hud, setkey, bag, tip, npc.
+   XemTruocGiaoDien.bat        - bam de bien dich + xuat anh vao source\xem_truoc\ (can JDK 11+ trong PATH).
+

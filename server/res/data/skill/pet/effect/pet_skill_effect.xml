@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<include>
+  <data>
+    <id>1</id>
+    <name>Gầm Gừ</name>
+    <needLevel>1</needLevel>
+    <type>特殊</type>
+    <level>1</level>
+    <disAfterDie>是</disAfterDie>
+    <isBuff>否</isBuff>
+    <replaceID>60005</replaceID>
+    <keepTime>2.5</keepTime>
+    <calMode>加</calMode>
+    <physicsAttackHarmValue>-30</physicsAttackHarmValue>
+    <iconID>3</iconID>
+    <description>Bạn bị cắn xé, cứ 2 giây mất 6 điểm sinh lực</description>
+  </data>
+</include>

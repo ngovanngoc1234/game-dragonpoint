@@ -1,0 +1,2445 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <id>340001</id>
+    <name>Đá đục lỗ</name>
+    <type>水晶</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>10</price>
+    <description>Sử dụng để khoan lỗ cho trang bị.</description>
+    <icon>126</icon>
+  </data>
+  <data>
+    <id>340002</id>
+    <name>Đá Tháo Gỡ</name>
+    <type>水晶</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>10</price>
+    <description>Dùng Để Tháo Ngọc Đã Khảm Vào Lỗ Của Trang Bị!</description>
+    <icon>118</icon>
+  </data>
+  <data>
+    <id>340003</id>
+    <name>Nhẫn Đính Hôn</name>
+    <type>结婚戒指</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Nhẫn Để Mang Cặp Với Người Yêu</description>
+    <icon>68</icon>
+  </data>
+  <data>
+    <id>340004</id>
+    <name>Nhẫn cưới</name>
+    <type>结婚戒指</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>990</price>
+    <description>Nhẫn Để Mang Cặp Với Người Yêu</description>
+    <icon>71</icon>
+  </data>
+  <data>
+    <id>340005</id>
+    <name>Đơn Ly Hôn</name>
+    <type>离婚证明</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>300</price>
+    <description>Đạo Cụ Cần Cho Việc ly Hôn!</description>
+    <icon>129</icon>
+  </data>
+  <data>
+    <id>340006</id>
+    <name>Chứng Nhận Ly Hôn</name>
+    <type>离婚证明</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>500</price>
+    <description>Đạo Cụ Cần Cho Việc ly Hôn!</description>
+    <icon>137</icon>
+  </data>
+  <data>
+    <id>340007</id>
+    <name>Đá Lăng Trụ Bình Thường</name>
+    <type>水晶</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Khảm lỗ 1~9 cho trang bị lv 1~19. Xác xuất khảm hư cao!</description>
+    <icon>105</icon>
+  </data>
+  <data>
+    <id>340008</id>
+    <name>Đá Lăng Trụ Tinh Tế</name>
+    <type>水晶</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Khảm lỗ 1~9 cho trang bị lv 1~19. Khả năng thành công bình thường, xác xuất phát sáng thấp!</description>
+    <icon>102</icon>
+  </data>
+  <data>
+    <id>340009</id>
+    <name>Đá Lăng Trụ Hoàn Hảo</name>
+    <type>水晶</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>8</price>
+    <description>Khảm lỗ 1~9 cho trang bị lv 1~19. Khả năng thành công cao, xác xuất phát sáng thấp!</description>
+    <icon>99</icon>
+  </data>
+  <data>
+    <id>340010</id>
+    <name>Bảo Thạch Tiêu Điểm</name>
+    <type>水晶</type>
+    <trait>普通</trait>
+    <levelLimit>20</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Khảm lỗ 1~9 cho trang bị lv 20~39. Xác xuất khảm hư cao!</description>
+    <icon>107</icon>
+  </data>
+  <data>
+    <id>340011</id>
+    <name>Bảo Thạch Tinh Chế</name>
+    <type>水晶</type>
+    <trait>精良</trait>
+    <levelLimit>20</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Khảm lỗ 1~9 cho trang bị lv 20~39. Khả năng thành công bình thường, xác xuất phát sáng thấp!</description>
+    <icon>103</icon>
+  </data>
+  <data>
+    <id>340012</id>
+    <name>Bảo thạch thần tím</name>
+    <type>水晶</type>
+    <trait>史诗</trait>
+    <levelLimit>20</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>16</price>
+    <description>Khảm lỗ 1~9 cho trang bị lv 20~39. Khả năng thành công cao, xác xuất phát sáng thấp!</description>
+    <icon>100</icon>
+  </data>
+  <data>
+    <id>340013</id>
+    <name>Bảo Thạch Nguồn Bình Thường</name>
+    <type>水晶</type>
+    <trait>普通</trait>
+    <levelLimit>40</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Khảm lỗ 1~9 cho trang bị lv 40~59. Xác xuất khảm hư cao!</description>
+    <icon>106</icon>
+  </data>
+  <data>
+    <id>340014</id>
+    <name>Bảo Thạch Nguồn Tinh Tế</name>
+    <type>水晶</type>
+    <trait>精良</trait>
+    <levelLimit>40</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Khảm lỗ 1~9 cho trang bị lv 40~59. Khả năng thành công bình thường, xác xuất phát sáng thấp!</description>
+    <icon>104</icon>
+  </data>
+  <data>
+    <id>340015</id>
+    <name>Bảo Thạch Nguồn Hoàn Hảo</name>
+    <type>水晶</type>
+    <trait>史诗</trait>
+    <levelLimit>40</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>24</price>
+    <description>Khảm lỗ 1~9 cho trang bị lv 40~59. Khả năng thành công cao, xác xuất phát sáng thấp!</description>
+    <icon>101</icon>
+  </data>
+  <data>
+    <id>340016</id>
+    <name>Bảo Thạch Rạng Đông Bình Thường</name>
+    <type>水晶</type>
+    <trait>普通</trait>
+    <levelLimit>60</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Khảm lỗ 1~9 cho trang bị lv 60~79. Xác xuất khảm hư cao!</description>
+    <icon>321</icon>
+  </data>
+  <data>
+    <id>340017</id>
+    <name>Bảo Thạch Rạng Đông Tinh Tế</name>
+    <type>水晶</type>
+    <trait>精良</trait>
+    <levelLimit>60</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Khảm lỗ 1~9 cho trang bị lv 60~79. Khả năng thành công bình thường, xác xuất phát sáng thấp!</description>
+    <icon>320</icon>
+  </data>
+  <data>
+    <id>340018</id>
+    <name>Bảo Thạch Rạng Đông Hoàn Hảo</name>
+    <type>水晶</type>
+    <trait>史诗</trait>
+    <levelLimit>80</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>32</price>
+    <description>Khảm lỗ 1~9 cho trang bị lv 60~79. Khả năng thành công cao, xác xuất phát sáng thấp!</description>
+    <icon>319</icon>
+  </data>
+  <data>
+    <id>340019</id>
+    <name>Đá Nữ Oa</name>
+    <type>水晶</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>100</price>
+    <description>Khảm Lỗ 10~12 Mọi Loại Trang Bị. Sau Khi Khảm Sẽ Mang Lại Hiệu Quả Cao</description>
+    <icon>80</icon>
+  </data>
+  <data>
+    <id>340020</id>
+    <name>Sách Thiên Đuòng</name>
+    <type>天书</type>
+    <trait>优秀</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>40</price>
+    <description>Mỗi cuốn sách của thiên đường có thể tăng 3 điểm kỹ năng , nếu khảm đủ 3 quyển này sẽ nhận được thêm 4 điểm kỹ năng. Việc lặp lại sách trong cùng một vị trí sẽ ghi đè lên sách trước đó.</description>
+    <icon>298</icon>
+    <getHeavenBookPoint>3</getHeavenBookPoint>
+  </data>
+  <data>
+    <id>340021</id>
+    <name>Sách Vô Vọng</name>
+    <type>天书</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>70</price>
+    <description>Mỗi cuốn sách vô vọng có thể tăng 8 điểm kỹ năng , nếu khảm đủ 3 quyển này sẽ nhận được thêm 8 điểm kỹ năng. Việc lặp lại sách trong cùng một vị trí sẽ ghi đè lên sách trước đó.</description>
+    <icon>299</icon>
+    <getHeavenBookPoint>8</getHeavenBookPoint>
+  </data>
+  <data>
+    <id>340022</id>
+    <name>Sách Thiên Sứ</name>
+    <type>天书</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>130</price>
+    <description>Mỗi cuốn sách thiên sứ có thể tăng 18 điểm kỹ năng , nếu khảm đủ 3 quyển này sẽ nhận được thêm 16 điểm kỹ năng. Việc lặp lại sách trong cùng một vị trí sẽ ghi đè lên sách trước đó.</description>
+    <icon>300</icon>
+    <getHeavenBookPoint>18</getHeavenBookPoint>
+  </data>
+  <data>
+    <id>340023</id>
+    <name>Viêm Hoàng Thiên Thư</name>
+    <type>天书</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>250</price>
+    <description>Mỗi cuốn Death Note có thể tăng 36 điểm kỹ năng , nếu khảm đủ 3 quyển này sẽ nhận được thêm 32 điểm kỹ năng. Việc lặp lại sách trong cùng một vị trí sẽ ghi đè lên sách trước đó.</description>
+    <icon>301</icon>
+    <getHeavenBookPoint>36</getHeavenBookPoint>
+  </data>
+  <data>
+    <id>340024</id>
+    <name>Loa nhỏ</name>
+    <type>世界号角</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>2</price>
+    <description>Sử dụng để chat kênh thế giới.</description>
+    <icon>289</icon>
+  </data>
+  <data>
+    <id>340025</id>
+    <name>x2 exp (30 phút)</name>
+    <type>狩猎经验书</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>5</price>
+    <description>Sau khi sử dụng, lượng kinh nghiệm nhận vào tăng gấp đôi trong 30 phút, offline không tính!</description>
+    <icon>85</icon>
+  </data>
+  <data>
+    <id>340026</id>
+    <name>x2 exp (60 phút)</name>
+    <type>狩猎经验书</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>8</price>
+    <description>Sau khi sử dụng, lượng kinh nghiệm nhận vào tăng gấp đôi trong 60 phút, offline không tính!</description>
+    <icon>86</icon>
+  </data>
+  <data>
+    <id>340027</id>
+    <name>x2 exp (240 phút)</name>
+    <type>狩猎经验书</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>30</price>
+    <description>Sau khi sử dụng, lượng kinh nghiệm nhận vào tăng gấp đôi trong 240 phút, offline không tính!</description>
+    <icon>87</icon>
+  </data>
+  
+
+  <data>
+    <id>340028</id>
+    <name>Đá dịch chuyển</name>
+    <type>传送水晶</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>999</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>1</price>
+    <description>Dịch chuyển đến nơi chỉ định</description>
+    <icon>159</icon>
+  </data>
+  <data>
+    <id>340029</id>
+    <name>Đá Hoàn Kỹ</name>
+    <type>洗点符</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>是</sellable>
+    <price>450000</price>
+    <description>Tẩy tất cả điểm đã cộng vào skill!</description>
+    <icon>75</icon>
+  </data>
+  <data>
+    <id>340030</id>
+    <name>Bình HP Tự Động (Nhỏ)</name>
+    <type>大补丸</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>1</price>
+    <description>Cấp sử dụng: 1 cấp. Chứa 100000 HP, tự động trừ mỗi lần sử dụng!</description>
+    <icon>81</icon>
+  </data>
+  <data>
+    <id>340031</id>
+    <name>Bình MP Tự Động (Nhỏ)</name>
+    <type>大补丸</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>1</price>
+    <description>Cấp sử dụng: 1 cấp. Chứa 100000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <icon>89</icon>
+  </data>
+  <data>
+    <id>340032</id>
+    <name>Bình HP Tự Động (Vừa)</name>
+    <type>大补丸</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Cấp sử dụng: 1 cấp. Chứa 200000 HP, tự động trừ mỗi lần sử dụng!</description>
+    <icon>82</icon>
+  </data>
+  <data>
+    <id>340033</id>
+    <name>Bình MP Tự Động (Vừa)</name>
+    <type>大补丸</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Cấp sử dụng: 1 cấp. Chứa 200000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <icon>90</icon>
+  </data>
+  <data>
+    <id>340034</id>
+    <name>Bình HP Tự Động (Lớn)</name>
+    <type>大补丸</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Cấp sử dụng: 1 cấp. Chứa 400000 HP, tự động trừ mỗi lần sử dụng!</description>
+    <icon>83</icon>
+  </data>
+  <data>
+    <id>340035</id>
+    <name>Bình MP Tự Động (Lớn)</name>
+    <type>大补丸</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Cấp sử dụng: 1 cấp. Chứa 400000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <icon>91</icon>
+  </data>
+  <data>
+    <id>340036</id>
+    <name>Siêu Cấp HP (Nhỏ)</name>
+    <type>大补丸</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Cấp sử dụng: 1 cấp. Chứa 300000 HP, tự động trừ mỗi lần sử dụng!</description>
+    <icon>152</icon>
+  </data>
+  <data>
+    <id>340037</id>
+    <name>Siêu Cấp MP (Nhỏ)</name>
+    <type>大补丸</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Cấp sử dụng: 1 cấp. Chứa 300000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <icon>154</icon>
+  </data>
+  <data>
+    <id>340038</id>
+    <name>Siêu Cấp HP (Vừa)</name>
+    <type>大补丸</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Cấp sử dụng: 1 cấp. Chứa 600000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <icon>152</icon>
+  </data>
+  <data>
+    <id>340039</id>
+    <name>Siêu Cấp MP (Vừa)</name>
+    <type>大补丸</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Cấp sử dụng: 1 cấp. Chứa 600000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <icon>154</icon>
+  </data>
+  <data>
+    <id>340040</id>
+    <name>Siêu Cấp HP (Lớn)</name>
+    <type>大补丸</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Cấp sử dụng: 1 cấp. Chứa 1000000 HP, tự động trừ mỗi lần sử dụng!</description>
+    <icon>152</icon>
+  </data>
+  <data>
+    <id>340041</id>
+    <name>Siêu Cấp MP (Lớn)</name>
+    <type>大补丸</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Cấp sử dụng: 1 cấp. Chứa 1000000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <icon>154</icon>
+  </data>
+  <data>
+    <id>340042</id>
+    <name>Đá Hồi Sinh</name>
+    <type>复活石</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>20</price>
+    <description>Đặt trong ba lô có thể chọn để hồi sinh sau khi chết, sự hồi sinh tại chỗ sẽ không làm cho độ bền của trang bị giảm.</description>
+    <icon>115</icon>
+  </data>
+  <data>
+    <id>340043</id>
+    <name>Đá sữa chữa</name>
+    <type>装备修补剂</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>10</price>
+    <description>Sau khi sử dụng phục hồi độ bền toàn trang bị, chi phí bằng sữa chữa trong thành</description>
+    <icon>305</icon>
+  </data>
+  <data>
+    <id>340044</id>
+    <name>Ngựa Trắng</name>
+    <type>永久坐骑卡</type>
+    <trait>优秀</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>100</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>314</icon>
+  </data>
+  <data>
+    <id>340045</id>
+    <name>Sói Thiên Lôi</name>
+    <type>永久坐骑卡</type>
+    <trait>优秀</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>300</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>315</icon>
+  </data>
+  <data>
+    <id>340046</id>
+    <name>Phượng Hoàng</name>
+    <type>永久坐骑卡</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>600</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>316</icon>
+  </data>
+  <data>
+    <id>340047</id>
+    <name>Long Quy</name>
+    <type>永久坐骑卡</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>900</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>317</icon>
+  </data>
+  <data>
+    <id>340048</id>
+    <name>Thú Cưỡi (Ngựa)</name>
+    <type>按次坐骑卡</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>4</price>
+    <description>Tăng tốc độ di chuyển lên 100% , sử dụng 200 lần.</description>
+    <icon>311</icon>
+  </data>
+  <data>
+    <id>340049</id>
+    <name>Thú Cưỡi (Sói)</name>
+    <type>按次坐骑卡</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>4</price>
+    <description>Tăng tốc độ di chuyển lên 100% , sử dụng một lần.</description>
+    <icon>311</icon>
+  </data>
+    
+  <data>
+    <id>340050</id>
+    <name>Thú Cưỡi (Chim)</name>
+    <type>按次坐骑卡</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>4</price>
+    <description>Tăng tốc độ di chuyển lên 100% , sử dụng một lần.</description>
+    <icon>311</icon>
+  </data>
+  <data>
+    <id>340051</id>
+    <name>Thú Cưỡi (Thánh Thú)</name>
+    <type>按次坐骑卡</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>4</price>
+    <description>Tăng tốc độ di chuyển lên 100% , sử dụng một lần.</description>
+    <icon>311</icon>
+  </data>
+  <data>
+    <id>340052</id>
+    <name>Thẻ Thành Lập Bang</name>
+    <type>工会成立卡</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>300</price>
+    <description>Vật phẩm cần thiết để tạo bang hội.</description>
+    <icon>119</icon>
+  </data>
+  <data>
+    <id>340053</id>
+    <name>Quyển Hồi Sinh Trân Thú</name>
+    <type>宠物复活卷轴</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <icon>63</icon>
+  </data>
+  <data>
+    <id>340054</id>
+    <name>Sách Kỹ Năng Trân Thú</name>
+    <type>宠物技能书</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <icon>63</icon>
+    <getSkillItemID>10006</getSkillItemID>
+  </data>
+  <data>
+    <id>340055</id>
+    <name>Thẻ Nâng Cấp Vật Phẩm</name>
+    <type>宠物饲料</type>
+    <feedtype>普通饲料</feedtype>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <icon>63</icon>
+  </data>
+  <data>
+    <id>340056</id>
+    <name>Thức Ăn Trưởng Thành (Ăn Cỏ)</name>
+    <type>宠物饲料</type>
+    <feedtype>草食成长饲料</feedtype>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <icon>63</icon>
+  </data>
+  <data>
+    <id>340057</id>
+    <name>Thức Ăn Trưởng Thành (Ăn Thịt)</name>
+    <type>宠物饲料</type>
+    <feedtype>肉食成长饲料</feedtype>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <icon>63</icon>
+  </data>
+  <data>
+    <id>340058</id>
+    <name>Tinh Hoa Đại Địa</name>
+    <type>宠物饲料</type>
+    <feedtype>大地精华</feedtype>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <icon>63</icon>
+  </data>
+  <data>
+    <id>340059</id>
+    <name>Nước Cỏ Long Diên</name>
+    <type>宠物饲料</type>
+    <feedtype>龙涎草汁</feedtype>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <icon>63</icon>
+  </data>
+  <data>
+    <id>340060</id>
+    <name>Thức Ăn Bình Thường</name>
+    <type>宠物饲料</type>
+    <feedtype>普通饲料</feedtype>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <icon>63</icon>
+  </data>
+  <data>
+    <id>340061</id>
+    <name>Vé Đục 12 lỗ(liên hệ ad)</name>
+    <type>宠物饲料</type>
+    <feedtype>成长饲料</feedtype>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <icon>139</icon>
+  </data>
+  <data>
+    <id>340062</id>
+    <name>Hoa Tươi</name>
+    <type>鲜花</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>10</price>
+    <description>Sau khi tặng nó cho người yêu sẽ tăng điểm tình ái!</description>
+    <icon>313</icon>
+  </data>
+  <data>
+    <id>340063</id>
+    <name>Sôcôla</name>
+    <type>巧克力</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>90</price>
+    <description>Quà tặng có thể tặng cho người yêu có thể thêm rất nhiều điểm tình yêu.</description>
+    <icon>312</icon>
+  </data>
+  <data>
+    <id>340064</id>
+    <name>Bùa Truyền Đôi</name>
+    <type>夫妻传送符</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>3</price>
+    <description>Dịch chuyển qua lại tức thì ở 2 người đã kết hôn!</description>
+    <icon>160</icon>
+  </data>
+  <data>
+    <id>340065</id>
+    <name>Mở Rộng Túi</name>
+    <type>背包扩展</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>1</price>
+    <description>Không bán được, sử dụng tăng độ rộng túi</description>
+    <icon>1</icon>
+  </data>
+  <data>
+    <id>340066</id>
+    <name>Gói tình yêu và hôn nhân</name>
+    <type>礼包</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>200</price>
+    <description>Bao Gồm: Hoa Tươi*10，Sô cô la*2</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340067</id>
+    <name>Gói Quà Thú Cưỡi</name>
+    <type>礼包</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>20</price>
+    <description>Bao Gồm: Thú Cưỡi(Ngựa)*5</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340068</id>
+    <name>Gói Quà Tặng(dưới cấp 19)</name>
+    <type>礼包</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>60</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>120</price>
+    <description>Bao Gồm: Đá Đục Lỗ*6，Đá Tháo Gỡ*6，Đá Lăng Trụ Hoàn Hảo*6</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340069</id>
+    <name>Gói Quà Tặng(Cấp 20-39)</name>
+    <type>礼包</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>60</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>240</price>
+    <description>Bao Gồm: Đá Đục Lỗ*9，Đá Tháo Gỡ*9，Bảo thạch thần tím*9</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340070</id>
+    <name>Gói Quà Tặng(Cấp 40-59)</name>
+    <type>礼包</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>60</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>480</price>
+    <description>Bao Gồm: Đá Đục Lỗ*12，Đá Tháo Gỡ*12，Bảo Thạch Nguồn Hoàn Hảo*12，Đá Nữ Oa*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340071</id>
+    <name>Gói Quà Tặng(Cấp 60)</name>
+    <type>礼包</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>60</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>960</price>
+    <description>Bao Gồm: Đá Đục Lỗ*20，Đá Tháo Gỡ*20，Bảo Thạch Rạng Đông Hoàn Hảo*20，Đá Nữ Oa*2</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340072</id>
+    <name>Gói quà đếm ngược (2 phút)</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>1</price>
+    <description>Bao Gồm: Bình HP Bé*5，Loa Nhỏ*2</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340073</id>
+    <name>Gói quà đếm ngược (5 phút)</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Bình MP Bé*5，Đá Hồi Sinh*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340074</id>
+    <name>Gói quà đếm ngược (10 phút)</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: x2 exp (30 phút)*1，Loa Nhỏ*2，Đá sữa chữa*2</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340075</id>
+    <name>Gói quà đếm ngược (20 phút)</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: x2 exp (30 phút)*1，Đá Dịch Chuyển*2，Bình HP Tự Động (Nhỏ)*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340076</id>
+    <name>Gói quà đếm ngược (30 phút)</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Bình MP Tự Động (Nhỏ)*1，Đá Sữa Chữa*2，Đá Hồi Sinh*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340077</id>
+    <name>Gói quà đếm ngược (60 phút)</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Bình HP Nhỏ*5，Đá Dịch Chuyển*5，Loa Nhỏ*5</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340078</id>
+    <name>Lễ Bao Tân Thủ(Cấp 5)</name>
+    <type>礼包</type>
+    <trait>优秀</trait>
+    <levelLimit>5</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Lễ Bao Tân Thủ(Cấp 10)*1，Loa Nhỏ*2，Đá Sữa Chữa*2，Vòng Sắt Tinh Tế*1，Nhẫn Răng Sói*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340079</id>
+    <name>Lễ Bao Tân Thủ(Cấp 10)</name>
+    <type>礼包</type>
+    <trait>优秀</trait>
+    <levelLimit>10</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Lễ Bao Tân Thủ(Cấp 15)*1，Đá Dịch Chuyển*2，Đá Sữa Chữa*2，Nhẫn Tim Tuyến*1，Dây Chuyền Tốc Độ*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340080</id>
+    <name>Lễ Bao Tân Thủ(Cấp 15)</name>
+    <type>礼包</type>
+    <trait>优秀</trait>
+    <levelLimit>15</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Lễ Bao Tân Thủ(Cấp 20)*1，Loa Nhỏ*4，Siêu Cấp HP (Nhỏ)*1，Dây Chuyền Trí Tuệ*1，Vòng Giận Dữ*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340081</id>
+    <name>Lễ Bao Tân Thủ(Cấp 20)</name>
+    <type>礼包</type>
+    <trait>优秀</trait>
+    <levelLimit>20</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Lễ Bao Tân Thủ(Cấp 25)*1，Đá Dịch Chuyển*4，Siêu Cấp MP (Nhỏ)*1，Vòng Dẫn Đầu*1，Nhẫn Cát*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340082</id>
+    <name>Lễ Bao Tân Thủ(Cấp 25)</name>
+    <type>礼包</type>
+    <trait>优秀</trait>
+    <levelLimit>25</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Lễ Bao Tân Thủ(Cấp 30)*1，Đá đục lỗ*1，Bảo thạch thần tím*2，Nhẫn Ngà Voi*1，Dây Chuyền Cổ Cháy*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340083</id>
+    <name>Lễ Bao Tân Thủ(Cấp 30)</name>
+    <type>礼包</type>
+    <trait>优秀</trait>
+    <levelLimit>30</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: x2 exp (240 phút)*1，Đá đục lỗ*2，Bảo thạch thần tím*4，Dây Chuyền Bóng Gió*1，Vòng Kim Cương*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340084</id>
+    <name>Gói quà tặng Newbie</name>
+    <type>礼包</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Dây Chuyền Xương Thú*1，Nhẫn Đá Cuội*1，Vòng Da*1，Bình HP Tự Động (Nhỏ)*1, Bình MP Tự Động (Nhỏ)*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340085</id>
+    <name>Cuốn Nhiệm Vụ Tuần Hoàn(Nhỏ)</name>
+    <type>循环任务扩展</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>30</price>
+    <description>Sau khi sử dụng, bạn có thể tăng số lần bạn nhận nhiệm vụ vòng lặp lên 10, đặt lại thành 0 mỗi ngày vào lúc 00:00 và thu thập tác vụ ngay sau khi sử dụng.</description>
+    <icon>127</icon>
+    <use_times>10</use_times>
+  </data>
+  <data>
+    <id>340086</id>
+    <name>Trải nghiệm móc ngoại tuyến</name>
+    <type>离线挂机经验</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Không bán, sử dụng chương trình</description>
+    <icon>1</icon>
+  </data>
+  <data>
+    <id>340087</id>
+    <name>Cuốn Nhiệm Vụ Tuần Hoàn(Lớn)</name>
+    <type>循环任务扩展</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>50</price>
+    <description>Sau khi sử dụng, bạn có thể tăng số lần bạn nhận nhiệm vụ vòng lặp lên 20, đặt lại thành 0 mỗi ngày vào lúc 00:00 và thu thập tác vụ ngay sau khi sử dụng.</description>
+    <icon>127</icon>
+    <use_times>20</use_times>
+  </data>
+  <data>
+    <id>340088</id>
+    <name>Gói Quà Tặng Ngày Lao Động</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: x2 exp (30 phút)*5，Bình HP Tự Động (Vừa)*1，Bình MP Tự Động (Vừa)*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340089</id>
+    <name>Gói Kiểm Tra</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Đá Lăng Trụ Hoàn Hảo*10，Đá đục lỗ*10，Hoa Tươi*10</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340090</id>
+    <name>Gói Quà Bạch Kim</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Đá đục lỗ*10，Đá Tháo Gỡ*5，Đá Lăng Trụ Hoàn Hảo*10，Bình HP Tự Động (Vừa)*1，Bình MP Tự Động (Vừa)*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340091</id>
+    <name>Gói Quà Kim Cương</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Đá đục lỗ*6，Đá Lăng Trụ Hoàn Hảo*6，Bình HP Tự Động (Vừa)*1，Bình MP Tự Động (Vừa)*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340092</id>
+    <name>Gói Quà Vàng</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Đá đục lỗ*3，Đá Lăng Trụ Hoàn Hảo*3，x2 exp (30 phút)*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340093</id>
+    <name>Gói Trải Nghiệm</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Đá Dịch Chuyển*5，Đá Lăng Trụ Tinh Tế*2，Đá Lăng Trụ Hoàn Hảo*1，x2 exp (240 phút)*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340094</id>
+    <name>Gói Trả Lời 1</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Đá Dịch Chuyển*10，x2 exp (30 phút)*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340095</id>
+    <name>Gói Trả Lời 2</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Đá Dịch Chuyển*15，x2 exp (60 phút)*1，Đá đục lỗ*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340096</id>
+    <name>Gói Trả Lời 3</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Đá Dịch Chuyển*20，x2 exp (240 phút)*1，Thẻ Reset Nhiệm Vụ Tuần Hoàn(Thưởng)*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340097</id>
+    <name>Thẻ Reset Nhiệm Vụ Tuần Hoàn(Thưởng)</name>
+    <type>循环任务扩展</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Sau khi sử dụng, bạn có thể tăng số lượng chấp nhận của 5 nhiệm vụ tuần hoàn, đặt lại số không thành 0 hàng ngày vào lúc 00:00 và thu thập các tác vụ ngay sau khi sử dụng.</description>
+    <icon>127</icon>
+    <use_times>5</use_times>
+  </data>
+  <data>
+    <id>340098</id>
+    <name>Gói Vũ Khí Sử Thi</name>
+    <type>礼包</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: 5 Loại Vũ Khí Sử Thi Cấp 5 Cho Tất Cả Các Phái</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340099</id>
+    <name>Quà Thưởng Top 1</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Túi Đồ Nghề Rèn *1 , vũ khí truyền thuyết lv 30 ngũ đại môn phái</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340100</id>
+    <name>Túi Đồ Nghề Rèn</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Đá Đục Lỗ*10, Bảo Thạch Thần Tím*10, Đá Dịch Chuyển*10, Đá Nữ Oa*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340101</id>
+    <name>Quà Thưởng Top 2-5</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Túi Đồ Nghề Rèn *1 , Giáp truyền thuyết lv 30 ngũ đại môn phái</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340102</id>
+    <name>Quà Thưởng Top 6-10</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Túi Đồ Nghề Rèn *1 , Găng truyền thuyết lv 30 ngũ đại môn phái</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340103</id>
+    <name>Túi Dịch Chuyển</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Đá dịch chuyển*20</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340104</id>
+    <name>Túi HP Siêu</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Bình HP Siêu*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340105</id>
+    <name>Túi MP Siêu</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Bình MP Siêu*1</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340106</id>
+    <name>Túi Quà Trung Thu 2018</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Bao Gồm: Bình MP Siêu*1, Bình HP Siêu*1, Sách Thiên Sứ*1, x2 exp(60 phút)*6</description>
+    <icon>98</icon>
+  </data>
+    <data>
+    <id>340107</id>
+    <name>Gấu Trúc</name>
+    <type>永久坐骑卡</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>136</icon>
+  </data>
+   <data>
+    <id>340108</id>
+    <name>Hiệp Sĩ Lợn</name>
+    <type>永久坐骑卡</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>135</icon>
+  </data>
+     <data>
+    <id>340109</id>
+    <name>Lợn Con</name>
+    <type>永久坐骑卡</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>6000000</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>135</icon>
+  </data>
+      <data>
+    <id>340110</id>
+    <name>Ngựa 1 Sừng</name>
+    <type>永久坐骑卡</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>130</icon>
+  </data>
+       <data>
+    <id>340111</id>
+    <name>Rồng Đất</name>
+    <type>永久坐骑卡</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>132</icon>
+  </data>
+         <data>
+    <id>340112</id>
+    <name>Ngựa Top 1</name>
+    <type>永久坐骑卡</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>1</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>133</icon>
+  </data>
+           <data>
+    <id>340113</id>
+    <name>Đà Điểu</name>
+    <type>永久坐骑卡</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>134</icon>
+  </data>
+  <data>
+    <id>340114</id>
+    <name>Trâu Điên</name>
+    <type>永久坐骑卡</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>131</icon>
+  </data>
+    <data>
+    <id>340115</id>
+    <name>Linh Vương Sư</name>
+    <type>永久坐骑卡</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>113</icon>
+  </data>
+      <data>
+    <id>340116</id>
+    <name>Hổ Nhục Long</name>
+    <type>永久坐骑卡</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>120</icon>
+  </data>
+  <data>
+    <id>340117</id>
+    <name>Tiêu Sinh Vân</name>
+    <type>永久坐骑卡</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>36</icon>
+  </data>
+
+    <data>
+    <id>340118</id>
+    <name>Thiên Quỷ Thiên Thư</name>
+    <type>天书</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Mỗi cuốn Death Note có thể tăng 46 điểm kỹ năng , nếu khảm đủ 3 quyển này sẽ nhận được thêm 32 điểm kỹ năng. Việc lặp lại sách trong cùng một vị trí sẽ ghi đè lên sách trước đó.</description>
+    <icon>301</icon>
+    <getHeavenBookPoint>46</getHeavenBookPoint>
+  </data>
+  
+  
+      <data>
+    <id>340119</id>
+    <name>Phiếu Báo Danh Bang Chiến</name>
+    <type>天书</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Phiếu để báo danh vào chiến trường bang chiến.</description>
+    <icon>350</icon>
+    <getHeavenBookPoint>46</getHeavenBookPoint>
+  </data>
+    <data>
+    <id>340120</id>
+    <name>Túi Quà Bang Chiến</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Vật phẩm thần bí trong túi, hãy mở túi nhé!</description>
+    <icon>98</icon>
+  </data>
+  
+  
+  
+  
+  
+  
+    <data>
+    <id>340121</id>
+    <name>Ngọc Chuyển Sinh</name>
+     <type>baohoduclo</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Dùng dể chuyển sinh, vui lòng mang đến [Sứ Giả Chuyển Phái] để chuyển sinh</description>
+    <icon>94</icon>
+  </data>
+  
+  <!--Gói quà bang chiến-->
+    <data>
+    <id>340122</id>
+    <name>Gói Quà Bang Chiến</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Phần thưởng bang chiến, mở để nhận quà nhé!</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340123</id>
+    <name>Vé PET</name>
+    <type>宠物饲料</type>
+    <feedtype>普通饲料</feedtype>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <icon>165</icon>
+  </data>
+  
+   <data>
+    <id>340124</id>
+    <name>Kết Tinh Đại Địa</name>
+    <type>礼包</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Mở ra nhận 1 [Lõi Đại Địa]. Dùng để đổi trang bị event!</description>
+    <icon>98</icon>
+  </data>
+  
+  
+  
+     <data>
+    <id>340125</id>
+    <name>Phiếu Bảo Hộ Đục Lỗ (lv10-19)</name>
+    <type>baohoduclo</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Có phiếu này trong balo, khi đập lỗ 10, 11, 12 thất bại sẽ không bị mất trang bị mà bị trừ 1 phiếu. Chỉ dùng cho trang bị lv 10-19</description>
+    <icon>124</icon>
+  </data>
+       <data>
+    <id>340126</id>
+    <name>Phiếu Bảo Hộ Đục Lỗ (lv20-29)</name>
+    <type>baohoduclo</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Có phiếu này trong balo, khi đập lỗ 10, 11, 12 thất bại sẽ không bị mất trang bị mà bị trừ 1 phiếu. Chỉ dùng cho trang bị lv 20-29</description>
+    <icon>124</icon>
+  </data>
+       <data>
+    <id>340127</id>
+    <name>Phiếu Bảo Hộ Đục Lỗ (lv30-39)</name>
+    <type>baohoduclo</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Có phiếu này trong balo, khi đập lỗ 10, 11, 12 thất bại sẽ không bị mất trang bị mà bị trừ 1 phiếu. Chỉ dùng cho trang bị lv 30-39</description>
+    <icon>124</icon>
+  </data>
+       <data>
+    <id>340128</id>
+    <name>Phiếu Bảo Hộ Đục Lỗ (lv40-49)</name>
+    <type>baohoduclo</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Có phiếu này trong balo, khi đập lỗ 10, 11, 12 thất bại sẽ không bị mất trang bị mà bị trừ 1 phiếu. Chỉ dùng cho trang bị lv 40-49</description>
+    <icon>124</icon>
+  </data>
+       <data>
+    <id>340129</id>
+    <name>Phiếu Bảo Hộ Đục Lỗ (lv50-59)</name>
+    <type>baohoduclo</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Có phiếu này trong balo, khi đập lỗ 10, 11, 12 thất bại sẽ không bị mất trang bị mà bị trừ 1 phiếu. Chỉ dùng cho trang bị lv 50-59</description>
+    <icon>124</icon>
+  </data>
+       <data>
+    <id>340130</id>
+    <name>Phiếu Bảo Hộ Đục Lỗ (lv60-69)</name>
+    <type>baohoduclo</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Có phiếu này trong balo, khi đập lỗ 10, 11, 12 thất bại sẽ không bị mất trang bị mà bị trừ 1 phiếu. Chỉ dùng cho trang bị lv 60-69</description>
+    <icon>124</icon>
+  </data>
+  
+  <data>
+    <id>340131</id>
+    <name>x2 exp (480 phút)</name>
+    <type>狩猎经验书</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>58</price>
+    <description>Sau khi sử dụng, lượng kinh nghiệm nhận vào tăng gấp đôi trong 480 phút, offline không tính!</description>
+    <icon>87</icon>
+  </data>
+  
+  
+  
+  
+  
+  
+  
+  
+  <data>
+    <id>340132</id>
+    <name>Gói Quà Nạp 100k Lực Sĩ</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>20</price>
+    <description>Bao Gồm: Vòng - Đai - Nhẫn truyền thuyết lv 55 (Lực sĩ)</description>
+    <icon>98</icon>
+  </data>
+    <data>
+    <id>340133</id>
+    <name>Gói Quà Nạp 100k Lực Sĩ</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>20</price>
+    <description>Bao Gồm: Vòng - Đai - Nhẫn truyền thuyết lv 55 (Sái Hầu)</description>
+    <icon>98</icon>
+  </data>
+    <data>
+    <id>340134</id>
+    <name>Gói Quà Nạp 100k Pháp sư</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>20</price>
+    <description>Bao Gồm: Vòng - Đai - Nhẫn truyền thuyết lv 55 (Pháp sư)</description>
+    <icon>98</icon>
+  </data>
+  
+  
+  
+      <data>
+    <id>340135</id>
+    <name>Gói Quà Nạp 200k</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>20</price>
+    <description>Bao Gồm: 20 túi cường hóa 40-59</description>
+    <icon>98</icon>
+  </data>
+  
+  <data>
+    <id>340136</id>
+    <name>Rương Xu May Mắn</name>
+    <type>ruongxu</type>
+    <trait>优秀</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>999</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Ngẫu Nhiên Nhận 1 - 50 knb</description>
+    <icon>142</icon>
+  </data>
+  
+    <data>
+    <id>340137</id>
+    <name>Rương Xu May Mắn</name>
+    <type>ruongxu</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>999</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Ngẫu Nhiên Nhận 50 - 100 knb</description>
+    <icon>142</icon>
+  </data>
+  
+    <data>
+    <id>340138</id>
+    <name>Rương Xu May Mắn</name>
+    <type>ruongxu</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>999</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Ngẫu Nhiên Nhận 100 - 200 knb</description>
+    <icon>142</icon>
+  </data>
+    <data>
+    <id>340139</id>
+    <name>Rương Xu May Mắn</name>
+    <type>ruongxu</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>999</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Ngẫu Nhiên Nhận 200 - 500 knb</description>
+    <icon>142</icon>
+  </data>
+  
+  <!---->
+  <data>
+    <id>340140</id>
+    <name>Liệt Hỏa</name>
+    <type>永久坐骑卡</type>
+    <trait>优秀</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>1</stackNumber>
+    <useable>是</useable>
+    <disappear>否</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>100</price>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <icon>341</icon>
+  </data>
+  
+  <!---->
+    <data>
+    <id>340141</id>
+    <name>Đá Đục Lỗ Pháp Bảo 1-9</name>
+    <type>水晶</type>
+    <trait>优秀</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>10</price>
+    <description>Sử dụng để khoan lỗ cho pháp bảo lỗ 1-9.</description>
+    <icon>126</icon>
+  </data>
+   <data>
+    <id>340142</id>
+    <name>Đá Đục Lỗ Pháp Bảo 10-12</name>
+    <type>水晶</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>10</price>
+    <description>Sử dụng để khoan lỗ cho pháp bảo lỗ 10-12.</description>
+    <icon>126</icon>
+  </data>
+    <data>
+    <id>340143</id>
+    <name>Đá Tháo Gỡ Siêu Cấp</name>
+    <type>水晶</type>
+    <trait>优秀</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>否</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>10</price>
+    <description>Dùng Để Tháo Ngọc Đã Khảm Vào Lỗ Của Trang Bị!</description>
+    <icon>118</icon>
+  </data>
+  
+  <!---->
+  <data>
+    <id>340144</id>
+    <name>Đá Pháp Bảo Tinh Tế</name>
+    <type>水晶</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Khảm lỗ 1~9 cho pháp bảo, có một ít tỉ lệ phát sáng!</description>
+    <icon>102</icon>
+  </data>
+  <data>
+    <id>340145</id>
+    <name>Đá Pháp Bảo Hoàn Hảo</name>
+    <type>水晶</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>8</price>
+    <description>Khảm lỗ 1~9 cho pháp bảo, có tỉ lệ phát sáng cao!</description>
+    <icon>99</icon>
+  </data>
+  <data>
+    <id>340146</id>
+    <name>Đá Pháp Bảo</name>
+    <type>水晶</type>
+    <trait>普通</trait>
+    <levelLimit>20</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Khảm lỗ 1~9 cho pháp bảo, tỉ lệ khảm hư cao!</description>
+    <icon>107</icon>
+  </data>
+    <data>
+    <id>340147</id>
+    <name>Cực Quang Châu</name>
+    <type>水晶</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>20</stackNumber>
+    <useable>否</useable>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>100</price>
+    <description>Khảm Lỗ 10~12 cho Pháp Bảo. Sau Khi Khảm Sẽ Mang Lại Hiệu Quả Cao</description>
+    <icon>80</icon>
+  </data>
+  <!--Qua chuyen sinh 1-->
+   <data>
+    <id>340148</id>
+    <name>Túi Quà Chuyển Sinh 1</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Vật phẩm thần bí trong túi, hãy mở túi nhé!</description>
+    <icon>98</icon>
+  </data>
+  <!--Qua chuyen sinh 2-->
+   <data>
+    <id>340149</id>
+    <name>Túi Quà Chuyển Sinh 2</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Vật phẩm thần bí trong túi, hãy mở túi nhé!</description>
+    <icon>98</icon>
+  </data>
+  <!--Qua chuyen sinh 3-->
+   <data>
+    <id>340150</id>
+    <name>Túi Quà Chuyển Sinh 3</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Vật phẩm thần bí trong túi, hãy mở túi nhé!</description>
+    <icon>98</icon>
+  </data>
+  <!--Qua chuyen sinh 4-->
+   <data>
+    <id>340151</id>
+    <name>Túi Quà Chuyển Sinh 4</name>
+    <type>礼包</type>
+    <trait>普通</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Vật phẩm thần bí trong túi, hãy mở túi nhé!</description>
+    <icon>98</icon>
+  </data>
+  
+</include>

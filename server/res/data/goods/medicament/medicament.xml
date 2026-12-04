@@ -1,0 +1,1598 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <id>310001</id>
+    <name>Bình HP Bé</name>
+    <trait>普通</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2001</delayType>
+    <delayTime>15</delayTime>
+    <hp_resume>204</hp_resume>
+    <icon>81</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 1#HHHiệu quả: Hồi 240 hp ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310002</id>
+    <name>Bình HP Nhỏ</name>
+    <trait>普通</trait>
+    <needLevel>10</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>10</price>
+    <delayType>2001</delayType>
+    <delayTime>15</delayTime>
+    <hp_resume>555</hp_resume>
+    <icon>81</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 10#HHHiệu quả: Hồi 550 hp ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310003</id>
+    <name>Bình HP Vừa</name>
+    <trait>普通</trait>
+    <needLevel>20</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>80</price>
+    <delayType>2001</delayType>
+    <delayTime>15</delayTime>
+    <hp_resume>1170</hp_resume>
+    <icon>82</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 20#HHHiệu quả: Hồi 1170 hp ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310004</id>
+    <name>Bình HP Lớn</name>
+    <trait>普通</trait>
+    <needLevel>30</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>270</price>
+    <delayType>2001</delayType>
+    <delayTime>15</delayTime>
+    <hp_resume>1845</hp_resume>
+    <icon>82</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 30#HHHiệu quả: Hồi 1845 hp ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310005</id>
+    <name>Bình HP Cực Lớn</name>
+    <trait>普通</trait>
+    <needLevel>40</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>640</price>
+    <delayType>2001</delayType>
+    <delayTime>15</delayTime>
+    <hp_resume>2730</hp_resume>
+    <icon>83</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 40#HHHiệu quả: Hồi 2730 hp ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310006</id>
+    <name>Bình HP Siêu Cấp</name>
+    <trait>普通</trait>
+    <needLevel>50</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1250</price>
+    <delayType>2001</delayType>
+    <delayTime>15</delayTime>
+    <hp_resume>3870</hp_resume>
+    <icon>83</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 50#HHHiệu quả: Hồi 3870 hp ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310007</id>
+    <name>Bình HP Siêu Siêu Cấp</name>
+    <trait>普通</trait>
+    <needLevel>60</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>2160</price>
+    <delayType>2001</delayType>
+    <delayTime>15</delayTime>
+    <hp_resume>5280</hp_resume>
+    <icon>84</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 60#HHHiệu quả: Hồi 5280 hp ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310008</id>
+    <name>Bình HP Đặc Biệt</name>
+    <trait>普通</trait>
+    <needLevel>70</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>3430</price>
+    <delayType>2001</delayType>
+    <delayTime>15</delayTime>
+    <hp_resume>7020</hp_resume>
+    <icon>84</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 70#HHHiệu quả: Hồi 7020 hp ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310009</id>
+    <name>Bình HP Siêu Đặc Biệt</name>
+    <trait>普通</trait>
+    <needLevel>80</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>23456</price>
+    <delayType>2001</delayType>
+    <delayTime>15</delayTime>
+    <hp_resume>20520</hp_resume>
+    <icon>84</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 80#HHHiệu quả: Hồi 9120 hp ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310010</id>
+    <name>Bình HP Biến Dị</name>
+    <trait>普通</trait>
+    <needLevel>90</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>7290</price>
+    <delayType>2001</delayType>
+    <delayTime>15</delayTime>
+    <hp_resume>11625</hp_resume>
+    <icon>84</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 90#HHHiệu quả: Hồi 11625 hp ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310011</id>
+    <name>Bình HP Siêu Việt</name>
+    <trait>普通</trait>
+    <needLevel>100</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>10000</price>
+    <delayType>2001</delayType>
+    <delayTime>15</delayTime>
+    <hp_resume>14580</hp_resume>
+    <icon>84</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 100#HHHiệu quả: Hồi 14580 hp ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310012</id>
+    <name>Bình MP Bé</name>
+    <trait>普通</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2002</delayType>
+    <delayTime>15</delayTime>
+    <mp_resume>204</mp_resume>
+    <icon>89</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 1#HHHiệu quả: Hồi 204 MP ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310013</id>
+    <name>Bình MP Nhỏ</name>
+    <trait>普通</trait>
+    <needLevel>10</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>10</price>
+    <delayType>2002</delayType>
+    <delayTime>15</delayTime>
+    <mp_resume>555</mp_resume>
+    <icon>89</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 10#HHHiệu quả: Hồi 555 MP ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310014</id>
+    <name>Bình MP Vừa</name>
+    <trait>普通</trait>
+    <needLevel>20</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>80</price>
+    <delayType>2002</delayType>
+    <delayTime>15</delayTime>
+    <mp_resume>1170</mp_resume>
+    <icon>90</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 20#HHHiệu quả: Hồi 1170 MP ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310015</id>
+    <name>Bình MP Lớn</name>
+    <trait>普通</trait>
+    <needLevel>30</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>270</price>
+    <delayType>2002</delayType>
+    <delayTime>15</delayTime>
+    <mp_resume>1845</mp_resume>
+    <icon>90</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 30#HHHiệu quả: Hồi 1845 MP ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310016</id>
+    <name>Bình MP Cực Lớn</name>
+    <trait>普通</trait>
+    <needLevel>40</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>640</price>
+    <delayType>2002</delayType>
+    <delayTime>15</delayTime>
+    <mp_resume>2730</mp_resume>
+    <icon>91</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 40#HHHiệu quả: Hồi 2730 MP ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310017</id>
+    <name>Bình MP Siêu Cấp</name>
+    <trait>普通</trait>
+    <needLevel>50</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1250</price>
+    <delayType>2002</delayType>
+    <delayTime>15</delayTime>
+    <mp_resume>3870</mp_resume>
+    <icon>91</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 50#HHHiệu quả: Hồi 3870 MP ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310018</id>
+    <name>Bình MP Siêu Siêu Cấp</name>
+    <trait>普通</trait>
+    <needLevel>60</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>2160</price>
+    <delayType>2002</delayType>
+    <delayTime>15</delayTime>
+    <mp_resume>5280</mp_resume>
+    <icon>92</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 60#HHHiệu quả: Hồi 5280 MP ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310019</id>
+    <name>Bình MP Đặc Biệt</name>
+    <trait>普通</trait>
+    <needLevel>70</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>3430</price>
+    <delayType>2002</delayType>
+    <delayTime>15</delayTime>
+    <mp_resume>7020</mp_resume>
+    <icon>92</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 70#HHHiệu quả: Hồi 7020 MP ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310020</id>
+    <name>Bình MP Siêu Đặc Biệt</name>
+    <trait>普通</trait>
+    <needLevel>80</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>23456</price>
+    <delayType>2002</delayType>
+    <delayTime>15</delayTime>
+    <mp_resume>20420</mp_resume>
+    <icon>92</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 80#HHHiệu quả: Hồi 9120 MP ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310021</id>
+    <name>Bình MP Biến Dị</name>
+    <trait>普通</trait>
+    <needLevel>90</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>7290</price>
+    <delayType>2002</delayType>
+    <delayTime>15</delayTime>
+    <mp_resume>11625</mp_resume>
+    <icon>92</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 90#HHHiệu quả: Hồi 11625 MP ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310022</id>
+    <name>Bình MP Siêu Việt</name>
+    <trait>普通</trait>
+    <needLevel>100</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>10000</price>
+    <delayType>2002</delayType>
+    <delayTime>15</delayTime>
+    <mp_resume>14580</mp_resume>
+    <icon>92</icon>
+    <fireEffect>15</fireEffect>
+    <description>Vật phẩm#HHKhông thể giao dịch#HHCấp sử dụng： Cấp 100#HHHiệu quả: Hồi 14580 MP ngay lập tức#HHThời gian hồi: 30s</description>
+  </data>
+  <data>
+    <id>310023</id>
+    <name>Sức Mạnh Đan Bé</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101131</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>148</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 4 Sức Mạnh Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310024</id>
+    <name>Sức Mạnh Đan Nhỏ</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101132</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>148</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 5 Sức Mạnh Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310025</id>
+    <name>Sức Mạnh Đan Vừa</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101133</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>148</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 6 Sức Mạnh Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310026</id>
+    <name>Sức Mạnh Đan Lớn</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101134</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>148</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 7 Sức Mạnh Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310027</id>
+    <name>Sức Mạnh Đan Cực Lớn</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101135</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>148</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 8 Sức Mạnh Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310028</id>
+    <name>Sức Mạnh Đan Siêu Cấp</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101136</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>148</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 9 Sức Mạnh Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310029</id>
+    <name>Sức Mạnh Đan Siêu Siêu Cấp</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101137</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>148</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 10 Sức Mạnh Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310030</id>
+    <name>Sức Mạnh Đan Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101138</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>148</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 11 Sức Mạnh Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310031</id>
+    <name>Sức Mạnh Đan Siêu Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101139</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>148</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 12 Sức Mạnh Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310032</id>
+    <name>Sức Mạnh Đan Biến Dị</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101140</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>148</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 13 Sức Mạnh Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310033</id>
+    <name>Sức Mạnh Đan Siêu Việt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101141</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>148</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 14 Sức Mạnh Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310034</id>
+    <name>Nhanh Nhẹn Đan Bé</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101142</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>158</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 4 Nhanh Nhẹn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310035</id>
+    <name>Nhanh Nhẹn Đan Nhỏ</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101143</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>158</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 5 Nhanh Nhẹn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310036</id>
+    <name>Nhanh Nhẹn Đan Vừa</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101144</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>158</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 6 Nhanh Nhẹn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310037</id>
+    <name>Nhanh Nhẹn Đan Lớn</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101145</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>158</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 7 Nhanh Nhẹn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310038</id>
+    <name>Nhanh Nhẹn Đan Cực Lớn</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101146</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>158</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 8 Nhanh Nhẹn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310039</id>
+    <name>Nhanh Nhẹn Đan Siêu Cấp</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101147</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>158</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 9 Nhanh Nhẹn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310040</id>
+    <name>Nhanh Nhẹn Đan Siêu Siêu Cấp</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101148</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>158</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 10 Nhanh Nhẹn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310041</id>
+    <name>Nhanh Nhẹn Đan Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101149</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>158</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 11 Nhanh Nhẹn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310042</id>
+    <name>Nhanh Nhẹn Đan Siêu Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101150</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>158</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 12 Nhanh Nhẹn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310043</id>
+    <name>Nhanh Nhẹn Đan Biến Dị</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101151</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>158</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 13 Nhanh Nhẹn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310044</id>
+    <name>Nhanh Nhẹn Đan Siêu Việt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101152</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>158</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 14 Nhanh Nhẹn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310045</id>
+    <name>Thể Lực Đan Bé</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101153</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>156</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 4 Thể Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310046</id>
+    <name>Thể Lực Đan Nhỏ</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101154</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>156</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 5 Thể Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310047</id>
+    <name>Thể Lực Đan Vừa</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101155</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>156</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 6 Thể Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310048</id>
+    <name>Thể Lực Đan Lớn</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101156</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>156</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 7 Thể Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310049</id>
+    <name>Thể Lực Đan Cực Lớn</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101157</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>156</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 8 Thể Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310050</id>
+    <name>Thể Lực Đan Siêu Cấp</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101158</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>156</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 9 Thể Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310051</id>
+    <name>Thể Lực Đan Siêu Siêu Cấp</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101159</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>156</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 10 Thể Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310052</id>
+    <name>Thể Lực Đan Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101160</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>156</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 11 Thể Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310053</id>
+    <name>Thể Lực Đan Siêu Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101161</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>156</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 12 Thể Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310054</id>
+    <name>Thể Lực Đan Biến Dị</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101162</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>156</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 13 Thể Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310055</id>
+    <name>Thể Lực Đan Siêu Việt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101163</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>156</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 14 Thể Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310056</id>
+    <name>Trí Lực Đan Bé</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101164</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>155</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 4 Trí Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310057</id>
+    <name>Trí Lực Đan Nhỏ</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101165</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>155</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 5 Trí Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310058</id>
+    <name>Trí Lực Đan Vừa</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101166</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>155</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 6 Trí Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310059</id>
+    <name>Trí Lực Đan Lớn</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101167</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>155</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 7 Trí Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310060</id>
+    <name>Trí Lực Đan Cực Lớn</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101168</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>155</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 8 Trí Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310061</id>
+    <name>Trí Lực Đan Siêu Cấp</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101169</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>155</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 9 Trí Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310062</id>
+    <name>Trí Lực Đan Siêu Siêu Cấp</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101170</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>155</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 10 Trí Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310063</id>
+    <name>Trí Lực Đan Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101171</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>155</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 11 Trí Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310064</id>
+    <name>Trí Lực Đan Siêu Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101172</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>155</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 12 Trí Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310065</id>
+    <name>Trí Lực Đan Biến Dị</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101173</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>155</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 13 Trí Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310066</id>
+    <name>Trí Lực Đan Siêu Việt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101174</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>155</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 14 Trí Lực Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310067</id>
+    <name>Tinh Thần Đan Bé</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101175</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>153</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 4 Tinh Thần Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310068</id>
+    <name>Tinh Thần Đan Nhỏ</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101176</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>153</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 5 Tinh Thần Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310069</id>
+    <name>Tinh Thần Đan Vừa</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101177</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>153</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 6 Tinh Thần Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310070</id>
+    <name>Tinh Thần Đan Lớn</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101178</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>153</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 7 Tinh Thần Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310071</id>
+    <name>Tinh Thần Đan Cực Lớn</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101179</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>153</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 8 Tinh Thần Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310072</id>
+    <name>Tinh Thần Đan Siêu Cấp</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101180</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>153</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 9 Tinh Thần Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310073</id>
+    <name>Tinh Thần Đan Siêu Siêu Cấp</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101181</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>153</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 10 Tinh Thần Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310074</id>
+    <name>Tinh Thần Đan Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101182</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>153</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 11 Tinh Thần Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310075</id>
+    <name>Tinh Thần Đan Siêu Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101183</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>153</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 12 Tinh Thần Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310076</id>
+    <name>Tinh Thần Đan Biến Dị</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101184</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>153</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 13 Tinh Thần Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310077</id>
+    <name>Tinh Thần Đan Siêu Việt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101185</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>153</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 14 Tinh Thần Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310078</id>
+    <name>May Mắn Đan Bé</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101186</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>115</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 4 May Mắn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310079</id>
+    <name>May Mắn Đan Nhỏ</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101187</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>115</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 5 May Mắn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310080</id>
+    <name>May Mắn Đan Vừa</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101188</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>115</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 6 May Mắn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310081</id>
+    <name>May Mắn Đan Lớn</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101189</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>115</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 7 May Mắn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310082</id>
+    <name>May Mắn Đan Cực Lớn</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101190</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>115</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 8 May Mắn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310083</id>
+    <name>May Mắn Đan Siêu Cấp</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101191</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>115</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 9 May Mắn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310084</id>
+    <name>May Mắn Đan Siêu Siêu Cấp</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101192</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>115</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 10 May Mắn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310085</id>
+    <name>May Mắn Đan Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101193</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>115</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 11 May Mắn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310086</id>
+    <name>May Mắn Đan Siêu Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101194</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>115</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 12 May Mắn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310087</id>
+    <name>May Mắn Đan Biến Dị</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101195</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>115</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 13 May Mắn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310088</id>
+    <name>May Mắn Đan Siêu Việt</name>
+    <trait>优秀</trait>
+    <needLevel>1</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>可交易</exchangeable>
+    <price>1</price>
+    <delayType>2003</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101196</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>115</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 14 May Mắn Trong 10 Phút</description>
+  </data>
+  <data>
+    <id>310089</id>
+    <name>HP Đan</name>
+    <trait>优秀</trait>
+    <needLevel>15</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>不可交易</exchangeable>
+    <price>1000</price>
+    <delayType>2004</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101198</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>112</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 500 Máu Trong 30 Phút, Offline Không Tính, Cấp 15 Trở Lên Có Thể Sử Dụng</description>
+  </data>
+  <data>
+    <id>310090</id>
+    <name>HP Đan Đặc Biệt</name>
+    <trait>优秀</trait>
+    <needLevel>15</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>不可交易</exchangeable>
+    <price>1000</price>
+    <delayType>2004</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101199</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>112</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 10% Máu Trong 30 Phút, Offline Không Tính, Cấp 15 Trở Lên Có Thể Sử Dụng</description>
+  </data>
+  <data>
+    <id>310091</id>
+    <name>Sức Mạnh Thần Đan</name>
+    <trait>精良</trait>
+    <needLevel>15</needLevel>
+    <canUseInFight>无限制</canUseInFight>
+    <stackNums>99</stackNums>
+    <exchangeable>不可交易</exchangeable>
+    <price>1000</price>
+    <delayType>2004</delayType>
+    <delayTime>3</delayTime>
+    <add_id1>101201</add_id1>
+    <add_count1>1</add_count1>
+    <add_percent1>100</add_percent1>
+    <icon>112</icon>
+    <fireEffect>15</fireEffect>
+    <description>Tăng 10% Sức mạnh Vật Lý Trong 30 Phút, Offline Không Tính, Cấp 15 Trở Lên Có Thể Sử Dụng</description>
+  </data>
+</include>

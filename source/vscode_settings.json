@@ -1,0 +1,7 @@
+{
+  "java.project.sourcePaths": ["client_src", "tools"],
+  "java.project.referencedLibraries": ["lib/midp2-cldc11-stubs.jar"],
+  "java.project.outputPath": ".vscode-bin",
+  "java.compile.nullAnalysis.mode": "disabled",
+  "files.encoding": "utf8"
+}

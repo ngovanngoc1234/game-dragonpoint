@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<include>
+  <data>
+    <id>d1</id>
+    <tip> kỹ năng huấn luyện sảnh </tip>
+  </data>
+  <data>
+    <id>d2</id>
+    <tip> dân cư </tip>
+  </data>
+  <data>
+    <id>d3</id>
+    <tip> kỹ năng huấn luyện sảnh </tip>
+  </data>
+  <data>
+    <id>d5</id>
+    <tip> long môn khách sạn </tip>
+  </data>
+  <data>
+    <id>d6</id>
+    <tip> tài liêu điếm </tip>
+  </data>
+  <data>
+    <id>d7</id>
+    <tip> long sơn chi đô đại sảnh </tip>
+  </data>
+  <data>
+    <id>d8</id>
+    <tip> chức nghiệp đại sảnh </tip>
+  </data>
+  <data>
+    <id>d9</id>
+    <tip> vũ kỹ huấn luyện sảnh </tip>
+  </data>
+  <data>
+    <id>d10</id>
+    <tip> pháp thuật huấn luyện sảnh </tip>
+  </data>
+  <data>
+    <id>d11</id>
+    <tip> ký thụ đại sảnh </tip>
+  </data>
+  <data>
+    <id>d12</id>
+    <tip> thương khố đại sảnh </tip>
+  </data>
+  <data>
+    <id>d13</id>
+    <tip> long sử cư </tip>
+  </data>
+  <data>
+    <id>d14</id>
+    <tip> long sơn vệ binh đội </tip>
+  </data>
+  <data>
+    <id>d15</id>
+    <tip> tài liêu điếm </tip>
+  </data>
+  <data>
+    <id>d16</id>
+    <tip> thính vũ hiên </tip>
+  </data>
+  <data>
+    <id>d17</id>
+    <tip> hà độ chi đô đại sảnh </tip>
+  </data>
+  <data>
+    <id>d18</id>
+    <tip> chức nghiệp đại sảnh </tip>
+  </data>
+  <data>
+    <id>d19</id>
+    <tip> vũ kỹ huấn luyện sảnh </tip>
+  </data>
+  <data>
+    <id>d20</id>
+    <tip> pháp thuật huấn luyện sảnh </tip>
+  </data>
+  <data>
+    <id>d21</id>
+    <tip> duyệt lai khách sạn </tip>
+  </data>
+  <data>
+    <id>d22</id>
+    <tip> hà độ vệ binh đội </tip>
+  </data>
+  <data>
+    <id>d23</id>
+    <tip> ký thụ đại sảnh </tip>
+  </data>
+  <data>
+    <id>d24</id>
+    <tip> thương khố đại sảnh </tip>
+  </data>
+  <data>
+    <id>d25</id>
+    <tip> thanh lĩnh trấn đại sảnh </tip>
+  </data>
+  <data>
+    <id>d26</id>
+    <tip> hoàng kim hội đường </tip>
+  </data>
+  <data>
+    <id>d27</id>
+    <tip> thanh lĩnh vệ binh đội </tip>
+  </data>
+  <data>
+    <id>d28</id>
+    <tip> tiên cảnh trấn đại sảnh </tip>
+  </data>
+  <data>
+    <id>d29</id>
+    <tip> tiên cảnh các </tip>
+  </data>
+  <data>
+    <id>d30</id>
+    <tip> tiên cảnh vệ binh đội </tip>
+  </data>
+  <data>
+    <id>d31</id>
+    <tip> viễn chinh đội đại sảnh </tip>
+  </data>
+  <data>
+    <id>d32</id>
+    <tip> ẩn sĩ cư </tip>
+  </data>
+  <data>
+    <id>d33</id>
+    <tip> thương khố đại sảnh </tip>
+  </data>
+  <data>
+    <id>d34</id>
+    <tip> ký thụ đại sảnh </tip>
+  </data>
+  <data>
+    <id>d35</id>
+    <tip> viễn chinh đội tổng đường </tip>
+  </data>
+  <data>
+    <id>d36</id>
+    <tip> nữ oa thần điện </tip>
+  </data>
+  <data>
+    <id>d37</id>
+    <tip> vũ kỹ huấn luyện sảnh </tip>
+  </data>
+  <data>
+    <id>d38</id>
+    <tip> pháp thuật huấn luyện sảnh </tip>
+  </data>
+  <data>
+    <id>d39</id>
+    <tip> kim ngân các </tip>
+  </data>
+  <data>
+    <id>d40</id>
+    <tip> như gia khách sạn </tip>
+  </data>
+  <data>
+    <id>d41</id>
+    <tip> sơn âm thành trấn đại sảnh </tip>
+  </data>
+  <data>
+    <id>d42</id>
+    <tip> sơn âm hộ vệ đội </tip>
+  </data>
+  <data>
+    <id>d43</id>
+    <tip> ký thụ đại sảnh </tip>
+  </data>
+  <data>
+    <id>d44</id>
+    <tip> đông dương thành trấn đại sảnh </tip>
+  </data>
+  <data>
+    <id>d45</id>
+    <tip> thương khố đại sảnh </tip>
+  </data>
+  <data>
+    <id>d46</id>
+    <tip> vũ kỹ huấn luyện sảnh </tip>
+  </data>
+  <data>
+    <id>d47</id>
+    <tip> pháp thuật huấn luyện sảnh </tip>
+  </data>
+  <data>
+    <id>d48</id>
+    <tip> mạc sa thành trấn đại sảnh </tip>
+  </data>
+  <data>
+    <id>d49</id>
+    <tip> mạc sa vệ binh đội </tip>
+  </data>
+  <data>
+    <id>d50</id>
+    <tip> hoàng kim hội đường </tip>
+  </data>
+  <data>
+    <id>d51</id>
+    <tip> mạc tuyết sơn thôn đại sảnh </tip>
+  </data>
+  <data>
+    <id>d52</id>
+    <tip> sơn thôn hộ vệ đội </tip>
+  </data>
+  <data>
+    <id>d53</id>
+    <tip> long sơn chế tạo phường </tip>
+  </data>
+  <data>
+    <id>d54</id>
+    <tip> hà độ chế tạo phường </tip>
+  </data>
+</include>

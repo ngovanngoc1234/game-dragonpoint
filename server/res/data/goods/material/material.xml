@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <id>320001</id>
+<name>Tiểu Thạch Đầu</name>
+    <trait>普通</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>8</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320002</id>
+<name>Toái Mộc</name>
+    <trait>普通</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>13</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320003</id>
+<name>Ma Bố</name>
+    <trait>普通</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>21</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320004</id>
+<name>Đả Kết Thằng</name>
+    <trait>普通</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>32</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320005</id>
+<name>Toái Thiết Phiến</name>
+    <trait>普通</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>46</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320006</id>
+<name>Đồng Phiến</name>
+    <trait>普通</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>64</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320007</id>
+<name>Thú Cốt</name>
+    <trait>普通</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>85</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320008</id>
+<name>Hủ Nhục</name>
+    <trait>普通</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>110</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320009</id>
+<name>Tiêu Hắc Mao Phát</name>
+    <trait>普通</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>140</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320010</id>
+<name>Thủy Quả</name>
+    <trait>普通</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>175</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320011</id>
+<name>Trúc Phiến</name>
+    <trait>普通</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>216</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320012</id>
+<name>Cẩu Vĩ Thảo</name>
+    <trait>普通</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>262</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320013</id>
+<name>Kim Ngân Hoa</name>
+    <trait>优秀</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>1000</price>
+    <stackNums>20</stackNums>
+    <icon>73</icon>
+<description>Không lợi ích gì nhiều, có thể bán cho thương nhân đổi ít tiền</description>
+  </data>
+  <data>
+    <id>320014</id>
+<name>Mảnh Vỡ Địa Cầu</name>
+    <trait>优秀</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>1331</price>
+    <stackNums>20</stackNums>
+    <icon>128</icon>
+<description>Dùng để đổi trang bị, hãy giữ nó lại</description>
+  </data>
+  <data>
+    <id>320015</id>
+<name>Lõi Đại địa</name>
+    <trait>精良</trait>
+    <exchangeable>NO</exchangeable>
+    <price>1728</price>
+    <stackNums>999</stackNums>
+    <icon>251</icon>
+<description>Dùng để đổi trang bị, hãy giữ nó lại</description>
+  </data>
+</include>
+

@@ -1,0 +1,7 @@
+anh_map/** filter=lfs diff=lfs merge=lfs -text
+client_hd/** filter=lfs diff=lfs merge=lfs -text
+client_mapfull_source/** filter=lfs diff=lfs merge=lfs -text
+client_mapfull_aligned/** filter=lfs diff=lfs merge=lfs -text
+/*.png filter=lfs diff=lfs merge=lfs -text
+/*.gif filter=lfs diff=lfs merge=lfs -text
+anh_xem_truoc/** filter=lfs diff=lfs merge=lfs -text

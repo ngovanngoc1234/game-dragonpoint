@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="utf-8"?>
+<include>
+	<data>
+		<aid>1</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi hiện có bao nhiêu phái cơ bản?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 1</answer1Content>
+		<answer2Content>B. 2</answer2Content>
+		<answer3Content>C. 3</answer3Content>
+		<answer4Content>D. 4</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>2</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Quốc khánh nước Cộng hòa xã hội chủ nghĩa Việt Nam diễn ra vào ngày nào?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Ngày 1 tháng 9</answer1Content>
+		<answer2Content>2. Ngày 2 tháng 9</answer2Content>
+		<answer3Content>3. Ngày 3 tháng 9</answer3Content>
+		<answer4Content>4. Ngày 4 tháng 9</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>3</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Con gà có trước hay quả trứng có trước?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Cả 2</answer1Content>
+		<answer2Content>B. Con gà</answer2Content>
+		<answer3Content>C. Quả trứng</answer3Content>
+		<answer4Content>D. Không có câu trả lời</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>4</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Quần rộng nhất là quần gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Quần đùi</answer1Content>
+		<answer2Content>B. Quần lót</answer2Content>
+		<answer3Content>C. Quần dài</answer3Content>
+		<answer4Content>D. Quần đảo</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>5</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Tác dụng của Tinh Chất Địa Cầu là gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Khảm nạm</answer1Content>
+		<answer2Content>B. Hồi sinh</answer2Content>
+		<answer3Content>C. Sửa chữa trang bị</answer3Content>
+		<answer4Content>D. Dịch chuyển</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>6</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Tinh Chất Địa Cầu dùng để khảm nạm trên trang bị có cấp độ từ bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Từ 1 - 84</answer1Content>
+		<answer2Content>B. Từ 85 - 90</answer2Content>
+		<answer3Content>C. Từ 85 - 100</answer3Content>
+		<answer4Content>D. Từ 1 - 100</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>7</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trang bị cấp độ từ 75 - 100, để khảm nạm vào ba lỗ cuối phải sử dụng vật phẩm gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Tinh Chất Địa Cầu</answer1Content>
+		<answer2Content>B. Đá Nữ Oa</answer2Content>
+		<answer3Content>C. Tinh Chất Tinh Chế Xuất Chúng</answer3Content>
+		<answer4Content>D. Huyết Tinh Thạch</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>8</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Tác dụng của Tinh Chất Tinh Chế Xuất Chúng là gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Khảm nạm</answer1Content>
+		<answer2Content>B. Hồi sinh</answer2Content>
+		<answer3Content>C. Sửa chữa trang bị</answer3Content>
+		<answer4Content>D. Dịch chuyển</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>9</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Sau hai năm 1973 – 1974, tình hình chung ở miền Bắc như thế nào?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Miền Bắc đã hoàn thành các nghĩa vụ của hậu phương lớn với tiền tuyến lớn Miền Nam</answer1Content>
+		<answer2Content>B. Miền Bắc căn bản hoàn thành công cuộc khôi phục sau chiến tranh, kinh tế bước đầu có phát triển</answer2Content>
+		<answer3Content>C. Miền Bắc đã bắt tay vào thực hiện kế hoạch Nhà nước 5 năm lần thứ hai</answer3Content>
+		<answer4Content>D. Miền Bắc đã hoàn thành kế hoạch Nhà nước 5 năm lần thứ III</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>10</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Tình hình nước ta sau Hiệp dinh Pari?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Hoà bình dã trở lại trên Miền Bắc</answer1Content>
+		<answer2Content>B. Quân Mĩ và quân chư hầu đã rút khởi Miền Nam</answer2Content>
+		<answer3Content>C. So sánh lực lượng ở Miền Nam có lợi cho cách mạng</answer3Content>
+		<answer4Content>D. Tất cả các ý trên</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>11</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Những năm nào được đánh giá kinh tế miền Đắc đạt mức cao nhất trong 20 năm xây dựng chủ nghĩa xã hội (từ 1954 đến 1975)?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Năm 1963, 1967</answer1Content>
+		<answer2Content>B. Năm 1964, 1971</answer2Content>
+		<answer3Content>C. Năm 1963, 1970</answer3Content>
+		<answer4Content>D. Năm 1965, 1970</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>12</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Hội nghị Ban Chấp hành Trung ương Đảng lần thứ 21 đã họp vào khi nào?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Tháng 7/1973</answer1Content>
+		<answer2Content>B. Tháng 3/1973</answer2Content>
+		<answer3Content>C. Tháng 7/1972</answer3Content>
+		<answer4Content>D. Tháng 12/1972</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>13</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Ngày Tết là ngày lễ duy nhất của Việt Nam?</question>
+		<answerSum>2</answerSum>
+		<answer1Content>A. Đúng</answer1Content>
+		<answer2Content>B. Sai</answer2Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>14</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi, cấp độ cao nhất là bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 70</answer1Content>
+		<answer2Content>B. 80</answer2Content>
+		<answer3Content>C. 90</answer3Content>
+		<answer4Content>D. 100</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>15</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi, cấp độ tối thiểu để sử dụng các loại thuốc Đặc Hiệu Giao Nang là bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 97</answer1Content>
+		<answer2Content>B. 98</answer2Content>
+		<answer3Content>C. 99</answer3Content>
+		<answer4Content>D. 100</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>16</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi, quái Nhện Vương có cấp độ bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 80</answer1Content>
+		<answer2Content>B. 85</answer2Content>
+		<answer3Content>C. 90</answer3Content>
+		<answer4Content>D. 95</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>17</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi, xác suất đục lỗ thứ 10 trên trang bị là bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 40%</answer1Content>
+		<answer2Content>B. 50%</answer2Content>
+		<answer3Content>C. 60%</answer3Content>
+		<answer4Content>D. 70%</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>18</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi, tinh thạch có tác dụng gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Giảm thuộc tính trang bị</answer1Content>
+		<answer2Content>B. Tăng thuộc tính cơ bản của trang bị</answer2Content>
+		<answer3Content>C. Chả để làm gì cả</answer3Content>
+		<answer4Content>D. Tất cả các đáp án trên</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>19</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi, xác suất đục lỗ thứ 11 trên trang bị là bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 25%</answer1Content>
+		<answer2Content>B. 30%</answer2Content>
+		<answer3Content>C. 35%</answer3Content>
+		<answer4Content>D. 40%</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>20</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi, xác suất đục lỗ thứ 12 trên trang bị là bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 10%</answer1Content>
+		<answer2Content>B. 20%</answer2Content>
+		<answer3Content>C. 30%</answer3Content>
+		<answer4Content>D. 40%</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>21</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi, 3 lỗ cuối cùng của trang bị cấp độ 1~74 cần khảm đá gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Đá Thô</answer1Content>
+		<answer2Content>B. Đá Tinh Xảo</answer2Content>
+		<answer3Content>C. Đá Hoàn Mỹ</answer3Content>
+		<answer4Content>D. Đá Nữ Oa</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>22</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trang bị cần đạt cấp độ tối thiểu là bao nhiêu để có thể khảm Huyết Tinh Thạch?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Cấp 20</answer1Content>
+		<answer2Content>B. Cấp 40</answer2Content>
+		<answer3Content>C. Cấp 60</answer3Content>
+		<answer4Content>D. Mọi cấp</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>23</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trang bị cần đạt cấp độ tối thiểu là bao nhiêu để có thể khảm Đá Nữ Oa?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Cấp 20</answer1Content>
+		<answer2Content>B. Cấp 40</answer2Content>
+		<answer3Content>C. Cấp 60</answer3Content>
+		<answer4Content>D. Mọi cấp</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>24</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Khi sưu tập đủ 3 phần của cuốn Thời Không Chi Thư, điểm kỹ năng nhận được sẽ tăng lên thành bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 12</answer1Content>
+		<answer2Content>B. 24</answer2Content>
+		<answer3Content>C. 46</answer3Content>
+		<answer4Content>D. 68</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>25</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Tác dụng của Tiên Đơn Thánh Thủy là gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Hồi sinh</answer1Content>
+		<answer2Content>B. Sửa chữa trang bị</answer2Content>
+		<answer3Content>C. Hồi phục 100% HP và MP</answer3Content>
+		<answer4Content>D. Chat trên kênh Thế Giới</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>26</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Khi tử vong, nếu không hồi sinh tại chỗ, bạn sẽ được?</question>
+		<answerSum>2</answerSum>
+		<answer1Content>A. Đưa về thành</answer1Content>
+		<answer2Content>B. Đưa về điểm dịch chuyển</answer2Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>27</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Gói Quà Tặng Đếm Ngược trong trò chơi lâu nhất là bao nhiêu phút?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 60</answer1Content>
+		<answer2Content>B. 120</answer2Content>
+		<answer3Content>C. 180</answer3Content>
+		<answer4Content>D. 240</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>28</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi hiện có bao nhiêu thú cưỡi vĩnh viễn?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 4</answer1Content>
+		<answer2Content>B. 8</answer2Content>
+		<answer3Content>C. 10</answer3Content>
+		<answer4Content>D. 14</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>29</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Bạn cần đạt cấp độ bao nhiêu để có thể kết hôn?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 20</answer1Content>
+		<answer2Content>B. 25</answer2Content>
+		<answer3Content>C. 30</answer3Content>
+		<answer4Content>D. 35</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>30</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Điểm tình yêu tối thiểu là bao nhiêu để có thể kết hôn?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 1500</answer1Content>
+		<answer2Content>B. 3000</answer2Content>
+		<answer3Content>C. 4500</answer3Content>
+		<answer4Content>D. 6000</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>31</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Chi phí để mở một bang hội mới là bao nhiêu bạc?</question>
+		<answerSum>3</answerSum>
+		<answer1Content>A. 300000</answer1Content>
+		<answer2Content>B. 500000</answer2Content>
+		<answer3Content>C. 1000000</answer3Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>32</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Bạn cần đạt cấp dộ tối thiểu là bao nhiêu để mở một bang hội mới?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 20</answer1Content>
+		<answer2Content>B. 30</answer2Content>
+		<answer3Content>C. 40</answer3Content>
+		<answer4Content>D. 50</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>33</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Một tài khoản có thể tạo tối đa bao nhiêu nhân vật cùng lúc?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 1</answer1Content>
+		<answer2Content>B. 2</answer2Content>
+		<answer3Content>C. 3</answer3Content>
+		<answer4Content>D. 4</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>34</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi, phím tắt để xem lịch sử trò chuyện là?</question>
+		<answerSum>3</answerSum>
+		<answer1Content>A. Phím 0</answer1Content>
+		<answer2Content>B. Phím *</answer2Content>
+		<answer3Content>C. Phím #</answer3Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>35</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi, phím tắt để chuyển nhanh thanh tùy chọn là?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Phím *</answer1Content>
+		<answer2Content>B. Phím #</answer2Content>
+		<answer3Content>C. Phím 9</answer3Content>
+		<answer4Content>D. Phím 0</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>36</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Đâu là loại giấy bắt buộc phối ngẫu phải ly hôn?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Tình Nhân Phù</answer1Content>
+		<answer2Content>B. Thỏa Thuận Ly Hôn</answer2Content>
+		<answer3Content>C. Chứng Nhận Ly Hôn</answer3Content>
+		<answer4Content>D. Loa Nhỏ</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>37</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi, trang bị có tất cả bao nhiêu phẩm chất?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 2</answer1Content>
+		<answer2Content>B. 3</answer2Content>
+		<answer3Content>C. 4</answer3Content>
+		<answer4Content>D. 5</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>38</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trang bị có cấp độ tối đa là bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 40</answer1Content>
+		<answer2Content>B. 60</answer2Content>
+		<answer3Content>C. 80</answer3Content>
+		<answer4Content>D. 100</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>39</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Các kỹ năng hồi máu ảnh hưởng bởi thuộc tính nào?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Quang</answer1Content>
+		<answer2Content>B. Mộc</answer2Content>
+		<answer3Content>C. Hỏa</answer3Content>
+		<answer4Content>D. Thủy</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>40</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trang bị có thể cường hóa tới cấp độ tối đa là bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 10</answer1Content>
+		<answer2Content>B. 11</answer2Content>
+		<answer3Content>C. 12</answer3Content>
+		<answer4Content>D. 13</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>41</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Khi sưu tập đủ 3 phần của cuốn Hỗn Nguyên Chi Thư, điểm kỹ năng nhận được sẽ tăng lên thành bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 10</answer1Content>
+		<answer2Content>B. 22</answer2Content>
+		<answer3Content>C. 34</answer3Content>
+		<answer4Content>D. 46</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>42</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Khi sưu tập đủ 3 phần của cuốn Vạn Mệnh Chi Thư, điểm kỹ năng nhận được sẽ tăng lên thành bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 8</answer1Content>
+		<answer2Content>B. 16</answer2Content>
+		<answer3Content>C. 32</answer3Content>
+		<answer4Content>D. 64</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>43</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Khi sưu tập đủ 3 phần của cuốn Vô Tự Thiên Thư, điểm kỹ năng nhận được sẽ tăng lên thành bao nhiêu?</question>
+		<answerSum>3</answerSum>
+		<answer1Content>A. 7</answer1Content>
+		<answer2Content>B. 14</answer2Content>
+		<answer3Content>C. 21</answer3Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>44</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Thời gian nghỉ giữa mỗi lần chat trên kênh Thế Giới mà không cần dùng Loa Nhỏ là bao lâu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 1 phút</answer1Content>
+		<answer2Content>B. 3 phút</answer2Content>
+		<answer3Content>C. 5 phút</answer3Content>
+		<answer4Content>D. 10 phút</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>45</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi hiện có bao nhiêu loại cuộn làm mới chu kỳ nhiệm vụ tuần hoàn?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 1</answer1Content>
+		<answer2Content>B. 2</answer2Content>
+		<answer3Content>C. 3</answer3Content>
+		<answer4Content>D. 4</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>46</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Loại giáp nào được sử dụng cho Pháp sư?</question>
+		<answerSum>3</answerSum>
+		<answer1Content>A. Giáp nặng</answer1Content>
+		<answer2Content>B. Giáp nhẹ</answer2Content>
+		<answer3Content>C. Giáp vải</answer3Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>47</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Tác dụng của Huyết Linh Châu là gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Gia tăng HP tối đa</answer1Content>
+		<answer2Content>B. Gia tăng sát thương</answer2Content>
+		<answer3Content>C. Gia tăng trí mạng</answer3Content>
+		<answer4Content>D. Gia tăng phòng ngự</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>48</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Cấp độ tối thiểu để sử dụng Huyết Linh Châu là bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 15</answer1Content>
+		<answer2Content>B. 20</answer2Content>
+		<answer3Content>C. 25</answer3Content>
+		<answer4Content>D. 30</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>49</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Tác dụng của Huyết Hùng là gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Gia tăng HP tối đa</answer1Content>
+		<answer2Content>B. Gia tăng sát thương</answer2Content>
+		<answer3Content>C. Gia tăng trí mạng</answer3Content>
+		<answer4Content>D. Gia tăng phòng ngự</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>50</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Cấp độ tối thiểu để sử dụng Huyết Hùng là bao nhiêu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 15</answer1Content>
+		<answer2Content>B. 20</answer2Content>
+		<answer3Content>C. 25</answer3Content>
+		<answer4Content>D. 30</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>51</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi, thời gian làm mát giữa các lần sử dụng các loại thuốc Đặc Hiệu Giao Nang là bao lâu?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 15 giây</answer1Content>
+		<answer2Content>B. 30 giây</answer2Content>
+		<answer3Content>C. 45 giây</answer3Content>
+		<answer4Content>D. 60 giây</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>52</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Vũ khí của Lực Sĩ là gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Kiếm</answer1Content>
+		<answer2Content>B. Pháp trượng</answer2Content>
+		<answer3Content>C. Chủy thủ</answer3Content>
+		<answer4Content>D. Trọng chùy</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>53</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Nền kinh tế của nước nào đứng đầu thế giới?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Hoa Kỳ</answer1Content>
+		<answer2Content>B. Anh</answer2Content>
+		<answer3Content>C. Nhật Bản</answer3Content>
+		<answer4Content>D. Trung Quốc</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>54</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trang bị cần đạt cấp độ tối thiểu là bao nhiêu để có thể khảm Tử Tinh Thạch?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Cấp 20</answer1Content>
+		<answer2Content>B. Cấp 40</answer2Content>
+		<answer3Content>C. Cấp 60</answer3Content>
+		<answer4Content>D. Cấp 80</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>55</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trang bị cần đạt cấp độ tối thiểu là bao nhiêu để có thể khảm Lam Tinh Thạch?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Cấp 20</answer1Content>
+		<answer2Content>B. Cấp 40</answer2Content>
+		<answer3Content>C. Cấp 60</answer3Content>
+		<answer4Content>D. Mọi cấp</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>56</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Tác dụng của Bách Mạch Tán là gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Hồi sinh</answer1Content>
+		<answer2Content>B. Sửa chữa trang bị</answer2Content>
+		<answer3Content>C. Hồi phục HP</answer3Content>
+		<answer4Content>D. Hồi phục MP</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>57</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Tác dụng của Hành Huyết Tán là gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Hồi sinh</answer1Content>
+		<answer2Content>B. Sửa chữa trang bị</answer2Content>
+		<answer3Content>C. Hồi phục MP</answer3Content>
+		<answer4Content>D. Hồi phục HP</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>58</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Tác dụng của Hoạt Huyết Tán là gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Hồi phục HP</answer1Content>
+		<answer2Content>B. Sửa chữa trang bị</answer2Content>
+		<answer3Content>C. Hồi sinh</answer3Content>
+		<answer4Content>D. Hồi phục MP</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>59</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Tác dụng của Thiên Hương Cao là gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Hồi phục HP</answer1Content>
+		<answer2Content>B. Hồi phục MP</answer2Content>
+		<answer3Content>C. Hồi sinh</answer3Content>
+		<answer4Content>D. Sửa chữa trang bị</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>60</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Thú cưỡi giúp tăng bao nhiêu % tốc độ di chuyển?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 50%</answer1Content>
+		<answer2Content>B. 100%</answer2Content>
+		<answer3Content>C. 150%</answer3Content>
+		<answer4Content>D. 200%</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>61</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Trong trò chơi có tất cả bao nhiêu tộc?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 1</answer1Content>
+		<answer2Content>B. 2</answer2Content>
+		<answer3Content>C. 3</answer3Content>
+		<answer4Content>D. 4</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>62</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Giá bán trang bị phụ thuộc vào các yếu tố nào?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Giá cơ bản, độ bền hiện tại, độ bền tối đa, cấp độ trang bị</answer1Content>
+		<answer2Content>B. Giá cơ bản, độ bền hiện tại, độ bền tối đa</answer2Content>
+		<answer3Content>C. Giá cơ bản, độ bền hiện tại</answer3Content>
+		<answer4Content>D. Giá cơ bản</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+	<data>
+		<aid>63</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Tác dụng của Đơn Dược Phân Ly là gì?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Đục lỗ trang bị</answer1Content>
+		<answer2Content>B. Khảm đá trang bị</answer2Content>
+		<answer3Content>C. Tách đá trang bị</answer3Content>
+		<answer4Content>D. Phân giải trang bị</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>64</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Bạn sẽ có thể chấp nhận nhiệm vụ chu kỳ thêm bao nhiêu lượt khi sử dụng Cuộn Làm Mới Chu Kỳ (Dày)?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 80</answer1Content>
+		<answer2Content>B. 60</answer2Content>
+		<answer3Content>C. 40</answer3Content>
+		<answer4Content>D. 20</answer4Content>
+		<rightAnswer>4</rightAnswer>
+	</data>
+	<data>
+		<aid>65</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Bạn sẽ có thể chấp nhận nhiệm vụ chu kỳ thêm bao nhiêu lượt khi sử dụng Cuộn Làm Mới Chu Kỳ (Mỏng)?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 10</answer1Content>
+		<answer2Content>B. 15</answer2Content>
+		<answer3Content>C. 20</answer3Content>
+		<answer4Content>D. 25</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>66</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Bạn sẽ có thể chấp nhận nhiệm vụ chu kỳ thêm bao nhiêu lượt khi sử dụng Cuộn Làm Mới Chu Kỳ (Thưởng)?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 1</answer1Content>
+		<answer2Content>B. 3</answer2Content>
+		<answer3Content>C. 5</answer3Content>
+		<answer4Content>D. 7</answer4Content>
+		<rightAnswer>3</rightAnswer>
+	</data>
+	<data>
+		<aid>67</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Việt Nam có bao nhiêu thủ đô?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. 1</answer1Content>
+		<answer2Content>B. 2</answer2Content>
+		<answer3Content>C. 3</answer3Content>
+		<answer4Content>D. 4</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>68</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Thủ đô của Việt Nam là?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Hà Nội</answer1Content>
+		<answer2Content>B. Hải Phòng</answer2Content>
+		<answer3Content>C. Đà Nẵng</answer3Content>
+		<answer4Content>D. Thành phố Hồ Chí Minh</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>69</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Giỗ Tổ Hùng Vương diễn ra vào ngày nào?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Ngày 10 tháng 3 âm lịch</answer1Content>
+		<answer2Content>B. Ngày 26 tháng 3</answer2Content>
+		<answer3Content>C. Ngày 30 tháng 4</answer3Content>
+		<answer4Content>D. Ngày 1 tháng 5</answer4Content>
+		<rightAnswer>1</rightAnswer>
+	</data>
+	<data>
+		<aid>70</aid>
+		<answerQuestionID>1</answerQuestionID>
+		<question>Quốc hoa của Việt Nam là?</question>
+		<answerSum>4</answerSum>
+		<answer1Content>A. Hoa hồng</answer1Content>
+		<answer2Content>B. Hoa sen</answer2Content>
+		<answer3Content>C. Hoa mai</answer3Content>
+		<answer4Content>D. Hoa đào</answer4Content>
+		<rightAnswer>2</rightAnswer>
+	</data>
+</include>

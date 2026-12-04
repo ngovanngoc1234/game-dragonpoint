@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<include>
+	 <data>
+		<id>1209000</id>
+		<name>Pháp Bảo Lực Sĩ</name>
+		<type>haoquang</type>
+		<trait>优秀</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<strength>500</strength>
+		
+		<miniImageID>791</miniImageID>
+		<description>Bảo bối mang bên mình của Thiên Bồng Nguyên Soái</description>
+	  </data>
+	  <data>
+		<id>1209001</id>
+		<name>Pháp Bảo Lực Sĩ</name>
+		<type>haoquang</type>
+		<trait>精良</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<strength>500</strength>
+		<stamina>50</stamina>
+		<physicsDeathblowLevel>10</physicsDeathblowLevel>
+		
+		<miniImageID>791</miniImageID>
+		<description>Bảo bối mang bên mình của Thiên Bồng Nguyên Soái</description>
+	  </data>
+	  <data>
+		<id>1209002</id>
+		<name>Pháp Bảo Lực Sĩ</name>
+		<type>haoquang</type>
+		<trait>史诗</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<strength>700</strength>
+		<stamina>80</stamina>
+		<physicsDeathblowLevel>15</physicsDeathblowLevel>
+		<luck>100</luck>
+		
+		<miniImageID>791</miniImageID>
+		<description>Bảo bối mang bên mình của Thiên Bồng Nguyên Soái</description>
+	  </data>
+	  <data>
+		<id>1209003</id>
+		<name>Pháp Bảo Lực Sĩ</name>
+		<type>haoquang</type>
+		<trait>传说</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<strength>700</strength>
+		<stamina>80</stamina>
+		<physicsDeathblowLevel>15</physicsDeathblowLevel>
+		<luck>100</luck>
+		<defense>1000</defense>
+		<umbra>50</umbra>
+		<fire>50</fire>
+		<water>50</water>
+		<soil>50</soil>
+		
+		<miniImageID>791</miniImageID>
+		<description>Bảo bối mang bên mình của Thiên Bồng Nguyên Soái</description>
+	  </data>
+	  
+	  <!---->
+	   <data>
+		<id>1209100</id>
+		<name>Pháp Bảo Sái Hầu</name>
+		<type>haoquang</type>
+		<trait>优秀</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<agility>500</agility>
+		
+		<miniImageID>790</miniImageID>
+		<description>Một trong những vật dụng hay dùng của Hậu Nghệ</description>
+	  </data>
+	   <data>
+		<id>1209101</id>
+		<name>Pháp Bảo Sái Hầu</name>
+		<type>haoquang</type>
+		<trait>精良</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<agility>500</agility>
+		<strength>35</strength>
+		<physicsDeathblowLevel>15</physicsDeathblowLevel>
+		
+		<miniImageID>790</miniImageID>
+		<description>Một trong những vật dụng hay dùng của Hậu Nghệ</description>
+	  </data>
+	   <data>
+		<id>1209102</id>
+		<name>Pháp Bảo Sái Hầu</name>
+		<type>haoquang</type>
+		<trait>史诗</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<agility>700</agility>
+		<strength>50</strength>
+		<physicsDeathblowLevel>20</physicsDeathblowLevel>
+		<luck>100</luck>
+		
+		<miniImageID>790</miniImageID>
+		<description>Một trong những vật dụng hay dùng của Hậu Nghệ</description>
+	  </data>
+	   <data>
+		<id>1209103</id>
+		<name>Pháp Bảo Sái Hầu</name>
+		<type>haoquang</type>
+		<trait>传说</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<agility>700</agility>
+		<strength>80</strength>
+		<physicsDeathblowLevel>20</physicsDeathblowLevel>
+		<luck>100</luck>
+		<defense>500</defense>
+		<umbra>35</umbra>
+		<fire>35</fire>
+		<water>35</water>
+		<soil>35</soil>
+		
+		<miniImageID>790</miniImageID>
+		<description>Một trong những vật dụng hay dùng của Hậu Nghệ</description>
+	  </data>
+	  
+	  <!---->
+	   <data>
+		<id>1209200</id>
+		<name>Pháp Bảo Pháp Sư</name>
+		<type>haoquang</type>
+		<trait>优秀</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<spirit>100</spirit>
+		<inte>500</inte>
+		
+		<miniImageID>789</miniImageID>
+		<description>Pháp bảo thất truyền của Pháp sư cổ đại</description>
+	  </data>
+	   <data>
+		<id>1209201</id>
+		<name>Pháp Bảo Pháp Sư</name>
+		<type>haoquang</type>
+		<trait>精良</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<spirit>150</spirit>
+		<inte>550</inte>
+		<magicDeathblowLevel>15</magicDeathblowLevel>
+		
+		<miniImageID>789</miniImageID>
+		<description>Pháp bảo thất truyền của Pháp sư cổ đại</description>
+	  </data>
+	   <data>
+		<id>1209202</id>
+		<name>Pháp Bảo Pháp Sư</name>
+		<type>haoquang</type>
+		<trait>史诗</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<spirit>200</spirit>
+		<inte>800</inte>
+		<magicDeathblowLevel>20</magicDeathblowLevel>
+		<luck>100</luck>
+		
+		<miniImageID>789</miniImageID>
+		<description>Pháp bảo thất truyền của Pháp sư cổ đại</description>
+	  </data>
+	   <data>
+		<id>1209203</id>
+		<name>Pháp Bảo Pháp Sư</name>
+		<type>haoquang</type>
+		<trait>传说</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<spirit>200</spirit>
+		<inte>800</inte>
+		<magicDeathblowLevel>20</magicDeathblowLevel>
+		<luck>100</luck>
+		<defense>250</defense>
+		<umbra>35</umbra>
+		<fire>35</fire>
+		<water>35</water>
+		<soil>35</soil>
+		
+		<miniImageID>789</miniImageID>
+		<description>Pháp bảo thất truyền của Pháp sư cổ đại</description>
+	  </data>
+	  
+	  <!---->
+	   <data>
+		<id>1209300</id>
+		<name>Pháp Bảo Phù Thủy</name>
+		<type>haoquang</type>
+		<trait>优秀</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<inte>500</inte>
+		
+		<miniImageID>792</miniImageID>
+		<description>Viên ngọc có thể soi thấy tương lai của mụ phù thủy ELSA</description>
+	  </data>
+	   <data>
+		<id>1209301</id>
+		<name>Pháp Bảo Phù Thủy</name>
+		<type>haoquang</type>
+		<trait>精良</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<inte>500</inte>
+		<duckOdds>10</duckOdds>
+		<magicDeathblowLevel>10</magicDeathblowLevel>
+		
+		
+		<miniImageID>792</miniImageID>
+		<description>Viên ngọc có thể soi thấy tương lai của mụ phù thủy ELSA</description>
+	  </data>
+	   <data>
+		<id>1209302</id>
+		<name>Pháp Bảo Phù Thủy</name>
+		<type>haoquang</type>
+		<trait>史诗</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<inte>700</inte>
+		<duckOdds>15</duckOdds>
+		<magicDeathblowLevel>15</magicDeathblowLevel>
+		<luck>100</luck>
+		
+		
+		<miniImageID>792</miniImageID>
+		<description>Viên ngọc có thể soi thấy tương lai của mụ phù thủy ELSA</description>
+	  </data>
+	   <data>
+		<id>1209303</id>
+		<name>Pháp Bảo Phù Thủy</name>
+		<type>haoquang</type>
+		<trait>传说</trait>
+		<needLevel>1</needLevel>
+		<bindType>不绑定</bindType>
+		<sellable>是</sellable>
+		<exchangeable>是</exchangeable>
+		<bodyPart>跟随宠物</bodyPart>
+		<price>20580</price>
+		<durability>120</durability>
+		<repairable>可以</repairable>
+		
+		<inte>750</inte>
+		<duckOdds>15</duckOdds>
+		<magicDeathblowLevel>15</magicDeathblowLevel>
+		<luck>100</luck>
+		<defense>350</defense>
+		<umbra>25</umbra>
+		<fire>25</fire>
+		<water>25</water>
+		<soil>25</soil>
+		
+		
+		<miniImageID>792</miniImageID>
+		<description>Viên ngọc có thể soi thấy tương lai của mụ phù thủy ELSA</description>
+	  </data>
+	  
+</include>

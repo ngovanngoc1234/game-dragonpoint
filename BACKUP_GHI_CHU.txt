@@ -1,0 +1,19 @@
+BAN SAO LUU TOAN BO DU AN - 02/12/2026 (truoc khi nang cap len ung dung Android)
+=================================================================================
+
+Day la ban sao day du cua thu muc LongTinh_Server tai thoi diem nay (server, database script,
+client, ma nguon, cong cu, anh HD), tru thu muc android\ (phan nang cap moi) va tools\bin (file tam).
+
+Noi dung chinh:
+- server\                      game server + may chu dang nhap + 50 bot (chay ChayServer.bat)
+- client\LongTinh.jar          client co do hoa HD (anh HD trong jar, 24MB)
+- client\backup\LongTinh_TruocHD_20261202.jar   client KHONG HD (giao dien moi, nhe, 1.5MB)
+- client\cu\                   cac ban client cu hon
+- source\                      ma nguon client/server mo rong
+- client_hd\                   anh HD x3 (tao bang TaoAnhHD.bat)
+- db\                          script tao database
+
+Khoi phuc: dung server dang chay, xoa (hoac doi ten) thu muc LongTinh_Server hien tai,
+roi chep thu muc nay ve dung vi tri C:\Users\Admin\Downloads\LongTinh_Server\LongTinh_Server.
+Database MySQL: da xuat vao thu muc database\ (xj_account.sql, xj_gameserver_9.sql, xj_resource.sql).
+Khoi phuc database:  mysql -u root -p < database\xj_account.sql   (lam tuong tu voi 2 file con lai)

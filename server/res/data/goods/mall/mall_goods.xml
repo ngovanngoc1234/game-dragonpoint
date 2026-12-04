@@ -1,0 +1,1189 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+   <data>
+    <id>1</id>
+    <name>x2 exp (30 phút)</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>普通</trait>
+    <price>5</price>
+    <icon>85</icon>
+    <description>Sau khi sử dụng, lượng kinh nghiệm nhận vào tăng gấp đôi trong 30 phút, offline không tính!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340025</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>2</id>
+    <name>x2 exp (60 phút)</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>普通</trait>
+    <price>8</price>
+    <icon>86</icon>
+    <description>Sau khi sử dụng, lượng kinh nghiệm nhận vào tăng gấp đôi trong 60 phút, offline không tính!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340026</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>3</id>
+    <name>x2 exp (240 phút)</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>普通</trait>
+    <price>30</price>
+    <icon>87</icon>
+    <description>Sau khi sử dụng, lượng kinh nghiệm nhận vào tăng gấp đôi trong 240 phút, offline không tính!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340027</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>4</id>
+    <name>Đá dịch chuyển</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>普通</trait>
+    <price>1</price>
+    <icon>159</icon>
+    <description>Dịch chuyển đến nơi chỉ định</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340028</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>5</id>
+    <name>Đá Hoàn Kỹ</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>普通</trait>
+    <price>100</price>
+    <icon>75</icon>
+    <description>Tẩy tất cả điểm đã cộng vào skill!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340029</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>6</id>
+    <name>Đá Hồi Sinh</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>普通</trait>
+    <price>20</price>
+    <icon>115</icon>
+    <description>Đặt trong ba lô có thể chọn để hồi sinh sau khi chết, sự hồi sinh tại chỗ sẽ không làm cho độ bền của trang bị giảm.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340042</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>7</id>
+    <name>Đá sữa chữa</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>普通</trait>
+    <price>10</price>
+    <icon>305</icon>
+    <description>Sau khi sử dụng phục hồi độ bền toàn trang bị, chi phí bằng sữa chữa trong thành</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340043</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>8</id>
+    <name>Loa nhỏ</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>普通</trait>
+    <price>2</price>
+    <icon>289</icon>
+    <description>Sử dụng để chat kênh thế giới.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340024</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>9</id>
+    <name>Sách Thiên Đuòng</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>优秀</trait>
+    <price>40</price>
+    <icon>298</icon>
+    <description>Mỗi cuốn sách của thiên đường có thể tăng 3 điểm kỹ năng , nếu khảm đủ 3 quyển này sẽ nhận được thêm 4 điểm kỹ năng. Việc lặp lại sách trong cùng một vị trí sẽ ghi đè lên sách trước đó.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340020</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>10</id>
+    <name>Sách Vô Vọng</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>精良</trait>
+    <price>70</price>
+    <icon>299</icon>
+    <description>Mỗi cuốn sách vô vọng có thể tăng 8 điểm kỹ năng , nếu khảm đủ 3 quyển này sẽ nhận được thêm 8 điểm kỹ năng. Việc lặp lại sách trong cùng một vị trí sẽ ghi đè lên sách trước đó.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340021</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>11</id>
+    <name>Sách Thiên Sứ</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>史诗</trait>
+    <price>130</price>
+    <icon>300</icon>
+    <description>Mỗi cuốn sách thiên sứ có thể tăng 18 điểm kỹ năng , nếu khảm đủ 3 quyển này sẽ nhận được thêm 16 điểm kỹ năng. Việc lặp lại sách trong cùng một vị trí sẽ ghi đè lên sách trước đó.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340022</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>12</id>
+    <name>Viêm Hoàng Thiên Thư</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>传说</trait>
+    <price>250</price>
+    <icon>301</icon>
+    <description>Mỗi cuốn Death Note có thể tăng 36 điểm kỹ năng , nếu khảm đủ 3 quyển này sẽ nhận được thêm 32 điểm kỹ năng. Việc lặp lại sách trong cùng một vị trí sẽ ghi đè lên sách trước đó.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340023</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>13</id>
+    <name>Cuốn Nhiệm Vụ Tuần Hoàn(Nhỏ)</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>普通</trait>
+    <price>30</price>
+    <icon>127</icon>
+    <description>Sau khi sử dụng, bạn có thể tăng số lần bạn nhận nhiệm vụ vòng lặp lên 10, đặt lại thành 0 mỗi ngày vào lúc 00:00 và thu thập tác vụ ngay sau khi sử dụng.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340085</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>14</id>
+    <name>Cuốn Nhiệm Vụ Tuần Hoàn(Lớn)</name>
+    <hot>否</hot>
+    <type>4</type>
+    <trait>普通</trait>
+    <price>50</price>
+    <icon>127</icon>
+    <description>Sau khi sử dụng, bạn có thể tăng số lần bạn nhận nhiệm vụ vòng lặp lên 20, đặt lại thành 0 mỗi ngày vào lúc 00:00 và thu thập tác vụ ngay sau khi sử dụng.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340087</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>15</id>
+    <name>Đá đục lỗ</name>
+    <hot>否</hot>
+    <type>3</type>
+    <trait>普通</trait>
+    <price>10</price>
+    <icon>126</icon>
+    <description>Sử dụng để khoan lỗ cho trang bị.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340001</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>16</id>
+    <name>Đá Tháo Gỡ</name>
+    <hot>否</hot>
+    <type>3</type>
+    <trait>普通</trait>
+    <price>10</price>
+    <icon>118</icon>
+    <description>Dùng Để Tháo Ngọc Đã Khảm Vào Lỗ Của Trang Bị!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340002</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>17</id>
+    <name>Đá Lăng Trụ Hoàn Hảo</name>
+    <hot>否</hot>
+    <type>3</type>
+    <trait>史诗</trait>
+    <price>8</price>
+    <icon>99</icon>
+    <description>Khảm lỗ 1~9 cho trang bị lv 1~19. Khả năng thành công cao, xác xuất phát sáng thấp!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340009</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>18</id>
+    <name>Bảo thạch thần tím</name>
+    <hot>否</hot>
+    <type>3</type>
+    <trait>史诗</trait>
+    <price>16</price>
+    <icon>100</icon>
+    <description>Khảm lỗ 1~9 cho trang bị lv 20~39. Khả năng thành công cao, xác xuất phát sáng thấp!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340012</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>19</id>
+    <name>Bảo Thạch Nguồn Hoàn Hảo</name>
+    <hot>否</hot>
+    <type>3</type>
+    <trait>史诗</trait>
+    <price>24</price>
+    <icon>101</icon>
+    <description>Khảm lỗ 1~9 cho trang bị lv 40~59. Khả năng thành công cao, xác xuất phát sáng thấp!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340015</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>20</id>
+    <name>Bảo Thạch Rạng Đông Hoàn Hảo</name>
+    <hot>否</hot>
+    <type>3</type>
+    <trait>史诗</trait>
+    <price>32</price>
+    <icon>319</icon>
+    <description>Khảm lỗ 1~9 cho trang bị lv 60~79. Khả năng thành công cao, xác xuất phát sáng thấp!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340018</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>21</id>
+    <name>Đá Nữ Oa</name>
+    <hot>否</hot>
+    <type>3</type>
+    <trait>传说</trait>
+    <price>100</price>
+    <icon>80</icon>
+    <description>Khảm Lỗ 10~12 Mọi Loại Trang Bị. Sau Khi Khảm Sẽ Mang Lại Hiệu Quả Cao</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340019</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>22</id>
+    <name>Bình HP Tự Động (Nhỏ)</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>60</price>
+    <icon>81</icon>
+    <description>Cấp sử dụng: 1 cấp. Chứa 100000 HP, tự động trừ mỗi lần sử dụng!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340030</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>23</id>
+    <name>Bình HP Tự Động (Vừa)</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>100</price>
+    <icon>82</icon>
+    <description>Cấp sử dụng: 1 cấp. Chứa 200000 HP, tự động trừ mỗi lần sử dụng!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340032</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>24</id>
+    <name>Bình HP Tự Động (Lớn)</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>180</price>
+    <icon>83</icon>
+    <description>Cấp sử dụng: 1 cấp. Chứa 400000 HP, tự động trừ mỗi lần sử dụng!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340034</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>25</id>
+    <name>Bình MP Tự Động (Nhỏ)</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>60</price>
+    <icon>89</icon>
+    <description>Cấp sử dụng: 1 cấp. Chứa 100000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340031</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>26</id>
+    <name>Bình MP Tự Động (Vừa)</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>100</price>
+    <icon>90</icon>
+    <description>Cấp sử dụng: 1 cấp. Chứa 200000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340033</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>27</id>
+    <name>Bình MP Tự Động (Lớn)</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>180</price>
+    <icon>91</icon>
+    <description>Cấp sử dụng: 1 cấp. Chứa 400000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340035</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>28</id>
+    <name>Siêu Cấp HP (Nhỏ)</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>150</price>
+    <icon>152</icon>
+    <description>Cấp sử dụng: 1 cấp. Chứa 300000 HP, tự động trừ mỗi lần sử dụng!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340036</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>29</id>
+    <name>Siêu Cấp HP (Vừa)</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>250</price>
+    <icon>152</icon>
+    <description>Cấp sử dụng: 1 cấp. Chứa 600000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340038</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>30</id>
+    <name>Siêu Cấp HP (Lớn)</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>400</price>
+    <icon>152</icon>
+    <description>Cấp sử dụng: 1 cấp. Chứa 1000000 HP, tự động trừ mỗi lần sử dụng!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340040</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>31</id>
+    <name>Siêu Cấp MP (Nhỏ)</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>150</price>
+    <icon>154</icon>
+    <description>Cấp sử dụng: 1 cấp. Chứa 300000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340037</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>32</id>
+    <name>Siêu Cấp MP (Vừa)</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>250</price>
+    <icon>154</icon>
+    <description>Cấp sử dụng: 1 cấp. Chứa 600000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340039</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>33</id>
+    <name>Siêu Cấp MP (Lớn)</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>400</price>
+    <icon>154</icon>
+    <description>Cấp sử dụng: 1 cấp. Chứa 1000000 MP, tự động trừ mỗi lần sử dụng!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340041</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>34</id>
+    <name>Ngựa Trắng</name>
+    <hot>否</hot>
+    <type>1</type>
+    <trait>优秀</trait>
+    <price>100</price>
+    <icon>314</icon>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340044</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>35</id>
+    <name>Thú Cưỡi (Ngựa)</name>
+    <hot>否</hot>
+    <type>1</type>
+    <trait>优秀</trait>
+    <price>4</price>
+    <icon>311</icon>
+    <description>Tăng tốc độ di chuyển lên 100% , sử dụng một lần.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340048</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>36</id>
+    <name>Sói Thiên Lôi</name>
+    <hot>否</hot>
+    <type>1</type>
+    <trait>精良</trait>
+    <price>300</price>
+    <icon>315</icon>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340045</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>37</id>
+    <name>Thú Cưỡi (Sói)</name>
+    <hot>否</hot>
+    <type>1</type>
+    <trait>精良</trait>
+    <price>4</price>
+    <icon>311</icon>
+    <description>Tăng tốc độ di chuyển lên 100% , sử dụng một lần.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340049</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>38</id>
+    <name>Phượng Hoàng</name>
+    <hot>否</hot>
+    <type>1</type>
+    <trait>史诗</trait>
+    <price>600</price>
+    <icon>316</icon>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340046</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>39</id>
+    <name>Thú Cưỡi (Chim)</name>
+    <hot>否</hot>
+    <type>1</type>
+    <trait>史诗</trait>
+    <price>4</price>
+    <icon>311</icon>
+    <description>Tăng tốc độ di chuyển lên 100% , sử dụng một lần.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340050</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>40</id>
+    <name>Long Quy</name>
+    <hot>否</hot>
+    <type>1</type>
+    <trait>传说</trait>
+    <price>900</price>
+    <icon>317</icon>
+    <description>Tăng tốc độ di chuyển lên 100% để sử dụng lâu dài.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340047</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>41</id>
+    <name>Thú Cưỡi (Thánh Thú)</name>
+    <hot>否</hot>
+    <type>1</type>
+    <trait>传说</trait>
+    <price>4</price>
+    <icon>311</icon>
+    <description>Tăng tốc độ di chuyển lên 100% , sử dụng một lần.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340051</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>42</id>
+    <name>Hoa Tươi</name>
+    <hot>否</hot>
+    <type>0</type>
+    <trait>普通</trait>
+    <price>10</price>
+    <icon>313</icon>
+    <description>Sau khi tặng nó cho người yêu sẽ tăng điểm tình ái!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340062</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>43</id>
+    <name>Sôcôla</name>
+    <hot>否</hot>
+    <type>0</type>
+    <trait>普通</trait>
+    <price>90</price>
+    <icon>312</icon>
+    <description>Quà tặng có thể tặng cho người yêu có thể thêm rất nhiều điểm tình yêu.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340063</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>44</id>
+    <name>Nhẫn cưới</name>
+    <hot>否</hot>
+    <type>0</type>
+    <trait>普通</trait>
+    <price>990</price>
+    <icon>71</icon>
+    <description>Nhẫn Để Mang Cặp Với Người Yêu</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340004</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>45</id>
+    <name>Đơn Ly Hôn</name>
+    <hot>否</hot>
+    <type>0</type>
+    <trait>普通</trait>
+    <price>300</price>
+    <icon>129</icon>
+    <description>Đạo Cụ Cần Cho Việc ly Hôn!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340005</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>46</id>
+    <name>Chứng Nhận Ly Hôn</name>
+    <hot>否</hot>
+    <type>0</type>
+    <trait>普通</trait>
+    <price>500</price>
+    <icon>137</icon>
+    <description>Đạo Cụ Cần Cho Việc ly Hôn!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340006</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>47</id>
+    <name>Bùa Truyền Đôi</name>
+    <hot>否</hot>
+    <type>0</type>
+    <trait>普通</trait>
+    <price>3</price>
+    <icon>160</icon>
+    <description>Bùa bí ẩn được sản xuất bởi tháng có thể được sử dụng để truyền cho người phối ngẫu.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340064</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>48</id>
+    <name>Thẻ Thành Lập Bang</name>
+    <hot>否</hot>
+    <type>0</type>
+    <trait>普通</trait>
+    <price>300</price>
+    <icon>119</icon>
+    <description>Vật phẩm cần thiết để tạo bang hội.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340052</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>49</id>
+    <name>Áo Cưới（Nam）</name>
+    <hot>否</hot>
+    <type>0</type>
+    <trait>普通</trait>
+    <price>390</price>
+    <icon>5</icon>
+    <description>Muốn Kết Hôn Thì Phải Mặc Áo Cưới Nhé :D</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>1403213</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>50</id>
+    <name>Áo Cưới（Nữ）</name>
+    <hot>否</hot>
+    <type>0</type>
+    <trait>普通</trait>
+    <price>390</price>
+    <icon>5</icon>
+    <description>Muốn Kết Hôn Thì Phải Mặc Áo Cưới Nhé :D</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>1403214</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>51</id>
+    <name>x2 exp (60 phút)</name>
+    <hot>否</hot>
+    <type>5</type>
+    <trait>普通</trait>
+    <price>8</price>
+    <icon>86</icon>
+    <description>Sau khi sử dụng, lượng kinh nghiệm nhận vào tăng gấp đôi trong 60 phút, offline không tính!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340026</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>52</id>
+    <name>Đá dịch chuyển</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>普通</trait>
+    <price>1</price>
+    <icon>159</icon>
+    <description>Dịch chuyển đến nơi chỉ định</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340028</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>53</id>
+    <name>Loa nhỏ</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>普通</trait>
+    <price>5</price>
+    <icon>289</icon>
+    <description>Sử dụng để chat kênh thế giới.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340024</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>54</id>
+    <name>Đá Hồi Sinh</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>普通</trait>
+    <price>20</price>
+    <icon>115</icon>
+    <description>Đặt trong ba lô có thể chọn để hồi sinh sau khi chết, sự hồi sinh tại chỗ sẽ không làm cho độ bền của trang bị giảm.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340042</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>55</id>
+    <name>Đá sữa chữa</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>普通</trait>
+    <price>10</price>
+    <icon>305</icon>
+    <description>Sau khi sử dụng phục hồi độ bền toàn trang bị, chi phí bằng sữa chữa trong thành</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340043</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>56</id>
+    <name>Đá đục lỗ</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>普通</trait>
+    <price>10</price>
+    <icon>126</icon>
+    <description>Sử dụng để khoan lỗ cho trang bị.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340001</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>57</id>
+    <name>Đá Tháo Gỡ</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>普通</trait>
+    <price>10</price>
+    <icon>118</icon>
+    <description>Dùng Để Tháo Ngọc Đã Khảm Vào Lỗ Của Trang Bị!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340002</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>58</id>
+    <name>Đá Lăng Trụ Hoàn Hảo</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>史诗</trait>
+    <price>8</price>
+    <icon>99</icon>
+    <description>Khảm lỗ 1~9 cho trang bị lv 1~19. Khả năng thành công cao, xác xuất phát sáng thấp!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340009</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>59</id>
+    <name>Bảo thạch thần tím</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>史诗</trait>
+    <price>16</price>
+    <icon>100</icon>
+    <description>Khảm lỗ 1~9 cho trang bị lv 20~39. Khả năng thành công cao, xác xuất phát sáng thấp!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340012</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>60</id>
+    <name>Bảo Thạch Nguồn Hoàn Hảo</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>史诗</trait>
+    <price>24</price>
+    <icon>101</icon>
+    <description>Khảm lỗ 1~9 cho trang bị lv 40~59. Khả năng thành công cao, xác xuất phát sáng thấp!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340015</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>61</id>
+    <name>Bảo Thạch Rạng Đông Hoàn Hảo</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>史诗</trait>
+    <price>32</price>
+    <icon>319</icon>
+    <description>Khảm lỗ 1~9 cho trang bị lv 60~79. Khả năng thành công cao, xác xuất phát sáng thấp!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340018</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>62</id>
+    <name>Gói tình yêu và hôn nhân</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>精良</trait>
+    <price>200</price>
+    <icon>98</icon>
+    <description>Bao Gồm: Hoa Tươi*10，Sô cô la*2</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340066</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>63</id>
+    <name>Gói Quà Thú Cưỡi</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>精良</trait>
+    <price>20</price>
+    <icon>98</icon>
+    <description>Bao Gồm: Thú Cưỡi(Ngựa)*5</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340067</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>64</id>
+    <name>Gói Quà Tặng(dưới cấp 19)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>精良</trait>
+    <price>120</price>
+    <icon>98</icon>
+    <description>Bao Gồm: Đá Đục Lỗ*6，Đá Tháo Gỡ*6，Đá Lăng Trụ Hoàn Hảo*6</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340068</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>65</id>
+    <name>Gói Quà Tặng(Cấp 20-39)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>精良</trait>
+    <price>240</price>
+    <icon>98</icon>
+    <description>Bao Gồm: Đá Đục Lỗ*9，Đá Tháo Gỡ*9，Bảo thạch thần tím*9</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340069</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>66</id>
+    <name>Gói Quà Tặng(Cấp 40-59)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>精良</trait>
+    <price>480</price>
+    <icon>98</icon>
+    <description>Bao Gồm: Đá Đục Lỗ*12，Đá Tháo Gỡ*12，Bảo Thạch Nguồn Hoàn Hảo*12，Đá Nữ Oa*1</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340070</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>67</id>
+    <name>Gói Quà Tặng(Cấp 60)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>精良</trait>
+    <price>960</price>
+    <icon>98</icon>
+    <description>Bao Gồm: Đá Đục Lỗ*20，Đá Tháo Gỡ*20，Bảo Thạch Rạng Đông Hoàn Hảo*20，Đá Nữ Oa*2</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340071</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>68</id>
+    <name>Cuốn Nhiệm Vụ Tuần Hoàn(Nhỏ)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>普通</trait>
+    <price>30</price>
+    <icon>127</icon>
+    <description>Sau khi sử dụng, bạn có thể tăng số lần bạn nhận nhiệm vụ vòng lặp lên 10, đặt lại thành 0 mỗi ngày vào lúc 00:00 và thu thập tác vụ ngay sau khi sử dụng.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340085</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>69</id>
+    <name>Cuốn Nhiệm Vụ Tuần Hoàn(Lớn)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>普通</trait>
+    <price>50</price>
+    <icon>127</icon>
+    <description>Sau khi sử dụng, bạn có thể tăng số lần bạn nhận nhiệm vụ vòng lặp lên 20, đặt lại thành 0 mỗi ngày vào lúc 00:00 và thu thập tác vụ ngay sau khi sử dụng.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340087</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>70</id>
+    <name>HP Đan</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>15</price>
+    <icon>112</icon>
+    <description>Tăng 500 Máu Trong 30 Phút, Offline Không Tính, Cấp 15 Trở Lên Có Thể Sử Dụng</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>310089</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>71</id>
+    <name>HP Đan Đặc Biệt</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>15</price>
+    <icon>111</icon>
+    <description>Tăng 3% Máu Trong 30 Phút, Offline Không Tính, Cấp 15 Trở Lên Có Thể Sử Dụng。</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>310090</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  <data>
+    <id>72</id>
+    <name>Sức Mạnh Thần Đan</name>
+    <hot>否</hot>
+    <type>2</type>
+    <trait>普通</trait>
+    <price>15</price>
+    <icon>111</icon>
+    <description>Tăng 3% Sức mạnh Vật Lý Trong 30 Phút, Offline Không Tính, Cấp 15 Trở Lên Có Thể Sử Dụng</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>310091</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+    <data>
+    <id>73</id>
+    <name>Phiếu Báo Danh Bang Chiến</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>传说</trait>
+    <price>5</price>
+    <icon>350</icon>
+    <description>Phiếu để báo danh vào chiến trường bang chiến.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340119</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+  
+      <data>
+    <id>74</id>
+    <name>Kết Tinh Đại Địa</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>普通</trait>
+    <price>200</price>
+    <icon>117</icon>
+    <description>Dùng để đổi trang bị, hãy giữ nó lại</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>331065</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+   <data>
+    <id>75</id>
+    <name>Vé PET</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>传说</trait>
+    <price>10000</price>
+    <icon>165</icon>
+    <description>Mang vé này đến NPC [Chủ Tiệm Trân Thú] bất kỳ đổi lấy PET ngẫu nhiên.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340123</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+  
+     <data>
+    <id>76</id>
+    <name>Phiếu Bảo Hộ Đục Lỗ (lv10-19)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>传说</trait>
+    <price>300</price>
+    <icon>124</icon>
+    <description>Có phiếu này trong balo, khi đập lỗ 10, 11, 12 thất bại sẽ không bị mất trang bị mà bị trừ 1 phiếu. Chỉ dùng cho trang bị lv 10-19.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340125</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+       <data>
+    <id>77</id>
+    <name>Phiếu Bảo Hộ Đục Lỗ (lv20-29)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>传说</trait>
+    <price>600</price>
+    <icon>124</icon>
+    <description>Có phiếu này trong balo, khi đập lỗ 10, 11, 12 thất bại sẽ không bị mất trang bị mà bị trừ 1 phiếu. Chỉ dùng cho trang bị lv 20-29.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340126</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+       <data>
+    <id>78</id>
+    <name>Phiếu Bảo Hộ Đục Lỗ (lv30-39)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>传说</trait>
+    <price>900</price>
+    <icon>124</icon>
+    <description>Có phiếu này trong balo, khi đập lỗ 10, 11, 12 thất bại sẽ không bị mất trang bị mà bị trừ 1 phiếu. Chỉ dùng cho trang bị lv 30-39.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340127</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+       <data>
+    <id>79</id>
+    <name>Phiếu Bảo Hộ Đục Lỗ (lv40-49)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>传说</trait>
+    <price>1200</price>
+    <icon>124</icon>
+    <description>Có phiếu này trong balo, khi đập lỗ 10, 11, 12 thất bại sẽ không bị mất trang bị mà bị trừ 1 phiếu. Chỉ dùng cho trang bị lv 40-49.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340128</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+       <data>
+    <id>80</id>
+    <name>Phiếu Bảo Hộ Đục Lỗ (lv50-59)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>传说</trait>
+    <price>1500</price>
+    <icon>124</icon>
+    <description>Có phiếu này trong balo, khi đập lỗ 10, 11, 12 thất bại sẽ không bị mất trang bị mà bị trừ 1 phiếu. Chỉ dùng cho trang bị lv 50-59.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340129</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+         <data>
+    <id>81</id>
+    <name>Phiếu Bảo Hộ Đục Lỗ (lv60-69)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>传说</trait>
+    <price>1800</price>
+    <icon>124</icon>
+    <description>Có phiếu này trong balo, khi đập lỗ 10, 11, 12 thất bại sẽ không bị mất trang bị mà bị trừ 1 phiếu. Chỉ dùng cho trang bị lv 60-69.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340130</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+  <data>
+    <id>82</id>
+    <name>x2 exp (480 phút)</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>普通</trait>
+    <price>58</price>
+    <icon>87</icon>
+    <description>Sau khi sử dụng, lượng kinh nghiệm nhận vào tăng gấp đôi trong 480 phút, offline không tính!</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340131</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+  
+        <data>
+    <id>83</id>
+    <name>Lõi Đại Địa</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>普通</trait>
+    <price>1</price>
+    <icon>251</icon>
+    <description>Dùng để đổi trang bị, hãy giữ nó lại</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>1209000</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+          <data>
+    <id>84</id>
+    <name>Ngoc chuyen sinh</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>优秀</trait>
+    <price>1</price>
+    <icon>126</icon>
+    <description>Dùng để đổi trang bị, hãy giữ nó lại</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340121</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+          <data>
+    <id>85</id>
+    <name>Đá Đục Lỗ Pháp Bảo 10-12</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>精良</trait>
+    <price>1</price>
+    <icon>126</icon>
+    <description>Dùng để đổi trang bị, hãy giữ nó lại</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340142</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+        <data>
+    <id>86</id>
+    <name>Đá Tháo Gỡ Siêu Cấp</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>优秀</trait>
+    <price>1</price>
+    <icon>118</icon>
+    <description>Dùng để đổi trang bị, hãy giữ nó lại</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340143</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+  <!---->
+        <data>
+    <id>87</id>
+    <name>Đá Pháp Bảo Tinh Tế</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>优秀</trait>
+    <price>1</price>
+    <icon>102</icon>
+    <description>Dùng để đổi trang bị, hãy giữ nó lại</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340144</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+          <data>
+    <id>88</id>
+    <name>Đá Pháp Bảo Hoàn Hảo</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>优秀</trait>
+    <price>1</price>
+    <icon>99</icon>
+    <description>Dùng để đổi trang bị, hãy giữ nó lại</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340145</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+          <data>
+    <id>89</id>
+    <name>Đá Pháp Bảo</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>优秀</trait>
+    <price>1</price>
+    <icon>107</icon>
+    <description>Dùng để đổi trang bị, hãy giữ nó lại</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340146</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+          <data>
+    <id>90</id>
+    <name>Cực Quang Châu</name>
+    <hot>是</hot>
+    <type>5</type>
+    <trait>优秀</trait>
+    <price>1</price>
+    <icon>80</icon>
+    <description>Dùng để đổi trang bị, hãy giữ nó lại</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340147</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+</include>

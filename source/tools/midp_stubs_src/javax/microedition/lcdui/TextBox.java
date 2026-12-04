@@ -1,0 +1,1 @@
+package javax.microedition.lcdui;public class TextBox extends Screen{public TextBox(String t,String s,int m,int c){}public String getString(){return "";}public void setString(String s){}public int getMaxSize(){return 0;}public int setMaxSize(int m){return m;}public void setConstraints(int c){}public int getConstraints(){return 0;}public int size(){return 0;}}

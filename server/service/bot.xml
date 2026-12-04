@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<include>
+	<service>
+		<id>0x7e</id>
+		<name>LongTinhBot</name>
+		<class>longtinh.ext.BotServiceImpl</class>
+		<version>1.0.0</version>
+		<description>50 bot AI, chat, event ngay/tuan va nhat ky hoat dong game</description>
+		<author>LongTinh</author>
+	</service>
+	<!-- Bang hoi mo rong: danh sach/tim/xin vao bang, lap bang tu menu, thong tin bang chien -->
+	<clientprocesses>
+		<clientprocess id="0x7e01">longtinh.ext.GuildExtOperation</clientprocess>
+	</clientprocesses>
+	<messages>
+		<message id="0x7e02">longtinh.ext.GuildExtResponse</message>
+	</messages>
+	<para>
+		<!-- true = bat bot; false = tat bot (nhat ky hoat dong van ghi) -->
+		<enabled>true</enabled>
+		<count>50</count>
+		<!-- account_id cua bot: 900000..900049 (khong can tai khoan that) -->
+		<account_id_base>900000</account_id_base>
+		<server_id>9</server_id>
+		<!-- doi game server khoi dong xong roi moi cho bot vao -->
+		<start_delay_ms>30000</start_delay_ms>
+		<tick_ms>400</tick_ms>
+		<!-- moi bao nhieu phut thi bot lap to doi (toi da 5) di pho ban, va o lai bao lau -->
+		<dungeon_interval_min>15</dungeon_interval_min>
+		<dungeon_stay_min>8</dungeon_stay_min>
+		<party_size>5</party_size>
+		<!-- Bot chi thay trang bi khi da du cap, du tien va con cho trong tui -->
+		<bot_gear_upgrade_interval_min>30</bot_gear_upgrade_interval_min>
+		<monitor_interval_ms>10000</monitor_interval_ms>
+		<!-- true = ghi moi lan bot giet quai thuong vao DB (rat nhieu dong); boss luon duoc ghi -->
+		<log_bot_kills>false</log_bot_kills>
+		<!-- he so kinh nghiem cua bot (1 = nhu nguoi choi, toi da 6) de bot len cap nhanh hon -->
+		<bot_exp_rate>3</bot_exp_rate>
+		<!-- Can bang ky nang nguoi choi (ky nang yeu hon danh thuong): ky nang vat ly: he so vu khi x boost, toi thieu floor;
+		     ky nang phep: sat thuong phep co dinh x magic_boost. Dat 1/1/1 de tat (giu du lieu goc). -->
+		<skill_phys_boost>1.5</skill_phys_boost>
+		<skill_phys_floor>1.2</skill_phys_floor>
+		<skill_magic_boost>5</skill_magic_boost>
+		<!-- thuoc tinh them cho ky nang PHAI: sat thuong co dinh cong them moi cap ky nang (vat ly / phep), hoi chieu x, tieu hao MP x, them muc tieu cho ky nang nhieu muc tieu -->
+		<skill_flat_phys>800</skill_flat_phys>
+		<skill_flat_magic>1200</skill_flat_magic>
+		<skill_cd_scale>0.7</skill_cd_scale>
+		<skill_mp_scale>0.6</skill_mp_scale>
+		<skill_extra_targets>2</skill_extra_targets>
+		<!-- Lich event theo gio Viet Nam; boss tuan vao Chu nhat thay cho boss hang ngay -->
+		<world_boss_enabled>true</world_boss_enabled>
+		<world_boss_map_id>415</world_boss_map_id>
+		<world_boss_model_id>m700003</world_boss_model_id>
+		<daily_boss_enabled>true</daily_boss_enabled>
+		<daily_dungeon_event_enabled>true</daily_dungeon_event_enabled>
+		<weekly_boss_enabled>true</weekly_boss_enabled>
+		<weekly_guild_war_enabled>true</weekly_guild_war_enabled>
+		<event_timezone>Asia/Ho_Chi_Minh</event_timezone>
+		<daily_event_hour>20</daily_event_hour>
+		<daily_event_minute>0</daily_event_minute>
+		<weekly_event_hour>20</weekly_event_hour>
+		<weekly_event_minute>0</weekly_event_minute>
+		<weekly_guild_war_duration_min>60</weekly_guild_war_duration_min>
+		<!-- Chat theo kenh map/doi; chat the gioi co khoang cach dai de tranh spam -->
+		<bot_chat_enabled>true</bot_chat_enabled>
+		<bot_chat_interval_min>5</bot_chat_interval_min>
+		<bot_chat_jitter_min>8</bot_chat_jitter_min>
+		<bot_world_chat_interval_min>30</bot_world_chat_interval_min>
+		<bot_group_chat_chance_percent>35</bot_group_chat_chance_percent>
+		<!-- Bot lap cac bang he thong (ten cach nhau dau phay) va vao bang, moi bang toi da N bot de con cho cho nguoi that -->
+		<bot_guild_enabled>true</bot_guild_enabled>
+		<bot_guild_names>Long Tinh Các,Thiên Kiếm Môn,Huyết Ảnh Bang,Vân Tiêu Điện</bot_guild_names>
+		<bot_guild_member_max>10</bot_guild_member_max>
+		<bot_guild_chat_chance_percent>25</bot_guild_chat_chance_percent>
+		<!-- Bang chien tuan (Chu nhat, gio weekly_event_*): thuong vang cho thanh vien online cua top 3 bang -->
+		<guild_war_reward_1>300000</guild_war_reward_1>
+		<guild_war_reward_2>200000</guild_war_reward_2>
+		<guild_war_reward_3>100000</guild_war_reward_3>
+		<!-- Khieu chien Boss mot minh (menu Hoat Dong): so luot/ngay, so phut, cap toi thieu, ban do lam khu rieng, vang thuong = cap boss x so nay -->
+		<solo_boss_enabled>true</solo_boss_enabled>
+		<solo_boss_daily_limit>3</solo_boss_daily_limit>
+		<solo_boss_minutes>10</solo_boss_minutes>
+		<solo_boss_min_level>15</solo_boss_min_level>
+		<solo_boss_arena_map_id>415</solo_boss_arena_map_id>
+		<solo_boss_gold_per_level>2000</solo_boss_gold_per_level>
+		<!-- true = chay luon may chu dang nhap (cong 7000) + dich vu diem (cong 999) trong game server -->
+		<embedded_login>true</embedded_login>
+		<login_config>conf/gateway.properties</login_config>
+	</para>
+</include>

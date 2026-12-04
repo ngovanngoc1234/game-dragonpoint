@@ -1,0 +1,213 @@
+LONG TINH - SERVER CHAY DOC LAP TREN MAY BAN
+=============================================
+
+Chi can: Windows + Java (8 tro len, ke ca 17/21) + MySQL (5.7, 8.0, 8.4 hoac 9.x deu duoc).
+Mot cua so ChayServer.bat chay tat ca: game server, may chu dang nhap, dich vu diem, 50 bot.
+
+------------------------------------------------------------------------
+CAC BUOC
+------------------------------------------------------------------------
+1. Giai nen ra mot thu muc (vd D:\LongTinh_Server).
+
+2. Chay CaiDat_Database.bat
+   - Tu tim mysql.exe (MySQL Server 5.7/8.x/9.x, XAMPP, Laragon, WAMP).
+   - Hoi dia chi, cong (mac dinh 3306), tai khoan (root) va mat khau MySQL cua ban.
+   - Tao 3 database: xj_account, xj_gameserver_9, xj_resource (khong dung toi database "longtinh"
+     ban dang co, khong xoa gi cua no).
+   - Tao nhan vat Rubi, bang lich su hoat dong, bang bot.
+   - Tu ghi dia chi/cong/mat khau vao cau hinh server. Khong can sua file nao bang tay.
+   Neu da cai roi ma chay lai: chon Enter de giu du lieu (chi cap nhat cau hinh),
+   hoac "y" de xoa va tao lai tu dau. Lua chon "y" se tao lai database nhan vat va trang bi;
+   khong chon neu muon giu tien trinh.
+
+3. Chay ChayServer.bat va doi khoang 10 giay toi khi thay:
+       Server startup in ... ms
+       [LoginGateway] dang chay tai http://0.0.0.0:7000/xj_login/xj_login
+   Khoang 30 giay sau bot bat dau vao game (lan dau tao 50 nhan vat mat 1-2 phut):
+       [Bot] 50 bot dang hoat dong
+   Moi phut co mot dong trang thai: [Bot] online=50 ... cap_TB=... giet=...
+   Nhan vat va bot duoc luu trong MySQL; server tu luu moi 15 giay va luu them khi dong server binh thuong.
+   Khoi dong lai server khong xoa cap do, trang bi hay lich su. Khong chon reset database neu muon giu du lieu.
+   Bot tu danh quai de len cap, va thu mua mac trang bi cap cao hon moi 30 phut neu du tien va tui con cho.
+
+   HOAC chay QuanLyServer.bat (server chay an, khong can de cua so mo):
+       1 Khoi dong | 2 Dung an toan | 3 Khoi dong lai | 4 Cap nhat code | 5 Trang thai | 6 Xem log
+   - Chi chay MOT trong hai cach. ChayServer.bat se tu bao neu server dang chay roi.
+   - Server mo bang QuanLyServer ghi log vao server\log\console.log (lan truoc: console.prev.log).
+   - "Dung an toan" gui lenh tat toi http://127.0.0.1:999/admin/shutdown (chi localhost, kem token
+     topup_admin_token trong server\conf\gateway.properties) -> server luu nhan vat roi moi tat.
+     Neu server khong nhan lenh (ban cu / sai token) se hoi truoc khi buoc dung.
+   - "Cap nhat code" (= CapNhatMaNguon.bat): bien dich source\compat_src, server_ext_src, login_src
+     ra jar MOI (--release 8, chay duoc voi moi Java >= 8). Loi bien dich -> dung lai, server khong
+     bi dong. Bien dich xong moi dung server an toan, sao luu jar cu vao server\lib_backup\<ngay_gio>
+     (giu 5 ban), thay jar, khoi dong. Server moi khong len -> tu khoi phuc jar cu va chay lai.
+     Chi cap nhat mot phan: tools\QuanLyServer.ps1 -Action Update -Module login (hoac ext / compat).
+     Doi token quan tri: tools\QuanLyServer.ps1 -Action Update -AdminToken <token_moi>.
+
+4. Truoc khi bao tri/cap nhat code:
+   - Dong server bang Ctrl+C trong cua so ChayServer.bat (cho den khi thay "Server da dung."),
+     hoac QuanLyServer.bat -> 2. Ca hai deu luu lai nhan vat online va xa hang doi lich su xuong database.
+   - Chay SaoLuuDuLieu.bat. Cong cu tu choi backup neu game server van dang chay, sau do tao
+     ban dump SQL cua xj_account va xj_gameserver_9 trong thu muc backups.
+   - Chi cap nhat/thay JAR sau khi ban dump hoan tat. Khong import ban dump khi chi can cap nhat code.
+
+5. (Tuy chon) Chay KiemTra_Server.bat trong luc server dang chay.
+   Mot client gia lap se dang nhap, tao nhan vat, vao game, di chuyen va bao PASS/FAIL.
+
+6. Mo client\LongTinh.jar (hoac LongTinh.jad) bang KEmulator / MicroEmulator / J2ME Loader.
+   Dang nhap:  rubi / rubi123   (hoac go tai khoan moi bat ky, may chu tu tao tai khoan)
+   LongTinh.jar da gop cac ban thu truoc (LoginFix, ReadableUI, UIThemePreview - cat trong client\cu):
+   dang nhap tai khoan 3-11 ky tu, giao dien tong mau go/vang dong/chu kem nhu longtinh.net,
+   thanh HP/MP muc tieu mau xanh la/xanh duong.
+   PHONG TO NET (khong vo anh): khi cua so emulator lon, client tu phong to x2/x3/x4/x6 bang thuat toan
+   pixel-art Scale2x/Scale3x (giu canh sac, min duong cheo). Vd cua so 1920x975 -> x3 (game 640x325).
+   Doi trong file .jad:  LT-Scale: auto | 1 | 2 | 3 | 4 | 6     LT-ScaleFilter: sharp | pixel
+   (LT-Scale: 1 = tat phong to, nhin duoc nhieu ban do hon nhung nho).
+   DO HOA HD (the gioi ve o do phan giai that, khong phong ca khung hinh):
+     Ban do, nha, nhan vat, quai, NPC, hieu ung duoc ve thang len man hinh that bang anh HD x3
+     (thu muc client_hd, goi trong jar duoi /hd/). Giao dien la lop rieng phia tren.
+     Icon vat pham (tui, phim tat, cua hang, kho, thu), bieu tuong hieu ung va nhan vat trong menu
+     (bang nhan vat, tui do, chon nhan vat) cung duoc thay bang anh HD: game so khop tung diem anh nen
+     chu so luong, khung chon, bang chi tiet de len icon van dung thu tu.
+     - Tao lai anh HD + build client:  TaoAnhHD.bat  (thuat toan xBR, ~800 anh, vai giay)
+     - Thay bang anh VE TAY: dat file vao client_hd\<thu_muc>\<id>.png (vd client_hd\orge\200.png),
+       KICH THUOC PHAI DUNG GAP 3 anh goc va giu nguyen bo cuc khung hinh (sprite sheet), roi chay
+       TaoAnhHD.bat. File ve tay khong bi ghi de. Sai kich thuoc -> game tu bo qua va dung ban phong to.
+     - Tat HD (may yeu): sua client\LongTinh.jad dong "LT-HD: on" thanh "LT-HD: off".
+     - Jar co anh HD nang ~21MB (KEmulator / MicroEmulator / J2ME Loader deu doc duoc).
+   GIAO DIEN MOI (template giong longtinh.net) - tu bat khi man hinh logic rong >= 400:
+     Tui do (Menu > Tui): khung go toi bo goc, 8 o trang bi do sam xep vong quanh nhan vat,
+     ten/HP/MP/Cong/Thu/Phep, nut "Ky nang" va "Thien Thu" (mo thang tab Thien Thu), luoi tui
+     o lon + o khoa, tien vang + diem, nut x dong. Bang chi tiet vat pham (ten theo mau pham chat,
+     chi so so sanh, do ben, lo kham, yeu cau cap, khoa/giao dich, gia) dung cho moi menu co tui.
+     Template dung chung: source\client_src\common\UiSkin.java (panel, equipSlot, bagSlot,
+     lockedSlot, button, closeButton, tooltip...) - menu khac goi cac ham nay de cung phong cach.
+   MAN HINH CHINH KIEU MOI (tu bat khi man hinh logic >= 560x260, vd cua so 1920x975 hoac 1366x768):
+     Goc trai: "Cap N · x%", thanh HP/MP co so, hieu ung ben duoi. Giua tren: muc tieu dang chon.
+     Goc phai: vang + diem (dau + de nap), nut Menu/Thu/Tin/BXH, ban do nho co ten (cham de mo ban do lon),
+     bang nhiem vu "Dang lam | So | Chua nhan" (cham So de mo nhiem vu, nut - de thu gon).
+     Duoi trai: khung chat co tab Tat ca/Khu/The gioi/Doi/Bang/Rieng, cham o nhap de go chat.
+     Duoi giua: thanh phim tat ky nang Q W E R T | D F S (thuoc hien so luong, ky nang hien hoi chieu).
+     Duoi phai: nut Tui (B), Bang (G), Ban (H). Day man hinh: thanh kinh nghiem.
+     Phim tat ban phim PC: Q W E R T D F S = 8 o phim tat; B tui, G bang, H ban, M ban do, N nhiem vu,
+     C nhan vat, K ky nang, P doi, Y thu, O menu. Phim so 1-9,*,0,# cua dien thoai van dung nhu cu.
+     Code: source\client_src\face\ModernHud.java (+ GameUI.doFunction / drawModernHotbar).
+   Build lai client sau khi sua source\client_src:
+       powershell -ExecutionPolicy Bypass -File tools\BuildClient.ps1
+   (them -Out TenKhac de ra file khac, -LandUrl IP:7000/xj_login/xj_login de doi dia chi may chu,
+    -Font auto|small|medium|large co chu menu, -Smooth on|off chuyen dong muot)
+
+CHAY CLIENT MAN HINH NGANG / CANVAS RONG:
+   - Chon profile landscape trong emulator truoc khi mo game; J2ME khong co API de ep emulator doi huong
+     man hinh. Goi y canvas 854x480 hoac 1152x648, fullscreen.
+   - Client lay kich thuoc canvas thuc tu emulator; khi doi kich thuoc luc dang choi, viewport map va vi tri
+     thanh phim duoc tinh lai. Nen chon landscape truoc khi mo game de cac man hinh menu cung dung kich thuoc.
+   - Tile map/nhan vat hien tai la pixel-art 16x16; canvas rong se cho thay nhieu khu vuc map hon,
+     khong tu tao them chi tiet hay lam anh goc thanh HD. Muon net hon can thay bo anh do hoa do phan giai cao.
+
+Choi tren dien thoai / may khac trong mang LAN:
+   Chay DoiIP_Client.bat, nhap IP cua may chay server -> client\LongTinh_<IP>.jar
+   Mo Windows Firewall cho cong TCP 7000 va 6751.
+
+NAP DIEM THU CONG (khong ket noi nha cung cap thanh toan):
+   - Trong server\conf\gateway.properties, dat topup_admin_token thanh mot chuoi bi mat ngau nhien
+     it nhat 32 ky tu, khong chia se; de trong thi trang nap bi vo hieu hoa.
+   - Mo http://127.0.0.1:999/admin/topup tren chinh may chu. Nhap token, ten tai khoan va so tien VND.
+   - Ty le hien tai: 10 VND = 1 diem; toi da 100.000.000 VND (10.000.000 diem) moi giao dich.
+     So tien phai chia het cho 10. Giao dich va so du sau nap duoc ghi trong
+     xj_account.manual_topup_log va xj_account.account.game_point_amount.
+   - Cong nap chi lang nghe 127.0.0.1; khong mo cong 999 ra Internet va khong dung URL /addpoint
+     khong co xac thuc de nap tu ben ngoai. Day la cong cu nhap tay, chua tich hop MoMo/VNPay/ngan hang.
+
+TRANG QUAN TRI GAME:
+   - Dung cung topup_admin_token lam mat khau dang nhap; can chuoi it nhat 32 ky tu va khoi dong lai server
+     sau khi sua cau hinh.
+   - Mo http://127.0.0.1:999/admin tren chinh may chu. Trang quan tri chi chap nhan ket noi localhost;
+     khong chuyen tiep cong 999 ra Internet/LAN.
+   - Co the tim tai khoan/nhan vat, khoa/mo khoa tai khoan, xem giao dich nap va lich su,
+     xem xep hang, tao/xoa goi qua va gui qua bang thu trong game.
+   - Menu "Vat pham / nang cap": nhap user_id, tim va chon vat pham theo ten/ma de gui qua thu;
+     voi trang bi co the gui bac ke tiep hoac bac cao nhat trong cung dong. Nut toi da hoa dua
+     cuong hoa trang bi dang co len cap 12 va mo rong bon ngan tui do len 40 o moi ngan.
+     Cac thao tac nay tu choi nhan vat dang online; cho nhan vat dang xuat roi thao tac lai.
+   - Thay doi bot/su kien duoc sao luu cau hinh cu vao backups\admin-config, ghi vao
+     server\service\bot.xml va chi ap dung sau khi khoi dong lai server.
+   - Trang khong chinh truc tiep du lieu nhan vat dang online, khong tu dung server va khong tu dump DB.
+     Truoc khi bao tri, dung server binh thuong va chay SaoLuuDuLieu.bat theo huong dan ben tren.
+
+------------------------------------------------------------------------
+DA NANG CAP / SUA
+------------------------------------------------------------------------
+- Chay tren Java moi: server goc chi chay Java 6/8. Da them lop thay the javax.rmi va tham so
+  --add-opens nen chay duoc Java 8, 11, 17, 21.
+- Chay tren MySQL moi: driver MySQL goc (2007) khong vao duoc MySQL 8/9 (loi
+  "Client does not support authentication protocol", "Unknown character set index 255",
+  cot `rank` trung tu khoa). Da them lop tuong thich (lib\longtinh-compat.jar):
+    + tu dang nhap kieu caching_sha2_password (ca trao doi khoa RSA), khong can doi user MySQL
+    + ep bang ma utf8, tat strict mode cho phien cua game
+    + tu boc ten cot trung tu khoa MySQL 8 (rank...)
+    + dung lai ket noi (dich vu GM truoc day mo ket noi moi cho moi cau lenh)
+- May chu dang nhap (thay cho xj_login bi thieu) va dich vu diem (thay cho trung tam thanh toan
+  ben ngoai, cong 999) chay ngay trong game server. Diem luu o xj_account.account.game_point_amount.
+  Cong diem cho tai khoan:  UPDATE xj_account.account SET game_point_amount=100000 WHERE username='rubi';
+- Cac URL thanh toan nha cung cap cu da duoc vo hieu hoa; server khong gui giao dich den dich vu ben ngoai.
+- Sua 1 dong mo ta trong file SQL tai khoan bi sai ma (GBK) khien MySQL 8 bao loi khi nap.
+- (02/12/2026) Sua loi khong vao duoc game: ID phien sinh theo thoi gian nen co luc la so am, may chu
+  dang nhap va bot truoc day coi so am la loi -> "May chu game day hoac chua san sang".
+- (02/12/2026) Do va anh: 815 mu (hat.xml) tro toi hoat anh equip\7001.anu khong ton tai -> doi sang 301.anu
+  (cung khung 136x34 voi anh 7001-7006.png). Kiem tra lai: 7684 mon do, khong con thieu anh/hoat anh.
+- (02/12/2026) Viet hoa: ten 284 ban do trong res\maps\model\*.map, 26 diem dich chuyen (transmit.xml),
+  974 chuoi thong bao/nhan giao dien/log trong xjGameServer.jar (ban goc: xjGameServer.jar.goc).
+  Chuoi tieng Trung con lai trong jar va trong res\data la TU KHOA (vd 是/否, 普通, 物理技能) server dung
+  de doc du lieu - KHONG duoc dich, dich se lam hong vat pham/ky nang.
+  Cong cu: source\tools\jar_viet_hoa.py + server_vi.json (bang dich) + server_vi_skip.txt (lop giu nguyen).
+- CaiDat.ps1 chay tu dong duoc:  tools\CaiDat.ps1 -DbPass <matkhau> -Mode keep|reset -NoPause
+
+------------------------------------------------------------------------
+DA KIEM THU (tren may build, MySQL gia lap ca che do 5.7 va 8.0 co RSA)
+------------------------------------------------------------------------
+- Server khoi dong khong loi tren Java 21.
+- Dang nhap, tu dang ky tai khoan, tao nhan vat, vao game qua socket, di chuyen: PASS.
+- Rubi vao game: goi thong tin nhan vat va trang bi gui xuong client co hieu ung phat sang
+  cap cao nhat cho vu khi (766) va ao (785).
+- 50 bot vao game, danh quai, len cap; nguoi choi thay bot di chuyen.
+- Dich vu diem: xem / tru / cong diem dung.
+- 02/12/2026 tren may that: Windows 11, Java 26, MySQL 26.10 (caching_sha2_password): cai DB, khoi dong
+  server 3,1 giay, 50 bot online danh quai, game_activity_log ghi login/bot; KiemTra (tao tai khoan moi +
+  nhan vat moi) va Rubi deu PASS sau khi Viet hoa jar. Client moi chua duoc mo thu tren emulator.
+
+------------------------------------------------------------------------
+CAU HINH
+------------------------------------------------------------------------
+server\service\bot.xml          bat/tat bot, so bot, chu ky di pho ban, may chu dang nhap tich hop
+server\conf\gateway.properties  cong dang nhap (7000), ten may chu, tu dang ky tai khoan, meo
+server\conf\server.xml          ket noi DB chinh (CaiDat_Database.bat tu ghi)
+
+LICH SU HOAT DONG: bang xj_gameserver_9.game_activity_log
+   SELECT * FROM game_activity_log ORDER BY id DESC LIMIT 100;
+   SELECT * FROM game_activity_log WHERE is_bot=1 ORDER BY id DESC LIMIT 100;
+   SELECT * FROM game_activity_log WHERE event='bot_gear_upgrade' ORDER BY id DESC LIMIT 50;
+
+------------------------------------------------------------------------
+NEU CO LOI
+------------------------------------------------------------------------
+- "[MySQL-compat] MySQL tu choi dang nhap: Access denied" -> sai mat khau, chay lai CaiDat_Database.bat.
+- "Connection refused" toi cong 3306 -> dich vu MySQL chua chay / sai cong.
+- Cong 7000 hoac 999 bi chiem -> doi http_port / charge_port trong server\conf\gateway.properties
+  (doi charge_port thi doi ca dia chi localhost:999 trong server\service\charge.xml va gm.xml).
+- Gui lai cho minh noi dung cua so ChayServer.bat (cac dong [Bot], [MySQL-compat], Exception).
+
+------------------------------------------------------------------------
+GIAO DIEN MENU MOI + CO CHU (02/12/2026)
+------------------------------------------------------------------------
+- Co chu tu dong theo khung hinh: man hinh logic >= 700x440 dung chu LON, >= 460x300 chu VUA, nho hon dung chu nho.
+  Doi trong LongTinh.jad (va MANIFEST):  LT-Font: auto | small | medium | large
+  Neu chu qua to tren may ban: LT-Font: medium.
+- Tui do / nhan vat: khung gon giua man hinh, o trang bi to xep sat quanh be nhan vat, chi so co nhan.
+- Bang chi tiet vat pham: ten mau pham chat + icon, hang lo kham (ngoc xanh = da kham), chi so vang,
+  yeu cau cap / phai hien do neu nhan vat chua dung duoc.
+- Bang "Dat phim tat": ve bang cung ham voi thanh phim tat man hinh chinh -> cung 8 o, cung so phim, cung icon;
+  mo dung trang phim tat dang hien ngoai man hinh; nut "Trang 1/2" doi trang. Phim huong (2 4 6 8) hien mui ten.
+- Menu kieu cu (NPC, nhiem vu, cua hang...): nen go chuyen mau, bang ten do ruou vien vang, dong dang chon
+  dai do, bong bong loi thoai NPC mau go toi, nut Xac Nhan / Tro Ve vang to. Ngat dong theo tu (khong cat giua tu).
+- Xem truoc giao dien tren may tinh: source\XemTruocGiaoDien.bat (anh ra source\xem_truoc\).

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <id>1</id>
+    <exp>0</exp>
+    <money>0</money>
+    <goodsSum>1</goodsSum>
+    <goods1ID>340089</goods1ID>
+  </data>
+  <data>
+    <id>2</id>
+    <exp>1000</exp>
+    <money>100000</money>
+    <goodsSum>6</goodsSum>
+    <goods1ID>1112090</goods1ID>
+	 <goods2ID>1111090</goods2ID>	
+	 <goods3ID>1110090</goods3ID>	
+	 <goods4ID>1109090</goods4ID>	
+	<goods5ID>1108090</goods5ID>
+	<goods6ID>340068</goods6ID>
+  </data>
+  <data>
+    <id>3</id>
+    <exp>0</exp>
+    <money>0</money>
+    <goodsSum>1</goodsSum>
+    <goods1ID>340091</goods1ID>
+  </data>
+  <data>
+    <id>4</id>
+    <exp>0</exp>
+    <money>0</money>
+    <goodsSum>1</goodsSum>
+    <goods1ID>340092</goods1ID>
+  </data>
+  <data>
+    <id>5</id>
+    <exp>0</exp>
+    <money>0</money>
+    <goodsSum>1</goodsSum>
+    <goods1ID>340093</goods1ID>
+  </data>
+</include>

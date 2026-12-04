@@ -1,0 +1,255 @@
+package base;
+
+import java.util.Enumeration;
+import java.util.Hashtable;
+import javax.microedition.lcdui.Graphics;
+import javax.microedition.lcdui.Image;
+
+/**
+ * Hieu ung trung chieu tu thiet ke (ve them tren hoat anh ky nang goc cho sinh dong, ro rang hon):
+ *  - quang sang toa ra duoi muc tieu, vong song xung kich lan rong roi mo dan, 8 tia lap lanh ban ra, chop sang luc trung;
+ *  - mau theo tung ky nang (lua cam, bang xanh, set vang, doc luc, huyen thuat tim, thanh quang trang vang) - co dinh moi ky nang;
+ *  - dai ~7 khung hinh (~0.7 giay o 10 khung/giay): du thay ro ma khong lam cham thao tac.
+ * Anh hieu ung sinh bang thuat toan (gradient tron, vong, ngoi sao 4 canh) o do phan giai that, luu bo nho theo mau.
+ */
+public final class SkillFx {
+
+  private SkillFx() {}
+
+  public static boolean enabled = true;
+
+  /** Bang mau: [mau chinh, mau sang (loi)]. */
+  private static final int[][] PALETTE = {
+    { 0xFF7A1E, 0xFFE08A },   // lua
+    { 0x38C8FF, 0xE6FBFF },   // bang
+    { 0xFFD21E, 0xFFFFD0 },   // set
+    { 0x5CFF6A, 0xE8FFD8 },   // doc / moc
+    { 0xB45CFF, 0xF2DFFF },   // huyen thuat
+    { 0xFFF0B0, 0xFFFFFF },   // thanh quang
+  };
+
+  private static final int LIFE = 7;   // so khung hinh song cua mot vu trung chieu
+  private static final int MAX = 24;
+
+  // vu trung chieu dang song: toa do the gioi (diem logic), mau, khung hinh bat dau, hat giong
+  private static final int[] bx = new int[MAX], by = new int[MAX], bc = new int[MAX], bs = new int[MAX], bseed = new int[MAX];
+  private static final long[] bt = new long[MAX];
+  private static int count = 0;
+
+  // sprite ky nang da thay (de chi tao 1 vu moi lan chieu bat dau)
+  private static final Hashtable seen = new Hashtable();
+  private static long lastPrune = 0;
+
+  /** Goi khi ve hoat anh ky nang tren muc tieu (xoff, yoff = toa do man hinh logic cua chan muc tieu). */
+  public static void onSkillDraw(Object sprite, int frame, int skillPicId, int xoff, int yoff) {
+    if (!enabled) return;
+    long now = DCanvas.frameCount;
+    Long last = (Long) seen.get(sprite);
+    seen.put(sprite, new Long(now));
+    if (last == null || now - last.longValue() > 3) {
+      spawn(xoff + Param.getInstance().CAMERAX, yoff + Param.getInstance().CAMERAY, colorFor(skillPicId), now, skillPicId);
+    }
+    if (now - lastPrune > 50) {
+      lastPrune = now;
+      Enumeration e = seen.keys();
+      while (e.hasMoreElements()) {
+        Object k = e.nextElement();
+        if (now - ((Long) seen.get(k)).longValue() > 20) seen.remove(k);
+      }
+    }
+  }
+
+  private static int colorFor(int skillPicId) {
+    int h = skillPicId * 0x9E3779B1;
+    h ^= h >>> 15;
+    return (h & 0x7FFFFFFF) % PALETTE.length;
+  }
+
+  private static void spawn(int wx, int wy, int c, long now, int seed) {
+    if (count >= MAX) {
+      // bo vu cu nhat
+      for (int i = 1; i < count; i++) {
+        bx[i - 1] = bx[i]; by[i - 1] = by[i]; bc[i - 1] = bc[i]; bt[i - 1] = bt[i]; bseed[i - 1] = bseed[i];
+      }
+      count--;
+    }
+    bx[count] = wx;
+    by[count] = wy;
+    bc[count] = c;
+    bt[count] = now;
+    bseed[count] = seed;
+    count++;
+  }
+
+  /** Ve cac vu trung chieu (goi sau khi ve the gioi, truoc giao dien). g = Graphics logic cua game. */
+  public static void draw(Graphics g) {
+    if (!enabled || count == 0) return;
+    long now = DCanvas.frameCount;
+    // bo vu het han
+    int k = 0;
+    for (int i = 0; i < count; i++) {
+      if (now - bt[i] < LIFE) {
+        bx[k] = bx[i]; by[k] = by[i]; bc[k] = bc[i]; bt[k] = bt[i]; bseed[k] = bseed[i];
+        k++;
+      }
+    }
+    count = k;
+    boolean hd = HdWorld.active || (ScreenScaler.isKeyed() && HdWorld.real() != null);
+    Graphics t = hd ? ScreenScaler.screen : g;
+    if (t == null) return;
+    int camX = Param.getInstance().CAMERAX, camY = Param.getInstance().CAMERAY;
+    if (hd) t.setClip(ScreenScaler.offX, ScreenScaler.offY, ScreenScaler.toReal(Macro.SCREEN_WIDTH), ScreenScaler.toReal(Macro.SCREEN_GAME_HEIGHT));
+    for (int i = 0; i < count; i++) {
+      int age = (int) (now - bt[i]);
+      int sx = bx[i] - camX, sy = by[i] - camY;
+      if (sx < -80 || sy < -80 || sx > Macro.SCREEN_WIDTH + 80 || sy > Macro.SCREEN_GAME_HEIGHT + 80) continue;
+      int px = hd ? ScreenScaler.offX + ScreenScaler.toReal(sx) : sx;
+      int py = hd ? ScreenScaler.offY + ScreenScaler.toReal(sy) : sy;
+      int u = hd ? ScreenScaler.toReal(16) : 16;   // 16 diem logic theo diem that
+      drawBurst(t, px, py, u, bc[i], age, bseed[i]);
+    }
+    if (hd) t.setClip(0, 0, 32767, 32767);
+  }
+
+  private static void drawBurst(Graphics t, int px, int py, int u, int c, int age, int seed) {
+    int[] pal = PALETTE[c];
+    float f = age / (float) (LIFE - 1);         // 0..1
+    int chestY = py - u * 3 / 2;                 // ngang nguc muc tieu
+    // 1) quang sang duoi chan: lon dan, mo dan
+    int gr = u * (18 + age * 3) / 16;
+    int ga = (int) (200 * (1 - f));
+    drawImg(t, glow(pal[0], gr * 2, ga), px, py - u / 4);
+    // 2) chop sang ngan o nguc (2 khung dau)
+    if (age < 2) drawImg(t, glow(pal[1], u * 3, age == 0 ? 255 : 150), px, chestY);
+    // 3) vong song xung kich lan rong
+    int rr = u * (8 + age * 9) / 8;
+    drawImg(t, ring(pal[0], pal[1], rr * 2, (int) (230 * (1 - f))), px, py - u / 4);
+    // 4) 8 tia lap lanh ban ra tu nguc
+    int sa = (int) (255 * (1 - f * f));
+    int sz = Math.max(4, u * (12 - age) / 16);
+    for (int k = 0; k < 8; k++) {
+      int ang = k * 45 + (seed * 37 % 45);
+      int dist = u * (6 + age * 10) / 8 + ((seed >> k) & 7);
+      int dx = dist * COS[ang % 360 / 15] / 1000;
+      int dy = dist * SIN[ang % 360 / 15] / 1000 * 3 / 4;   // det theo phoi canh
+      drawImg(t, spark(pal[1], pal[0], sz, sa), px + dx, chestY + dy);
+    }
+  }
+
+  private static void drawImg(Graphics t, Image im, int cx, int cy) {
+    if (im == null) return;
+    t.drawImage(im, cx, cy, Graphics.HCENTER | Graphics.VCENTER);
+  }
+
+  // cos/sin moi 15 do, x1000
+  private static final int[] COS = new int[24], SIN = new int[24];
+  static {
+    for (int i = 0; i < 24; i++) {
+      double a = Math.toRadians(i * 15);
+      COS[i] = (int) Math.round(Math.cos(a) * 1000);
+      SIN[i] = (int) Math.round(Math.sin(a) * 1000);
+    }
+  }
+
+  // ------------------------------------------------------------------ anh hieu ung sinh bang thuat toan (co bo nho)
+  private static final Hashtable cache = new Hashtable();
+
+  private static Image cached(String key) {
+    return (Image) cache.get(key);
+  }
+
+  private static Image store(String key, int[] px, int w, int h) {
+    if (cache.size() > 400) cache.clear();
+    Image im = PngImage.create(px, w, h);
+    cache.put(key, im);
+    return im;
+  }
+
+  /** Lam tron do trong suot ve 6 muc de it anh khac nhau (bo nho nho, van muot). */
+  private static int q(int a) {
+    a = Math.max(0, Math.min(255, a));
+    return (a + 25) / 51 * 51;
+  }
+
+  private static int qs(int s) {
+    return Math.max(4, (s + 3) / 4 * 4);
+  }
+
+  /** Quang sang tron: tam dac, mep mo (gradient binh phuong), elip det 3/4. */
+  private static Image glow(int rgb, int d, int alpha) {
+    alpha = q(alpha);
+    d = qs(d);
+    if (alpha <= 0) return null;
+    String key = "g" + rgb + "_" + d + "_" + alpha;
+    Image im = cached(key);
+    if (im != null) return im;
+    int h = d * 3 / 4;
+    int[] p = new int[d * h];
+    float r = d / 2f, ry = h / 2f;
+    for (int y = 0; y < h; y++) {
+      for (int x = 0; x < d; x++) {
+        float nx = (x + 0.5f - r) / r, ny = (y + 0.5f - ry) / ry;
+        float dd = nx * nx + ny * ny;
+        if (dd >= 1) continue;
+        float v = (1 - dd);
+        v = v * v;
+        int a = (int) (alpha * v);
+        if (a > 0) p[y * d + x] = (a << 24) | rgb;
+      }
+    }
+    return store(key, p, d, h);
+  }
+
+  /** Vong song: vanh sang (loi sang + vien mau) tren elip det 3/4. */
+  private static Image ring(int rgb, int core, int d, int alpha) {
+    alpha = q(alpha);
+    d = qs(d);
+    if (alpha <= 0) return null;
+    String key = "r" + rgb + "_" + d + "_" + alpha;
+    Image im = cached(key);
+    if (im != null) return im;
+    int h = d * 3 / 4;
+    int[] p = new int[d * h];
+    float r = d / 2f, ry = h / 2f;
+    float thick = Math.max(0.06f, 6f / d);
+    for (int y = 0; y < h; y++) {
+      for (int x = 0; x < d; x++) {
+        float nx = (x + 0.5f - r) / r, ny = (y + 0.5f - ry) / ry;
+        float dist = (float) Math.sqrt(nx * nx + ny * ny);
+        float e = Math.abs(dist - (1 - thick * 1.5f)) / thick;
+        if (e >= 1) continue;
+        float v = 1 - e;
+        int a = (int) (alpha * v);
+        int c = v > 0.6f ? core : rgb;
+        if (a > 0) p[y * d + x] = (a << 24) | c;
+      }
+    }
+    return store(key, p, d, h);
+  }
+
+  /** Tia lap lanh: ngoi sao 4 canh, loi trang sang, vien mau. */
+  private static Image spark(int core, int rgb, int s, int alpha) {
+    alpha = q(alpha);
+    s = qs(s);
+    if (alpha <= 0) return null;
+    String key = "s" + rgb + "_" + s + "_" + alpha;
+    Image im = cached(key);
+    if (im != null) return im;
+    int d = s * 2;
+    int[] p = new int[d * d];
+    float r = s;
+    for (int y = 0; y < d; y++) {
+      for (int x = 0; x < d; x++) {
+        float nx = Math.abs(x + 0.5f - r) / r, ny = Math.abs(y + 0.5f - r) / r;
+        // ngoi sao 4 canh: |x|^0.5 + |y|^0.5 < 1
+        float v = 1 - ((float) Math.sqrt(nx) + (float) Math.sqrt(ny));
+        if (v <= 0) continue;
+        v = Math.min(1, v * 2.2f);
+        int a = (int) (alpha * v);
+        int c = v > 0.7f ? core : rgb;
+        if (a > 0) p[y * d + x] = (a << 24) | c;
+      }
+    }
+    return store(key, p, d, d);
+  }
+}

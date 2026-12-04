@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<include>
+    <data>
+        <id>1</id>
+        <countDown>30</countDown>
+        <name>Sử Thi Vũ Khí Gói Quà</name>
+        <point>20</point>
+        <goods>340098</goods>
+        <commPushContent>#s3 Chiến Thần Trùng Sinh: #e Chỉ Cần #s22 Nguyên #e Tốn Hao, Lập Hưởng Giá Trị 99 Nguyên Đỉnh Cấp Trang Bị, Quét Ngang Tân Thủ Thôn! Hạn Lúc Tranh Mua: #s2 Tử Sắc Sử Thi Vũ Khí 5 Kiện #e</commPushContent>
+        <commConfirmContent>Xác Định Tốn Hao 20 Điểm Số Mua Sử Thi Vũ Khí Gói Quà, Quét Ngang Tân Thủ Thôn Sao?</commConfirmContent>
+        <pushNum>2</pushNum>
+        <push1Type>1</push1Type>
+        <limit1Content>Thật Đáng Tiếc, Ngài Lần Này Mua Cần Thiết Gửi Đi Tin Nhắn Đầu Số Đã Vượt Qua Bản Nhật Tin Nhắn Hạn Ngạch Còn Thừa Đầu Số Hoặc Tháng Này Tin Nhắn Hạn Ngạch Còn Thừa Đầu Số, Không Cách Nào Tham Dự Lần Này Hoạt Động.#hh Xin Ngài Ở Trong Game Theo Trái Công Năng Khóa, Lựa Chọn Thương Thành Tiến Hành Thực Thẻ Nạp Tiền, Để Tránh Lần Nữa Bỏ Lỡ Chúng Ta Đằng Sau Cái Khác Hạn Lượng Bán Hạ Giá Hoạt Động.#hh Tại Thương Thành Tiến Hành Nạp Tiền Có Thể Hưởng Nạp Tiền Đặc Biệt Ưu Đãi, Nhiều Mạo Xưng Nhiều Đưa, Ưu Đãi Nhiều Hơn.</limit1Content>
+        <push1Content>Gửi Đi 2 Cái Tin Nhắn Ngắn ( Mỗi Đầu 1 Nguyên, Không Chứa Thông Tin Phí ) Liền Có Thể Có Được Gói Quà, Còn Chờ Cái Gì? Lập Tức Gửi Đi Đi.</push1Content>
+        <push2Type>3</push2Type>
+        <limit2Content>Rất tiếc, mức chi tiêu cần thiết cho giao dịch này vượt quá hạn mức tích lũy tối đa trong ngày (30 Nguyên), nên bạn không thể tham gia hoạt động. Trong game, nhấn phím chức năng trái, chọn Cửa hàng để nạp thẻ và tiếp tục tham gia các chương trình ưu đãi. Nạp thẻ tại Cửa hàng có thể nhận ưu đãi: nạp càng nhiều, quà càng nhiều.</limit2Content>
+        <push2Content>Chỉ cần thanh toán 2 Nguyên là bạn có thể nhận gói quà. Còn chờ gì nữa? Hãy thanh toán ngay. Sau khi xác nhận, bạn sẽ nhận được tin nhắn tính phí trong ít phút; vui lòng làm theo hướng dẫn để hoàn tất thanh toán.</push2Content>
+    </data>
+    <data>
+        <id>2</id>
+        <countDown>30</countDown>
+        <name>Siêu Giá Trị Tọa Kỵ Gói Quà</name>
+        <point>20</point>
+        <goods>340067</goods>
+        <commPushContent>#s3 Rong Ruổi Tiên Kính: #e Thương Thành Giá Bán 4 Nguyên Tọa Kỵ Phù ( Ngựa ) Gói Quà, Hiện Tại Ngài Chỉ Cần #s22 Nguyên #e Liền Có Thể Có Được! Hạn Lúc Miểu Sát, Tốc Độ Ra Tay Đi!#s2 Tọa Kỵ Phù ( Ngựa )*10#e</commPushContent>
+        <commConfirmContent>Xác Định Tốn Hao 20 Điểm Số Mua Tọa Kỵ Phù ( Ngựa ) Gói Quà, Rong Ruổi Tiên Kính Thế Giới Sao?</commConfirmContent>
+        <pushNum>2</pushNum>
+        <push1Type>1</push1Type>
+        <limit1Content>Thật Đáng Tiếc, Ngài Lần Này Mua Cần Thiết Gửi Đi Tin Nhắn Đầu Số Đã Vượt Qua Bản Nhật Tin Nhắn Hạn Ngạch Còn Thừa Đầu Số Hoặc Tháng Này Tin Nhắn Hạn Ngạch Còn Thừa Đầu Số, Không Cách Nào Tham Dự Lần Này Hoạt Động.#hh Xin Ngài Ở Trong Game Theo Trái Công Năng Khóa, Lựa Chọn Thương Thành Tiến Hành Thực Thẻ Nạp Tiền, Để Tránh Lần Nữa Bỏ Lỡ Chúng Ta Đằng Sau Cái Khác Hạn Lượng Bán Hạ Giá Hoạt Động.#hh Tại Thương Thành Tiến Hành Nạp Tiền Có Thể Hưởng Nạp Tiền Đặc Biệt Ưu Đãi, Nhiều Mạo Xưng Nhiều Đưa, Ưu Đãi Nhiều Hơn.</limit1Content>
+        <push1Content>Gửi Đi 2 Cái Tin Nhắn Ngắn ( Mỗi Đầu 1 Nguyên, Không Chứa Thông Tin Phí ) Liền Có Thể Có Được Gói Quà, Còn Chờ Cái Gì? Lập Tức Gửi Đi Đi.</push1Content>
+        <push2Type>3</push2Type>
+        <limit2Content>Rất tiếc, mức chi tiêu cần thiết cho giao dịch này vượt quá hạn mức tích lũy tối đa trong ngày (30 Nguyên), nên bạn không thể tham gia hoạt động. Trong game, nhấn phím chức năng trái, chọn Cửa hàng để nạp thẻ và tiếp tục tham gia các chương trình ưu đãi. Nạp thẻ tại Cửa hàng có thể nhận ưu đãi: nạp càng nhiều, quà càng nhiều.</limit2Content>
+        <push2Content>Chỉ cần thanh toán 2 Nguyên là bạn có thể nhận gói quà. Còn chờ gì nữa? Hãy thanh toán ngay. Sau khi xác nhận, bạn sẽ nhận được tin nhắn tính phí trong ít phút; vui lòng làm theo hướng dẫn để hoàn tất thanh toán.</push2Content>
+    </data>
+    <data>
+        <id>3</id>
+        <countDown>30</countDown>
+        <name>Chân Ái Tỏ Tình Gói Quà</name>
+        <point>20</point>
+        <goods>340066</goods>
+        <commPushContent>#s3 Trên Trời Rơi Xuống Kỳ Duyên: #e Còn Không Có Đi Hướng Ngài Người Yêu Biểu Đạt Yêu Thương Sao? Hiện Tại Chỉ Cần #s22 Nguyên #e Liền Có Thể Thu Hoạch Được Thương Thành Giá Bán 20 Nguyên Tình Yêu Hôn Nhân Gói Quà! Hạn Lúc Miểu Sát, Nhanh Lên Tranh Mua Đi!#s2 Hoa Tươi *10, Sô Cô La *2#e</commPushContent>
+        <commConfirmContent>Xác Định Tốn Hao 20 Điểm Số Mua Tình Yêu Hôn Nhân Gói Quà, Thành Tựu Mỹ Mãn Hôn Nhân Sao?</commConfirmContent>
+        <pushNum>2</pushNum>
+        <push1Type>1</push1Type>
+        <limit1Content>Thật Đáng Tiếc, Ngài Lần Này Mua Cần Thiết Gửi Đi Tin Nhắn Đầu Số Đã Vượt Qua Bản Nhật Tin Nhắn Hạn Ngạch Còn Thừa Đầu Số Hoặc Tháng Này Tin Nhắn Hạn Ngạch Còn Thừa Đầu Số, Không Cách Nào Tham Dự Lần Này Hoạt Động.#hh Xin Ngài Ở Trong Game Theo Trái Công Năng Khóa, Lựa Chọn Thương Thành Tiến Hành Thực Thẻ Nạp Tiền, Để Tránh Lần Nữa Bỏ Lỡ Chúng Ta Đằng Sau Cái Khác Hạn Lượng Bán Hạ Giá Hoạt Động.#hh Tại Thương Thành Tiến Hành Nạp Tiền Có Thể Hưởng Nạp Tiền Đặc Biệt Ưu Đãi, Nhiều Mạo Xưng Nhiều Đưa, Ưu Đãi Nhiều Hơn.</limit1Content>
+        <push1Content>Gửi Đi 2 Cái Tin Nhắn Ngắn ( Mỗi Đầu 1 Nguyên, Không Chứa Thông Tin Phí ) Liền Có Thể Có Được Gói Quà, Còn Chờ Cái Gì? Lập Tức Gửi Đi Đi.</push1Content>
+        <push2Type>3</push2Type>
+        <limit2Content>Rất tiếc, mức chi tiêu cần thiết cho giao dịch này vượt quá hạn mức tích lũy tối đa trong ngày (30 Nguyên), nên bạn không thể tham gia hoạt động. Trong game, nhấn phím chức năng trái, chọn Cửa hàng để nạp thẻ và tiếp tục tham gia các chương trình ưu đãi. Nạp thẻ tại Cửa hàng có thể nhận ưu đãi: nạp càng nhiều, quà càng nhiều.</limit2Content>
+        <push2Content>Chỉ cần thanh toán 2 Nguyên là bạn có thể nhận gói quà. Còn chờ gì nữa? Hãy thanh toán ngay. Sau khi xác nhận, bạn sẽ nhận được tin nhắn tính phí trong ít phút; vui lòng làm theo hướng dẫn để hoàn tất thanh toán.</push2Content>
+    </data>
+    <data>
+        <id>4</id>
+        <countDown>30</countDown>
+        <name>Kỹ Năng Đại Sư Gói Quà</name>
+        <point>100</point>
+        <goods>340023</goods>
+        <commPushContent>#s3 Cái Thế Thần Công: #e Ngài Thế Mà Ôm Cây Đợi Thỏ Thu Được Giá Đặc Biệt Viêm Hoàng Thiên Thư Mua Cơ Hội ( Thương Thành Bán Ra 25 Nguyên ), Hiện Chỉ Cần #s210#e Nguyên Liền Có Thể Có Được! Hạn Lúc Miểu Sát, Tốc Độ Ra Tay Đi!#hh#s2 Viêm Hoàng Thiên Thư *1#e</commPushContent>
+        <commConfirmContent>Xác Định Tốn Hao 100 Điểm Số Mua Viêm Hoàng Thiên Thư, Tu Luyện Tuyệt Thế Thần Công Sao?</commConfirmContent>
+        <pushNum>1</pushNum>
+        <push1Type>3</push1Type>
+        <limit1Content>Thật Đáng Tiếc, Ngài Lần Này Mua Cần Thiết Tốn Hao Tiền Điện Thoại Hạn Mức Đã Vượt Qua Bản Nhật Nhưng Tiêu Phí Tích Lũy Hạn Ngạch (30 Nguyên ), Không Cách Nào Tham Dự Lần Này Hoạt Động.#hh Xin Ngài Ở Trong Game Theo Trái Công Năng Khóa, Lựa Chọn Thương Thành Tiến Hành Thực Thẻ Nạp Tiền, Để Tránh Lần Nữa Bỏ Lỡ Chúng Ta Đằng Sau Cái Khác Hạn Lượng Bán Hạ Giá Hoạt Động.#hh Tại Thương Thành Tiến Hành Nạp Tiền Có Thể Hưởng Nạp Tiền Đặc Biệt Ưu Đãi, Nhiều Mạo Xưng Nhiều Đưa, Ưu Đãi Nhiều Hơn.</limit1Content>
+        <push1Content>Chỉ Cần Thanh Toán 10 Nguyên Liền Có Thể Có Được Gói Quà, Còn Chờ Cái Gì? Lập Tức Thanh Toán Đi. Xác Nhận Thanh Toán Sau Ngài Sẽ Tại Sau Đó Thu Được Một Đầu Kế Phí Tin Nhắn, Xin Nhấn Nhắc Nhở Thao Tác Tiến Hành Thanh Toán.</push1Content>
+    </data>
+    <data>
+        <id>5</id>
+        <countDown>30</countDown>
+        <name>Phi Hành Tọa Kỵ Gói Quà</name>
+        <point>300</point>
+        <goods>340046</goods>
+        <commPushContent>#s3 Vân Mộng Tiên Duyên: #e Nghĩ Thể Nghiệm Rời Đi Mặt Đất Phi Hành Cảm Giác Sao?, Thương Thành Giá Bán 60 Nguyên Tiên Hạc Tọa Kỵ ( Vĩnh Cửu ), Hiện Tại Chỉ Cần #s230 Nguyên #e!, Cơ Hội Chỉ Lần Này Một Lần! Tốc Độ Ra Tay Đi!#s2 Tiên Hạc Tọa Kỵ ( Vĩnh Cửu )*1#e</commPushContent>
+        <commConfirmContent>Xác Định Tốn Hao 300 Điểm Số Mua Tiên Hạc Tọa Kỵ ( Vĩnh Cửu ), Thể Nghiệm Như Bay Cảm Thụ Sao?</commConfirmContent>
+        <pushNum>1</pushNum>
+        <push1Type>3</push1Type>
+        <limit1Content>Thật Đáng Tiếc, Ngài Lần Này Mua Cần Thiết Tốn Hao Tiền Điện Thoại Hạn Mức Đã Vượt Qua Bản Nhật Nhưng Tiêu Phí Tích Lũy Hạn Ngạch (30 Nguyên ), Không Cách Nào Tham Dự Lần Này Hoạt Động.#hh Xin Ngài Ở Trong Game Theo Trái Công Năng Khóa, Lựa Chọn Thương Thành Tiến Hành Thực Thẻ Nạp Tiền, Để Tránh Lần Nữa Bỏ Lỡ Chúng Ta Đằng Sau Cái Khác Hạn Lượng Bán Hạ Giá Hoạt Động.#hh Tại Thương Thành Tiến Hành Nạp Tiền Có Thể Hưởng Nạp Tiền Đặc Biệt Ưu Đãi, Nhiều Mạo Xưng Nhiều Đưa, Ưu Đãi Nhiều Hơn.</limit1Content>
+        <push1Content>Chỉ Cần Thanh Toán 30 Nguyên Liền Có Thể Có Được Gói Quà, Còn Chờ Cái Gì? Lập Tức Thanh Toán Đi. Xác Nhận Thanh Toán Sau Ngài Sẽ Tại Sau Đó Thu Được Một Đầu Kế Phí Tin Nhắn, Xin Nhấn Nhắc Nhở Thao Tác Tiến Hành Thanh Toán.</push1Content>
+    </data>
+    <data>
+        <id>6</id>
+        <countDown>30</countDown>
+        <name>Sơ Cấp Cường Hóa Gói Quà (19 Cấp Trở Xuống )</name>
+        <point>50</point>
+        <goods>340068</goods>
+        <commPushContent>#s3 Tuyệt Thế Thần Binh: #e Thiếu Khuyết Cường Hóa Vật Liệu? Thương Thành Giá Bán 12 Nguyên Cường Hóa Gói Quà (19 Cấp Trở Xuống ), Hiện Tại #s25 Nguyên #e Liền Tặng Cho Ngươi, Cơ Hội Chỉ Lần Này Một Lần, Nhanh Lên Xuất Thủ Cầm Xuống Đi!#s2 Khoan Thạch *6, Bóc Ra Thạch *6, Hoàn Mỹ Lăng Chỉ Riêng Thạch *6#e</commPushContent>
+        <commConfirmContent>Xác Định Tốn Hao 50 Điểm Số Mua Cường Hóa Gói Quà (19 Cấp Trở Xuống ), Chế Tạo Thần Binh Lợi Khí Sao?</commConfirmContent>
+        <pushNum>1</pushNum>
+        <push1Type>3</push1Type>
+        <limit1Content>Thật Đáng Tiếc, Ngài Lần Này Mua Cần Thiết Tốn Hao Tiền Điện Thoại Hạn Mức Đã Vượt Qua Bản Nhật Nhưng Tiêu Phí Tích Lũy Hạn Ngạch (30 Nguyên ), Không Cách Nào Tham Dự Lần Này Hoạt Động.#hh Xin Ngài Ở Trong Game Theo Trái Công Năng Khóa, Lựa Chọn Thương Thành Tiến Hành Thực Thẻ Nạp Tiền, Để Tránh Lần Nữa Bỏ Lỡ Chúng Ta Đằng Sau Cái Khác Hạn Lượng Bán Hạ Giá Hoạt Động.#hh Tại Thương Thành Tiến Hành Nạp Tiền Có Thể Hưởng Nạp Tiền Đặc Biệt Ưu Đãi, Nhiều Mạo Xưng Nhiều Đưa, Ưu Đãi Nhiều Hơn.</limit1Content>
+        <push1Content>Chỉ Cần Thanh Toán 5 Nguyên Liền Có Thể Có Được Gói Quà, Còn Chờ Cái Gì? Lập Tức Thanh Toán Đi. Xác Nhận Thanh Toán Sau Ngài Sẽ Tại Sau Đó Thu Được Một Đầu Kế Phí Tin Nhắn, Xin Nhấn Nhắc Nhở Thao Tác Tiến Hành Thanh Toán.</push1Content>
+    </data>
+    <data>
+        <id>7</id>
+        <countDown>30</countDown>
+        <name>Trung Cấp Cường Hóa Gói Quà (20~39 Cấp )</name>
+        <point>150</point>
+        <goods>340069</goods>
+        <commPushContent>#s3 Tuyệt Thế Thần Binh: #e Đánh Quái Thăng Cấp Không Tác Dụng Sao? Thương Thành Giá Bán 24 Nguyên Cường Hóa Gói Quà (20~39 Cấp ), Hiện Tại Chỉ Cần #s215 Nguyên #e Liền Có Thể Có Được, Hạn Lúc Tranh Mua Nhanh Ra Tay Đi!#s2 Khoan Thạch *9, Bóc Ra Thạch *9, Hoàn Mỹ Tụ Ánh Sáng Thạch *9#e</commPushContent>
+        <commConfirmContent>Xác Định Tốn Hao 150 Điểm Số Mua Cường Hóa Gói Quà (20 Cấp Trở Xuống ), Chế Tạo Thần Binh Lợi Khí Sao?</commConfirmContent>
+        <pushNum>1</pushNum>
+        <push1Type>3</push1Type>
+        <limit1Content>Thật Đáng Tiếc, Ngài Lần Này Mua Cần Thiết Tốn Hao Tiền Điện Thoại Hạn Mức Đã Vượt Qua Bản Nhật Nhưng Tiêu Phí Tích Lũy Hạn Ngạch (30 Nguyên ), Không Cách Nào Tham Dự Lần Này Hoạt Động.#hh Xin Ngài Ở Trong Game Theo Trái Công Năng Khóa, Lựa Chọn Thương Thành Tiến Hành Thực Thẻ Nạp Tiền, Để Tránh Lần Nữa Bỏ Lỡ Chúng Ta Đằng Sau Cái Khác Hạn Lượng Bán Hạ Giá Hoạt Động.#hh Tại Thương Thành Tiến Hành Nạp Tiền Có Thể Hưởng Nạp Tiền Đặc Biệt Ưu Đãi, Nhiều Mạo Xưng Nhiều Đưa, Ưu Đãi Nhiều Hơn.</limit1Content>
+        <push1Content>Chỉ Cần Thanh Toán 15 Nguyên Liền Có Thể Có Được Gói Quà, Còn Chờ Cái Gì? Lập Tức Thanh Toán Đi. Xác Nhận Thanh Toán Sau Ngài Sẽ Tại Sau Đó Thu Được Một Đầu Kế Phí Tin Nhắn, Xin Nhấn Nhắc Nhở Thao Tác Tiến Hành Thanh Toán.</push1Content>
+    </data>
+    <data>
+        <id>8</id>
+        <countDown>30</countDown>
+        <name>Cao Cấp Cường Hóa Gói Quà (40~59 Cấp )</name>
+        <point>300</point>
+        <goods>340070</goods>
+        <commPushContent>#s3 Tuyệt Thế Thần Binh: #e Ngài Trang Bị Còn Không Có Tia Chớp Sao? Thương Thành Giá Bán 48 Nguyên Cường Hóa Gói Quà (40~59 Cấp ), Hiện Tại Chỉ Cần #s230#e Nguyên Liền Có Thể Có Được, Lóe Sáng Làm Mình!#s2 Khoan Thạch *12, Bóc Ra Thạch *12, Hoàn Mỹ Nguyên Chỉ Riêng Thạch *12, Nữ Oa Thạch *1#e</commPushContent>
+        <commConfirmContent>Xác Định Tốn Hao 300 Điểm Số Mua Cường Hóa Gói Quà (21 Cấp Trở Xuống ), Chế Tạo Thần Binh Lợi Khí Sao?</commConfirmContent>
+        <pushNum>1</pushNum>
+        <push1Type>3</push1Type>
+        <limit1Content>Thật Đáng Tiếc, Ngài Lần Này Mua Cần Thiết Tốn Hao Tiền Điện Thoại Hạn Mức Đã Vượt Qua Bản Nhật Nhưng Tiêu Phí Tích Lũy Hạn Ngạch (30 Nguyên ), Không Cách Nào Tham Dự Lần Này Hoạt Động.#hh Xin Ngài Ở Trong Game Theo Trái Công Năng Khóa, Lựa Chọn Thương Thành Tiến Hành Thực Thẻ Nạp Tiền, Để Tránh Lần Nữa Bỏ Lỡ Chúng Ta Đằng Sau Cái Khác Hạn Lượng Bán Hạ Giá Hoạt Động.#hh Tại Thương Thành Tiến Hành Nạp Tiền Có Thể Hưởng Nạp Tiền Đặc Biệt Ưu Đãi, Nhiều Mạo Xưng Nhiều Đưa, Ưu Đãi Nhiều Hơn.</limit1Content>
+        <push1Content>Chỉ Cần Thanh Toán 30 Nguyên Liền Có Thể Có Được Gói Quà, Còn Chờ Cái Gì? Lập Tức Thanh Toán Đi. Xác Nhận Thanh Toán Sau Ngài Sẽ Tại Sau Đó Thu Được Một Đầu Kế Phí Tin Nhắn, Xin Nhấn Nhắc Nhở Thao Tác Thanh Toán.</push1Content>
+    </data>
+</include>

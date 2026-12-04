@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <typename>Nhiệm Vụ</typename>
+    <typeID>1</typeID>
+    <iconID>307</iconID>
+    <iconID2>308</iconID2>
+  </data>
+  <data>
+    <typename>Mua Bán</typename>
+    <typeID>2</typeID>
+    <iconID>302</iconID>
+  </data>
+  <data>
+    <typename>Sửa Chữa</typename>
+    <typeID>3</typeID>
+    <iconID>305</iconID>
+  </data>
+  <data>
+    <typename>Trao Đổi</typename>
+    <typeID>4</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Truyền Tống</typename>
+    <typeID>5</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Đấu Giá</typename>
+    <typeID>6</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Thương Khố</typename>
+    <typeID>7</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Hộp Thư</typename>
+    <typeID>8</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Huấn Luyện Kỹ Năng</typename>
+    <typeID>9</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Quản Lý Bang</typename>
+    <typeID>10</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Binh Khí Phổ</typename>
+    <typeID>11</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Huấn Luyện Thu Thập</typename>
+    <typeID>12</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Huấn Luyện Chế Tạo</typename>
+    <typeID>13</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Cây Đa</typename>
+    <typeID>14</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Sứ Giả Hạnh Phúc</typename>
+    <typeID>15</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Sứ Giả Hôn Lễ</typename>
+    <typeID>16</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Truyền Tống Phó Bản</typename>
+    <typeID>17</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Chuyển Nghề</typename>
+    <typeID>18</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Trả Lời Câu Hỏi</typename>
+    <typeID>19</typeID>
+    <iconID>304</iconID>
+  </data>
+  <data>
+    <typename>Mã Đổi Quà</typename>
+    <typeID>20</typeID>
+    <iconID>304</iconID>
+  </data>
+    <data>
+    <typename>Mã Đổi Quà</typename>
+    <typeID>21</typeID>
+    <iconID>311</iconID>
+  </data>
+      <data>
+    <typename>Mã Đổi Quà</typename>
+    <typeID>22</typeID>
+    <iconID>140</iconID>
+  </data>
+</include>

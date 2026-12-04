@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+ <data>
+    <mapID>120</mapID>
+    <cellX>355</cellX>
+    <cellY>98</cellY>
+    <name>Đoạn Hồn Thôn</name>
+    <desc>Một trong năm cổ thành lớn nhất của Ma Tộc, nằm ở phần phía bắc của Ám Nguyệt Cổ Thành, là nơi sinh của các lực lượng Ma Tộc, Thanh Dương, nhà lãnh đạo cổ đại, lãnh đạo các chiến binh  trong địa hình khó khăn nhất của vùng đất cằn cỗi này. Đây là một nơi tập hợp cho những chiến binh mới làm quen của Ma Tộc! (cấp độ thích hợp 1-15)</desc>
+  </data>
+  <data>
+    <mapID>60</mapID>
+    <cellX>310</cellX>
+    <cellY>67</cellY>
+    <name>Rừng Đoạn Hồn</name>
+    <desc>Nằm ở địa hình đồi núi, có những cây ngắn hơn trên tất cả các sườn núi, và nó là vị trí phòng thủ gần nhất! (Cấp độ thích hợp 8-10)</desc>
+  </data>
+  <data>
+    <mapID>61</mapID>
+    <cellX>264</cellX>
+    <cellY>54</cellY>
+    <name>Đoạn Hồn Chi Địa</name>
+    <desc>Nơi linh thiêng nhất ở lục địa Ma Tộc, môi trường sống của Đại Thiên Chúa Ma Tộc (cấp phù hợp 8-12)</desc>
+  </data>
+  <data>
+    <mapID>62</mapID>
+    <cellX>356</cellX>
+    <cellY>128</cellY>
+    <name>Đoạn Hồn Thảo Nguyên</name>
+    <desc>Khu vực này được trồng quanh năm với khí hậu ẩm ướt, đặc điểm của cảnh quan làm cho nơi đây trở thành thiên đường nốt ruồi (phù hợp với cấp độ 8-15)</desc>
+  </data>
+  <data>
+    <mapID>63</mapID>
+    <cellX>414</cellX>
+    <cellY>153</cellY>
+    <name>Bờ Hồ Ám Mộc</name>
+    <desc>Nằm ở rìa khu vực linh hồn chết, khu vực có mật độ dân cư đông đúc và ven hồ, do đó có tên là Khu Rừng U Ám (cấp phù hợp 8-12)</desc>
+  </data>
+  <data>
+    <mapID>64</mapID>
+    <cellX>455</cellX>
+    <cellY>171</cellY>
+    <name>Ám Mộc Thảo Nguyên</name>
+    <desc>Nằm trên bờ biển phía tây, có rất nhiều cây nguyệt quế và khoáng sản kim loại phong phú và ngọc bích. (phù hợp cấp 8-15)</desc>
+  </data>
+  <data>
+    <mapID>65</mapID>
+    <cellX>242</cellX>
+    <cellY>86</cellY>
+    <name>Ám Nguyệt cổ Thành</name>
+    <desc>Ám Nguyệt cổ Thành là Một trong năm cổ thành lớn nhất của Ma Tộc, phía bắc là gần Đoạn Hồn Thôn nơi sinh của Ma Tộc , và về phía nam đến thị trấn quân sự của Ma Thành. (Cấp độ thích hợp 15-30)</desc>
+    <dungeon_entry_mapID>407</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>66</mapID>
+    <cellX>195</cellX>
+    <cellY>85</cellY>
+    <name>Ám Nguyệt Vụ Lĩnh</name>
+    <desc>Một vùng đất hoang dã phía tây của Ám Nguyệt Cổ Thành, vùng đất đồi trụy của Lich of the Bohai Sea (cấp thích hợp 10-14)</desc>
+  </data>
+  <data>
+    <mapID>67</mapID>
+    <cellX>195</cellX>
+    <cellY>54</cellY>
+    <name>Ám Nguyệt Sơn Cốc</name>
+    <desc>Biến hình của cây chết, nơi có hẻm núi dốc, khí hậu thay đổi thất thường, và có ánh sáng và bóng tối vào ban đêm, bí ẩn và không thể đoán trước! (cấp thích hợp 10-15)</desc>
+  </data>
+  <data>
+    <mapID>68</mapID>
+    <cellX>76</cellX>
+    <cellY>25</cellY>
+    <name>Bất Dạ Sương Lĩnh</name>
+    <desc>Trong vùng đất phủ đầy tuyết, không có hoa, có nhiều loài chim kỳ lạ trên núi. (phù hợp cấp 10-15)</desc>
+  </data>
+  <data>
+    <mapID>69</mapID>
+    <cellX>90</cellX>
+    <cellY>73</cellY>
+    <name>Bất Dạ Băng Sương</name>
+    <desc>Có một hẻm núi ở phía nam, tên là Liehong, nơi nhiều loài chim kỳ lạ phát triển, gió phía nam thổi từ đây. (phù hợp cấp 10-15)</desc>
+  </data>
+  <data>
+    <mapID>70</mapID>
+    <cellX>29</cellX>
+    <cellY>63</cellY>
+    <name>Ác Long Cổ Mộ</name>
+    <desc>Một vực thẳm vô hình, nằm ở dưới đáy đại lục Ma Tộc, là nơi các quái vật quỷ và một số vị thần bị giam cầm. (phù hợp cấp 10-20)</desc>
+    <dungeon_entry_mapID>300</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>71</mapID>
+    <cellX>85</cellX>
+    <cellY>128</cellY>
+    <name>Đồng Tuyết Bất Dạ</name>
+    <desc>Một khu vực lạnh, không có hoa, chỉ có một nhóm quái vật ác! (Cấp thích hợp 10-17)</desc>
+  </data>
+  <data>
+    <mapID>72</mapID>
+    <cellX>22</cellX>
+    <cellY>146</cellY>
+    <name>Bất Dạ Ám Huyệt</name>
+    <desc>Nơi bí ẩn nhất ở lục địa Mozu, người ta nói rằng những người đã đi vào chưa bao giờ trở lại! (Cấp thích hợp 10-20)</desc>
+  </data>
+  <data>
+    <mapID>73</mapID>
+    <cellX>52</cellX>
+    <cellY>193</cellY>
+    <name>Bất Dạ Băng Sơn</name>
+    <desc>Có một con thú ở vùng núi của tảng băng trôi, có hình dạng như một con chim, theo truyền thuyết, ăn thịt của nó sẽ làm cho mọi người không ghen tị. (phù hợp cấp 10-20)</desc>
+  </data>
+  <data>
+    <mapID>74</mapID>
+    <cellX>278</cellX>
+    <cellY>127</cellY>
+    <name>Lối Mòn Mạc Nhật</name>
+    <desc>Không có hoa và cây ở vùng núi, nhưng có rất nhiều khoáng chất kim loại và ngọc bích. (phù hợp cấp 20-23)</desc>
+  </data>
+  <data>
+    <mapID>75</mapID>
+    <cellX>309</cellX>
+    <cellY>177</cellY>
+    <name>Mạc Nhật Bình Nguyên</name>
+    <desc>Ở đây, địa hình bằng phẳng, khí hậu ẩm ướt, và vùng đất màu mỡ nhất của Mozu là cơ sở sản xuất ngũ cốc quan trọng nhất trong gia đình! (cấp lợi nhuận 20-24)</desc>
+  </data>
+  <data>
+    <mapID>76</mapID>
+    <cellX>355</cellX>
+    <cellY>195</cellY>
+    <name>Mạc Nhật Di Chỉ</name>
+    <desc>Không có hoa và cây ở nơi này, và không có khoáng chất kim loại phong phú và ngọc bích.</desc>
+    <dungeon_entry_mapID>304</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>77</mapID>
+    <cellX>419</cellX>
+    <cellY>254</cellY>
+    <name>Núi Thiết Quan</name>
+    <desc>Những ngọn núi giàu khoáng chất kim loại và ngọc bích, và Yamashita tạo ra một viên pha lê tinh thể trong suốt. Nước muỗng có nguồn gốc từ đây, và sau đó chảy về phía nam vào sông hạt. (cấp độ phù hợp 20-25)</desc>
+  </data>
+  <data>
+    <mapID>78</mapID>
+    <cellX>472</cellX>
+    <cellY>307</cellY>
+    <name>Thiết Quan Sơn Đạo</name>
+    <desc>Trong thời cổ đại, các vị thần khoe khoang và mặt trăng đụng độ ở đây, và núi Shenlong của họ bị giết ở đây, và sau đó nó được gọi là Thiết Quan Sơn Đạo. (Cấp 20-23)</desc>
+  </data>
+  <data>
+    <mapID>79</mapID>
+    <cellX>503</cellX>
+    <cellY>346</cellY>
+    <name>Thiết Quan Vọng Nhai</name>
+    <desc>Những ngọn núi đầy cây Tần và cây Phoebe, nhiều cây viedo và cây đa dạng mọc dưới núi. (phù hợp cấp 20-30)</desc>
+  </data>
+  <data>
+    <mapID>80</mapID>
+    <cellX>541</cellX>
+    <cellY>288</cellY>
+    <name>Hang Ma Long</name>
+    <desc>Một sự kết hợp của ma thuật và ảo thuật. Người ta nói rằng người đi vào hang động sẽ thấy linh hồn của người chết sẽ tạo ra tình yêu không thể cưỡng lại được. (cấp độ phù hợp 20-30)</desc>
+    <dungeon_entry_mapID>312</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>81</mapID>
+    <cellX>511</cellX>
+    <cellY>182</cellY>
+    <name>Tà Niệm Cổ Thành</name>
+    <desc>Thành phố có bốn ô vuông và giống như một bàn thờ bằng đất ba tầng, có rất nhiều con sói trong thành phố, được bao quanh bởi các khoáng chất kim loại và nhiều chất liệu thảo dược khác nhau. (phù hợp lớp 20-30)</desc>
+    <dungeon_entry_mapID>316</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>82</mapID>
+    <cellX>574</cellX>
+    <cellY>169</cellY>
+    <name>Thềm Đá Tuyệt Vọng</name>
+    <desc>Có một loại quái vật trên các bậc thang bằng đá mặt trời, con ngựa được gọi là một cung thủ, nó có hình dáng như một con rắn bình thường, nhưng da bị hóa đá, âm thanh giống như một đứa bé khóc và ăn thịt người. (phù hợp cấp 30-31 )</desc>
+  </data>
+  <data>
+    <mapID>83</mapID>
+    <cellX>630</cellX>
+    <cellY>157</cellY>
+    <name>Đồng Vô Vọng</name>
+    <desc>Có hoa và cây rậm rạp ở vùng núi, cũng như động vật hoang dã, nhưng không có nước. (cấp phù hợp 30-33)</desc>
+  </data>
+  <data>
+    <mapID>84</mapID>
+    <cellX>649</cellX>
+    <cellY>107</cellY>
+    <name>Tử Vong Băng Đạo</name>
+    <desc>Đường mòn sông băng, bị nguyền rủa bởi các pháp sư của con người, là vùng đất của Liên minh Ma Tộc. (phù hợp cấp 30-35)</desc>
+  </data>
+  <data>
+    <mapID>85</mapID>
+    <cellX>677</cellX>
+    <cellY>68</cellY>
+    <name>Tử Vong Tuyết Lĩnh</name>
+    <desc>Chủ nhân Tuyết núi đã bị quản thúc tại gia, chủ nhân núi Tuyết ban đầu là một vị thần của thiên đàng, sau đó, vì khát khao ăn thịt người, đặc biệt là các chàng trai và cô con gái đã bị các thần linh lái vào thế giới. (phù hợp cấp 30-36)</desc>
+  </data>
+  <data>
+    <mapID>86</mapID>
+    <cellX>570</cellX>
+    <cellY>102</cellY>
+    <name>Cương Thi Thôn</name>
+    <desc>Một trong năm lâu đài chính của Ma Tộc , thời cổ đại, nhà lãnh đạo Qingyang đã xây dựng Cương Thị Thôn với sự kỳ diệu của đàn hạc, nơi ông xây dựng hệ thống phòng thủ mạnh mẽ nhất. Đây là nơi tập hợp của quân đội ưu tú Ma Tộc! (Thích hợp cấp 30-40)</desc>
+  </data>
+  <data>
+    <mapID>87</mapID>
+    <cellX>568</cellX>
+    <cellY>68</cellY>
+    <name>Tà Long Sơn Lĩnh</name>
+    <desc>Có rất nhiều quái thú lạ ở vùng núi, và những con bò bạo lực huyền thoại. (Phù hợp cấp 30-35)</desc>
+  </data>
+  <data>
+    <mapID>88</mapID>
+    <cellX>568</cellX>
+    <cellY>34</cellY>
+    <name>Tà Long Khê Cốc</name>
+    <desc>Không có hoa và cây ở nơi này, nhưng có rất nhiều khoáng chất kim loại. Nước bắt nguồn từ đây, sau đó chảy về phía nam vào Cương Thi Thôn (cấp từ 30-37) </desc>
+  </data>
+  <data>
+    <mapID>89</mapID>
+    <cellX>602</cellX>
+    <cellY>23</cellY>
+    <name>Động Tà Long</name>
+    <desc>Trong hang động bí ẩn, nước chảy vào hang động vào mùa xuân và nó chảy ra khỏi hang động vào mùa hè, nhưng nó bị chặn trong mùa đông. (phù hợp cấp 30-38)</desc>
+    <dungeon_entry_mapID>320</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>90</mapID>
+    <cellX>492</cellX>
+    <cellY>97</cellY>
+    <name>Băng Phong Thành Hạ</name>
+    <desc>Một thành phố cổ phủ đầy tuyết và băng, thành phố được lấp đầy bởi những chú lùn nước thực hành hàng ngàn năm! (Cấp 30-38)</desc>
+  </data>
+  <data>
+    <mapID>91</mapID>
+    <cellX>468</cellX>
+    <cellY>62</cellY>
+    <name>Vong Giả Chi Tháp</name>
+    <desc>Trong thời cổ đại, con nhện bị bắt giữ bởi Đại Thiên Chúa Ma Tộc, biến anh thành một con bò, nơi anh bị quái vật và bê đuổi theo, sau đó, nhà lãnh đạo Thanh Dương đã sử dụng một ngôi chùa để ngăn chặn tinh thần của nhện ở đây.  (phù hợp cấp 30-35)</desc>
+    <dungeon_entry_mapID>324</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>92</mapID>
+    <cellX>467</cellX>
+    <cellY>19</cellY>
+    <name>Băng Phong Hồ Bạn</name>
+    <desc>Nước ngọt bắt nguồn từ đây và sau đó chảy về phía nam vào biển Bột Hải. Có một loại quái vật trên núi, có hình dạng giống như một con hổ trắng hùng mạnh, và nó sẽ có màu trắng rực rỡ vào ban đêm, tên là một con hổ băng giá biến hình (cấp thích hợp 30-40)</desc>
+  </data>
+  <data>
+    <mapID>93</mapID>
+    <cellX>172</cellX>
+    <cellY>155</cellY>
+    <name>Ma Thành</name>
+    <desc>Sự tồn tại của Ma Thành, một trong năm lâu đài lớn nhất của Ma Tộc, tượng trưng cho tinh thần dân tộc mạnh mẽ của Ma Tộc, nằm trên bờ Biển Đông, và là một ngọn đồi trên núi với ánh sáng và bóng tối. . (phù hợp cấp 40-50)</desc>
+  </data>
+  <data>
+    <mapID>94</mapID>
+    <cellX>131</cellX>
+    <cellY>221</cellY>
+    <name>Đầm Ma Long</name>
+    <desc>Trong trận chiến đầu tiên của con người, Tsing Lung bị xúc động bởi tinh thần nổi dậy của người Terran, và sau đó họ đã giúp lực lượng Thanh Dương chiến đấu chống lại các lực thế lực Ma tộc sau chiến tranh, Đầm Ma Long đã có người ở đây trong hồ bơi (Cấp 40-43)</desc>
+  </data>
+  <data>
+    <mapID>95</mapID>
+    <cellX>168</cellX>
+    <cellY>236</cellY>
+    <name>Loạn Tán Cương</name>
+    <desc>Không có hoa và cây ở vùng núi, và có những tảng đá sa thạch ở khắp mọi nơi, bột là người cai trị ở đây. (Cấp 40-43)</desc>
+  </data>
+  <data>
+    <mapID>96</mapID>
+    <cellX>226</cellX>
+    <cellY>253</cellY>
+    <name>Ma Diễm Cốc</name>
+    <desc>Rồng lửa là người bảo vệ con người. Bởi vì những kẻ thù của người Terran trong lợi ích của Vân Tiên Hoa Giới bị đẩy xuống đất bởi những linh hồn ma quỷ, có những con đại bàng hói hàng ngày ăn mồi của họ, sau đó lớn lên một lần nữa và một lần nữa. Sau đó, Thanh Dương, thủ lĩnh của gia tộc Terran, đã cứu anh ta, vì thế, hậu duệ ở đây được gọi là Thung Lũng Phép Thuật. (phù hợp cấp 40-45)</desc>
+  </data>
+  <data>
+    <mapID>97</mapID>
+    <cellX>124</cellX>
+    <cellY>269</cellY>
+    <name>Ám Sắc Bình Nguyên</name>
+    <desc>Có rất nhiều khoáng chất kim loại và ngọc bích, có hoa và cây dày đặc, nhưng không có động vật hoang dã và không có nước. (cấp độ 40-47 thích hợp)</desc>
+  </data>
+  <data>
+    <mapID>98</mapID>
+    <cellX>65</cellX>
+    <cellY>274</cellY>
+    <name>Hài Cốt Doanh Địa</name>
+    <desc>Không có hoa và cây cối. Có một con quái vật sinh sống ở đây Âm thanh của đám đông giống như một con bò cày, tên là Hei Ling Mùa đông đang cúi xuống trong khi mùa hè đang phục hồi, ăn thịt của nó có thể làm cho mọi người không bị bệnh cồng kềnh. (phù hợp cấp 40-47)</desc>
+    <dungeon_entry_mapID>328</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>100</mapID>
+    <cellX>209</cellX>
+    <cellY>125</cellY>
+    <name>U Hồn Bình Nguyên</name>
+    <desc>Có một con thú ở trên núi, có hình dáng giống như một con ngựa nhưng có những góc kỳ lạ, mùa đông đang cúi mình trong hang động, tên là một con kỳ lân bạo lực (Cấp độ 35-42)</desc>
+  </data>
+  <data>
+    <mapID>101</mapID>
+    <cellX>266</cellX>
+    <cellY>219</cellY>
+    <name>Huyết Sắc Cấm Địa</name>
+    <desc>Nằm ở rìa của Thành phố Phép thuật, nó rất quan trọng như một pháo đài chiến lược, do đó, có một cái hồ, vì vậy những con chim sẽ đến đây để uống ở đây! (Cấp 40-44)</desc>
+  </data>
+  <data>
+    <mapID>102</mapID>
+    <cellX>310</cellX>
+    <cellY>235</cellY>
+    <name>Huyết Sắc Cấm Địa</name>
+    <desc>Theo truyền thuyết, nơi có tổng cộng mười bốn Canyon, đi qua 6530, ẩn bên trong một loạt các con thú nguy hiểm. (phù hợp cấp 40-44)</desc>
+  </data>
+  <data>
+    <mapID>103</mapID>
+    <cellX>292</cellX>
+    <cellY>292</cellY>
+    <name>Ác Ma Tế Đàn</name>
+    <desc>Đây là một đồng cỏ rộng lớn, nằm giữa Thành phố Phép thuật và Thị trấn Ma. Đây là một pháo đài chiến lược rất quan trọng. (Trình độ cấp 40-47)</desc>
+  </data>
+  <data>
+    <mapID>104</mapID>
+    <cellX>308</cellX>
+    <cellY>337</cellY>
+    <name>Rừng Cấm Cố</name>
+    <desc>Nằm ở cuối phía nam của đại lục của Rồng, những ngọn núi đầy cây, nhưng không có cỏ hoa, có rất nhiều con thú lạ ở vùng núi. (Phù hợp cấp 45-50)</desc>
+  </data>
+  <data>
+    <mapID>105</mapID>
+    <cellX>331</cellX>
+    <cellY>392</cellY>
+    <name>Thước Phược Mật Lâm</name>
+    <desc>Núi có nhiều khoáng chất kim loại và ngọc bích, có hoa và cây rậm rạp dưới núi, nhưng không có động vật hoang dã và không có nước. (Thích hợp cấp 50-52)</desc>
+  </data>
+  <data>
+    <mapID>106</mapID>
+    <cellX>422</cellX>
+    <cellY>416</cellY>
+    <name>U Linh Sơn Đạo</name>
+    <desc>Những ngọn núi giàu khoáng chất kim loại và cây cối, và chân đồi giàu lúa mạch. Có những gã khổng lồ bí ẩn và khủng khiếp ở độ sâu của chân đồi (phù hợp với cấp 50-54)</desc>
+  </data>
+  <data>
+    <mapID>107</mapID>
+    <cellX>429</cellX>
+    <cellY>467</cellY>
+    <name>Quỷ Linh Quan</name>
+    <desc>Không có hoa và cây cối, có những tảng đá ở khắp mọi nơi, có rất nhiều bóng ma bí ẩn. Nước lũ bắt nguồn từ ngọn núi này và sau đó chảy về phía nam vào biển Bột Hải. (phù hợp cấp 50-55)</desc>
+  </data>
+  <data>
+    <mapID>108</mapID>
+    <cellX>514</cellX>
+    <cellY>434</cellY>
+    <name>Lối Mòn Quỷ Khấp</name>
+    <desc>Một đường mòn rất ma quái, nơi Liên minh Ma Tộc liên tục phục kích cuộc xâm lược của các lực lượng Terran. (Thuộc tính cấp 50-54)</desc>
+  </data>
+  <data>
+    <mapID>109</mapID>
+    <cellX>514</cellX>
+    <cellY>394</cellY>
+    <name>U Hồn Trấn</name>
+    <desc>Một trong năm lâu đài lớn nhất của Ma Tộc là căn cứ tiên tiến gần nhất với khu vực Vân Tiên Hoa Giới và các lực lượng Terran. Dưới đây là những chiến binh Ma Tộc tốt nhất, và U Hồn Trấn cũng được biết đến như là ngôi nhà của người dũng cảm (Cấp 50-60)</desc>
+  </data>
+  <data>
+    <mapID>110</mapID>
+    <cellX>583</cellX>
+    <cellY>404</cellY>
+    <name>Âm Ám Thụ Hải</name>
+    <desc>Vào thời điểm đó, để chống lại sự tấn công của các lực lượng Terran, các lực lượng Mozu đã biến đổi các khu rừng rậm rạp ở đây.Những cây này vô biên, giống như biển cây, do đó có tên: Tối cây tối (Cấp độ 50-55).</desc>
+  </data>
+  <data>
+    <mapID>111</mapID>
+    <cellX>602</cellX>
+    <cellY>358</cellY>
+    <name>Ma Diễm Động Quật</name>
+    <desc>Có một loại quái vật trong hang động, trông giống như một con ngao khổng lồ nhưng có mái tóc lợn, nó giống như một con lợn, khi nó xuất hiện, nó sẽ gây ra một trận hạn hán lớn trên thế giới (Cấp thích hợp 50-57)</desc>
+    <dungeon_entry_mapID>332</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>112</mapID>
+    <cellX>608</cellX>
+    <cellY>460</cellY>
+    <name>Ma Tính Sơn Giản</name>
+    <desc>Những ngọn núi giàu khoáng chất kim loại, và Yamashita giàu aloe vera. Blackwater bắt nguồn từ ngọn núi này và sau đó chảy về phía nam ra biển. (Phù hợp cấp 50-56) </desc>
+  </data>
+  <data>
+    <mapID>113</mapID>
+    <cellX>532</cellX>
+    <cellY>469</cellY>
+    <name>Ma Văn Bi Đình</name>
+    <desc>Ở phía bắc núi, bạn có thể thấy Yajiya, và bạn có thể thấy Núi Tà Ác ở phía đông Có một loại quái vật trên núi, giống như một con nhện, và tiếng kêu giống như một con chó và cái tên là một gian hàng. (Cấp 50-60) )</desc>
+  </data>
+  <data>
+    <mapID>114</mapID>
+    <cellX>667</cellX>
+    <cellY>433</cellY>
+    <name>Ma Ngấn Cổ Đạo</name>
+    <desc>Ở khu vực hẹp nhất của đường Ma, những người băng qua đường thường bị cướp bởi những tên cướp. Hãy nhớ chú ý đến sự an toàn khi đi một mình. (cấp thích hợp 50-58)</desc>
+  </data>
+  <data>
+    <mapID>115</mapID>
+    <cellX>687</cellX>
+    <cellY>370</cellY>
+    <name>Thang Mây Ma Long</name>
+    <desc>Các cạnh của Rồng quỷ rồng là tiền tuyến của cuộc chiến chống lại lực lượng Terran. (cấp thích hợp 50-58)</desc>
+  </data>
+  <data>
+    <mapID>116</mapID>
+    <cellX>685</cellX>
+    <cellY>298</cellY>
+    <name>Điện Ma Giới</name>
+    <desc>Hiên Viên và Thanh Dương đã kết thúc trận chiến, sau này họ được gọi Đỉnh Ma Giới (Cấp 50-60)</desc>
+    <dungeon_entry_mapID>336</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>41</mapID>
+    <cellX>223</cellX>
+    <cellY>26</cellY>
+    <name>Đỉnh Huyết Vân</name>
+    <desc>Những ngọn núi dốc đứng đầy đá. Surabaya có nguồn gốc từ ngọn núi này và sau đó chảy về phía nam vào cột. (phù hợp cấp 25-30)</desc>
+  </data>
+  <data>
+    <mapID>99</mapID>
+    <cellX>180</cellX>
+    <cellY>11</cellY>
+    <name>Nô Dịch Thánh Điện</name>
+    <desc>Cung điện ma quỷ, theo truyền thuyết, tất cả những người đến trong đã không xuất hiện trở lại. (Cấp thích hợp 25-35)</desc>
+    <dungeon_entry_mapID>308</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>417</mapID>
+    <cellX>355</cellX>
+    <cellY>98</cellY>
+    <name>Đoạn Hồn Thôn</name>
+    <desc>Khu vực phụ gắn với Đoạn Hồn Thôn.</desc>
+  </data>
+  <data>
+    <mapID>418</mapID>
+    <cellX>355</cellX>
+    <cellY>98</cellY>
+    <name>Đoạn Hồn Thôn</name>
+    <desc>Khu vực phụ gắn với Đoạn Hồn Thôn.</desc>
+  </data>
+</include>

@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<include>
+  <data>
+    <id>31001</id>
+    <name>Vật Chất Trần Ai</name>
+    <icon>7</icon>
+    <des>Một loại bụi nguyên tố đại địa</des>
+  </data>
+  <data>
+    <id>31002</id>
+    <name>Nguyên Tố Trần Ai</name>
+    <icon>7</icon>
+    <des>Một loại bụi nguyên tố đại địa</des>
+  </data>
+  <data>
+    <id>31003</id>
+    <name>Sinh Mệnh Trần Ai</name>
+    <icon>7</icon>
+    <des>Một loại bụi nguyên tố đại địa</des>
+  </data>
+  <data>
+    <id>31004</id>
+    <name>Linh Hồn Trần Ai</name>
+    <icon>7</icon>
+    <des>Một loại bụi nguyên tố đại địa</des>
+  </data>
+  <data>
+    <id>31005</id>
+    <name>Tiên Linh Trần Ai</name>
+    <icon>7</icon>
+    <des>Một loại bụi nguyên tố đại địa</des>
+  </data>
+  <data>
+    <id>31006</id>
+    <name>Vật Chất Quang Phổ</name>
+    <icon>2</icon>
+    <des>Tia nắng mặt trời, một phần cấu thành thế giới</des>
+  </data>
+  <data>
+    <id>31007</id>
+    <name>Nguyên Tố Quang Phổ</name>
+    <icon>59</icon>
+    <des>Tia nắng mặt trời, một phần cấu thành thế giới</des>
+  </data>
+  <data>
+    <id>31008</id>
+    <name>Sinh Mệnh Quang Phổ</name>
+    <icon>22</icon>
+    <des>Tia nắng mặt trời, một phần cấu thành thế giới</des>
+  </data>
+  <data>
+    <id>31009</id>
+    <name>Linh Hồn Quang Phổ</name>
+    <icon>87</icon>
+    <des>Tia nắng mặt trời, một phần cấu thành thế giới</des>
+  </data>
+  <data>
+    <id>31010</id>
+    <name>Tiên Linh Quang Phổ</name>
+    <icon>57</icon>
+    <des>Tia nắng mặt trời, một phần cấu thành thế giới</des>
+  </data>
+  <data>
+    <id>31011</id>
+    <name>Thanh Đồng Sa Trần</name>
+    <icon>42</icon>
+    <des>Cát bụi vật chất hỗn hợp, to hơn bụi thường</des>
+  </data>
+  <data>
+    <id>31012</id>
+    <name>Thuần Đồng Sa Trần</name>
+    <icon>42</icon>
+    <des>Cát bụi vật chất hỗn hợp, to hơn bụi thường</des>
+  </data>
+  <data>
+    <id>31013</id>
+    <name>Tử Đồng Sa Trần</name>
+    <icon>42</icon>
+    <des>Cát bụi vật chất hỗn hợp, to hơn bụi thường</des>
+  </data>
+  <data>
+    <id>31014</id>
+    <name>Ngân Sa Trần</name>
+    <icon>42</icon>
+    <des>Cát bụi vật chất hỗn hợp, to hơn bụi thường</des>
+  </data>
+  <data>
+    <id>31015</id>
+    <name>Bạch Ngân Sa Trần</name>
+    <icon>42</icon>
+    <des>Cát bụi vật chất hỗn hợp, to hơn bụi thường</des>
+  </data>
+  <data>
+    <id>31016</id>
+    <name>Thánh Ngân Sa Trần</name>
+    <icon>42</icon>
+    <des>Cát bụi vật chất hỗn hợp, to hơn bụi thường</des>
+  </data>
+  <data>
+    <id>31017</id>
+    <name>Kim Sa Trần</name>
+    <icon>42</icon>
+    <des>Cát bụi vật chất hỗn hợp, to hơn bụi thường</des>
+  </data>
+  <data>
+    <id>31018</id>
+    <name>Ám Kim Sa Trần</name>
+    <icon>42</icon>
+    <des>Cát bụi vật chất hỗn hợp, to hơn bụi thường</des>
+  </data>
+  <data>
+    <id>31019</id>
+    <name>Tử Kim Sa Trần</name>
+    <icon>42</icon>
+    <des>Cát bụi vật chất hỗn hợp, to hơn bụi thường</des>
+  </data>
+  <data>
+    <id>31020</id>
+    <name>Liễu Mộc Vi Lạp</name>
+    <icon>49</icon>
+    <des>Vi hạt gỗ, to hơn hạt cát bụi</des>
+  </data>
+  <data>
+    <id>31021</id>
+    <name>Dương Mộc Vi Lạp</name>
+    <icon>49</icon>
+    <des>Vi hạt gỗ, to hơn hạt cát bụi</des>
+  </data>
+  <data>
+    <id>31022</id>
+    <name>Hòe Mộc Vi Lạp</name>
+    <icon>49</icon>
+    <des>Vi hạt gỗ, to hơn hạt cát bụi</des>
+  </data>
+  <data>
+    <id>31023</id>
+    <name>Đào Mộc Vi Lạp</name>
+    <icon>49</icon>
+    <des>Vi hạt gỗ, to hơn hạt cát bụi</des>
+  </data>
+  <data>
+    <id>31024</id>
+    <name>Du Mộc Vi Lạp</name>
+    <icon>49</icon>
+    <des>Vi hạt gỗ, to hơn hạt cát bụi</des>
+  </data>
+  <data>
+    <id>31025</id>
+    <name>Hoa Lê Mộc Vi Lạp</name>
+    <icon>49</icon>
+    <des>Vi hạt gỗ, to hơn hạt cát bụi</des>
+  </data>
+  <data>
+    <id>31026</id>
+    <name>Kê Sí Mộc Vi Lạp</name>
+    <icon>49</icon>
+    <des>Vi hạt gỗ, to hơn hạt cát bụi</des>
+  </data>
+  <data>
+    <id>31027</id>
+    <name>Tử Đàn Mộc Vi Lạp</name>
+    <icon>49</icon>
+    <des>Vi hạt gỗ, to hơn hạt cát bụi</des>
+  </data>
+  <data>
+    <id>31028</id>
+    <name>Thiết Lực Mộc Vi Lạp</name>
+    <icon>49</icon>
+    <des>Vi hạt gỗ, to hơn hạt cát bụi</des>
+  </data>
+  <data>
+    <id>31029</id>
+    <name>Vật Chất Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31030</id>
+    <name>Nguyên Tố Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31031</id>
+    <name>Sinh Mệnh Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31032</id>
+    <name>Linh Hồn Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31033</id>
+    <name>Tiên Linh Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31034</id>
+    <name>Thuần Khiết Vật Chất Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31035</id>
+    <name>Thuần Khiết Nguyên Tố Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31036</id>
+    <name>Thuần Khiết Sinh Mệnh Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31037</id>
+    <name>Thuần Khiết Linh Hồn Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31038</id>
+    <name>Thuần Khiết Tiên Linh Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31039</id>
+    <name>Ám Ảnh Vật Chất Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31040</id>
+    <name>Ám Ảnh Nguyên Tố Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31041</id>
+    <name>Ám Ảnh Sinh Mệnh Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31042</id>
+    <name>Ám Ảnh Linh Hồn Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31043</id>
+    <name>Ám Ảnh Tiên Linh Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31044</id>
+    <name>Thủy Vật Chất Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31045</id>
+    <name>Thủy Nguyên Tố Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31046</id>
+    <name>Thủy Sinh Mệnh Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31047</id>
+    <name>Thủy Linh Hồn Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31048</id>
+    <name>Thủy Tiên Linh Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31049</id>
+    <name>Hỏa Vật Chất Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31050</id>
+    <name>Hỏa Nguyên Tố Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31051</id>
+    <name>Hỏa Sinh Mệnh Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31052</id>
+    <name>Hỏa Linh Hồn Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31053</id>
+    <name>Hỏa Tiên Linh Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31054</id>
+    <name>Thổ Vật Chất Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31055</id>
+    <name>Thổ Nguyên Tố Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31056</id>
+    <name>Thổ Sinh Mệnh Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31057</id>
+    <name>Thổ Linh Hồn Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31058</id>
+    <name>Thổ Tiên Linh Cấu Tạo Thể</name>
+    <icon>227</icon>
+    <des>Cấu trúc cơ bản của mọi vật chất trên thế gian</des>
+  </data>
+  <data>
+    <id>31059</id>
+    <name>Tử Thủy Tinh Sa Lạp</name>
+    <icon>226</icon>
+    <des>Cát sỏi bảo thạch, vô cùng quý giá</des>
+  </data>
+  <data>
+    <id>31060</id>
+    <name>Hoàng Ngọc Thạch Sa Lạp</name>
+    <icon>226</icon>
+    <des>Cát sỏi bảo thạch, vô cùng quý giá</des>
+  </data>
+  <data>
+    <id>31061</id>
+    <name>Hồng Bảo Thạch Sa Lạp</name>
+    <icon>226</icon>
+    <des>Cát sỏi bảo thạch, vô cùng quý giá</des>
+  </data>
+  <data>
+    <id>31062</id>
+    <name>Lam Bảo Thạch Sa Lạp</name>
+    <icon>226</icon>
+    <des>Cát sỏi bảo thạch, vô cùng quý giá</des>
+  </data>
+  <data>
+    <id>31063</id>
+    <name>Yêu Cơ Thạch Sa Lạp</name>
+    <icon>226</icon>
+    <des>Cát sỏi bảo thạch, vô cùng quý giá</des>
+  </data>
+  <data>
+    <id>31064</id>
+    <name>Lục Bảo Sa Lạp</name>
+    <icon>226</icon>
+    <des>Cát sỏi bảo thạch, vô cùng quý giá</des>
+  </data>
+  <data>
+    <id>31065</id>
+    <name>Hải Chi Tâm Sa Lạp</name>
+    <icon>226</icon>
+    <des>Cát sỏi bảo thạch, vô cùng quý giá</des>
+  </data>
+  <data>
+    <id>31066</id>
+    <name>Kim Cương Sa Lạp</name>
+    <icon>226</icon>
+    <des>Cát sỏi bảo thạch, vô cùng quý giá</des>
+  </data>
+  <data>
+    <id>31067</id>
+    <name>Kim Miêu Nhãn Sa Lạp</name>
+    <icon>226</icon>
+    <des>Cát sỏi bảo thạch, vô cùng quý giá</des>
+  </data>
+  <data>
+    <id>31068</id>
+    <name>Lục Ban Châu Phấn Mạt</name>
+    <icon>209</icon>
+    <des>Bột trân châu, cực kỳ hiếm</des>
+  </data>
+  <data>
+    <id>31069</id>
+    <name>Tử Diệu Châu Phấn Mạt</name>
+    <icon>209</icon>
+    <des>Bột trân châu, cực kỳ hiếm</des>
+  </data>
+  <data>
+    <id>31070</id>
+    <name>Hoàng Diệu Châu Phấn Mạt</name>
+    <icon>209</icon>
+    <des>Bột trân châu, cực kỳ hiếm</des>
+  </data>
+  <data>
+    <id>31071</id>
+    <name>Hoàng Quang Ngọc Phấn Mạt</name>
+    <icon>209</icon>
+    <des>Bột trân châu, cực kỳ hiếm</des>
+  </data>
+  <data>
+    <id>31072</id>
+    <name>Tử Ban Châu Phấn Mạt</name>
+    <icon>209</icon>
+    <des>Bột trân châu, cực kỳ hiếm</des>
+  </data>
+  <data>
+    <id>31073</id>
+    <name>Hoàng Ban Châu Phấn Mạt</name>
+    <icon>209</icon>
+    <des>Bột trân châu, cực kỳ hiếm</des>
+  </data>
+  <data>
+    <id>31074</id>
+    <name>Tử Quang Ngọc Phấn Mạt</name>
+    <icon>209</icon>
+    <des>Bột trân châu, cực kỳ hiếm</des>
+  </data>
+  <data>
+    <id>31075</id>
+    <name>Lục Diệu Châu Phấn Mạt</name>
+    <icon>209</icon>
+    <des>Bột trân châu, cực kỳ hiếm</des>
+  </data>
+  <data>
+    <id>31076</id>
+    <name>Lục Quang Ngọc Phấn Mạt</name>
+    <icon>209</icon>
+    <des>Bột trân châu, cực kỳ hiếm</des>
+  </data>
+  <data>
+    <id>31077</id>
+    <name>Tử Sắc Mê Vụ</name>
+    <icon>18</icon>
+    <des>Thứ như sương nước, có giá trị đặc biệt</des>
+  </data>
+  <data>
+    <id>31078</id>
+    <name>Lục Sắc Mê Vụ</name>
+    <icon>69</icon>
+    <des>Thứ như sương nước, có giá trị đặc biệt</des>
+  </data>
+  <data>
+    <id>31079</id>
+    <name>Hoàng Sắc Mê Vụ</name>
+    <icon>57</icon>
+    <des>Thứ như sương nước, có giá trị đặc biệt</des>
+  </data>
+  <data>
+    <id>31080</id>
+    <name>Tử Sắc Linh Hồn</name>
+    <icon>18</icon>
+    <des>Thứ như sương nước, có giá trị đặc biệt</des>
+  </data>
+  <data>
+    <id>31081</id>
+    <name>Lục Sắc Linh Hồn</name>
+    <icon>69</icon>
+    <des>Thứ như sương nước, có giá trị đặc biệt</des>
+  </data>
+  <data>
+    <id>31082</id>
+    <name>Hoàng Sắc Linh Hồn</name>
+    <icon>57</icon>
+    <des>Thứ như sương nước, có giá trị đặc biệt</des>
+  </data>
+  <data>
+    <id>31083</id>
+    <name>Ám Ảnh Phù Trần</name>
+    <icon>91</icon>
+    <des>Bụi nguyên tố, chứa ma lực mạnh mẽ</des>
+  </data>
+  <data>
+    <id>31084</id>
+    <name>Thần Thánh Phù Trần</name>
+    <icon>91</icon>
+    <des>Bụi nguyên tố, chứa ma lực mạnh mẽ</des>
+  </data>
+  <data>
+    <id>31085</id>
+    <name>Chước Nhiệt Phù Trần</name>
+    <icon>91</icon>
+    <des>Bụi nguyên tố, chứa ma lực mạnh mẽ</des>
+  </data>
+  <data>
+    <id>31086</id>
+    <name>Đại Địa Phù Trần</name>
+    <icon>91</icon>
+    <des>Bụi nguyên tố, chứa ma lực mạnh mẽ</des>
+  </data>
+  <data>
+    <id>31087</id>
+    <name>Thâm Hải Phù Trần</name>
+    <icon>91</icon>
+    <des>Bụi nguyên tố, chứa ma lực mạnh mẽ</des>
+  </data>
+</include>

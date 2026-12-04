@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <id>340066</id>
+    <name>Túi Quà Tình Yêu Hôn Nhân</name>
+    <goodsSum>2</goodsSum>
+    <goods1ID>340062</goods1ID>
+    <goods1Num>10</goods1Num>
+    <goods2ID>340063</goods2ID>
+    <goods2Num>2</goods2Num>
+  </data>
+  <data>
+    <id>340067</id>
+    <name>Túi Quà Bùa Thú Cưỡi (Ngựa)</name>
+    <goodsSum>5</goodsSum>
+    <goods1ID>340048</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340048</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>340048</goods3ID>
+    <goods3Num>1</goods3Num>
+    <goods4ID>340048</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>340048</goods5ID>
+    <goods5Num>1</goods5Num>
+  </data>
+  <data>
+    <id>340068</id>
+    <name>Túi Quà Cường Hóa (dưới cấp 19)</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340001</goods1ID>
+    <goods1Num>6</goods1Num>
+    <goods2ID>340002</goods2ID>
+    <goods2Num>6</goods2Num>
+    <goods3ID>340009</goods3ID>
+    <goods3Num>6</goods3Num>
+  </data>
+  <data>
+    <id>340069</id>
+    <name>Túi Quà Cường Hóa (cấp 20~39)</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340001</goods1ID>
+    <goods1Num>9</goods1Num>
+    <goods2ID>340002</goods2ID>
+    <goods2Num>9</goods2Num>
+    <goods3ID>340012</goods3ID>
+    <goods3Num>9</goods3Num>
+  </data>
+  <data>
+    <id>340070</id>
+    <name>Túi Quà Cường Hóa (cấp 40~59)</name>
+    <goodsSum>4</goodsSum>
+    <goods1ID>340001</goods1ID>
+    <goods1Num>12</goods1Num>
+    <goods2ID>340002</goods2ID>
+    <goods2Num>12</goods2Num>
+    <goods3ID>340015</goods3ID>
+    <goods3Num>12</goods3Num>
+    <goods4ID>340019</goods4ID>
+    <goods4Num>1</goods4Num>
+  </data>
+  <data>
+    <id>340071</id>
+    <name>Túi Quà Cường Hóa (cấp 60)</name>
+    <goodsSum>4</goodsSum>
+    <goods1ID>340001</goods1ID>
+    <goods1Num>20</goods1Num>
+    <goods2ID>340002</goods2ID>
+    <goods2Num>20</goods2Num>
+    <goods3ID>340018</goods3ID>
+    <goods3Num>20</goods3Num>
+    <goods4ID>340019</goods4ID>
+    <goods4Num>2</goods4Num>
+  </data>
+  <data>
+    <id>340072</id>
+    <name>Túi Quà Đếm Ngược (2 phút)</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>310001</goods1ID>
+    <goods1Num>5</goods1Num>
+    <goods2ID>340024</goods2ID>
+    <goods2Num>2</goods2Num>
+    <goods3ID>340078</goods3ID>
+    <goods3Num>1</goods3Num>
+  </data>
+  <data>
+    <id>340073</id>
+    <name>Túi Quà Đếm Ngược (5 phút)</name>
+    <goodsSum>2</goodsSum>
+    <goods1ID>310012</goods1ID>
+    <goods1Num>5</goods1Num>
+    <goods2ID>340042</goods2ID>
+    <goods2Num>1</goods2Num>
+  </data>
+  <data>
+    <id>340074</id>
+    <name>Túi Quà Đếm Ngược (10 phút)</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340025</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340024</goods2ID>
+    <goods2Num>2</goods2Num>
+    <goods3ID>340043</goods3ID>
+    <goods3Num>2</goods3Num>
+  </data>
+  <data>
+    <id>340075</id>
+    <name>Túi Quà Đếm Ngược (20 phút)</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340025</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340028</goods2ID>
+    <goods2Num>2</goods2Num>
+    <goods3ID>340030</goods3ID>
+    <goods3Num>1</goods3Num>
+  </data>
+  <data>
+    <id>340076</id>
+    <name>Túi Quà Đếm Ngược (30 phút)</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340031</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340043</goods2ID>
+    <goods2Num>2</goods2Num>
+    <goods3ID>340042</goods3ID>
+    <goods3Num>1</goods3Num>
+  </data>
+  <data>
+    <id>340077</id>
+    <name>Túi Quà Đếm Ngược (60 phút)</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>310002</goods1ID>
+    <goods1Num>5</goods1Num>
+    <goods2ID>340028</goods2ID>
+    <goods2Num>5</goods2Num>
+    <goods3ID>340024</goods3ID>
+    <goods3Num>5</goods3Num>
+  </data>
+  <data>
+    <id>340078</id>
+    <name>Túi Quà Cấp Độ (cấp 5)</name>
+    <goodsSum>5</goodsSum>
+    <goods1ID>340079</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340024</goods2ID>
+    <goods2Num>2</goods2Num>
+    <goods3ID>340043</goods3ID>
+    <goods3Num>2</goods3Num>
+    <goods4ID>340044</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>1207036</goods5ID>
+    <goods5Num>1</goods5Num>
+  </data>
+  <data>
+    <id>340079</id>
+    <name>Túi Quà Cấp Độ (cấp 10)</name>
+    <goodsSum>5</goodsSum>
+    <goods1ID>340080</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340028</goods2ID>
+    <goods2Num>2</goods2Num>
+    <goods3ID>340043</goods3ID>
+    <goods3Num>2</goods3Num>
+    <goods4ID>1207037</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>1202037</goods5ID>
+    <goods5Num>1</goods5Num>
+  </data>
+  <data>
+    <id>340080</id>
+    <name>Túi Quà Cấp Độ (cấp 15)</name>
+    <goodsSum>5</goodsSum>
+    <goods1ID>340081</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340036</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>340024</goods3ID>
+    <goods3Num>4</goods3Num>
+    <goods4ID>1202038</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>1205038</goods5ID>
+    <goods5Num>1</goods5Num>
+  </data>
+  <data>
+    <id>340081</id>
+    <name>Túi Quà Cấp Độ (cấp 20)</name>
+    <goodsSum>5</goodsSum>
+    <goods1ID>340082</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340037</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>340028</goods3ID>
+    <goods3Num>4</goods3Num>
+    <goods4ID>340044</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>1207039</goods5ID>
+    <goods5Num>1</goods5Num>
+  </data>
+  <data>
+    <id>340082</id>
+    <name>Túi Quà Cấp Độ (cấp 25)</name>
+    <goodsSum>5</goodsSum>
+    <goods1ID>340083</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340001</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>340012</goods3ID>
+    <goods3Num>2</goods3Num>
+    <goods4ID>1207040</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>1202040</goods5ID>
+    <goods5Num>1</goods5Num>
+  </data>
+  <data>
+    <id>340083</id>
+    <name>Túi Quà Cấp Độ (cấp 30)</name>
+    <goodsSum>5</goodsSum>
+    <goods1ID>340027</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340001</goods2ID>
+    <goods2Num>2</goods2Num>
+    <goods3ID>340012</goods3ID>
+    <goods3Num>4</goods3Num>
+    <goods4ID>1202041</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>1205041</goods5ID>
+    <goods5Num>1</goods5Num>
+  </data>
+  <data>
+    <id>340084</id>
+    <name>Túi Quà Tân Thủ Siêu Cấp</name>
+    <goodsSum>5</goodsSum>
+    <goods1ID>1202120</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>1207120</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>1205120</goods3ID>
+    <goods3Num>1</goods3Num>
+    <goods4ID>340030</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>340028</goods5ID>
+    <goods5Num>900</goods5Num>
+  </data>
+  <data>
+    <id>340088</id>
+    <name>Túi Quà Ngày Lao Động</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340025</goods1ID>
+    <goods1Num>5</goods1Num>
+    <goods2ID>340032</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>340033</goods3ID>
+    <goods3Num>1</goods3Num>
+  </data>
+  <data>
+    <id>340089</id>
+    <name>Túi Quà Nội Test</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340009</goods1ID>
+    <goods1Num>10</goods1Num>
+    <goods2ID>340001</goods2ID>
+    <goods2Num>10</goods2Num>
+    <goods3ID>340062</goods3ID>
+    <goods3Num>10</goods3Num>
+  </data>
+  <data>
+    <id>340090</id>
+    <name>Túi Quà Bạch Kim</name>
+    <goodsSum>5</goodsSum>
+    <goods1ID>340001</goods1ID>
+    <goods1Num>10</goods1Num>
+    <goods2ID>340009</goods2ID>
+    <goods2Num>10</goods2Num>
+    <goods3ID>340002</goods3ID>
+    <goods3Num>5</goods3Num>
+    <goods4ID>340032</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>340033</goods5ID>
+    <goods5Num>1</goods5Num>
+  </data>
+  <data>
+    <id>340091</id>
+    <name>Túi Quà Kim Cương</name>
+    <goodsSum>4</goodsSum>
+    <goods1ID>340001</goods1ID>
+    <goods1Num>6</goods1Num>
+    <goods2ID>340009</goods2ID>
+    <goods2Num>6</goods2Num>
+    <goods3ID>340032</goods3ID>
+    <goods3Num>1</goods3Num>
+    <goods4ID>340033</goods4ID>
+    <goods4Num>1</goods4Num>
+  </data>
+  <data>
+    <id>340092</id>
+    <name>Túi Quà Hoàng Kim</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340001</goods1ID>
+    <goods1Num>3</goods1Num>
+    <goods2ID>340009</goods2ID>
+    <goods2Num>3</goods2Num>
+    <goods3ID>340025</goods3ID>
+    <goods3Num>1</goods3Num>
+  </data>
+  <data>
+    <id>340093</id>
+    <name>Túi Quà Close Beta</name>
+    <goodsSum>4</goodsSum>
+    <goods1ID>340008</goods1ID>
+    <goods1Num>2</goods1Num>
+    <goods2ID>340009</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>340027</goods3ID>
+    <goods3Num>1</goods3Num>
+    <goods4ID>340028</goods4ID>
+    <goods4Num>5</goods4Num>
+  </data>
+  <data>
+    <id>340094</id>
+    <name>Túi Quà Trả Lời 1</name>
+    <goodsSum>2</goodsSum>
+    <goods1ID>340025</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340028</goods2ID>
+    <goods2Num>10</goods2Num>
+  </data>
+  <data>
+    <id>340095</id>
+    <name>Túi Quà Trả Lời 2</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340026</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340028</goods2ID>
+    <goods2Num>15</goods2Num>
+    <goods3ID>340001</goods3ID>
+    <goods3Num>1</goods3Num>
+  </data>
+  <data>
+    <id>340096</id>
+    <name>Túi Quà Trả Lời 3</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340027</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340028</goods2ID>
+    <goods2Num>20</goods2Num>
+    <goods3ID>340097</goods3ID>
+    <goods3Num>1</goods3Num>
+  </data>
+  <data>
+    <id>340098</id>
+    <name>Túi Quà Vũ Khí Sử Thi</name>
+    <goodsSum>5</goodsSum>
+    <goods1ID>1108052</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>1109052</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>1110052</goods3ID>
+    <goods3Num>1</goods3Num>
+    <goods4ID>1111052</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>1112052</goods5ID>
+    <goods5Num>1</goods5Num>
+  </data>
+  <data>
+    <id>340099</id>
+    <name>Quà Thưởng Top 1</name>
+    <goodsSum>6</goodsSum>
+    <goods1ID>340100</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>1108092</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>1109092</goods3ID>
+    <goods3Num>1</goods3Num>
+    <goods4ID>1110092</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>1111092</goods5ID>
+    <goods5Num>1</goods5Num>
+    <goods6ID>1112092</goods6ID>
+    <goods6Num>1</goods6Num>
+  </data>
+  <data>
+    <id>340100</id>
+    <name>Túi Đồ Nghề Rèn</name>
+    <goodsSum>4</goodsSum>
+    <goods1ID>340001</goods1ID>
+    <goods1Num>10</goods1Num>
+    <goods2ID>340009</goods2ID>
+    <goods2Num>10</goods2Num>
+    <goods3ID>340028</goods3ID>
+    <goods3Num>10</goods3Num>
+    <goods4ID>340019</goods4ID>
+    <goods4Num>1</goods4Num>
+  </data>
+  <data>
+    <id>340106</id>
+    <name>Túi Quà Trung Thu 2018</name>
+    <goodsSum>4</goodsSum>
+    <goods1ID>310017</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>310006</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>340022</goods3ID>
+    <goods3Num>1</goods3Num>
+    <goods4ID>340026</goods4ID>
+    <goods4Num>6</goods4Num>
+  </data>
+  
+  
+  
+  
+    <data>
+    <id>340122</id>
+    <name>Gói Quà Bang Chiến</name>
+    <goodsSum>5</goodsSum>
+    <goods1ID>340001</goods1ID>
+    <goods1Num>10</goods1Num>
+    <goods2ID>340009</goods2ID>
+    <goods2Num>10</goods2Num>
+    <goods3ID>340002</goods3ID>
+    <goods3Num>5</goods3Num>
+    <goods4ID>340032</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>340033</goods5ID>
+    <goods5Num>1</goods5Num>
+  </data>
+      <data>
+    <id>340124</id>
+    <name>Gói Quà Bang Chiến</name>
+    <goodsSum>1</goodsSum>
+    <goods1ID>320015</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+  
+  
+  
+  
+  
+  
+  <data>
+    <id>340132</id>
+    <name>Gói Nạp 100K LS</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>1207801</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>1202800</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>1205800</goods3ID>
+    <goods3Num>1</goods3Num>
+  </data>
+  
+    <data>
+    <id>340133</id>
+    <name>Gói Nạp 100K SH</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>1207802</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>1202802</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>1205802</goods3ID>
+    <goods3Num>1</goods3Num>
+  </data>
+  
+    <data>
+    <id>340134</id>
+    <name>Gói Nạp 100K PS</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>1207800</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>1202801</goods2ID>
+    <goods2Num>1</goods2Num>
+    <goods3ID>1205801</goods3ID>
+    <goods3Num>1</goods3Num>
+  </data>
+  
+  
+  
+      <data>
+    <id>340135</id>
+    <name>Gói Nạp 200k</name>
+    <goodsSum>1</goodsSum>
+    <goods1ID>340070</goods1ID>
+    <goods1Num>20</goods1Num>
+  </data>
+  
+  
+  <!--Quà CS 1-->
+  <data>
+    <id>340148</id>
+    <name>Gói Nạp 200k</name>
+    <goodsSum>1</goodsSum>
+    <goods1ID>340141</goods1ID>
+    <goods1Num>4</goods1Num>
+  </data>
+   <!--Quà CS 2-->
+  <data>
+    <id>340149</id>
+    <name>Gói Nạp 200k</name>
+    <goodsSum>1</goodsSum>
+    <goods1ID>340070</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+   <!--Quà CS 3-->
+  <data>
+    <id>340150</id>
+    <name>Gói Nạp 200k</name>
+    <goodsSum>1</goodsSum>
+    <goods1ID>340070</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+   <!--Quà CS 4-->
+  <data>
+    <id>340151</id>
+    <name>Gói Nạp 200k</name>
+    <goodsSum>1</goodsSum>
+    <goods1ID>340070</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
+  
+</include>

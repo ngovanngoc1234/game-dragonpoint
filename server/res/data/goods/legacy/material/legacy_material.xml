@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <startLevel>1</startLevel>
+    <endLevel>60</endLevel>
+    <number>1</number>
+    <itemStartID>320001</itemStartID>
+    <itemEndID>320012</itemEndID>
+	<!--
+	 <startItemLevel>1</startItemLevel>
+    <endItemLevel>60</endItemLevel>
+    <trait>普通</trait>
+	-->
+	<advanceTaskTool>111</advanceTaskTool>
+    <odds>1</odds>
+  </data>
+  <data>
+    <startLevel>1</startLevel>
+    <endLevel>60</endLevel>
+    <number>1</number>
+    <itemStartID>320013</itemStartID>
+    <itemEndID>320015</itemEndID>
+	<!--
+	 <startItemLevel>1</startItemLevel>
+    <endItemLevel>60</endItemLevel>
+    <trait>优秀</trait>
+	-->
+    <odds>1</odds>
+	<advanceTaskTool>331063</advanceTaskTool>
+  </data>
+  
+  
+</include>

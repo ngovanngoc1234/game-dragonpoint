@@ -1,0 +1,94 @@
+package face;
+
+import base.DCanvas;
+import base.GameControl;
+import base.Param;
+import java.io.DataInputStream;
+import java.io.IOException;
+import network.NetSend;
+
+/**
+ * Menu Hoat Dong: Khieu chien Boss mot minh, bang chien, huong dan su kien.
+ * Dung chung tin 32257/32258 voi GuildHub (op 10/11/12, kind 4).
+ */
+public final class EventHub {
+
+  public static final byte STATE_EVENT = -122;   // popup HandleUI: menu hoat dong
+  public static final byte STATE_BOSS = -123;    // popup HandleUI: danh sach boss
+  public static final byte DIALOG_BOSS = -66;    // DialogUI: xac nhan khieu chien
+
+  static final String OPT_BOSS = "Khiêu chiến Boss (một mình)";
+  static final String OPT_LEAVE = "Rời khu khiêu chiến";
+  static final String OPT_WAR = "Bang chiến tuần";
+  static final String OPT_GUIDE = "Hướng dẫn sự kiện";
+
+  private static String[] ids, names;
+  private static short[] levels;
+  private static int left, max;
+  private static int selected = -1;
+
+  private EventHub() {}
+
+  public static void open() {
+    GameUI.getInstance().setTwoMenu(STATE_EVENT, new String[] {OPT_BOSS, OPT_LEAVE, OPT_WAR, OPT_GUIDE}, (byte) 5);
+  }
+
+  static void onOption(byte state, String option, int index) {
+    if (state == STATE_EVENT) {
+      if (OPT_BOSS.equals(option)) {
+        DCanvas.getInstance().setNetLoad(true);
+        NetSend.getInstance().sendGuildExt((byte) 10, null, 0);
+      } else if (OPT_LEAVE.equals(option)) {
+        NetSend.getInstance().sendGuildExt((byte) 12, null, 0);
+      } else if (OPT_WAR.equals(option)) {
+        DCanvas.getInstance().setNetLoad(true);
+        NetSend.getInstance().sendGuildExt((byte) 4, null, 0);
+      } else if (OPT_GUIDE.equals(option)) {
+        Param.getInstance().Notic_state = true;
+        DCanvas.getInstance().setNetLoad(true);
+        NetSend.getInstance().sendNotice((byte) 0);
+      }
+      return;
+    }
+    if (state == STATE_BOSS) {
+      if (ids == null || index < 0 || index >= ids.length) return;
+      selected = index;
+      if (left <= 0) {
+        GuildHub.showInfo("Khiêu chiến Boss", "Hôm nay bạn đã hết " + max + " lượt. Quay lại vào ngày mai nhé.");
+        return;
+      }
+      GameControl.getInstance().CreateState((byte) 7);
+      DialogUI.getInstance().setDialog(DIALOG_BOSS, "Khiêu chiến " + names[index] + " (cấp " + levels[index] + ")\n"
+          + "Bạn sẽ vào khu riêng và đánh một mình trong 10 phút.\n"
+          + "Còn " + left + "/" + max + " lượt hôm nay.\n\nVào ngay?", (byte) 2);
+    }
+  }
+
+  public static void confirm() {
+    if (ids != null && selected >= 0 && selected < ids.length) {
+      DCanvas.getInstance().setNetLoad(true);
+      NetSend.getInstance().sendGuildExtText((byte) 11, ids[selected]);
+    }
+  }
+
+  /** kind 4 tu may chu. */
+  static void recvBossList(DataInputStream dis) throws IOException {
+    left = dis.readByte();
+    max = dis.readByte();
+    int n = dis.readByte() & 0xff;
+    ids = new String[n]; names = new String[n]; levels = new short[n];
+    String[] rows = new String[n];
+    for (int i = 0; i < n; ++i) {
+      ids[i] = dis.readUTF();
+      names[i] = dis.readUTF();
+      levels[i] = dis.readShort();
+      rows[i] = names[i] + "  ·  Cấp " + levels[i];
+    }
+    if (n == 0) {
+      GuildHub.showInfo("Khiêu chiến Boss", "Chưa có Boss nào phù hợp cấp của bạn (cần cấp 15 trở lên).");
+      return;
+    }
+    DCanvas.getInstance().addInformation("Còn " + left + "/" + max + " lượt khiêu chiến hôm nay");
+    GameUI.getInstance().setTwoMenu(STATE_BOSS, rows, (byte) 5);
+  }
+}

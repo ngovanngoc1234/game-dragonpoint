@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <mapID>118</mapID>
+    <cellX>357</cellX>
+    <cellY>95</cellY>
+    <name>Nguyệt Quán Thôn</name>
+    <desc>Một trong năm tộc người, nằm ở phía bắc của đất liền của Dragon, là nơi sinh ra các lực lượng bộ lạc! Nhà lãnh đạo long tộc đã lãnh đạo chiến binh gia tộc trong vùng đất khô cằn này cho cuộc chiến tranh bảo vệ khó khăn nhất, và giờ đây đã thay đổi mọi thứ, một cái nhìn mới. Thích hợp người chơi mới tập hợp nơi (cấp 1-15)</desc>
+  </data>
+  <data>
+    <mapID>2</mapID>
+    <cellX>310</cellX>
+    <cellY>65</cellY>
+    <name>Rừng Nguyệt Quế</name>
+    <desc>Nằm ở địa hình đồi núi, có những cây ngắn hơn trên tất cả các sườn núi, và nó là vị trí phòng thủ gần nhất từ Nguyệt Quán Thôn! (Cấp độ thích hợp 8-10)</desc>
+  </data>
+  <data>
+    <mapID>3</mapID>
+    <cellX>264</cellX>
+    <cellY>53</cellY>
+    <name>Nguyệt Quế Nhạc Thổ</name>
+    <desc>Nơi linh thiêng nhất trên lục địa rồng, nơi các vị thần thoáng qua. (Cấp độ thích hợp 8-12)</desc>
+  </data>
+  <data>
+    <mapID>4</mapID>
+    <cellX>356</cellX>
+    <cellY>124</cellY>
+    <name>Nguyệt Quế Thảo Nguyên</name>
+    <desc>Khu vực này được trồng dày đặc và có khí hậu ẩm ướt trong một thời gian dài, đặc điểm địa mạo đặc biệt khiến nơi đây trở thành thiên đường cho những người trượt tuyết! (Cấp độ thích hợp 8-12)</desc>
+  </data>
+  <data>
+    <mapID>5</mapID>
+    <cellX>414</cellX>
+    <cellY>153</cellY>
+    <name>Lô Vi Hồ Bạn</name>
+    <desc>Nằm trên rìa của khu vực Nguyệt Quán, khu vực này được sậy mật và có một bờ hồ, do đó tên: Hồ Cỏ Lau (Cấp độ thích hợp 8-12)</desc>
+  </data>
+  <data>
+    <mapID>6</mapID>
+    <cellX>454</cellX>
+    <cellY>170</cellY>
+    <name>Lô Vi Thảo Nguyên</name>
+    <desc>Nằm trên bờ biển phía tây, có rất nhiều cây nguyệt quế và khoáng sản kim loại phong phú và ngọc bích. (Cấp độ thích hợp 8-15)</desc>
+  </data>
+  <data>
+    <mapID>7</mapID>
+    <cellX>242</cellX>
+    <cellY>85</cellY>
+    <name>Minh Sa Địa Thành</name>
+    <desc>Một trong năm lâu đài lớn nhất của gia đình long tộc, phía bắc là gần Nguyệt Quán Đảo, nơi sinh của long tộc, và về phía nam trực tiếp đến thành phố Longcheng quân sự. Yingshui có nguồn gốc từ đây và đã chảy về phía tây nam vào sông Tongtian, có nhiều cát trắng trong nước, và có nhiều bãi cát dung nham, những con sông sẽ tạo ra âm thanh thấp trong dòng chảy. Diancheng là một pháo đài chiến lược quan trọng của long tộc (Cấp độ thích hợp 15-30)</desc>
+    <dungeon_entry_mapID>406</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>8</mapID>
+    <cellX>196</cellX>
+    <cellY>83</cellY>
+    <name>Minh Sa Vụ Lĩnh</name>
+    <desc>Một vùng đất hoang vu ở phía tây của thành phố Mingsha, sự tàn phá của quái vật biển(Cấp độ phù hợp 10-14)</desc>
+  </data>
+  <data>
+    <mapID>9</mapID>
+    <cellX>177</cellX>
+    <cellY>54</cellY>
+    <name>Minh Sa Hạp Cốc</name>
+    <desc>Môi trường sống của kỳ lân, với hẻm núi dốc, và sự thay đổi khí hậu không thể đoán trước, ánh sáng và bóng tối là không biết gì và bí ẩn vào ban đêm! (Cấp độ thích hợp 10-20)</desc>
+  </data>
+  <data>
+    <mapID>10</mapID>
+    <cellX>75</cellX>
+    <cellY>25</cellY>
+    <name>Cực Địa Sương Lĩnh</name>
+    <desc>Trong vùng đất phủ đầy tuyết, không có hoa, có nhiều loài chim kỳ lạ trên núi. (Cấp độ phù hợp 10-15)</desc>
+  </data>
+  <data>
+    <mapID>11</mapID>
+    <cellX>88</cellX>
+    <cellY>74</cellY>
+    <name>Cực Địa Đống Thổ</name>
+    <desc>Có một hẻm núi ở phía nam, tên là Liehong, nơi nhiều loài chim kỳ lạ phát triển, gió phía nam thổi từ đây. (Cấp độ phù hợp 10-15)</desc>
+  </data>
+  <data>
+    <mapID>12</mapID>
+    <cellX>29</cellX>
+    <cellY>63</cellY>
+    <name>Hỏa Long Cổ Mộ</name>
+    <desc>Một vực thẳm vô hình, nằm ở dưới cùng của lục địa Nguyệt Quán, là nơi quái vật quỷ và một số vị thần bị giam giữ. (Cấp độ phù hợp 10-20)</desc>
+    <dungeon_entry_mapID>200</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>13</mapID>
+    <cellX>85</cellX>
+    <cellY>128</cellY>
+    <name>Thâm Hàn Tuyết Nguyên</name>
+    <desc>Một khu vực lạnh không có hoa, chỉ có một nhóm quái vật ác! (Cấp độ phù hợp 10-20)</desc>
+  </data>
+  <data>
+    <mapID>14</mapID>
+    <cellX>22</cellX>
+    <cellY>146</cellY>
+    <name>Cực Địa Ám Huyệt</name>
+    <desc>Nơi bí ẩn nhất trên lục địa Terran, người ta nói rằng những người đã đi vào chưa bao giờ trở lại! (Cấp độ thích hợp 10-20)</desc>
+  </data>
+  <data>
+    <mapID>15</mapID>
+    <cellX>52</cellX>
+    <cellY>193</cellY>
+    <name>Cực Địa Băng Sương</name>
+    <desc>Có một con thú trên núi, có hình dạng như một con chim, và theo truyền thuyết, ăn thịt của nó sẽ không gây ra sự ghen tuông. (Cấp độ phù hợp 10-20)</desc>
+  </data>
+  <data>
+    <mapID>16</mapID>
+    <cellX>278</cellX>
+    <cellY>127</cellY>
+    <name>Lối Mòn Nhiệt Sa</name>
+    <desc>Không có hoa và cây ở vùng núi, nhưng có rất nhiều khoáng chất kim loại và ngọc bích. (Cấp độ phù hợp 20-23)</desc>
+  </data>
+  <data>
+    <mapID>17</mapID>
+    <cellX>309</cellX>
+    <cellY>177</cellY>
+    <name>Nhiệt Sa Bình Nguyên</name>
+    <desc>Ở đây, địa hình bằng phẳng, khí hậu ẩm ướt, và Terran có đất đai màu mỡ nhất, là một cơ sở sản xuất ngũ cốc quan trọng trong gia đình! (Cấp độ phù hợp 20-24)</desc>
+  </data>
+  <data>
+    <mapID>18</mapID>
+    <cellX>355</cellX>
+    <cellY>195</cellY>
+    <name>Phế Tích Di Chỉ</name>
+    <desc>Không có hoa và cây ở nơi này, cũng không có khoáng chất kim loại dồi dào và ngọc bích, và đống đổ nát còn lại bởi chiến tranh ở khắp mọi nơi. (Cấp độ thích hợp 20-23)</desc>
+    <dungeon_entry_mapID>204</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>19</mapID>
+    <cellX>419</cellX>
+    <cellY>254</cellY>
+    <name>Long Cốt Tuyệt Lĩnh</name>
+    <desc>Những ngọn núi giàu khoáng chất kim loại và ngọc bích, và Yamashita sản xuất đá pha lê trong suốt. Nước muỗng có nguồn gốc từ đây, và sau đó chảy về phía nam vào sông hạt. (Cấp độ phù hợp 20-25)</desc>
+  </data>
+  <data>
+    <mapID>20</mapID>
+    <cellX>472</cellX>
+    <cellY>307</cellY>
+    <name>Long Cốt Sơn Đạo</name>
+    <desc>Trong thời cổ đại, các vị thần khoe khoang và mặt trăng tập hợp ở đây để thực hiện một trận chiến quyết định, Thần núi của họ đã bị giết ở đây, sau đó được gọi là Longgu Mountain Road (Cấp độ phù hợp 20-27)</desc>
+  </data>
+  <data>
+    <mapID>21</mapID>
+    <cellX>503</cellX>
+    <cellY>346</cellY>
+    <name>Long Cốt Vọng Nhai</name>
+    <desc>Những ngọn núi đầy cây Tần và cây Phoebe, nhiều cây viedo và cây đa dạng mọc dưới núi. (Cấp phù hợp 20-27)</desc>
+  </data>
+  <data>
+    <mapID>22</mapID>
+    <cellX>541</cellX>
+    <cellY>288</cellY>
+    <name>Hang Long Môn</name>
+    <desc>Một sự kết hợp của ma thuật và tưởng tượng. Người ta nói rằng người đàn ông bước vào hang động sẽ thấy tình yêu không thể tin được trong thuật sĩ điện toán đám mây. (Cấp độ phù hợp 20-30)</desc>
+    <dungeon_entry_mapID>208</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>23</mapID>
+    <cellX>511</cellX>
+    <cellY>182</cellY>
+    <name>Lạc Nhật Thành</name>
+    <desc>Thành phố có bốn ô vuông và giống như một bàn thờ bằng đất ba tầng, có rất nhiều con sói trong thành phố, được bao quanh bởi các khoáng chất kim loại và nhiều chất liệu thảo dược khác nhau. (Cấp độ phù hợp 20-30)</desc>
+    <dungeon_entry_mapID>212</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>24</mapID>
+    <cellX>574</cellX>
+    <cellY>169</cellY>
+    <name>Thềm Đá Lạc Nhật</name>
+    <desc>Có một con thú trên các bậc thang bằng đá mặt trời, được gọi là chiến binh sa ngã, có hình dáng như một người đàn ông mạnh mẽ bình thường, nhưng da bị hóa đá, và âm thanh đập như một đứa bé khóc, thích ăn thịt người. (Cấp độ phù hợp 30-31)</desc>
+  </data>
+  <data>
+    <mapID>25</mapID>
+    <cellX>630</cellX>
+    <cellY>157</cellY>
+    <name>Đồng Lạc Nhật</name>
+    <desc>Có hoa và cây rậm rạp ở vùng núi, nhưng có chim và thú, nhưng không có nước. (Cấp độ phù hợp 30-32)</desc>
+  </data>
+  <data>
+    <mapID>26</mapID>
+    <cellX>649</cellX>
+    <cellY>107</cellY>
+    <name>Băng Tinh Tiểu Đạo</name>
+    <desc>Đường mòn sông băng, bị nguyền rủa bởi các pháp sư của Mozu, là nơi mà Liên minh Terran bị ảnh hưởng. (Cấp độ phù hợp 30-33)</desc>
+  </data>
+  <data>
+    <mapID>27</mapID>
+    <cellX>677</cellX>
+    <cellY>68</cellY>
+    <name>Băng Tinh Tuyết Lĩnh</name>
+    <desc>Raytheon là ngôi nhà của các cộng đồng, Raytheon ban đầu là thần của thiên đàng, và sau đó ông bị các thần linh đưa vào thế giới vì ăn thịt người, đặc biệt là các trinh nữ và trinh nữ, núi tuyết phủ đầy lạnh được xây dựng dưới sự quản thúc của gia đình. (Phù hợp cấp 30-34)</desc>
+  </data>
+  <data>
+    <mapID>28</mapID>
+    <cellX>570</cellX>
+    <cellY>102</cellY>
+    <name>Man Tộc Thôn</name>
+    <desc>Một trong năm lâu đài của người Terran, trong thời cổ đại, nhà lãnh đạo Xuanyuan đã xây dựng một ngôi làng man rợ với ma thuật của đàn hạc, nơi ông xây dựng hệ thống phòng thủ mạnh mẽ nhất. Thu thập nơi quân đội ưu tú! (Cấp độ phù hợp 30-40)</desc>
+  </data>
+  <data>
+    <mapID>29</mapID>
+    <cellX>568</cellX>
+    <cellY>68</cellY>
+    <name>Long Vĩ Pha Đạo</name>
+    <desc>Có rất nhiều con thú lạ ở vùng núi, cũng như những con thú mở huyền thoại. (Cấp độ phù hợp 30-33)</desc>
+  </data>
+  <data>
+    <mapID>30</mapID>
+    <cellX>568</cellX>
+    <cellY>34</cellY>
+    <name>Long Vĩ Khê Cốc</name>
+    <desc>Không có hoa và cây ở nơi này, nhưng có rất nhiều khoáng chất kim loại. Nước Zesei bắt nguồn từ đây, sau đó chảy về phía nam vào Surabaya (Cấp độ phù hợp 30-35)</desc>
+  </data>
+  <data>
+    <mapID>31</mapID>
+    <cellX>602</cellX>
+    <cellY>23</cellY>
+    <name>Động Long Vĩ</name>
+    <desc>Trong hang động bí ẩn, nước chảy vào hang động vào mùa xuân và nó chảy ra khỏi hang động vào mùa hè, và nó bị chặn trong mùa đông. (Cấp độ phù hợp 30-37)</desc>
+    <dungeon_entry_mapID>216</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>32</mapID>
+    <cellX>492</cellX>
+    <cellY>97</cellY>
+    <name>Hàn Băng Thành Hạ</name>
+    <desc>Một thành phố cổ phủ đầy tuyết và băng, rùa băng của thành phố, vốn thực hành hàng ngàn năm, đang ẩn nấp (Cấp độ thích hợp 30-38)</desc>
+  </data>
+  <data>
+    <mapID>33</mapID>
+    <cellX>468</cellX>
+    <cellY>62</cellY>
+    <name>Trấn Yêu Tháp</name>
+    <desc>Trong thời cổ đại, con nhện đã bị gió thần nắm bắt và biến anh thành một con quái vật, nơi anh bị quái vật và bê đuổi theo, sau đó, nhà lãnh đạo Xuanyuan đã sử dụng ngôi chùa để đàn áp nhện ở đây. Từ đó, tháp quỷ trở thành đồng nghĩa với nơi này. (Cấp phù hợp 30-37)</desc>
+    <dungeon_entry_mapID>220</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>34</mapID>
+    <cellX>467</cellX>
+    <cellY>19</cellY>
+    <name>Hàn Băng Hồ Bạn</name>
+    <desc>Danshui bắt nguồn từ đây và sau đó chảy về phía nam vào biển Bột Hải. Có một con quái vật trên núi, có hình dạng giống như một con elf đang cháy, và nó sẽ đầy màu sắc vào ban đêm, tên là Ice Spirit Fire (Cấp 30-40 là thích hợp)</desc>
+  </data>
+  <data>
+    <mapID>35</mapID>
+    <cellX>172</cellX>
+    <cellY>155</cellY>
+    <name>Long Thành</name>
+    <desc>Một trong năm lâu đài của Terrans, sự tồn tại của Longcheng tượng trưng cho sức mạnh chủng tộc của người Terran, nằm trên bờ Biển Đông, là một ngọn đồi đồi núi, có ánh sáng và bóng tối, và đó là phần còn lại của mặt trời. (phù hợp cấp 40-50)</desc>
+  </data>
+  <data>
+    <mapID>36</mapID>
+    <cellX>131</cellX>
+    <cellY>221</cellY>
+    <name>Đầm Thần Long</name>
+    <desc>Trong cuộc chiến đầu tiên của quỷ, Qinglong bị xúc động bởi tinh thần kháng chiến của người Terran, và ông đã giúp các lực lượng Xuanyuan chiến đấu chống lại các lực lượng của Mozu Sau chiến tranh, Qinglong đã sống ở đây! (Cấp 40-41)</desc>
+  </data>
+  <data>
+    <mapID>37</mapID>
+    <cellX>168</cellX>
+    <cellY>236</cellY>
+    <name>Đồi Cự Thạch</name>
+    <desc>Không có hoa và cây ở vùng núi, có những tảng đá sa thạch ở khắp mọi nơi, và thợ săn châu chấu là người cai trị ở đây. (Thích hợp cấp 40-43)</desc>
+  </data>
+  <data>
+    <mapID>38</mapID>
+    <cellX>226</cellX>
+    <cellY>253</cellY>
+    <name>Hỏa Long Cốc</name>
+    <desc>Rồng lửa là người bảo vệ con người. Bởi vì những kẻ thù của Mozu ở Xianjie đã bị đưa vào khu vực bởi thần linh Mingyue, những con kền kền ăn gan mỗi ngày, sau đó chúng lớn lên nhiều lần. Sau đó, người lãnh đạo của gia đình Tany Xuanyuan đã giải cứu nó, vì thế con cháu ở đây được gọi là Thung Lũng Rồng. (Cấp độ phù hợp 40-47)</desc>
+  </data>
+  <data>
+    <mapID>39</mapID>
+    <cellX>124</cellX>
+    <cellY>269</cellY>
+    <name>Thâm Sắc Bình Nguyên</name>
+    <desc>Có rất nhiều khoáng chất kim loại và ngọc bích, có hoa và cây dày đặc, nhưng không có động vật hoang dã và không có nước. (Phù hợp cấp 40-47)</desc>
+  </data>
+  <data>
+    <mapID>40</mapID>
+    <cellX>65</cellX>
+    <cellY>274</cellY>
+    <name>Lạc Hà Doanh Địa</name>
+    <desc>Không có hoa và cây cối. Có một con côn trùng sinh sống ở đây, đôi cánh mọc trên bộ xương, âm thanh của đám đông giống như cày, tên là nữ hoàng của ong, vào mùa đông, nó không hoạt động và nó hồi phục vào mùa hè, ăn thịt của nó có thể khiến người ta không bị bệnh. (Phù hợp cấp 40-48)</desc>
+    <dungeon_entry_mapID>224</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>42</mapID>
+    <cellX>209</cellX>
+    <cellY>125</cellY>
+    <name>Đồng Lục Sắc</name>
+    <desc>Có một con thú trên núi, có hình dạng giống như một con sói nhưng với lông giống như con lợn, và cúi mình trong hang động vào mùa đông, tên là con sói xanh. (Cấp độ thích hợp 35-40)</desc>
+  </data>
+  <data>
+    <mapID>43</mapID>
+    <cellX>266</cellX>
+    <cellY>219</cellY>
+    <name>Quang Mang Cấm Địa</name>
+    <desc>Nằm ở rìa Long Thành, điều rất quan trọng là một pháo đài chiến lược, do đó, có những hồ nước, do đó chim sẽ đến đây để uống nước! (Cấp độ 40-42)</desc>
+  </data>
+  <data>
+    <mapID>44</mapID>
+    <cellX>310</cellX>
+    <cellY>235</cellY>
+    <name>Linh Quan Cốc</name>
+    <desc>Theo truyền thuyết, nơi có tổng cộng mười bốn Canyon, đi qua 6530, ẩn bên trong một loạt các con thú nguy hiểm. (Cấp 40-44 phù hợp)</desc>
+  </data>
+  <data>
+    <mapID>45</mapID>
+    <cellX>292</cellX>
+    <cellY>292</cellY>
+    <name>Bàn Long Thánh Địa</name>
+    <desc>Đây là một đồng cỏ rộng lớn, nằm giữa Longcheng và Thị trấn Yueying, là một pháo đài chiến lược rất quan trọng. (Thích hợp cấp 40-45)</desc>
+  </data>
+  <data>
+    <mapID>46</mapID>
+    <cellX>308</cellX>
+    <cellY>337</cellY>
+    <name>Rừng Tự Do</name>
+    <desc>Nằm ở mũi phía nam của đại lục Shenlong, có cây cối trên khắp các ngọn núi, nhưng không có cỏ hoa, có nhiều loài thú lạ ở vùng núi. (Cấp độ thích hợp 45-51)</desc>
+  </data>
+  <data>
+    <mapID>47</mapID>
+    <cellX>331</cellX>
+    <cellY>392</cellY>
+    <name>Thâm Thúy Mật Lâm</name>
+    <desc>Núi có nhiều khoáng chất kim loại và ngọc bích, có hoa và cây rậm rạp dưới núi, nhưng không có động vật hoang dã và không có nước. (Thích hợp cấp 50-52)</desc>
+  </data>
+  <data>
+    <mapID>48</mapID>
+    <cellX>422</cellX>
+    <cellY>416</cellY>
+    <name>Khe Núi Tà Cốc</name>
+    <desc>Những ngọn núi giàu khoáng chất kim loại và cây cối, và chân đồi giàu lúa mạch. Có những con thú bí ẩn và đáng sợ ở sâu dưới chân đồi (Cấp độ thích hợp 50-54)</desc>
+  </data>
+  <data>
+    <mapID>49</mapID>
+    <cellX>429</cellX>
+    <cellY>467</cellY>
+    <name>Tà Cốc Quan</name>
+    <desc>Không có hoa và cây cối, có những tảng đá ở khắp mọi nơi, có nhiều sói xám. Nước lũ bắt nguồn từ ngọn núi này và sau đó chảy về phía nam vào biển Bột Hải. (Phù hợp cấp 50-55)</desc>
+  </data>
+  <data>
+    <mapID>50</mapID>
+    <cellX>514</cellX>
+    <cellY>434</cellY>
+    <name>Lối Mòn Hôn Ám</name>
+    <desc>Một đường mòn rất ma quái, nơi Liên minh Terran đã nhiều lần phục kích cuộc xâm lăng của các lực lượng Mozu. (Cấp độ phù hợp 45-51)</desc>
+  </data>
+  <data>
+    <mapID>51</mapID>
+    <cellX>514</cellX>
+    <cellY>394</cellY>
+    <name>Nguyệt Ảnh Trấn</name>
+    <desc>Một trong năm lâu đài của Terran là căn cứ tiên tiến gần nhất từ khu vực Xianjie và các lực lượng Mozu. Dưới đây là những chiến binh Terran giỏi nhất, và Thị trấn Yueying cũng được biết đến như là ngôi nhà của người dũng cảm (Thích hợp cấp 50-60)</desc>
+  </data>
+  <data>
+    <mapID>52</mapID>
+    <cellX>583</cellX>
+    <cellY>404</cellY>
+    <name>Thụ Hải</name>
+    <desc>Trong quá khứ, để chống lại sự tấn công của các lực lượng Mozu, các lực lượng Terran sử dụng phép thuật của họ để biến đổi những khu rừng rậm rạp, những cây này vô biên, giống như biển cây, do đó tên là: Shuhai (Thích hợp cấp 50-53).</desc>
+  </data>
+  <data>
+    <mapID>53</mapID>
+    <cellX>602</cellX>
+    <cellY>358</cellY>
+    <name>Nguyệt Ảnh Động Quật</name>
+    <desc>Có một loại quái vật trong hang động, có hình dạng như một con gián khổng lồ nhưng với mái tóc lợn, tạo ra âm thanh như một con heo con, nó sẽ là một hạn hán khi nó xuất hiện. (Cấp độ thích hợp 50-56)</desc>
+    <dungeon_entry_mapID>228</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>54</mapID>
+    <cellX>608</cellX>
+    <cellY>460</cellY>
+    <name>Bích Tỷ Long Tuyền</name>
+    <desc>Những ngọn núi giàu khoáng chất kim loại, và Yamashita giàu aloe vera. Blackwater bắt nguồn từ ngọn núi này và sau đó chảy về phía nam ra biển. (Cấp thích hợp 50-55)</desc>
+  </data>
+  <data>
+    <mapID>55</mapID>
+    <cellX>532</cellX>
+    <cellY>469</cellY>
+    <name>Bích Tỷ Bi Đình</name>
+    <desc>Ở phía bắc núi, bạn có thể thấy Yachangya, phía đông bạn có thể thấy Bibi Longquan, có một loại quái vật trên núi, hình dạng tương tự như của một con Orc, và tiếng kêu giống như một con chó và tên là Núi Lux (Thích hợp cấp 50-58)</desc>
+  </data>
+  <data>
+    <mapID>56</mapID>
+    <cellX>667</cellX>
+    <cellY>433</cellY>
+    <name>Bích Tỷ Cổ Đạo</name>
+    <desc>Trong phần hẹp nhất của đường Tourbillon, những người băng qua đường thường bị cướp bởi những tên cướp, hãy nhớ chú ý đến sự an toàn khi đi một mình (Cấp thích hợp 50-58).</desc>
+  </data>
+  <data>
+    <mapID>57</mapID>
+    <cellX>687</cellX>
+    <cellY>370</cellY>
+    <name>Bích Tỷ Long Thê</name>
+    <desc>Ở rìa lục địa Shenlong, nó là một vị trí phía trước để chiến đấu chống lại các lực lượng Mozu. (Thích hợp cấp 50-58)</desc>
+  </data>
+  <data>
+    <mapID>58</mapID>
+    <cellX>685</cellX>
+    <cellY>298</cellY>
+    <name>Đỉnh Bích Tỷ</name>
+    <desc>Xuanyuan và Qingyang đã kết thúc trận chiến, sau đó, họ được gọi là hậu duệ như một tourmaline. (Cấp độ phù hợp 50-60)</desc>
+    <dungeon_entry_mapID>232</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>41</mapID>
+    <cellX>220</cellX>
+    <cellY>29</cellY>
+    <name>Đỉnh Huyết Vân</name>
+    <desc>Những ngọn núi dốc đứng đầy đá. Surabaya có nguồn gốc từ ngọn núi này và sau đó chảy về phía nam vào cột. (Phù hợp cấp 25-30)</desc>
+  </data>
+  <data>
+    <mapID>99</mapID>
+    <cellX>185</cellX>
+    <cellY>16</cellY>
+    <name>Nô Dịch Thánh Điện</name>
+    <desc>Cung điện ác, theo truyền thuyết, tất cả những người bước vào đã không xuất hiện trở lại. (Thích hợp cấp 25-35)</desc>
+    <dungeon_entry_mapID>308</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>415</mapID>
+    <cellX>357</cellX>
+    <cellY>95</cellY>
+    <name>Nguyệt Quán Thôn</name>
+    <desc>Khu vực phụ gắn với Nguyệt Quán Thôn.</desc>
+  </data>
+  <data>
+    <mapID>416</mapID>
+    <cellX>357</cellX>
+    <cellY>95</cellY>
+    <name>Nguyệt Quán Thôn</name>
+    <desc>Khu vực phụ gắn với Nguyệt Quán Thôn.</desc>
+  </data>
+</include>

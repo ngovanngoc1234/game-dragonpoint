@@ -1,0 +1,3004 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <id>200001</id>
+<name>Cát Liệt</name>
+    <level>1</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200001</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>38</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 38 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200002</id>
+<name>Cát Liệt</name>
+    <level>2</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200001</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>53</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 53 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200003</id>
+<name>Cát Liệt</name>
+    <level>3</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200001</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>77</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 77 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200004</id>
+<name>Cát Liệt</name>
+    <level>4</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200001</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>106</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 106 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200005</id>
+<name>Cát Liệt</name>
+    <level>5</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200001</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>138</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 138 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200016</id>
+<name>Trọng Thương</name>
+    <level>1</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200002</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>38</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 38 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200017</id>
+<name>Trọng Thương</name>
+    <level>2</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200002</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>53</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 53 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200018</id>
+<name>Trọng Thương</name>
+    <level>3</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200002</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>77</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 77 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200019</id>
+<name>Trọng Thương</name>
+    <level>4</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200002</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>106</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 106 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200020</id>
+<name>Trọng Thương</name>
+    <level>5</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200002</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>138</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 138 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200031</id>
+<name>Thối Độc Tiễn</name>
+    <level>1</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200003</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>18</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 18 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200032</id>
+<name>Thối Độc Tiễn</name>
+    <level>2</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200003</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>25</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 25 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200033</id>
+<name>Thối Độc Tiễn</name>
+    <level>3</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200003</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>43</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 43 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200034</id>
+<name>Thối Độc Tiễn</name>
+    <level>4</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200003</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>68</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 68 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200035</id>
+<name>Thối Độc Tiễn</name>
+    <level>5</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200003</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>111</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 111 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200036</id>
+<name>Thối Độc Tiễn</name>
+    <level>6</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200003</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>179</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 179 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200037</id>
+<name>Thối Độc Tiễn</name>
+    <level>7</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200003</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>290</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 290 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200038</id>
+<name>Thối Độc Tiễn</name>
+    <level>8</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200003</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>469</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 469 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200049</id>
+<name>Cứ Xỉ Chi Nhận</name>
+    <level>1</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200004</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>38</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 38 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200050</id>
+<name>Cứ Xỉ Chi Nhận</name>
+    <level>2</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200004</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>53</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 53 Điểm vật lý  tổn thương</description>
+  </data>
+  <data>
+    <id>200051</id>
+<name>Cứ Xỉ Chi Nhận</name>
+    <level>3</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200004</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>77</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 77 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200052</id>
+<name>Cứ Xỉ Chi Nhận</name>
+    <level>4</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200004</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>106</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 106 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200053</id>
+<name>Cứ Xỉ Chi Nhận</name>
+    <level>5</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200004</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>138</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 138 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200064</id>
+<name>Trọng Thương Chi Thứ</name>
+    <level>1</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200005</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>38</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 38 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200065</id>
+<name>Trọng Thương Chi Thứ</name>
+    <level>2</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200005</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>53</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 53 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200066</id>
+<name>Trọng Thương Chi Thứ</name>
+    <level>3</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200005</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>77</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 77 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200067</id>
+<name>Trọng Thương Chi Thứ</name>
+    <level>4</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200005</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>106</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 106 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200068</id>
+<name>Trọng Thương Chi Thứ</name>
+    <level>5</level>
+    <featureType>伤痕</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200005</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>138</hpReduce>
+    <harmType>物理</harmType>
+    <iconID>3</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 138 Điểm vật lý tổn thương</description>
+  </data>
+  <data>
+    <id>200079</id>
+<name>Trí Mệnh Độc Dịch</name>
+    <level>1</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200006</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>193</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 193 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200080</id>
+<name>Trí Mệnh Độc Dịch</name>
+    <level>2</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200006</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>227</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 227 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200081</id>
+<name>Trí Mệnh Độc Dịch</name>
+    <level>3</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200006</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>267</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 267 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200082</id>
+<name>Trí Mệnh Độc Dịch</name>
+    <level>4</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200006</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>313</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 313 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200083</id>
+<name>Trí Mệnh Độc Dịch</name>
+    <level>5</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200006</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>365</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 365 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200084</id>
+<name>Trí Mệnh Độc Dịch</name>
+    <level>6</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200006</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>539</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 539 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200085</id>
+<name>Trí Mệnh Độc Dịch</name>
+    <level>7</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200006</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>611</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 611 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200086</id>
+<name>Trí Mệnh Độc Dịch</name>
+    <level>8</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200006</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>689</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 689 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200087</id>
+<name>Trí Mệnh Độc Dịch</name>
+    <level>9</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200006</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>778</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 778 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200088</id>
+<name>Trí Mệnh Độc Dịch</name>
+    <level>10</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200006</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>879</hpReduce>
+    <harmType>自然</harmType>
+    <iconID>15</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 879 Điểm tự nhiên tổn thương</description>
+  </data>
+  <data>
+    <id>200099</id>
+<name>Tinh Thần Thứ</name>
+    <level>1</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200007</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>300</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 300 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200100</id>
+<name>Tinh Thần Thứ</name>
+    <level>2</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200007</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>392</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 392 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200101</id>
+<name>Tinh Thần Thứ</name>
+    <level>3</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200007</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>492</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 492 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200102</id>
+<name>Tinh Thần Thứ</name>
+    <level>4</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200007</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>604</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 604 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200103</id>
+<name>Tinh Thần Thứ</name>
+    <level>5</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200007</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>728</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 728 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200104</id>
+<name>Tinh Thần Thứ</name>
+    <level>6</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200007</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>1028</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 1028 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200105</id>
+<name>Tinh Thần Thứ</name>
+    <level>7</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200007</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>1204</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 1204 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200106</id>
+<name>Tinh Thần Thứ</name>
+    <level>8</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200007</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>1396</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 1396 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200107</id>
+<name>Tinh Thần Thứ</name>
+    <level>9</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200007</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>1600</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 1600 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200108</id>
+<name>Tinh Thần Thứ</name>
+    <level>10</level>
+    <featureType>毒液</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200007</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>1824</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 1824 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200119</id>
+<name>Hấp Huyết Xạ Kích</name>
+    <level>1</level>
+    <featureType>特殊</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200008</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>182</hpResume>
+    <iconID>6</iconID>
+<description>Tại 12 Giây bên trong tổng cộng khôi phục 182 Điểm HP</description>
+  </data>
+  <data>
+    <id>200120</id>
+<name>Hấp Huyết Xạ Kích</name>
+    <level>2</level>
+    <featureType>特殊</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200008</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>210</hpResume>
+    <iconID>6</iconID>
+<description>Tại 12 Giây bên trong tổng cộng khôi phục 210 Điểm HP</description>
+  </data>
+  <data>
+    <id>200121</id>
+<name>Hấp Huyết Xạ Kích</name>
+    <level>3</level>
+    <featureType>特殊</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200008</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>241</hpResume>
+    <iconID>6</iconID>
+<description>Tại 12 Giây bên trong tổng cộng khôi phục 241 Điểm HP</description>
+  </data>
+  <data>
+    <id>200122</id>
+<name>Hấp Huyết Xạ Kích</name>
+    <level>4</level>
+    <featureType>特殊</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200008</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>276</hpResume>
+    <iconID>6</iconID>
+<description>Tại 12 Giây bên trong tổng cộng khôi phục 276 Điểm HP</description>
+  </data>
+  <data>
+    <id>200123</id>
+<name>Hấp Huyết Xạ Kích</name>
+    <level>5</level>
+    <featureType>特殊</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200008</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>315</hpResume>
+    <iconID>6</iconID>
+<description>Tại 12 Giây bên trong tổng cộng khôi phục 315 Điểm HP</description>
+  </data>
+  <data>
+    <id>200124</id>
+<name>Hấp Huyết Xạ Kích</name>
+    <level>6</level>
+    <featureType>特殊</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200008</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>463</hpResume>
+    <iconID>6</iconID>
+<description>Tại 12 Giây bên trong tổng cộng khôi phục 463 Điểm HP</description>
+  </data>
+  <data>
+    <id>200125</id>
+<name>Hấp Huyết Xạ Kích</name>
+    <level>7</level>
+    <featureType>特殊</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200008</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>529</hpResume>
+    <iconID>6</iconID>
+<description>Tại 12 Giây bên trong tổng cộng khôi phục 529 Điểm HP</description>
+  </data>
+  <data>
+    <id>200126</id>
+<name>Hấp Huyết Xạ Kích</name>
+    <level>8</level>
+    <featureType>特殊</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200008</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>706</hpResume>
+    <iconID>6</iconID>
+<description>Tại 12 Giây bên trong tổng cộng khôi phục 606 Điểm HP</description>
+  </data>
+  <data>
+    <id>200127</id>
+<name>Hấp Huyết Xạ Kích</name>
+    <level>9</level>
+    <featureType>特殊</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200008</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>995</hpResume>
+    <iconID>6</iconID>
+<description>Tại 12 Giây bên trong tổng cộng khôi phục 695 Điểm HP</description>
+  </data>
+  <data>
+    <id>200128</id>
+<name>Hấp Huyết Xạ Kích</name>
+    <level>10</level>
+    <featureType>特殊</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200008</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>1299</hpResume>
+    <iconID>6</iconID>
+<description>Tại 12 Giây bên trong tổng cộng khôi phục 799 Điểm HP</description>
+  </data>
+  <data>
+    <id>200139</id>
+<name>Hỏa Diễm Tiễn</name>
+    <level>1</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200009</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>17</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 17 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200140</id>
+<name>Hỏa Diễm Tiễn</name>
+    <level>2</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200009</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>26</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 26 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200141</id>
+<name>Hỏa Diễm Tiễn</name>
+    <level>3</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200009</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>37</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 37 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200142</id>
+<name>Hỏa Diễm Tiễn</name>
+    <level>4</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200009</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>49</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 49 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200143</id>
+<name>Hỏa Diễm Tiễn</name>
+    <level>5</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200009</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>63</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 63 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200144</id>
+<name>Hỏa Diễm Tiễn</name>
+    <level>6</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200009</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>102</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 102 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200145</id>
+<name>Hỏa Diễm Tiễn</name>
+    <level>7</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200009</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>114</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 114 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200146</id>
+<name>Hỏa Diễm Tiễn</name>
+    <level>8</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200009</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>127</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 127 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200157</id>
+<name>Pháp Lực Khôi Phục</name>
+    <level>1</level>
+    <featureType>法术</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200010</replaceID>
+    <keepTime>1800</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpResume>3600</mpResume>
+    <iconID>6</iconID>
+<description>Mỗi 3 Giây hồi phục 6 Điểm ma pháp giá trị, tiếp tục 1800 Giây</description>
+  </data>
+  <data>
+    <id>200158</id>
+<name>Pháp Lực Khôi Phục</name>
+    <level>2</level>
+    <featureType>法术</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200010</replaceID>
+    <keepTime>1800</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpResume>5400</mpResume>
+    <iconID>6</iconID>
+<description>Mỗi 3 Giây hồi phục 9 Điểm ma pháp giá trị, tiếp tục 1800 Giây</description>
+  </data>
+  <data>
+    <id>200159</id>
+<name>Pháp Lực Khôi Phục</name>
+    <level>3</level>
+    <featureType>法术</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200010</replaceID>
+    <keepTime>1800</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpResume>7200</mpResume>
+    <iconID>6</iconID>
+<description>Mỗi 3 Giây hồi phục 12 Điểm ma pháp giá trị, tiếp tục 1800 Giây</description>
+  </data>
+  <data>
+    <id>200160</id>
+<name>Pháp Lực Khôi Phục</name>
+    <level>4</level>
+    <featureType>法术</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200010</replaceID>
+    <keepTime>1800</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpResume>9000</mpResume>
+    <iconID>6</iconID>
+<description>Mỗi 3 Giây hồi phục 15 Điểm ma pháp giá trị, tiếp tục 1800 Giây</description>
+  </data>
+  <data>
+    <id>200161</id>
+<name>Pháp Lực Khôi Phục</name>
+    <level>5</level>
+    <featureType>法术</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200010</replaceID>
+    <keepTime>1800</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpResume>10800</mpResume>
+    <iconID>6</iconID>
+<description>Mỗi 3 Giây hồi phục 18 Điểm ma pháp giá trị, tiếp tục 1800 Giây</description>
+  </data>
+  <data>
+    <id>200162</id>
+<name>Pháp Lực Khôi Phục</name>
+    <level>6</level>
+    <featureType>法术</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200010</replaceID>
+    <keepTime>1800</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpResume>12600</mpResume>
+    <iconID>6</iconID>
+<description>Mỗi 3 Giây hồi phục 21 Điểm ma pháp giá trị, tiếp tục 1800 Giây</description>
+  </data>
+  <data>
+    <id>200163</id>
+<name>Pháp Lực Khôi Phục</name>
+    <level>7</level>
+    <featureType>法术</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200010</replaceID>
+    <keepTime>1800</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpResume>14400</mpResume>
+    <iconID>6</iconID>
+<description>Mỗi 3 Giây hồi phục 24 Điểm ma pháp giá trị, tiếp tục 1800 Giây</description>
+  </data>
+  <data>
+    <id>200164</id>
+<name>Pháp Lực Khôi Phục</name>
+    <level>8</level>
+    <featureType>法术</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200010</replaceID>
+    <keepTime>1800</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpResume>16200</mpResume>
+    <iconID>6</iconID>
+<description>Mỗi 3 Giây hồi phục 27 Điểm ma pháp giá trị, tiếp tục 1800 Giây</description>
+  </data>
+  <data>
+    <id>200175</id>
+<name>Hỏa Diễm Cầu</name>
+    <level>1</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200011</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>17</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 17 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200176</id>
+<name>Hỏa Diễm Cầu</name>
+    <level>2</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200011</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>31</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 31 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200177</id>
+<name>Hỏa Diễm Cầu</name>
+    <level>3</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200011</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>49</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 49 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200178</id>
+<name>Hỏa Diễm Cầu</name>
+    <level>4</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200011</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>96</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 96 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200179</id>
+<name>Hỏa Diễm Cầu</name>
+    <level>5</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200011</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>114</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 114 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200190</id>
+<name>Địa Ngục Hỏa</name>
+    <level>1</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200012</replaceID>
+    <keepTime>15</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>192</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 15 Giây bên trong nhận tổng cộng 192 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200191</id>
+<name>Địa Ngục Hỏa</name>
+    <level>2</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200012</replaceID>
+    <keepTime>15</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>289</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 15 Giây bên trong nhận tổng cộng 289 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200192</id>
+<name>Địa Ngục Hỏa</name>
+    <level>3</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200012</replaceID>
+    <keepTime>15</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>539</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 15 Giây bên trong nhận tổng cộng 539 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200193</id>
+<name>Địa Ngục Hỏa</name>
+    <level>4</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200012</replaceID>
+    <keepTime>15</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>732</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 15 Giây bên trong nhận tổng cộng 732 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200194</id>
+<name>Địa Ngục Hỏa</name>
+    <level>5</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200012</replaceID>
+    <keepTime>15</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>996</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 15 Giây bên trong nhận tổng cộng 996 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200205</id>
+<name>Phong Ấn Chi Hỏa</name>
+    <level>1</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200013</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>17</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng 189 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200206</id>
+<name>Phong Ấn Chi Hỏa</name>
+    <level>2</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200013</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>26</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng 223 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200207</id>
+<name>Phong Ấn Chi Hỏa</name>
+    <level>3</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200013</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>37</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng 261 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200208</id>
+<name>Phong Ấn Chi Hỏa</name>
+    <level>4</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200013</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>49</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng 304 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200209</id>
+<name>Phong Ấn Chi Hỏa</name>
+    <level>5</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200013</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>63</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng 449 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200210</id>
+<name>Phong Ấn Chi Hỏa</name>
+    <level>6</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200013</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>102</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng 509 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200211</id>
+<name>Phong Ấn Chi Hỏa</name>
+    <level>7</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200013</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>114</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng 574 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200212</id>
+<name>Phong Ấn Chi Hỏa</name>
+    <level>8</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200013</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>127</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng 648 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200213</id>
+<name>Phong Ấn Chi Hỏa</name>
+    <level>9</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200013</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>140</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng 733 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200214</id>
+<name>Phong Ấn Chi Hỏa</name>
+    <level>10</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200013</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>153</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng 830 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200225</id>
+<name>Chúc Dung Thần Chi Nộ</name>
+    <level>1</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>17</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 189 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200226</id>
+<name>Chúc Dung Thần Chi Nộ</name>
+    <level>2</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>26</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 223 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200227</id>
+<name>Chúc Dung Thần Chi Nộ</name>
+    <level>3</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>37</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 261 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200228</id>
+<name>Chúc Dung Thần Chi Nộ</name>
+    <level>4</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>49</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 304 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200229</id>
+<name>Chúc Dung Thần Chi Nộ</name>
+    <level>5</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>63</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 449 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200230</id>
+<name>Chúc Dung Thần Chi Nộ</name>
+    <level>6</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>102</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 509 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200231</id>
+<name>Chúc Dung Thần Chi Nộ</name>
+    <level>7</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>114</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 574 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200232</id>
+<name>Chúc Dung Thần Chi Nộ</name>
+    <level>8</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>127</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 648 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200233</id>
+<name>Chúc Dung Thần Chi Nộ</name>
+    <level>9</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>140</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 733 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200234</id>
+<name>Chúc Dung Thần Chi Nộ</name>
+    <level>10</level>
+    <featureType>火焰</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>153</hpReduce>
+    <harmType>火</harmType>
+    <iconID>13</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 830 Châm lửa tổn thương</description>
+  </data>
+  <data>
+    <id>200245</id>
+<name>Tinh Thần Ô Nhiễm</name>
+    <level>1</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200015</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>300</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 300 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200246</id>
+<name>Tinh Thần Ô Nhiễm</name>
+    <level>2</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200015</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>392</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 392 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200247</id>
+<name>Tinh Thần Ô Nhiễm</name>
+    <level>3</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200015</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>492</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 492 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200248</id>
+<name>Tinh Thần Ô Nhiễm</name>
+    <level>4</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200015</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>604</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 604 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200249</id>
+<name>Tinh Thần Ô Nhiễm</name>
+    <level>5</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200015</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>728</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 728 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200250</id>
+<name>Tinh Thần Ô Nhiễm</name>
+    <level>6</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200015</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>1028</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 1028 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200251</id>
+<name>Tinh Thần Ô Nhiễm</name>
+    <level>7</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200015</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>1204</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 1204 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200252</id>
+<name>Tinh Thần Ô Nhiễm</name>
+    <level>8</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200015</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>1396</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 1396 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200253</id>
+<name>Tinh Thần Ô Nhiễm</name>
+    <level>9</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200015</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>1600</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 1600 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200254</id>
+<name>Tinh Thần Ô Nhiễm</name>
+    <level>10</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200015</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <mpReduce>1824</mpReduce>
+    <iconID>11</iconID>
+<description>Tại 24 Giây bên trong nhận tổng cộng tổn thất 1824 Điểm ma pháp giá trị</description>
+  </data>
+  <data>
+    <id>200265</id>
+<name>Sinh Mệnh Khôi Phục</name>
+    <level>1</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200016</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>61</hpResume>
+    <iconID>6</iconID>
+<description>Tại 24 Giây bên trong khôi phục 61 Điểm HP</description>
+  </data>
+  <data>
+    <id>200266</id>
+<name>Sinh Mệnh Khôi Phục</name>
+    <level>2</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200016</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>110</hpResume>
+    <iconID>6</iconID>
+<description>Tại 24 Giây bên trong khôi phục 110 Điểm HP</description>
+  </data>
+  <data>
+    <id>200267</id>
+<name>Sinh Mệnh Khôi Phục</name>
+    <level>3</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200016</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>169</hpResume>
+    <iconID>6</iconID>
+<description>Tại 24 Giây bên trong khôi phục 169 Điểm HP</description>
+  </data>
+  <data>
+    <id>200268</id>
+<name>Sinh Mệnh Khôi Phục</name>
+    <level>4</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200016</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>240</hpResume>
+    <iconID>6</iconID>
+<description>Tại 24 Giây bên trong khôi phục 240 Điểm HP</description>
+  </data>
+  <data>
+    <id>200269</id>
+<name>Sinh Mệnh Khôi Phục</name>
+    <level>5</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>是</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200016</replaceID>
+    <keepTime>24</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpResume>424</hpResume>
+    <iconID>6</iconID>
+<description>Tại 24 Giây bên trong khôi phục 424 Điểm HP</description>
+  </data>
+  <data>
+    <id>200280</id>
+<name>Quang Chi Phẫn Nộ</name>
+    <level>1</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200017</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>17</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 108 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200281</id>
+<name>Quang Chi Phẫn Nộ</name>
+    <level>2</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200017</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>26</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 127 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200282</id>
+<name>Quang Chi Phẫn Nộ</name>
+    <level>3</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200017</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>37</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 148 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200283</id>
+<name>Quang Chi Phẫn Nộ</name>
+    <level>4</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200017</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>49</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 173 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200284</id>
+<name>Quang Chi Phẫn Nộ</name>
+    <level>5</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200017</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>63</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 202 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200285</id>
+<name>Quang Chi Phẫn Nộ</name>
+    <level>6</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200017</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>102</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 294 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200286</id>
+<name>Quang Chi Phẫn Nộ</name>
+    <level>7</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200017</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>114</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 331 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200287</id>
+<name>Quang Chi Phẫn Nộ</name>
+    <level>8</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200017</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>127</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 373 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200288</id>
+<name>Quang Chi Phẫn Nộ</name>
+    <level>9</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200017</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>140</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 422 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200289</id>
+<name>Quang Chi Phẫn Nộ</name>
+    <level>10</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200017</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>153</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 478 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200300</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>1</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>63</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 269 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200301</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>2</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>102</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 315 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200302</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>3</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>114</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 368 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200303</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>4</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>127</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 428 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200304</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>5</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>140</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 632 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200305</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>6</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>153</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 717 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200306</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>7</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>166</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 810 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200307</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>8</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>179</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 917 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200308</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>9</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>192</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 1039 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200309</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>10</level>
+    <featureType>神圣</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>205</hpReduce>
+    <harmType>神圣</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 1180 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200320</id>
+<name>Mê Thất Giả Đích Lễ Vật Đích Hiệu Quả</name>
+    <level>1</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200019</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>102</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 229 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200321</id>
+<name>Mê Thất Giả Đích Lễ Vật Đích Hiệu Quả</name>
+    <level>2</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200019</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>127</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 341 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200322</id>
+<name>Mê Thất Giả Đích Lễ Vật Đích Hiệu Quả</name>
+    <level>3</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200019</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>153</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 632 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200323</id>
+<name>Mê Thất Giả Đích Lễ Vật Đích Hiệu Quả</name>
+    <level>4</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200019</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>179</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 852 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200324</id>
+<name>Mê Thất Giả Đích Lễ Vật Đích Hiệu Quả</name>
+    <level>5</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200019</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>205</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 1180 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200335</id>
+<name>Đọa Lạc Trớ Chú Đích Hiệu Quả</name>
+    <level>1</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200020</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>102</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 229 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200336</id>
+<name>Đọa Lạc Trớ Chú Đích Hiệu Quả</name>
+    <level>2</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200020</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>127</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 341 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200337</id>
+<name>Đọa Lạc Trớ Chú Đích Hiệu Quả</name>
+    <level>3</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200020</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>153</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 632 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200338</id>
+<name>Đọa Lạc Trớ Chú Đích Hiệu Quả</name>
+    <level>4</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200020</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>179</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 852 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200339</id>
+<name>Đọa Lạc Trớ Chú Đích Hiệu Quả</name>
+    <level>5</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200020</replaceID>
+    <keepTime>9</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>205</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 9 Giây bên trong nhận tổng cộng 1180 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200350</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>1</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>63</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 269 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200351</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>2</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>102</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 315 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200352</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>3</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>114</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 368 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200353</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>4</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>127</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 428 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200354</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>5</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>140</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 632 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200355</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>6</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>153</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 717 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200356</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>7</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>166</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 810 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200357</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>8</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>179</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 917 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200358</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>9</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>192</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 1039 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200359</id>
+<name>Thần Thánh Chước Thiêu</name>
+    <level>10</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200018</replaceID>
+    <keepTime>18</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>205</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>14</iconID>
+<description>Tại 18 Giây bên trong nhận tổng cộng 1180 Điểm thần thánh tổn thương</description>
+  </data>
+  <data>
+    <id>200370</id>
+<name>Linh Hồn Chi Ám</name>
+    <level>1</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>18</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 189 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200371</id>
+<name>Linh Hồn Chi Ám</name>
+    <level>2</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>28</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 223 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200372</id>
+<name>Linh Hồn Chi Ám</name>
+    <level>3</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>37</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 261 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200373</id>
+<name>Linh Hồn Chi Ám</name>
+    <level>4</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>49</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 304 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200374</id>
+<name>Linh Hồn Chi Ám</name>
+    <level>5</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>63</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 449 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200375</id>
+<name>Linh Hồn Chi Ám</name>
+    <level>6</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>104</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 509 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200376</id>
+<name>Linh Hồn Chi Ám</name>
+    <level>7</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>114</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 574 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200377</id>
+<name>Linh Hồn Chi Ám</name>
+    <level>8</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>127</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 648 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200378</id>
+<name>Linh Hồn Chi Ám</name>
+    <level>9</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>140</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 733 Điểm bóng đen tổn thương</description>
+  </data>
+  <data>
+    <id>200379</id>
+<name>Linh Hồn Chi Ám</name>
+    <level>10</level>
+    <featureType>诅咒</featureType>
+    <featureLevel>1</featureLevel>
+    <disAfterDie>是</disAfterDie>
+    <isbuff>否</isbuff>
+    <isClearInFighting>否</isClearInFighting>
+    <replaceID>200014</replaceID>
+    <keepTime>12</keepTime>
+    <isAdditional>否</isAdditional>
+    <actionTimeType>三秒</actionTimeType>
+    <hpReduce>152</hpReduce>
+    <harmType>暗影</harmType>
+    <iconID>11</iconID>
+<description>Tại 12 Giây bên trong nhận tổng cộng 830 Điểm bóng đen tổn thương</description>
+  </data>
+</include>
+

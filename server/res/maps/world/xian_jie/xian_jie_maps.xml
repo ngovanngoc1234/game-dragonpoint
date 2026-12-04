@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+   <data>
+    <mapID>117</mapID>
+    <cellX>93</cellX>
+    <cellY>197</cellY>
+    <name>Tử Vân Hoa Viên</name>
+    <desc>Trong vườn sau của Xianjie, có những cây bạch đàn dày đặc, người đi bộ, đá pha lê và vàng dồi dào. (phù hợp cấp 40-50)</desc>
+  </data>
+  <data>
+    <mapID>119</mapID>
+    <cellX>111</cellX>
+    <cellY>104</cellY>
+    <name>Thần Quang Nhai</name>
+    <desc>Khi mặt trời mọc, du khách của tất cả dân tộc sẽ đến đây để thờ phượng. (Cấp độ thích hợp 40-45)</desc>
+  </data>
+  <data>
+    <mapID>121</mapID>
+    <cellX>180</cellX>
+    <cellY>120</cellY>
+    <name>Tử Vân Điệp Lâm</name>
+    <desc>Khu vực này rất giàu ngọc, có nhiều cây lạ ở phía bắc núi. Có một con quái vật trên núi, có hình dạng giống như một đám mây đen, nhưng có vẻ như nó có một sức mạnh ma thuật tuyệt vời, đôi mắt của nó cũng nằm trên lưng nó, tên là Sương mù (Cấp độ thích hợp 40-45)</desc>
+  </data>
+  <data>
+    <mapID>122</mapID>
+    <cellX>195</cellX>
+    <cellY>45</cellY>
+    <name>Vân Hiên Bảo Địa</name>
+    <desc>Có một con chim ở nơi này, có hình dạng giống như một con chim ưng với móng vuốt giống như bàn tay của một người đàn ông. Âm thanh của tiếng hú vang lên như tiếng gáy và tên là một con chim có cánh. (Cấp 40-45)</desc>
+  </data>
+  <data>
+    <mapID>123</mapID>
+    <cellX>275</cellX>
+    <cellY>65</cellY>
+    <name>Tử Vi Thánh Điện</name>
+    <desc>Khu vực này trình bày một hình vuông, giàu khoáng sản kim loại và ngọc bích trên núi, tinh thể đá tinh thể rõ ràng. (Phù hợp cấp 40-45)</desc>
+    <dungeon_entry_mapID>340</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>124</mapID>
+    <cellX>288</cellX>
+    <cellY>138</cellY>
+    <name>Vân Hà Tiểu Kính</name>
+    <desc>Nơi bí ẩn nhất ở Xianjie, con đường của nó bao gồm một vệt mây bắt nguồn từ đây và chảy về phía nam vào cột nước. (phù hợp cấp 40-47)</desc>
+  </data>
+  <data>
+    <mapID>125</mapID>
+    <cellX>557</cellX>
+    <cellY>44</cellY>
+    <name>Triều Nhật Vân Hải</name>
+    <desc>Pháo đài quân sự được thành lập tại Xianjie cũng là khu vực cốt lõi cho cuộc đua giữa người Terran và Mozu. (Cấp độ 40-50)</desc>
+  </data>
+  <data>
+    <mapID>126</mapID>
+    <cellX>540</cellX>
+    <cellY>143</cellY>
+    <name>Thần Hà Tiên Cốc</name>
+    <desc>Có một hẻm núi ở phía nam của khu vực này, được gọi là đất chôn cất tổ tiên và là nơi cư ngụ của nhiều loài chim lạ, gió phía nam thổi ra từ đây. (Phù hợp cấp 40-45)</desc>
+  </data>
+  <data>
+    <mapID>127</mapID>
+    <cellX>617</cellX>
+    <cellY>155</cellY>
+    <name>Thần Hà Thánh Địa</name>
+    <desc>Nó rất giàu khoáng sản kim loại, và có cỏ xanh hiếm dưới núi. Blackwater bắt nguồn từ ngọn núi này và sau đó chảy về phía nam ra biển. (Phù hợp cấp 40-45)</desc>
+  </data>
+  <data>
+    <mapID>128</mapID>
+    <cellX>491</cellX>
+    <cellY>129</cellY>
+    <name>Thần Hà Điện</name>
+    <desc>Các đền thờ của cung điện luôn được bao phủ bởi ánh sáng buổi sáng. Đó là một giấc mơ huyền thoại! (Cấp 40-45)</desc>
+    <dungeon_entry_mapID>344</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>129</mapID>
+    <cellX>443</cellX>
+    <cellY>166</cellY>
+    <name>Vân Trung Hoa Hải</name>
+    <desc>Đây là một vực thẳm vô hình, nằm ở dưới cùng của thế giới, nơi các vị thần của thế giới cổ tích bắt giữ ma quỷ và một số vị thần. (Phù hợp cấp 40-48)</desc>
+  </data>
+  <data>
+    <mapID>130</mapID>
+    <cellX>372</cellX>
+    <cellY>150</cellY>
+    <name>Vân Trung Hoa Hải</name>
+    <desc>Thuộc mép của Xianjie, nơi có những bông hoa dày đặc và nhiều hòn đảo nổi, do đó cái tên: Những đám mây trên biển! (Cấp độ thích hợp 45-50)</desc>
+  </data>
+  <data>
+    <mapID>131</mapID>
+    <cellX>373</cellX>
+    <cellY>72</cellY>
+    <name>Tiên Giới Cấm Địa</name>
+    <desc>Hoa và cây cối ở đây, cháy rừng khắp nơi. Có một thung lũng ở phía nam của núi được gọi là Zhonggu, từ đó gió đông bắc thổi. Có một sự bán hàng dữ dội ở vùng núi, nó có hình dáng giống như một tên trộm trên núi, tên của nó là bóng ma, tiếng khóc của nó là cách phát âm của chính tên của nó, một khi nó xuất hiện, thế giới sẽ bị chết đuối. (Cấp độ phù hợp 47-52)</desc>
+  </data>
+  <data>
+    <mapID>132</mapID>
+    <cellX>371</cellX>
+    <cellY>205</cellY>
+    <name>Vân Trung Hoa Viên</name>
+    <desc>Vùng đất của tự do trong Xianjie là nơi khuyến khích tình yêu của các vị thần, đây là khu vườn của Tam Quốc mong muốn tình yêu. (Cấp độ phù hợp 47-52)</desc>
+  </data>
+  <data>
+    <mapID>133</mapID>
+    <cellX>305</cellX>
+    <cellY>220</cellY>
+    <name>Vân Trung Tiểu Kính</name>
+    <desc>Con đường dẫn đến Yun Xian Dian, con đường của nó bao gồm một con đường tạo thành từ nhiều đám mây, nước xanh bắt nguồn từ đây và sau đó chảy về phía bắc vào Surabaya. (Cấp độ thích hợp 48-53)</desc>
+  </data>
+  <data>
+    <mapID>134</mapID>
+    <cellX>255</cellX>
+    <cellY>260</cellY>
+    <name>Vân Trung Khê Cốc</name>
+    <desc>Có rất nhiều hoa và cây ở đây, và có nhiều đá Bo Shi có thể được sử dụng như những con tốt, nhưng không có quặng kim loại. (Cấp độ thích hợp 48-53)</desc>
+    <dungeon_entry_mapID>348</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>135</mapID>
+    <cellX>453</cellX>
+    <cellY>222</cellY>
+    <name>Thiên Kính Hồ</name>
+    <desc>Hàng rào nước bắt nguồn từ đây và sau đó chảy về phía tây vào Biển Đen. Có một con quái vật trên núi, có hình dạng giống như một con elf đang cháy, và nó sẽ trở nên đầy màu sắc vào ban đêm, tên là tầng lớp thượng lưu của ngành công nghiệp. (Thuộc tính cấp độ 50-55)</desc>
+  </data>
+  <data>
+    <mapID>136</mapID>
+    <cellX>532</cellX>
+    <cellY>235</cellY>
+    <name>Rừng Bàn Đào</name>
+    <desc>Theo truyền thuyết, đây là người giám hộ của Đạo giáo Qitian, mỗi mùa lễ hội Trung thu sẽ có cổ tích để thu thập Xiantao. (Cấp độ phù hợp 50-55)</desc>
+    <dungeon_entry_mapID>352</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>137</mapID>
+    <cellX>603</cellX>
+    <cellY>234</cellY>
+    <name>Vân Trung Thụ Hải</name>
+    <desc>Để chống lại sự tấn công của các lực lượng Terran và Mozu, các vị thần Xianjie sử dụng phép thuật của họ để biến đổi những khu rừng rậm rạp của họ. (Cấp độ thích hợp 50-55)</desc>
+  </data>
+  <data>
+    <mapID>138</mapID>
+    <cellX>350</cellX>
+    <cellY>267</cellY>
+    <name>Vân Tiên Điện</name>
+    <desc>Ở nơi mà các vị thần tiên tập trung, có bốn ô vuông và ba cánh đồng đất, nơi có nhiều khoáng chất kim loại và ngọc bích, và có nhiều sản phẩm của cỏ Shouwu dưới núi. Thiên Thủy bắt nguồn từ đây và sau đó chảy về phía tây nam thành một thìa nước, vốn giàu vàng. (Phù hợp cấp 50-60)</desc>
+  </data>
+  <data>
+    <mapID>139</mapID>
+    <cellX>320</cellX>
+    <cellY>324</cellY>
+    <name>Tiên Vụ Lĩnh</name>
+    <desc>Ở vùng núi Xianjie, chúng được liệt kê trong khu vực bí mật hàng đầu của các vị thần vĩ đại. Đám mây và sương mù nằm rải rác ở đây! (Cấp thích hợp 50-55)</desc>
+  </data>
+  <data>
+    <mapID>140</mapID>
+    <cellX>322</cellX>
+    <cellY>386</cellY>
+    <name>Vân Trung Tiên Đạo</name>
+    <desc>Cách duy nhất để đến đỉnh Danzi là có một con quái vật trên núi được gọi là Senxian Guardian, tiếng kêu của nó giống như một con sói. Ngay khi nó xuất hiện, thế giới sẽ đến thảm họa. (hù hợp cP50-55)</desc>
+  </data>
+  <data>
+    <mapID>141</mapID>
+    <cellX>379</cellX>
+    <cellY>365</cellY>
+    <name>Triều Nhật Tiên Đạo</name>
+    <desc>Không có hoa và cây ở vùng núi, và có những viên đá cát mịn khắp mọi nơi. Surabaya có nguồn gốc từ ngọn núi này và sau đó chảy về phía bắc vào trong nước (Cấp thích hợp 50-55)</desc>
+  </data>
+  <data>
+    <mapID>142</mapID>
+    <cellX>412</cellX>
+    <cellY>315</cellY>
+    <name>Ánh Vân Hồ</name>
+    <desc>Nước mưa bắt nguồn từ đây và sau đó đi về phía nam lên bầu trời. Có một loại cây quanh hồ nước, tên là Ze orchid, có hình dạng như một bông hoa bình thường, nhưng đầu có răng trên đó, và âm thanh của tiếng khóc như một đứa bé là một con quái vật có thể ăn thịt người. (Cấp độ phù hợp 50-57)</desc>
+  </data>
+  <data>
+    <mapID>143</mapID>
+    <cellX>427</cellX>
+    <cellY>267</cellY>
+    <name>Tiên Vũ Lâm</name>
+    <desc>Có những cây cối ở khắp mọi nơi trên núi, nhưng không có hoa, có nhiều loài chim kỳ lạ trên núi, nhưng không có con thú. (Cấp độ phù hợp 50-57)</desc>
+  </data>
+  <data>
+    <mapID>144</mapID>
+    <cellX>489</cellX>
+    <cellY>280</cellY>
+    <name>Tiên Vũ Thánh Địa</name>
+    <desc>Nằm trên rìa của Xianjie, nó bị chiếm đóng bởi những con chim dữ dội và nó là trái tim của các vị thần trên trời! (Cấp 55-60)</desc>
+  </data>
+  <data>
+    <mapID>145</mapID>
+    <cellX>550</cellX>
+    <cellY>286</cellY>
+    <name>Tiên Vũ Cổ Đạo</name>
+    <desc>Căn cứ quân sự của hệ thống nước lớn thứ ba ở Xianjie là núi Tianzhu, nước ở mọi nơi dưới núi và mọi người không thể đi lên. (Phù hợp cấp 55-60)</desc>
+  </data>
+  <data>
+    <mapID>146</mapID>
+    <cellX>621</cellX>
+    <cellY>296</cellY>
+    <name>Vũ Tiên Đình</name>
+    <desc>Khu vực này là ngọc bích tuyệt vời ở phía nam và vàng ở phía bắc. Có một con thú ở trên núi, nó có hình dạng giống như một con thú mở nhưng có lông giống như con heo, vào mùa đông, nó crouches trong hang động, tên là con thú xã. (Phù hợp cấp 55-60)</desc>
+    <dungeon_entry_mapID>356</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>147</mapID>
+    <cellX>462</cellX>
+    <cellY>330</cellY>
+    <name>Núi Tà Dương</name>
+    <desc>Wushan từ Yongsan chỉ chơi bảy, tổng cộng mười bảy núi, đi qua 7200 năm, đó là một nơi bộ mặt trời. Sau đó mọi người gọi nó là một con dốc. (Phù hợp cấp 55-60)</desc>
+  </data>
+  <data>
+    <mapID>148</mapID>
+    <cellX>544</cellX>
+    <cellY>348</cellY>
+    <name>Dốc Vãn Hà</name>
+    <desc>Có hoa và cây, có một loại quái vật hoang dã, có hình dạng giống như một con sói hoang dã nhưng với cơ thể mạnh hơn sói, tên là sói, và giọng nói giống như một người, bất kỳ nơi nào miễn là con sói xuất hiện, nó sẽ xảy ra. Lũ lụt. (Phù hợp cấp 55-60)</desc>
+  </data>
+  <data>
+    <mapID>149</mapID>
+    <cellX>575</cellX>
+    <cellY>377</cellY>
+    <name>Núi Đan Lô</name>
+    <desc>Nơi này được xây dựng trên đỉnh của lâu đài, được bao quanh bởi các hẻm núi nguy hiểm, là một cơ sở chiến lược cực kỳ quan trọng! (Cấp độ 55-60 phù hợp)</desc>
+  </data>
+  <data>
+    <mapID>150</mapID>
+    <cellX>502</cellX>
+    <cellY>368</cellY>
+    <name>Hỏa Vân Tiên Cảnh</name>
+    <desc>Môi trường sống của kỳ lân huyền thoại, không ai biết chi tiết! (Cấp độ thích hợp 55-60)</desc>
+  </data>
+  <data>
+    <mapID>151</mapID>
+    <cellX>488</cellX>
+    <cellY>411</cellY>
+    <name>Rừng Tiên Dược</name>
+    <desc>Nó có đầy đủ các cây bạch đàn và cây nanmu, được bao quanh bởi nhiều loại hoa kỳ lạ và cây vàng và bạc. Lianghe bắt nguồn từ ngọn núi này và sau đó chảy về phía đông xuống biển. (phù hợp cấp 55-60)</desc>
+    <dungeon_entry_mapID>360</dungeon_entry_mapID>
+  </data>
+  <data>
+    <mapID>152</mapID>
+    <cellX>400</cellX>
+    <cellY>420</cellY>
+    <name>Phòng Luyện Đan</name>
+    <desc>Nơi Taishang Laojun sinh sống là nơi Elixir được tạo ra, đồng thời cũng có những quái vật độc ác nhất trong ba vương quốc: Qianyuan Demon (Cấp độ thích hợp 55-60).</desc>
+  </data>
+    <data>
+    <mapID>420</mapID>
+    <cellX>278</cellX>
+    <cellY>420</cellY>
+    <name>Phòng Luyện Đan</name>
+    <desc>Nơi Taishang Laojun sinh sống là nơi Elixir được tạo ra, đồng thời cũng có những quái vật độc ác nhất trong ba vương quốc: Qianyuan Demon (Cấp độ thích hợp 55-60).</desc>
+  </data>
+</include>

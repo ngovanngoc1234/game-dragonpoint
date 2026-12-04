@@ -1,0 +1,852 @@
+package common;
+
+import base.Macro;
+
+public interface IDefines {
+
+  // Bang mau theo longtinh.net (UiSkin/UiFrame/UiButton): go dam, chu kem, vien vang dong, do son.
+  int UI_THEME_BACKGROUND = 0x241609;   // nen go rat dam
+  int UI_THEME_PANEL_DARK = 0x33210E;   // --wood-dark
+  int UI_THEME_PANEL = 0x54331A;        // --wood
+  int UI_THEME_PANEL_LIGHT = 0x8A5A1C;  // --edge (vien/khung sang)
+  int UI_THEME_WINE = 0x991712;         // --red (do son, o dang chon)
+  int UI_THEME_GOLD = 0xF2C463;         // --gold-2 (chu tieu de, vien)
+  int UI_THEME_TEXT = 0xFFEDC7;         // --cream
+  int UI_THEME_MUTED_TEXT = 0xC9AD84;   // chu phu
+  int UI_THEME_BRONZE = 0xC8923F;       // --gold (vien ngoai)
+  int UI_THEME_HP = 0x3FBF7F;           // thanh mau (xanh la)
+  int UI_THEME_HP_DARK = 0x1F7A45;
+  int UI_THEME_MP = 0x3D8BE0;           // thanh phap luc (xanh duong)
+  int UI_THEME_MP_DARK = 0x1C4F9A;
+  int GLOBAL_UI_MAIN_BACKCOLOUR_YELLOW = UI_THEME_WINE;
+  int GLOBAL_UI_MAIN_BACKCOLOUR_ASHY = UI_THEME_PANEL_LIGHT;
+  int GLOBAL_UI_MAIN_FONT_COLOUR_BROWN = UI_THEME_GOLD;
+  int GLOBAL_UI_MAIN_OUT_COLOUR = UI_THEME_TEXT;
+  int GLOBAL_UI_MAIN_GRAY = UI_THEME_BACKGROUND;
+  int GLOBAL_UI_MAIN_WHITE = UI_THEME_TEXT;
+  int STYLE_BOX_SELECT_FILL_COLOR = UI_THEME_PANEL;
+  byte CLT_START = 1;
+  byte CLT_REGISTER = 2;
+  byte CLT_LAND = 3;
+  byte CLT_SERVER = 4;
+  byte CLT_ROLE = 5;
+  byte CLT_CREATEROLE = 6;
+  byte CLT_GAMEIN = 7;
+  int DRAW_BASE_LINE_FEED_STRING_ROW_SPACE = DrawBase.getFont().getHeight() + 2;
+  short GLOBAL_UI_PACKAGE_BOX_COLUMNS_NUM = 10;
+  short GLOBAL_UI_PACKAGE_BOX_W = 22;
+  short GLOBAL_UI_PACKAGE_BOX_H = 22;
+  short GLOBAL_UI_PACKAGE_BOX_SHOW_IMG_W = 16;
+  short GLOBAL_UI_PACKAGE_BOX_SHOW_IMG_H = 16;
+  short GLOBAL_UI_PACKAGE_BOX_LINE_SPACING = 2;
+  short GLOBAL_UI_PACKAGE_BOX_COLUMN_SPACING = 2;
+  int[] GLOBAL_UI_PACKAGE_BOX_BORDER = new int[] {
+    UI_THEME_BACKGROUND,
+    UI_THEME_WINE,
+    UI_THEME_GOLD,
+    UI_THEME_PANEL_LIGHT
+  };
+  int GLOBAL_UI_PACKAGE_BOX_START_HEIGHT = 40;
+  byte GLOBAL_UI_SCREEN_X = 0;
+  byte GLOBAL_UI_SCREEN_Y = 1;
+  int TEAM_UI_TOP_BAR_HEIGHT = 38;
+  int TEAM_UI_SOFTKEY_HEIGHT = 30;
+  int GLOBAL_UI_MAIN_TAB_POS_X = 4;
+  int GLOBAL_UI_MAIN_TAB_POS_Y = 38;
+  int GLOBAL_UI_MAIN_TAB_WIDTH = Macro.SCREEN_WIDTH - 8;
+  int GLOBAL_UI_MAIN_TAB_HEIGHT = 32;
+  // (trung lap, da bo) int GLOBAL_UI_MAIN_BACKCOLOUR_YELLOW = 13866046;
+  // (trung lap, da bo) int GLOBAL_UI_MAIN_BACKCOLOUR_ASHY = 11301955;
+  // (trung lap, da bo) int GLOBAL_UI_MAIN_FONT_COLOUR_BROWN = 9263661;
+  int GLOBAL_UI_MAIN_TITLEBOX_HEIGHT = 30;
+  int GLOBAL_UI_MAIN_TITLEBOX_WIDTH = Macro.SCREEN_WIDTH - 24;
+  int GLOBAL_UI_MAIN_TITLEBOX_X = (Macro.SCREEN_WIDTH >> 1) - (GLOBAL_UI_MAIN_TITLEBOX_WIDTH >> 1);
+  int GLOBAL_UI_MAIN_TITLEBOX_Y = 0;
+  // (trung lap, da bo) int GLOBAL_UI_MAIN_OUT_COLOUR = 8142636;
+  // (trung lap, da bo) int GLOBAL_UI_MAIN_GRAY = 14995858;
+  // (trung lap, da bo) int GLOBAL_UI_MAIN_WHITE = 16314576;
+  int GLOBAL_UI_MAIN_SOFT_HEIGHT = 31;
+  int GLOBAL_RGB = 101;
+  byte GLOBAL_TRANSLUCENCE_NUM_ZERO = 0;
+  byte GLOBAL_TRANSLUCENCE_NUM_ONE = 1;
+  byte GLOBAL_TRANSLUCENCE_NUM_TWO = 2;
+  byte GLOBAL_TRANSLUCENCE_NUM_THREE = 3;
+  byte GLOBAL_WARN_INFORMATION_MAX = 3;
+  byte GLOBAL_WARN_INFORMATION_DELAY = 30;
+  int GLOBAL_UI_MAIN_NUM_COLOUR = GLOBAL_UI_MAIN_OUT_COLOUR;
+  short GLOBAL_UI_LAND_KEY_WIDHT = 42;
+  short GLOBAL_UI_LAND_KEY_HEIGHT = 28;
+  short GLOBAL_UI_GAMAE_KEY_WIDHT = 30;
+  short GLOBAL_UI_GAMAE_KEY_HEIGHT = 23;
+  String GAME_UI_KEY_PNG_ANU = "numbutton";
+  byte GLOBAL_UI_FRAME_X = 0;
+  byte GLOBAL_UI_FRAME_Y = 1;
+  byte GLOBAL_UI_FRAME_WIDTH = 2;
+  byte GLOBAL_UI_FRAME_HEIGHT = 3;
+  byte GLOBAL_UI_FRAME_VALUE_COUNT = 4;
+  short TEACH_UI_SELECT_SKILL_DEFAULT_MP = 33;
+  short TEACH_UI_SELECT_SKILL_DEFAULT_POWER = 2;
+  int[] MENU_SOFTBUTTON_BOX_COLOR = new int[] {
+    UI_THEME_BACKGROUND,
+    UI_THEME_PANEL_LIGHT,
+    UI_THEME_PANEL_DARK
+  };
+  int[] MENU_SOFTBUTTON_EXPAND_COLOR = new int[] {
+    UI_THEME_PANEL,
+    UI_THEME_GOLD,
+    UI_THEME_GOLD
+  };
+  int STYLE_TAB_EACH_TAG_BORDERCOLOUR = UI_THEME_GOLD;
+  int STYLE_TAB_EACH_TAG_BACKGROUNDCOLOUR = UI_THEME_PANEL;
+  int STYLE_TAB_EACH_TAG_CHOOSEFONTCOLOUR = UI_THEME_TEXT;
+  int STYLE_TAB_EACH_TAG_CHOOSEFONTDEFTONCOLOUR = GLOBAL_UI_MAIN_FONT_COLOUR_BROWN;
+  int SYSTEM_FONT_COLOUR = 0;
+  int SYSTEM_FONT_ONLINE_COLOUR = 12697792;
+  int SYSTEM_FONT_BUTTON_COLOUR = UI_THEME_GOLD;
+  int STYLE_TAB_FRAME_MAGIN_X_OFF = 0;
+  int STYLE_TAB_FRAME_MAGIN_Y_OFF = 0;
+  int STYLE_BOX_SELECT_OUT_COLOR = UI_THEME_GOLD;
+  // (trung lap, da bo) int STYLE_BOX_SELECT_FILL_COLOR = 16442771;
+  int STYLE_FG_FRAME_TITLE_HEIGHT = 18;
+  int STYLE_FG_FRAME_TITLE_COLOR = UI_THEME_GOLD;
+  int LAND_UI_LOGO_IMG_POS_X = Macro.SCREEN_WIDTH >> 1;
+  int LAND_UI_LOGO_IMG_POS_Y = Macro.SCREEN_HEIGHT >> 1;
+  int LAND_UI_MUSIC_STR_POS_X = Macro.SCREEN_WIDTH >> 1;
+  int LAND_UI_MUSIC_STR_POS_Y = Macro.SCREEN_HEIGHT - 25 >> 1;
+  int LAND_UI_SPLASH_IMG_POS_X = Macro.SCREEN_WIDTH / 2;
+  int LAND_UI_SPLASH_IMG_POS_Y = Macro.SCREEN_HEIGHT / 8 * 7;
+  int LAND_UI_MAIN_MENU_ITEMBG_X = Macro.SCREEN_WIDTH >> 1;
+  int LAND_UI_MAIN_MENU_ITEMBG_Y = Macro.SCREEN_HEIGHT - 20 >> 1;
+  int LAND_UI_MAIN_MENU_NAME_Y = LAND_UI_MAIN_MENU_ITEMBG_Y - 5;
+  int LAND_UI_MAIN_MENU_ITEMX1_OFFSET = 3;
+  int LAND_UI_MAIN_MENU_ITEMX0_OFFSET = 5;
+  int LAND_UI_MAIN_MENU_ITEMY0_OFFSET = 10;
+  int LAND_UI_MAIN_MENU_ITEMY1_OFFSET = 4;
+  short LAND_UI_MAIN_MENU_GRIDTABLE = 3;
+  short[] LAND_UI_MAIN_MENU_GRIDTABLE_PERCENT = new short[] {
+    33,
+    33,
+    33
+  };
+  int LAND_UI_HELP_STR_X = 24;
+  int LAND_UI_HELP_STR_Y = Macro.FONTHEIGHT + 20;
+  int LAND_UI_HELP_STR_FONT_COLOR = 4537392;
+  int LAND_UI_ROLE_NUM = 3;
+  int SERVER_UI_OFF = 16;
+  String[] SERVER_UI_SERVER_SATATE = new String[] {
+    "Ổn Định",
+    "Hot",
+    "Bảo Trì"
+  };
+  int[] SERVER_UI_SERVER_SATATE_FONT_COLOUR = new int[] {
+    9621584,
+    16760832,
+    16727100
+  };
+  int SERVER_UI_BACK_COLOUR = 16642234;
+  int SERVER_UI_FONT_COLOUR = 16777215;
+  int SERVER_UI_FONT_CHOUSE = GLOBAL_UI_MAIN_OUT_COLOUR;
+  int SERVER_UI_CLOUSE = 13749708;
+  short CREATE_ROLE_CHOOSE = 8;
+  int CREATE_ROLE_FONT_COLOUR = GLOBAL_UI_MAIN_OUT_COLOUR;
+  String CREATE_ROLE_DESCRIBE = "Nhấn phím 0 để đặt tên nhân vật";
+  String CREATE_SEX_DESCRIBE = "Mời lựa chọn giới tính";
+  int CREATE_POINT = 3;
+  String REGISTER_DESCRIBE = "Vui lòng điền tài khoản và mật khẩu\nTài khoản và mật khẩu từ 6-11 ký tự";
+  String ACCOUNT_SAFE = "Khóa số điện thoại, sau khi khóa số điện thoại có thể lấy lại mật khẩu thông qua số điện thoại!";
+  String WARM = "Tài khoản và mật khẩu phải 6-11 ký tự";
+  String WARM_PASSWORD = "Mật khẩu phải 6-11 ký tự";
+  int ACCOUNT_PIC_WIDTH = 36;
+  int ACCOUNT_PIC_HEIGHT = 18;
+  short ACCOUNT_GRIDTABLE_ROW_LIST = 2;
+  short ACCOUNT_CHOOSE_ROW = 4;
+  short ACCOUNT_CURSOR = 15;
+  short[] ACCOUNT_GRIDTABLE_LIST_PERCENT = new short[] {
+    33,
+    66
+  };
+  short[] ACCOUNT_GRIDTABLE_ROW_PERCENT = new short[] {
+    50,
+    50
+  };
+  short[] ACCOUNT_CHOOSE_ROW_PERCENT = new short[] {
+    25,
+    25,
+    25,
+    25
+  };
+  int[] ACCOUNT_ACCOUNT_COLOUR = new int[] {
+    UI_THEME_BACKGROUND,
+    UI_THEME_PANEL,
+    UI_THEME_PANEL_LIGHT
+  };
+  int[] ACCOUNT_PASSWORD_COLOUR = new int[] {
+    UI_THEME_PANEL_DARK,
+    UI_THEME_PANEL,
+    UI_THEME_PANEL_LIGHT
+  };
+  int[] ACCOUNT_FRAME_COLOUR = new int[] {
+    UI_THEME_GOLD,
+    UI_THEME_PANEL_DARK,
+    UI_THEME_PANEL_LIGHT
+  };
+  String ACCOUNT_SAVE_PASSWORD = "Lưu Thông Tin";
+  short NUMB_PIC_HEIGHT = 15;
+  String STR_LAND_GAME = "Đăng Nhập";
+  String STR_ACCOUNT_GAME = "Đăng Ký";
+  String STR_BINDING_NUMBER = "Khóa SĐT";
+  String STR_RETRIEVE_PASSWORD = "Tìm MK";
+  String STR_MODIFICATION_PASSWORD = "Đồi MK";
+  byte LAND_GAME = 0;
+  byte ACCOUNT_GAME = 1;
+  byte BINDING_NUMBER = 2;
+  byte RETRIEVE_PASSWORD = 3;
+  byte MODIFICATION_PASSWORD = 4;
+  byte GAME_UI_FIND_X_EXTEND = 1;
+  byte GAME_UI_FIND_Y_EXTEND = 1;
+  byte CAME_UI_BUTTON_BIG_W = 40;
+  byte CAME_UI_BUTTON_BIG_H = 26;
+  byte CAME_UI_BUTTON_SIMALL_W = 34;
+  byte CAME_UI_BUTTON_SIMALL_H = 18;
+  byte CAME_UI_ME_ATTACK_TIP_OK = 0;
+  byte CAME_UI_ME_ATTACK_TIP_DISTANCE_FAR = 1;
+  byte CAME_UI_ME_ATTACK_TIP_IMPEDE_TARGET = 2;
+  byte CAME_UI_ME_ATTACK_TIP_IS_RIDING = 3;
+  byte CAME_UI_ME_ATTACK_TIP_NO_WEAPON_ATTACK = 4;
+  byte CAME_UI_ME_ATTACK_TIP_SELECT_TARGET_ERROR = 5;
+  String GAME_UI_ROLE_BLOOD = "role";
+  String GAME_UI_TEAM_BLOOD = "team";
+  String GAME_UI_ROLE_SEL_FRMAE = "monsterhead";
+  String GAME_UI_NEWMAIL = "newmail";
+  String LOADING_UI_IMG = "loading1";
+  String LOADING_UI_EGG = "loading";
+  int LOADING_ANIMATION_ID = 0;
+  short LOADING_UI_EGG_W = 10;
+  short LOADING_UI_EGG_H = 20;
+  short LOADING_UI_RECT_X = 20;
+  int GAME_UI_PORTRAIT_BG = 0;
+  int GAME_UI_PORTRAIT_BLOOD = 1;
+  int GAME_UI_PORTRAIT_MAGIC = 2;
+  int GAME_UI_PORTRAIT_DEFAULT_FRAME = 0;
+  int GAME_UI_PORTRAIT_DEFAULT_FRAME_SPECIAL_MONSTER = 1;
+  int GAME_UI_PORTRAIT_BLOOD_MAGIC_IMAGE_WIDTH = 12;
+  int GAME_UI_PORTRAIT_BLOOD_MAGIC_IMAGE_HEIGHT = 25;
+  int GAME_UI_PORTRAIT_BLOOD_X = 2;
+  int GAME_UI_PORTRAIT_BLOOD_Y = 3;
+  int GAME_UI_PORTRAIT_MAGIC_X = 28;
+  int GAME_UI_PORTRAIT_MAGIC_Y = 3;
+  int GAME_UI_PORTRAIT_TEAM_BLOOD_MAGIC_IMAGE_WIDTH = 11;
+  int GAME_UI_PORTRAIT_TEAM_BLOOD_MAGIC_IMAGE_HEIGHT = 24;
+  int GAME_UI_PORTRAIT_TEAM_HEAGHT = 34;
+  int GAME_UI_PORTRAIT_TEAM_BLOOD_X = 2;
+  int GAME_UI_PORTRAIT_TEAM_BLOOD_Y = 3;
+  int GAME_UI_PORTRAIT_TEAM_MAGIC_X = 24;
+  int GAME_UI_PORTRAIT_TEAM_MAGIC_Y = 3;
+  int GAME_UI_PORTRAIT_TEAM_Y_OFFSET = 2;
+  int GAME_UI_RES_HOT_KEY_SPR_NUM = 3;
+  String GAME_UI_RES_HOT_KEY_PNG_ANU = "skillbar";
+  int GAME_UI_HOTKEY_SWITCH_WIDTH = 26;
+  int GAME_UI_HOTKEY_MENU_WIDTH = 30;
+  int GAME_UI_HOTKEY_BOX = 0;
+  int GAME_UI_HOTKEY_MENU_ONE = 1;
+  int GAME_UI_HOTKEY_MENU_TWO = 2;
+  int GAME_UI_HOTKEY_DEFAULT_FRAME = 0;
+  int MENU_KEY_WIDTH = 32;
+  int GAME_UI_HOTKEY_BOX_WIDTH = 22;
+  int GAME_UI_HOTKEY_BOX_HEIGHT = 23;
+  int GAME_UI_HOTKEY_BOX_CONTENT_HEIGHT = 16;
+  int MENU_KYE_YES = 0;
+  int MENU_KEY_NO = 1;
+  int MENU_KEY_MENU = 2;
+  int MENU_KEY_CHANGE = 3;
+  int MENU_KEY_CHAT = 4;
+  int MENU_KEY_HIDE = 5;
+  int GAME_UI_HOTKEY_BOX_CONTENT_HEIGHT_OFF = 3;
+  int GAME_UI_HOTKEY_EXEP_HEIGHT = 6;
+  int GAME_UI_HOTKEY_BOX_X_OFF = 21;
+  int GAME_UI_HOTKEY_NUM = 8;
+  int GAME_UI_HOTKEY_EXEP_X_OFF = 0;
+  int GAME_UI_HOTKEY_EXEP_DISTANCE = 3;
+  int GAME_UI_HOTKEY_EXEP_BAR_CONTENT_X_OFF = 2;
+  int GAME_UI_HOTKEY_EXEP_COLOR = 16770198;
+  int GAME_UI_HOTKEY_EXEP_COLOR_BG_BAR = 3547651;
+  int GAME_UI_HOTKEY_EXEP_LINE_TOP = 12156208;
+  int GAME_UI_HOTKEY_EXEP_LINE_BOTTOM = 16500270;
+  int GAME_UI_HOTKEY_EXEP_NUM = 10;
+  int GAME_UI_HOTKEY_PAGING_BUTTON_X = 120;
+  int GAME_UI_HOTKEY_PAGING_BUTTON_WIDTH = 22;
+  int GAME_UI_HOTKEY_PAGING_BUTTON_HEIGHT = 27;
+  int GAME_UI_HOTKEY_MENU_BUTTON_WIDTH = 26;
+  int GAME_UI_HOTKEY_MENU_BUTTON_HEIGHT = 27;
+  int GAME_UI_HOTKEY_MENU_BUTTON_X = Macro.SCREEN_WIDTH - 26;
+  String GAME_UI_MAP_NORMAL_JUMP_RES = "transport2";
+  String GAME_UI_MAP_BAK_JUMP_RES = "transport1";
+  String GAME_UI_JUMP_EFFECT_RES = "transporteffect01";
+  int GAME_UI_OUT_JUMP_ID = 0;
+  int GAME_UI_ROLE_STATE_X = 50;
+  int GAME_UI_ROLE_STATE_Y = 6;
+  int GAME_UI_BUFF_SIZE = 9;
+  int GAME_UI_BUFF_SIZE_INSIDE = 8;
+  int GAME_UI_BUFF_INDEX_BASE = 10;
+  byte GAME_UI_LEVEL_NORMAL = 0;
+  byte GAME_UI_LEVEL_LUXURY = 1;
+  short GAME_UI_LEVEL_EQUIP_ME_LEVEL = 9999;
+  short GAME_UI_LEVEL_EQUIP_NONE = 0;
+  byte GAME_UI_LEVEL_EQUIP_PLAYER_ID = 0;
+  byte GAME_UI_LEVEL_EQUIP_PLAYER_EQUIP_ID = 0;
+  byte GAME_UI_LEVEL_EQUIP_PLAYER_PNG_ID = 0;
+  byte GAME_UI_LEVEL_EQUIP_PLAYER_ANU_ID = 0;
+  short GAME_UI_LFS_POOL_SIZE = 6;
+  short GAME_UI_LFS_SKILL_POSITION_NONE = -1;
+  short GAME_UI_LFS_SKILL_POSITION_ANYWHERE = -2;
+  int GAME_UI_LFS_ACTIVE_ME = 50001;
+  int GAME_UI_LFS_ACTIVE_OTHER_TARGE_ME = 5001;
+  int GAME_UI_LFS_ACTIVE_OTHER = 1;
+  int GAME_UI_LFS_PASSIVE_ME = 20001;
+  int GAME_UI_LFS_PASSIVE_OTHER_FROM_ME = 1001;
+  int GAME_UI_LFS_PASSIVE_OTHER = 1;
+  int GAME_UI_LFS_BIND_PARAM_CENTER = 2001;
+  byte GAME_UI_LFS_BINDED_NON = 0;
+  byte GAME_UI_LFS_BINDED_BINDED = 1;
+  byte GAME_UI_LFS_BINDED_BINDED_DONE = 2;
+  byte GAME_UI_LFS_ROLE_ID = 0;
+  byte GAME_UI_LFS_ROLE_TYPE = 1;
+  byte GAME_UI_LFS_ROLE_BIND_PARAM = 2;
+  byte GAME_UI_LFS_ROLE_COUNT = 3;
+  byte ROLE_SMALL_MAP_TASK_SIGN_CAN_ACCEPT = 0;
+  byte ROLE_SMALL_MAP_TASK_SIGN_CAN_ACCEPT_SELECTED = 1;
+  byte ROLE_SMALL_MAP_TASK_SIGN_COMMIT_WITH_CONDITION = 2;
+  byte ROLE_SMALL_MAP_TASK_SIGN_COMMIT_WITH_CONDITION_SELECTED = 3;
+  byte ROLE_SMALL_MAP_TASK_SIGN_COMMIT_WITHOUT_CONDITION = 4;
+  byte ROLE_SMALL_MAP_TASK_SIGN_COMMIT_WITHOUT_CONDITION_SELECTED = 5;
+  byte ROLE_SMALL_MAP_TEAM_PLAYER = 6;
+  byte ROLE_SMALL_MAP_TEAM_PLAYER_SELECTED = 7;
+  byte ROLE_SMALL_MAP_NPC = 8;
+  byte ROLE_SMALL_MAP_NPC_SELECTED = 9;
+  byte ROLE_SMALL_MAP_JUMP = 10;
+  byte ROLE_SMALL_MAP_JUMP_SELECTED = 11;
+  byte ROLE_SMALL_MAP_MIRROR = 12;
+  short GAME_UI_SMALL_MAP_WIDTH = 128;
+  short GAME_UI_SMALL_MAP_HEIGHT = 128;
+  short GAME_UI_SMALL_MAP_OUTSIDE_FRAME_X_OFF = 9;
+  short GAME_UI_SMALL_MAP_OUTSIDE_FRAME_Y_OFF = 9;
+  byte GAME_UI_SMALL_MAP_NONE = 0;
+  byte GAME_UI_SMALL_MAP_AREA = 1;
+  byte GAME_UI_SMALL_MAP_WORLD = 2;
+  byte GAME_UI_SMALL_MAP_COUNT = 3;
+  byte GAME_UI_SMALL_MAP_FLASH_RATE_KEEP = 10;
+  byte GAME_UI_SMALL_MAP_FLASH_RATE = 8;
+  byte GAME_UI_SMALL_MAP_ICON_SIZE = 8;
+  int WARM_TIP_FONT_COLUOR = 16642234;
+  byte GAME_UI_MAP_AVAILABLE_AREA = 25;
+  byte GAME_UI_MAP_MOVE_STEP_SIZE = 10;
+  String GAME_UI_AREA_MAP_SEE = "Kiểm Tra";
+  String GAME_UI_AREA_MAP_ENTER = "Tiến Vào";
+  String GAME_UI_AREA_MAP_NPC = "Tìm Kiếm NPC";
+  String GAME_UI_AREA_MAP_WORLD_MAP = "Bản Đồ Thế Giới";
+  String GAME_UI_AREA_MAP_BACK = "Trở Về";
+  String[] GAME_UI_AREA_MAP_MENU = new String[] {
+    GAME_UI_AREA_MAP_SEE,
+    GAME_UI_AREA_MAP_ENTER,
+    GAME_UI_AREA_MAP_NPC,
+    GAME_UI_AREA_MAP_WORLD_MAP,
+    GAME_UI_AREA_MAP_BACK
+  };
+  String GAME_UI_AREA_MAP_SEE_TITLE = "Bản Đồ";
+  String GAME_UI_AREA_MAP_NPC_LIST_TITLE = "DS NPC";
+  byte GAME_UI_AREA_MAP_ENTER_AREA_MAP = 0;
+  byte GAME_UI_AREA_MAP_INFO = 1;
+  byte GAME_UI_AREA_MAP_TRANSFER = 2;
+  byte GAME_UI_AREA_MAP_NPC_LIST = 3;
+  byte GAME_UI_AREA_MAP_ENTER_WORLD_MAP = 4;
+  byte GAME_UI_AREA_MAP_WORLD_MAP_AREA_MAP = 5;
+  byte GAME_UI_AREA_MAP_TRANSFER_DOUBLE_CHECK = 6;
+  byte GAME_UI_AREA_MAP_WORLD_TRANSFER_NPC = 7;
+  byte GAME_UI_AREA_MAP_WORLD_TRANSFER_NPC_DOUBLE_CHECK = 8;
+  byte GAME_UI_WORLD_MAP_NONE = 0;
+  byte GAME_UI_WORLD_MAP_DRAGON = 1;
+  byte GAME_UI_WORLD_MAP_EVAIL = 2;
+  byte GAME_UI_WORLD_MAP_ANGEL = 3;
+  byte GAME_UI_WORLD_MAP_SEA = 4;
+  byte GAME_UI_WORLD_MAP_ARMY = 5;
+  byte GAME_UI_WORLD_MAP = 5;
+  byte GAME_UI_MAP_TOUCH_AREA_SIZE = 25;
+  byte GAME_UI_WORLD_MAP_ARROW_AREA_SIZE = 50;
+  int[][] GAME_UI_WORLD_MAP_ARROW_AREA_POS = new int[][] {
+    {
+      0,
+      Macro.SCREEN_HEIGHT - 50 >> 1,
+      50,
+      50,
+      3,
+      31
+    },
+    {
+      Macro.SCREEN_WIDTH - 50,
+      Macro.SCREEN_HEIGHT - 50 >> 1,
+      50,
+      50,
+      4,
+      32
+    },
+    {
+      Macro.SCREEN_WIDTH - 50 >> 1,
+      0,
+      50,
+      50,
+      1,
+      29
+    },
+    {
+      Macro.SCREEN_WIDTH - 50 >> 1,
+      Macro.SCREEN_HEIGHT - 50,
+      50,
+      50,
+      2,
+      30
+    }
+  };
+  long GAME_UI_PLAYER_DEAD_TIMEOUT = 120000L;
+  String[] MENU_UI_PET_TAB_TITLE = new String[] {
+    "Trân Thú"
+  };
+  String[] MENU_UI_PET_ATTRI_TITLE = new String[] {
+    "Tên Trân Thú",
+    "Cấp Độ Yêu Cầu",
+    "Tốc Độ Di Chuyển"
+  };
+  String[] MENU_UI_PET_ATTRI_TITLE_VAL = new String[] {
+    "--",
+    "--",
+    "--"
+  };
+  byte MENU_UI_PET_PACKAGE = 0;
+  byte MENU_UI_PET_PROP = 1;
+  byte MENU_UI_PET_SKILL = 2;
+  byte MENU_UI_PET_TAB_COUNT = 3;
+  byte MENU_UI_SKILL_FIGHT_TAB_VOCATION_BEFORE = 0;
+  byte MENU_UI_SKILL_FIGHT_TAB_VOCATION_AFTER = 1;
+  byte MENU_UI_SKILL_FIGHT_TAB_BOOK = 2;
+  byte MENU_UI_SKILL_FIGHT_TAB_COUNT = 3;
+  int MENU_UI_SKILL_FIGHT_TAB_FRAME_HEIGHT = Macro.SCREEN_HEIGHT - 38 - 30 - 32 - 13;
+  String[] SKILL_FIGHT_TAB_TITLE = new String[] {
+    "Sơ Cấp",
+    "Cao Cấp",
+    "Thiên Thư"
+  };
+  String SKILL_FIGHT_BOOK_INLAY_TITLE = "Khảm Thiên Thư";
+  int SKILL_FIGHT_BOOK_NONE_ID = 0;
+  String SKILL_FIGHT_BOOK_NONE = "Có Thể Khảm";
+  int SKILL_FIGHT_BOOK_NONE_BOX_X = 12;
+  int SKILL_FIGHT_BOOK_NONE_BOX_WIDTH = Macro.SCREEN_WIDTH - 24;
+  int SKILL_FIGHT_BOOK_NONE_BOX_HEIGHT = 25;
+  int SKILL_FIGHT_BOOK_NONE_BOX_TXT_Y_OFF = 5;
+  int SKILL_FIGHT_BOOK_NONE_BOX_DISTANT_Y = 10;
+  byte SKILL_FIGHT_BOOK_DEFAULT_NUM = 3;
+  int[] KILL_FIGHT_BOOK_NONE_BORDER = new int[] {
+    144212,
+    3642573,
+    13656,
+    1670072
+  };
+  int SKILL_FIGHT_BOOK__BOX_SELECT_OUT_COLOR = 12026667;
+  int SKILL_FIGHT_BOOK__BOX_SELECT_FILL_COLOR = STYLE_BOX_SELECT_FILL_COLOR;
+  int SKILL_FIGHT_SKILL_ATTRI_ICON_X = 0;
+  int SKILL_FIGHT_SKILL_ATTRI_NAME_X = 20;
+  int SKILL_FIGHT_SKILL_ATTRI_TYPE_X = SKILL_FIGHT_BOOK_NONE_BOX_WIDTH * 3 / 5;
+  int SKILL_FIGHT_SKILL_ATTRI_KEY_X = SKILL_FIGHT_BOOK_NONE_BOX_WIDTH - 19;
+  int SKILL_FIGHT_SKILL_ATTRI_LEVEL_X = SKILL_FIGHT_BOOK_NONE_BOX_WIDTH * 5 / 7;
+  String[] SKILL_FIGHT_SKILL_PASSIVITY = new String[] {
+    "Chủ Động",
+    "Bị Động"
+  };
+  int SKILL_FIGHT_BOOK_ATTRI_ICON_X = 0;
+  int SKILL_FIGHT_BOOK_ATTRI_NAME_X = SKILL_FIGHT_BOOK_NONE_BOX_WIDTH * 2 / 5;
+  int SKILL_FIGHT_BOOK_ATTRI_QUALITY_X = SKILL_FIGHT_BOOK_NONE_BOX_WIDTH * 3 / 5;
+  int SKILL_FIGHT_BOOK_ATTRI_ATTITION_X = SKILL_FIGHT_BOOK_NONE_BOX_WIDTH;
+  byte SKILL_FIGHT_BOOK_SUCCESS = 0;
+  byte SKILL_FIGHT_BOOK_UN_SUCCESS = 1;
+  String SKILL_FIGHT_BOOK_SEE_TITLE = "Chi Tiết Thiên Thư";
+  String[] SKILL_FIGHT_SKILL_ATTRI = new String[] {
+    "Tên",
+    "Loại",
+    "Cấp",
+    "Khóa"
+  };
+  String[] SKILL_FIGHT_BOOK_ATTRI = new String[] {
+    "Thiên Thư",
+    "Phẩm Chất",
+    "Tăng Thêm Điểm"
+  };
+  short SKILL_FIGHT_ATTRI_HEIGHT = 25;
+  short SKILL_FIGHT_BOTTOM_ALIGN_HEIGHT = 13;
+  int TEAM_UI_MAIN_MENU_BACK_COLOUR = 15195580;
+  String[] TEAM_UI_TITLE_NAME = new String[] {
+    "Đội 1",
+    "Đội 2"
+  };
+  int TEAM_OFF = 18;
+  int TEAM_UI_OFF = 8;
+  byte TEAM_HUMAN_MAN = 0;
+  byte TEAM_HUMAN_WOMAN = 1;
+  byte TEAM_DEMO_MAN = 2;
+  byte TEAM_DEMO_WOMAN = 3;
+  int FRIEND_UI_OFF = 2;
+  int FRIEND_UI_OFF_DOWN = 8;
+  String FRIEND_TITLE_NAME = "Bạn";
+  String FRIEND_UI_NAME = "Biệt danh";
+  String FRIEND_UI_LEVEL = "Đẳng cấp";
+  String FRIEND_UI_OCCU = "Nghề nghiệp";
+  String FRIEND_UI_FRIENDLIST = "Danh sách bạn";
+  String FRIEND_UI_SCREEN = "Sổ đen";
+  String FRIEND_UI_ENEMY = "Truy nã";
+  String[] FRIEND_UI_TITLE = new String[] {
+    "Bạn",
+    "Sổ đen",
+    "Kẻ thù"
+  };
+  String[] CHAT_TITLE_NAME = new String[] {
+    "Tổng",
+    "Thế Giới",
+    "Tộc",
+    "Khu Vực",
+    "Bang Hội",
+    "Tổ Đội",
+    "Riêng Tư",
+    "Hệ Thống",
+    "Chiến Báo"
+  };
+  String CHAT_TTTLE = "Trò Chuyện";
+  byte CHAT_UI_OFF = 8;
+  int CHAT_FONT_COLOUR = 16711680;
+  int MASTER_UI_OFF = 8;
+  String MASTER_UI_TITLE_NAME = "Quan Hệ Sư Đồ";
+  String[] MASTER_UI_RELATION = new String[] {
+    "Sư Phụ",
+    "Đồ Đệ"
+  };
+  String[] MASTER_UI_RELATION_T = new String[] {
+    "Sư Phụ",
+    "Đồng Môn"
+  };
+  String PARTNER_UI_TITLE_NAME = "Quan Hệ Hôn Nhân";
+  String PARTNER_UI_TITLE_NAMELOVE = "Thông Tin Hôn Nhân";
+  int PARTNER_UI_OFF = 8;
+  String[] PARTNER_UI_BASE = new String[] {
+    "Hôn Nhân:",
+    "Cấp Độ:",
+    "Phái:",
+    "Tộc:",
+    "Bang Hội:"
+  };
+  String[] PARTNER_UI_StringLove = new String[] {
+    "Tích Lũy Tình Yêu:",
+    "Xếp Hạng Tình Yêu:",
+    "Số Ngày Yêu:",
+    "Cấp Độ Tình Yêu:"
+  };
+  String PARTNER_LOVER_EXPLAIN = "Nhắc nhở: Điểm tích lũy tình yêu đạt 3000, bạn có thể mang theo nhẫn cưới và đi cùng người yêu của mình tới gặp Nguyệt Lão để tiến hành đăng ký kết hôn.";
+  int TASK_UI_OFF_DOWN = 8;
+  String TASK_UI_TITLE = "Nhiệm vụ";
+  String[] TASK_UI_TITLE_NAME = new String[] {
+    "Đã Nhận",
+    "Chưa Nhận"
+  };
+  String TASK_UI_TASKNAME = "Tên Nhiệm Vụ";
+  String TASK_UI_TASKPLACE = "Vị Trí Nhiệm Vụ";
+  String PROPERTY_UI_TITLE = "Thông Tin Nhân Vật";
+  String[] PROPERTY_UI_TITLE_NAME = new String[] {
+    "Cơ Bản",
+    "Thuộc Tính",
+    "Thống Kê",
+    "Trạng Thái"
+  };
+  int PROPERTY_UI_ROLE_FRAME_WIDTH = 80;
+  int PROPERTY_UI_ROLE_FRAME_HEIGHT = 110;
+  int PROPERTY_UI_UI_OFF = 8;
+  String[] PRORERTY_UI_BASICDATE = new String[] {
+    "Tên Nhân Vật:",
+    "Phái:",
+    "Cấp Độ:",
+    "Giới Tính:",
+    "Tộc:"
+  };
+  String PRORERTY_STATE_NAME = "Hiệu Ứng";
+  String PRORERTY_STATE_TIME = "Thời Gian Còn Lại";
+  String PRORERTY_STATE_SECONDS = " giây";
+  int PRORERTY_BASE = 0;
+  int PRORERTY_FRIGHTING = 1;
+  int PRORERTY_HONOUR = 2;
+  int PRORERTY_STATE = 3;
+  String FACTION_UI_TITLE_NAME = "Bang Hội";
+  String FACTION_UI_NAME = "Tên Nhân Vật";
+  String FACTION_UI_POST = "Chức Vụ";
+  String FACTION_UI_LEVEL = "Cấp Độ";
+  String FACTION_FULLINFO_TITLE = "Thông Tin Bang Hội";
+  String FACTION_CREAT = "Tạo Bang Hội";
+  int[] FACTION_NAME_COLOUR = new int[] {
+    4642587,
+    5006916
+  };
+  String SHORTCUT_UI_TITLE_NAME = "Cài Đặt Phím Tắt";
+  String SHORTCUT_UI_PRPMPT = "Nhấn phím “9” để chuyển trang thanh phím tắt.";
+  String SHORTCUT_UI_DESCRIB = "Nhấn phím số tương ứng để trực tiếp đặt phím tắt.";
+  String SHORTCUT_UI_POINT = "Nhấn vào khu vực phím tắt tương ứng để đặt phím tắt";
+  String[] SHORTCUT_UI_TAB = new String[] {
+    "Kỹ Năng",
+    "Dược Thủy",
+    "Chức Năng",
+    "Trân Thú",
+    "Bảo Vật"
+  };
+  int SHORTCUT_BOX_NUMBER = 24;
+  byte SHORTCUT_SKILL = 0;
+  byte SHORTCUT_POTION = 1;
+  byte SHORTCUT_FUNCTION = 2;
+  byte SHORTCUT_PET = 3;
+  byte SHORTCUT_TREASURE = 4;
+  String PERSONAL_EMALL_TITLE_NAME = "Thư";
+  String[] PERSONAL_EMALL_TITLE_STRING = new String[] {
+    "Tiêu Đề",
+    "Thời Gian"
+  };
+  String RANK_LIST_TITLE = "Bảng Xếp Hạng";
+  short MENU_UI_PERSONAL_SHOP_BORDER_W = 13;
+  short MENU_UI_PERSONAL_SHOP_PACKAGE_BOX_X_OFFSET = 8;
+  short MENU_UI_PERSONAL_SHOP_PACKAGE_BOX_Y_OFFSET = 8;
+  short MENU_UI_PERSONAL_SHOP_Y_OFFSET = 10;
+  short MENU_UI_PERSONAL_SHOP_X_OFFSET = 3;
+  int[] MENU_UI_PERSONAL_SHOP_PERSONAL_PACKAGE_BOX_BORDER = new int[] {
+    15768897,
+    16642234
+  };
+  short MENU_UI_PERSONAL_SHOP_PERSONAL_PACKAGE_BOX_SHOW_H = 72;
+  short MENU_UI_PERSONAL_SHOP_SELL_PACKAGE_BOX_SHOW_H = 48;
+  int[] MENU_UI_PERSONAL_SHOP_SELL_PACKAGE_BOX_BORDER = new int[] {
+    GLOBAL_UI_MAIN_BACKCOLOUR_ASHY,
+    GLOBAL_UI_MAIN_GRAY
+  };
+  String[] MENU_UI_PERSONAL_SHOP_TAB = new String[] {
+    "Trang Bị",
+    "Dược Thủy",
+    "Vật Liệu",
+"Bảo Vật"
+  };
+  byte DIALOG_UI_DEAL_BACK_TABLE_TOP_OFFSET = 46;
+  byte DIALOG_UI_DEAL_BACK_TABLE_BOTTOM_OFFSET = 47;
+  byte DIALOG_UI_DEAL_BACK_TABLE_LEFT_RIGHT_OFFSET = 14;
+  byte DIALOG_UI_DEAL_TABLE_OFFSET = 2;
+  int[] DIALOG_UI_DEAL_AREA_BACK_BORDER = new int[] {
+    GLOBAL_UI_MAIN_GRAY,
+    16642234
+  };
+  int[] DIALOG_UI_DEAL_BOX_BACK_BORDER = new int[] {
+    12026667,
+    STYLE_BOX_SELECT_FILL_COLOR
+  };
+  int[] DIALOG_UI_DEAL_PERSONAL_PACKAGE_BOX_BACK_BORDER = new int[] {
+    GLOBAL_UI_MAIN_GRAY,
+    16642234
+  };
+  int TWO_DIALOG_PACKAGE_LINE_NUM = 2;
+  int TWO_DIALOG_PACKAGE_FRAME_MAGIN_Y = 10;
+  int TWO_DIALOG_PACKAGE_FRAME_MAGIN_X = 8;
+  byte TWO_DIALOG_PACKAGE_BOX_NUM = 16;
+  byte TWO_DIALOG_PACKAGE_BOX_BOTTOM_OFF_Y = 12;
+  int ROLE_SKILL_PARAM_ID = 0;
+  int ROLE_SKILL_PARAM_MUSIC_ID = 1;
+  int ROLE_SKILL_PARAM_LOOP = 2;
+  int ROLE_SKILL_PARAM_DELAY = 3;
+  int ROLE_SKILL_PARAM_COUNT = 4;
+  short ROLE_SKILL_ID_NULL = -1;
+  short ROLE_SKILL_ID_NULL_2 = 0;
+  int ROLE_SKILL_LOOP_CIRCUL = -1;
+  int ROLE_SKILL_DELAY_FOREVER = -1;
+  String ROLE_STALL_RES = "sellshop";
+  int ROLE_STALL_RES_ANIMATION_ID = 0;
+  int ROLE_STALL_RES_X_OFF = 0;
+  int ROLE_STALL_RES_Y_OFF = 0;
+  byte ROLE_NPC_TASK_SIGN_NONE = 0;
+  byte ROLE_NPC_TASK_SIGN_CAN_ACCEPT = 1;
+  byte ROLE_NPC_TASK_SIGN_COMMIT_WITH_CONDITION = 2;
+  byte ROLE_NPC_TASK_SIGN_COMMIT_WITHOUT_CONDITION = 3;
+  byte ROLE_NPC_TASK_SIGN_COUNT = 4;
+  byte RADARICON_NPC_TASK_SIGN_NONE = 0;
+  byte RADARICON_NPC_TASK_SIGN_CAN_ACCEPT = 1;
+  byte RADARICON_NPC_TASK_SIGN_COMMIT_WITH_CONDITION = 2;
+  byte RADARICON_NPC_TASK_SIGN_COMMIT_WITHOUT_CONDITION = 3;
+  byte RADARICON_NPC_TASK_SIGN_COUNT = 4;
+  byte RADARICON_ARROWS_UP = 0;
+  byte RADARICON_ARROWS_DOWN = 1;
+  byte RADARICON_ARROWS_LEFT = 2;
+  byte RADARICON_ARROWS_RIGHT = 3;
+  byte RADARICON_ONESELF = 4;
+  byte RADARICON_COUNT = 5;
+  String NPC_TASK_RESOURCE = "npctask";
+  byte NPC_TASK_YELLOW_BANG = 0;
+  byte NPC_TASK_YELLOW_QUESTION = 1;
+  byte NPC_TASK_GRAY_BANG = 2;
+  byte NPC_TASK_GRAY_QUESTION = 3;
+  byte NPC_TASK_BLUE_BANG = 4;
+  byte NPC_TASK_BLUE_QUESTION = 5;
+  byte NPC_TASK_COLOR_COUNT = 6;
+  byte ROLE_NPC_ANIMATION_TYPE_STATIC = 1;
+  byte ROLE_NPC_ANIMATION_TYPE_SINGLE = 2;
+  byte ROLE_NPC_ANIMATION_TYPE_MULTI_ACTION = 3;
+  byte ROLE_STATE_EQUIP_STAMINA = 0;
+  byte ROLE_STATE_CARTON_EMAIL = 1;
+  byte ROLE_STATE_CARTON_EMAIL_PACKAGE = 2;
+  byte ROLE_STATE_CARTON_ROLE_UNSHOW_ROLE = 3;
+  byte ROLE_STATE_CARTON_ROLE_GM = 4;
+  byte ROLE_STATE_CARTON_FIGHTING = 5;
+  short[] ROLE_STATE_ICON = new short[] {
+    19,
+    18,
+    18,
+    17,
+    16,
+    10
+  };
+  byte ROLE_STATE_ICON_TIMEER_MAX = 20;
+  byte ROLE_STATE_ICON_X_DISTANCE = 10;
+  byte ROLE_STATE_ICON_SIZE = 10;
+  String TASK_SHINE_PIC = "questitem";
+  byte ROLE_VIEW_INDEX_NONE = -1;
+  byte ROLE_VIEW_INDEX_LEFT_ONE = 0;
+  byte ROLE_VIEW_INDEX_LEFT_TWO = 1;
+  byte ROLE_VIEW_INDEX_LEFT_THREE = 2;
+  byte ROLE_VIEW_INDEX_LEFT_FOUR = 3;
+  byte ROLE_VIEW_INDEX_RIGHT_ONE = 4;
+  byte ROLE_VIEW_INDEX_RIGHT_TWO = 5;
+  byte ROLE_VIEW_INDEX_RIGHT_THREE = 6;
+  byte ROLE_VIEW_INDEX_RIGHT_FOUR = 7;
+  byte ROLE_VIEW_INDEX_TOP_LEFT = 8;
+  byte ROLE_VIEW_INDEX_TOP_RIGHT = 9;
+  byte ROLE_VIEW_INDEX_COUNT = 10;
+  byte[][] BOX_FIXED = new byte[][] {
+    {
+      1,
+      1
+    },
+    {
+      2,
+      1
+    },
+    {
+      3,
+      1
+    },
+    {
+      4,
+      1
+    },
+    {
+      1,
+      5
+    },
+    {
+      2,
+      5
+    },
+    {
+      3,
+      5
+    },
+    {
+      4,
+      5
+    },
+    {
+      1,
+      2
+    },
+    {
+      1,
+      4
+    }
+  };
+  short VIEW_ANGLE_WIDTH = 18;
+  short VIEW_ANGLE_HEIGHT = 18;
+  int[] VIEW_ANGLE_BORDER_COLOR = new int[] {
+    11370322,
+    6494722,
+    -2911170,
+    16753705
+  };
+  short VIEW_ANGLE_MAPPING = 1;
+  short VIEW_ICON_MAPPING = 2;
+  short ROLE_VIEW_CLIP_WIDTH = 115;
+  short ROLE_VIEW_CLIP_HEIGHT = 105;
+  int ROLE_VIEW_PADDING = 5;
+  int ROLE_VIEW_BODY_COLOR = GLOBAL_UI_MAIN_GRAY;
+  int ROLE_VIEW_BORDER_COLOR = GLOBAL_UI_MAIN_FONT_COLOUR_BROWN;
+  int ROLE_VIEW_BOX_WIDTH = 20;
+  int ROLE_VIEW_BOX_HEIGHT = 20;
+  int ROLE_VIEW_BOX_BACK_COLOR = 20;
+  int[] ROLE_VIEW_BOX_BORDER_COLOR = new int[] {
+    11370322,
+    6494722,
+    -2911170
+  };
+  short ROLE_ABILITY_CELL_NUM_FIXED = 25;
+  short ROLE_ABILITY_CELL_HEIGHT = 18;
+  short ROLE_ABILITY_CELL_WIDTH = 56;
+  short ROLE_ABILITY_CHAGE_WIDTH = 40;
+  short ROLE_ABILITY_WIDTH = 96;
+  int[] ROLE_ABILITY_CELL_COLOR = new int[] {
+    16642234,
+    GLOBAL_UI_MAIN_GRAY
+  };
+  int POPUP_BORDER_COLOR = UI_THEME_GOLD;
+  int POPUP_BACK_COLOR = UI_THEME_PANEL_DARK;
+  int POPUP_FORE_COLOR = UI_THEME_TEXT;
+  int POPUP_TITLE_FORE_COLOR = 97530;
+  int POPUP_ARROWS_SPACE = 10;
+  short POPUP_ARC_SIZE = 17;
+  short POPUP_MAPPING_SIZE = 6;
+  short POPUP_TRIANGLE_BOTTOM_SIZE = 20;
+  short POPUP_TRIANGLE_INCHING_SIZE = 1;
+  short SET_STRING_SWITCH_X = 20;
+  short SET_STRING_SWITCH_Y = 50;
+  short SET_BOX_SWITCH_X = (short)(Macro.SCREEN_WIDTH / 2);
+  short SET_BOX_SWITCH_W = 100;
+  short SET_BOX_SWITCH_H = (short)(Macro.FONTHEIGHT + 5);
+  String INLAY_TITLE = "Khảm nạm bảo thạch";
+  String INLAY_TITLE_NAME = "Túi";
+  String INLAY_SLOGIN = "Mời lựa chọn vị trí muốn khảm nạm";
+  String INLAY_REMOVE = "Mời lựa chọn vị trí muốn tháo gỡ";
+  byte INLAY_NULL_HOLE = 0;
+  byte INLAY_HIT_HOLE = 1;
+  byte INLAY_SPLINTERING_HOLE = 2;
+  byte INLAY_FULL_HOLE = 3;
+  byte INLAY_SPARK_HOLE = 4;
+  byte INLAY_HOLE = 5;
+  byte INLAY_SHOW_ROW = 6;
+  String[] HOLE_STATE = new String[] {
+    "Chưa Đục Lỗ",
+    "Chưa Khảm",
+    "Vỡ",
+    "Hoàn Chỉnh",
+    "Phát Sáng"
+  };
+  String LOAD_RESOURCE_WORD = "Đang tải thêm tài nguyên...";
+  byte NPC_AREA = 4;
+  byte TASK_AREA = 4;
+  byte BOX_AREA = 4;
+  byte TACITLY_APPROVE_AREA = 4;
+  byte DEAL_AREA = 6;
+  byte FRIGHT_AREA = 6;
+  int CHOOSE_ROLE_RECT = 16711680;
+  byte FRAME_OFF_Y = 4;
+  String POINTS_UNIT = "Xu";
+  int POINTS_COLOR = 16711680;
+  int MALL_NOTES_COLOR = 16711680;
+  int MALL_INPUT_BOX_HEIGHT = 24;
+  int MALL_INPUT_CARD_LENTH = 24;
+  byte UI_STRING_TIP = 0;
+  byte UI_TOOLTIP_TIP = 1;
+  byte UI_TOOLTIP_AND_EVENT_TIP = 2;
+  byte UI_COMPLEX_TIP = 3;
+  byte UI_TOOLTIP_CONFIM_CANCEL_TIP = 4;
+  byte RM_DOWMLOAD_LIST_SIZE = 50;
+}

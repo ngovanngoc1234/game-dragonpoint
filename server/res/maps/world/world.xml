@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<include>
+  <data>
+    <mapID>1000</mapID>
+    <cellX>352</cellX>
+    <cellY>162</cellY>
+    <name>Long Tộc</name>
+ <desc>Đại thần Bàn Cổ khai thiên tích địa sau, ban sơ thế giới liền Thần Long đại lục, sau khi được thiên giới náo động cùng nhân gian biến thiên, Thần Long đại lục bị Hiên Viên hòa thanh gió lãnh đạo nhân tộc thế lực ( Long chi truyền nhân ) Sở chiếm cứ! Về sau, tại mảnh này lâu đời thổ địa bên trên dựng dục số lớn long chi truyền nhân chiến sĩ. Thần Long Giới cũng liền biến thành long chi truyền nhân nghỉ lại chi địa</desc>
+    <png>1000</png>
+    <anu>1000</anu>
+    <width>752</width>
+    <height>496</height>
+  </data>
+  <data>
+    <mapID>1001</mapID>
+    <cellX>300</cellX>
+    <cellY>327</cellY>
+    <name>Ma Tộc</name>
+   <desc>Ban sơ thế giới chỉ có Thần Long đại lục, sau bởi vì thiên giới náo động, Hắc Ám Chi Thần minh nguyệt vận dụng pháp lực trên thế gian huyễn hóa ra một cái Thần Long đại lục Kính Tượng tức Ma Long đại lục. Mấy năm sau, Ma Long đại lục bị Thanh Dương cùng minh nguyệt dẫn đầu thế lực Ma tộc ( Ác ma chi tử ) Sở chiếm cứ! Từ đây, Ma Long đại lục liền trở thành ác ma chi tử nghỉ lại chi địa!</desc>
+    <png>1000</png>
+    <anu>1001</anu>
+    <width>752</width>
+    <height>496</height>
+  </data>
+  <data>
+    <mapID>1002</mapID>
+    <cellX>536</cellX>
+    <cellY>279</cellY>
+    <name>Tiên Giới</name>
+    <desc>Xen kẽ tại thần Long Giới cùng Ma Long giới bên trong không trung phù đảo, nơi này là nhân tộc thế lực cùng thế lực Ma tộc đối kháng tuyến đầu trận địa, đồng thời cũng là tiên giới thế lực xếp vào ở nhân gian quân sự cứ điểm!</desc>
+    <png>1000</png>
+    <anu>1002</anu>
+    <width>656</width>
+    <height>432</height>
+  </data>
+</include>

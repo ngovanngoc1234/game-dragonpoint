@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<include>
+  <data>
+    <id>r1</id>
+    <content>Đi về nam tới Đoạn Thủy Thánh Địa, đi về tây tới Đoạn Thủy Cốc, phía bắc là Đoạn Thủy Chiến Đạo. Nước sông chảy xiết, qua sông cẩn thận!</content>
+  </data>
+  <data>
+    <id>r2</id>
+    <content>Đi về đông tới Thanh Lĩnh Thạch Lũy, đi về tây tới Thanh Lĩnh Chi Âm, phía bắc là Thanh Lĩnh Chi Bích. Nơi này thường có sơn tặc và mãnh thú, đi đường cẩn thận!</content>
+  </data>
+  <data>
+    <id>r3</id>
+    <content>Ngôi làng phía tây là Đoạn Thủy Trấn, con đường phía tây nam dẫn tới Đoạn Thủy Hà Khẩu. Đoạn Thủy Trấn là làng cổ nhất của Long Sơn thị tộc.</content>
+  </data>
+  <data>
+    <id>r4</id>
+    <content>Phía tây là Cố Sơn nổi tiếng, các con đường đông bắc và đông nam đều dẫn tới Đoạn Thủy Xà Khẩu. Yêu ma hoành hành, Cố Sơn hiện đã phong sơn!</content>
+  </data>
+  <data>
+    <id>r5</id>
+    <content>Đi về nam tới Đoạn Thủy Xà Khẩu, thành lớn phía bắc là Long Sơn Chi Đô, từ đó đi về đông tới Đoạn Thủy Cao Địa. Long Sơn Chi Đô là kinh đô của Long Sơn thị tộc, vô cùng phồn thịnh!</content>
+  </data>
+  <data>
+    <id>r6</id>
+    <content>Đi về đông tới Thanh Lĩnh Bạc Thủy, đi về tây tới Thanh Lĩnh Sơn Khẩu, ngôi làng trên sườn núi phía bắc là Thanh Lĩnh Trấn. Đường núi khó đi, coi chừng đá lở!</content>
+  </data>
+  <data>
+    <id>r7</id>
+    <content>Đường núi phía tây nam dẫn tới Thanh Lĩnh Thạch Lũy, đi về bắc qua sông rồi rẽ đông sẽ tới Thanh Lĩnh Chiến Trường.</content>
+  </data>
+  <data>
+    <id>r8</id>
+    <content>Đây là Đoạn Thủy Cao Địa, nơi giao giới giữa Đoạn Thủy và Thanh Lĩnh. Đi về bắc tới Thanh Lĩnh Chi Pha, đi về tây tới Đoạn Thủy Chiến Đạo.</content>
+  </data>
+  <data>
+    <id>r9</id>
+    <content>Nơi giao giới giữa Thanh Lĩnh và Đoạn Thủy. Đi về nam tới Đoạn Thủy Cao Địa, đi về bắc tới Thanh Lĩnh Sơn Giản.</content>
+  </data>
+  <data>
+    <id>r10</id>
+    <content>Đi tới Dung Cốc Chi Pha, về bắc vượt núi rồi rẽ tây sẽ tới Thanh Lĩnh Bạc Thủy. Nơi này là giao giới giữa Thanh Lĩnh và Dung Cốc, biên giới lãnh địa Long Sơn thị tộc.</content>
+  </data>
+  <data>
+    <id>r11</id>
+    <content>Đi về tây tới Thanh Lĩnh Chiến Trường, đi về đông tới Dung Cốc Lăng Địa. Nơi này là giao giới giữa Dung Cốc và Thanh Lĩnh; Dung Cốc đã bị Ma tộc chiếm, chiến hỏa đã lan tới lãnh địa Long Sơn thị tộc.</content>
+  </data>
+  <data>
+    <id>r12</id>
+    <content>Ngôi làng nhỏ phía nam là Dung Cốc Cổ Trấn, nơi trú ngụ cuối cùng của loài người ở đây! Theo đường về đông nam sẽ tới Dung Cốc Chi Hạch.</content>
+  </data>
+  <data>
+    <id>r13</id>
+    <content>Đi về bắc tới Dung Cốc Chi Hạch; phế tích phía nam vốn là một mê thành phồn hoa, dưới thế công của Ma tộc nay đã thành tử thành đáng sợ! Đi về đông nam vòng qua Dung Cốc Chi Hồ rồi lên bắc sẽ tới Dung Cốc Chiến Trường.</content>
+  </data>
+  <data>
+    <id>r14</id>
+    <content>Đây là nơi giao giới giữa Dung Cốc và Lục Dã. Theo sông lên bắc rồi rẽ đông sẽ tới Lục Dã Sơn Khẩu, đi về nam tới Dung Cốc Viêm Bích.</content>
+  </data>
+  <data>
+    <id>r15</id>
+    <content>Đây là Lục Dã Sơn Khẩu, nơi giao giới giữa Lục Dã và Dung Cốc. Đi về tây tới Dung Cốc Thước Lĩnh, theo đường núi về nam sẽ tới Lục Dã Lỗ Sơn.</content>
+  </data>
+  <data>
+    <id>r16</id>
+    <content>Đây là Lục Dã Lỗ Sơn, đi về bắc tới Lục Dã Sơn Khẩu, thị trấn nhỏ phía đông là Lục Dã Thành! Đi về nam vượt Lỗ Sơn sẽ tới Lục Dã Tiên Đạo.</content>
+  </data>
+  <data>
+    <id>r17</id>
+    <content>Đây là Lục Dã Tà Cốc, đi về nam tới Lục Dã Chi Pha, vượt núi lên bắc tới Lục Dã Sơn Lâm, vượt núi về đông tới Hà Độ Tiên Cảnh. Nơi này là giao giới giữa Lục Dã và Hà Độ; Lục Dã đã bị Ma tộc chiếm, chiến hỏa đã lan tới lãnh địa Hà Mẫu Độ thị tộc.</content>
+  </data>
+  <data>
+    <id>r18</id>
+    <content>Đây là Lục Dã Tịnh Thổ, đi về nam tới Lục Dã Sơn Lâm, qua sông lên bắc băng qua cánh đồng sẽ tới Sơn Âm Chiến Đạo! Nơi này là giao giới giữa Lục Dã và Sơn Âm, cũng là con đường loài người lên phương bắc và Ma tộc xâm lược Trung Nguyên!</content>
+  </data>
+  <data>
+    <id>r19</id>
+    <content>Đây là Thanh Lĩnh Chi Bích, đi về nam tới Thanh Lĩnh Sơn Khẩu; ngọn núi cao phía bắc là thánh địa Long Sơn của Long Sơn thị tộc. Tương truyền Long Thần ẩn cư trong núi, Long Sơn là cấm địa, người không phận sự không được vào!</content>
+  </data>
+  <data>
+    <id>r20</id>
+    <content>Đây là Lục Dã Hoang Địa, theo đường phía tây lên bắc tới Lục Dã Tiên Đạo, theo đường phía đông lên bắc tới Lục Dã Chi Pha. Tương truyền Lục Dã từng là khu vườn nơi thần linh gặp gỡ, nhưng nơi đây cũng có Khấp Thành khiến người nghe phải khiếp vía, nghe nói tòa thành bí ẩn ấy cũng đã bị Ma tộc chiếm!</content>
+  </data>
+  <data>
+    <id>r21</id>
+    <content>Đây là Hà Độ Tiên Đảo, đi về nam tới Hà Độ Tiên Cảnh, thị trấn trên đảo giữa hồ là Tiên Cảnh Trấn. Vòng qua đảo đi về đông nam sẽ tới Hà Độ Tiên Đài! Vùng Tiên Cảnh hiện là mục tiêu trọng điểm của Ma tộc, chiến sự ác liệt!</content>
+  </data>
+  <data>
+    <id>r22</id>
+    <content>Đây là Hà Độ Tiên Cảnh, đi về tây tới Lục Dã Tà Cốc, theo sông về nam tới bìa rừng, theo đường về đông bắc tới bờ hồ, qua sông lên bắc sẽ tới Hà Độ Tiên Đảo! Nơi này là giao giới giữa Hà Độ và Lục Dã, biên giới lãnh địa Hà Mẫu Độ thị tộc.</content>
+  </data>
+  <data>
+    <id>r23</id>
+    <content>Đây là Hà Độ Tiên Hồ, đi về nam tới Hà Độ Tiên Đài. Sau khi Ma tộc xâm lược, mặt hồ trở nên vô cùng quỷ dị; thị tộc đã ra lệnh cấm, tuyệt đối không xuống hồ tắm, nếu không tự chịu hậu quả!</content>
+  </data>
+  <data>
+    <id>r24</id>
+    <content>Đây là Hà Độ Tiên Đài, đi về tây tới Hà Độ Tiên Đảo, đi về bắc tới Hà Độ Tiên Hồ, qua sông vòng sang đại lục phía tây nam rồi đi về nam sẽ tới Hà Độ Phong Cảng.</content>
+  </data>
+  <data>
+    <id>r25</id>
+    <content>Đây là Hà Độ Phong Cảng, đi về nam tới Hà Độ U Cảnh, qua sông lên bắc tới Hà Độ Tiên Đài. Tương truyền Huyền Quy, thú cưỡi của Độ Thần, sinh sống ở vùng nước gần đây!</content>
+  </data>
+  <data>
+    <id>r26</id>
+    <content>Đây là Hà Độ Giang Ngạn, đi về đông tới Hà Độ Cô Sán, đi về bắc tới Hà Độ U Cảnh. Nơi này có rất nhiều đảo, tương truyền hang động bí ẩn chứa kho báu nằm ở đâu đó trong số ấy!</content>
+  </data>
+  <data>
+    <id>r27</id>
+    <content>Đây là Hà Độ Bình Vân, đi về đông tới Hà Độ Bích Hồ, đi về bắc tới Hà Độ Vương Địa, đi về nam tới Hà Độ Cô Sán. Địa hình nơi đây khá đặc biệt, rừng rậm và hồ nước chắn mất đường giữa; muốn xuống Hà Độ Cô Sán phải lên bắc tới Hà Độ Vương Địa rồi vòng lại.</content>
+  </data>
+  <data>
+    <id>r28</id>
+    <content>Đây là Hà Độ Vương Địa, thành lớn phía bắc là Hà Độ Chi Đô. Đi về nam có hai con đường tới Hà Độ Bình Vân (đường phía tây tới Bình Vân rồi đi tiếp tới Hà Độ Cô Sán, đường phía đông tới Bình Vân rồi đi tiếp tới Hà Độ Bích Hồ). Hà Độ Chi Đô là kinh đô của Hà Mẫu Độ thị tộc, vô cùng phồn thịnh!</content>
+  </data>
+  <data>
+    <id>r29</id>
+    <content>Đây là Hà Độ Hải Khẩu, đi về bắc tới Hà Độ Thủy Bạc, vòng qua đảo nhỏ ở cửa biển phía đông nam rồi đi về tây nam sẽ tới Hà Độ Bích Hồ. Cửa biển nước chảy xiết, qua sông cẩn thận.</content>
+  </data>
+  <data>
+    <id>r30</id>
+    <content>Đây là Hà Độ Thủy Bạc, thị trấn nhỏ phía tây bắc là Hà Độ Trấn, đi về nam tới Hà Độ Hải Khẩu. Hà Độ Trấn là làng cổ nhất của Hà Mẫu Độ thị tộc.</content>
+  </data>
+  <data>
+    <id>r31</id>
+    <content>Đây là Sơn Âm Chiến Đạo (Tây), đi về nam tới Lục Dã Tịnh Thổ, đi về bắc tới Sơn Âm Chi Cốc (Tây); bờ bắc con sông có Sơn Âm Tiếu Sở. Nơi này là giao giới giữa Sơn Âm và Lục Dã; Sơn Âm là cổ chiến trường tự nhiên, cũng là con đường loài người lên phương bắc và Ma tộc xâm lược Trung Nguyên!</content>
+  </data>
+  <data>
+    <id>r32</id>
+    <content>Đây là Sơn Âm Chi Cốc (Tây), đi về nam tới Sơn Âm Chiến Đạo (Tây), đi về bắc tới Sơn Âm Phong Lĩnh. Thời loạn lạc, sơn tặc hoành hành, sào huyệt của bọn cướp nằm ngay tại đây, đi đường cẩn thận!</content>
+  </data>
+  <data>
+    <id>r33</id>
+    <content>Đây là Sơn Âm Phong Lĩnh. Địa hình Sơn Âm khá đặc biệt, núi cao và sông ngòi chia Sơn Âm thành hai phần đông, tây; đường hai bên chỉ giao nhau tại Sơn Âm Phong Lĩnh, thị trấn duy nhất của vùng là "Sơn Âm Trấn" nằm trên Sơn Âm Phong Lĩnh. Theo đường hai bên đông tây đi về nam đều tới Sơn Âm Chi Cốc.</content>
+  </data>
+  <data>
+    <id>r34</id>
+    <content>Đây là Sơn Âm Chi Cốc (Đông), đi về bắc tới Sơn Âm Phong Lĩnh, đi về nam tới Sơn Âm Chiến Đạo (Đông). Trong núi có nhiều dã thú rắn rết, Tích Dịch Cốc nổi tiếng nằm ở đây!</content>
+  </data>
+  <data>
+    <id>r35</id>
+    <content>Đây là Sơn Âm Chiến Đạo (Đông), đi về đông tới Đông Dương Cổ Địa, đi về bắc tới Sơn Âm Chi Cốc (Đông); làng Cách Lạc cổ xưa bí ẩn nằm trên đỉnh núi. Nơi này là giao giới giữa Sơn Âm và Đông Dương; Đông Dương từng có nền văn minh thị tộc huy hoàng, nay đã bị Ma tộc tàn phá gần hết!</content>
+  </data>
+  <data>
+    <id>r36</id>
+    <content>Đây là Đông Dương Cổ Địa, đi về tây tới Sơn Âm Chiến Đạo, theo đường về đông tới chân núi, qua Đông Dương Man Thôn, vượt núi băng sông rồi lên bắc tới Đông Dương Lục Lâm. Nơi này là giao giới giữa Đông Dương và Sơn Âm; Đông Dương đã bị Ma tộc chiếm, nguy hiểm rình rập!</content>
+  </data>
+  <data>
+    <id>r37</id>
+    <content>Đây là Đông Dương Lục Lâm, đi về nam tới Đông Dương Cổ Địa; thị trấn bên kia sông phía tây là Đông Dương Trấn, vòng qua dãy núi tây bắc rồi đi về đông tới Đông Dương Sơn Lĩnh. Đông Dương Trấn vốn không phải thành lớn nhất của Đông Dương; cũng như Long Sơn và Hà Mẫu Độ, nơi đây từng có nền văn minh thị tộc huy hoàng, nhưng tất cả đã không còn, thay vào đó là một ma thành của người chết.</content>
+  </data>
+  <data>
+    <id>r38</id>
+    <content>Đây là Đông Dương Sơn Lĩnh, đi về tây tới Đông Dương Lục Lâm, đi về đông qua Bò Bò Thôn, qua sông lên bắc là làng đốn gỗ của người man trên sườn núi, tiếp tục lên bắc qua sông rồi về tây vượt núi, chú ý tránh Tịch Dương Trấn đã bị yêu quái Ma tộc chiếm, xuống núi lên bắc sẽ tới Mạc Sa Hải Ngạn. Nơi này là giao giới giữa Đông Dương và Mạc Sa; Mạc Sa gần biển, phong cảnh tuyệt đẹp!</content>
+  </data>
+  <data>
+    <id>r39</id>
+    <content>Đây là Mạc Sa Hải Ngạn, đi về nam tới Đông Dương Sơn Lĩnh, đi về đông qua Cự Thạch Cốc, lên bắc tới Hoàn Hình Sơn (làng phía tây nam là Mạc Sa Trấn, phía đông bắc là làng Khải Mỗ bí ẩn, ở giữa dẫn tới đảo giữa hồ), theo Hoàn Hình Sơn đi về tây tới Mạc Sa Nguyệt Loan, xuống núi theo bờ biển về đông tới Mạc Sa Sơn Khẩu. Nơi này là giao giới giữa Mạc Sa và Đông Dương; Mạc Sa đã bị Ma tộc chiếm, Mạc Sa Trấn là nơi tập kết duy nhất của loài người trong vùng!</content>
+  </data>
+  <data>
+    <id>r40</id>
+    <content>Đây là Mạc Sa Sơn Khẩu, đi về tây tới Mạc Sa Hải Ngạn, theo bờ biển về đông qua Triều Dương Thủy Thôn, lên Mạc Sa Cao Sơn (phía bắc núi là làng hài cốt quỷ dị, phía nam là doanh trại sa đọa của Ma tộc, tương truyền hẻm núi trên đỉnh có Mạc Sa Long Uyên bí ẩn), xuống núi phía tây nam rồi theo đường về đông tới Mạc Sa Hải Khẩu.</content>
+  </data>
+  <data>
+    <id>r41</id>
+    <content>Đây là Mạc Sa Hải Khẩu, đi về tây tới Mạc Sa Sơn Khẩu, theo đường núi về đông qua Tích Dịch Hải Than, theo bờ biển lên bắc; làng Ba Mỗ bí ẩn ẩn mình trên đảo nhỏ Nguyệt Loan phía đông bắc, trên đảo còn ngắm được cảnh Lạc Nhật Hải Hiệp tuyệt đẹp! Từ lối vào phía bắc vào Hoàn Hình Sơn ở giữa, làng Bái Phật và làng Hồ Tâm cổ xưa đều nằm trong đó.</content>
+  </data>
+  <data>
+    <id>r42</id>
+    <content>Đây là Mạc Sa Nguyệt Loan, đi về đông tới Mạc Sa Hải Ngạn, vượt núi phía tây, dưới chân núi là Tinh Nguyệt Loan, lên bắc băng qua làng Lam Hải ven biển mới tới được Tinh Nguyệt Đảo ngoài khơi; hòn đảo xinh đẹp ấy nay cũng bị Ma tộc chiếm; theo bờ biển về tây tới Mạc Sa Cao Địa.</content>
+  </data>
+  <data>
+    <id>r43</id>
+    <content>Đây là Mạc Sa Cao Địa, đi về đông tới Mạc Sa Nguyệt Loan, theo bờ biển lên bắc qua Mê Vụ Cốc, đi về tây lên Mạc Sa Cao Địa, theo đường núi vòng về đông nam, qua làng Cao Địa và rừng Âm Ảnh, leo lên đỉnh cao nguyên.</content>
+  </data>
+  <data>
+    <id>r44</id>
+    <content>Đây là Mạc Sa Cao Địa, nơi giao giới giữa Mạc Sa và Mạc Tuyết. Đi về tây tới Mạc Sa Chi Huyệt, từ đó vào Đại Địa Cổ Đạo, băng qua Đại Địa Mật Đạo là tới Mạc Tuyết; vì cách nhau một ngọn núi nên khí hậu hai nơi hoàn toàn khác biệt, Mạc Tuyết quanh năm tuyết phủ, hiếm dấu chân người!</content>
+  </data>
+  <data>
+    <id>r45</id>
+    <content>Thành này là Long Sơn Chi Đô, kinh đô của Long Sơn thị tộc.</content>
+  </data>
+</include>

@@ -72,6 +72,53 @@ public final class Hd {
     return new int[] { lw, lh };
   }
 
+  // ---- phong rieng canh map (giao dien giu co) ----
+  /** He so phong them cho canh map; 1 = khong phong. Client doc qua reflection. */
+  public static volatile double worldZoom = 1;
+  private static int mapW, mapH;
+  public static final double MAX_WORLD_ZOOM = 2;
+
+  /** He so phong canh de map (diem logic) phu kin khung (lw x lh), trong [1, MAX_WORLD_ZOOM]. */
+  public static double fitZoom(int lw, int lh, int mw, int mh) {
+    if (mw <= 0 || mh <= 0 || lw <= 0 || lh <= 0) return 1;
+    double k = Math.max((double) lw / mw, (double) lh / mh);
+    return Math.max(1, Math.min(MAX_WORLD_ZOOM, k));
+  }
+
+  /** Client bao kich thuoc map moi (diem logic). */
+  public static void setMap(int w, int h) {
+    mapW = w; mapH = h;
+    updateZoom();
+  }
+
+  /**
+   * Gan base.HdWorld.zoomHook (interface base.HdWorld$Zoom cua client) bang Proxy: client (CLDC, khong co reflection)
+   * goi duoc runtime ma khong phu thuoc luc bien dich. Client khong co interface nay -> bo qua.
+   */
+  static void installZoomHook() {
+    try {
+      Class<?> iface = Class.forName("base.HdWorld$Zoom");
+      Object hook = java.lang.reflect.Proxy.newProxyInstance(iface.getClassLoader(), new Class<?>[] { iface }, (p, m, a) -> {
+        switch (m.getName()) {
+          case "zoom": return worldZoom;
+          case "map": setMap((Integer) a[0], (Integer) a[1]); return null;
+          case "graphics": ((javax.microedition.lcdui.Graphics) a[0]).worldZoom((Boolean) a[1]); return null;
+          case "hashCode": return System.identityHashCode(p);
+          case "equals": return p == a[0];
+          case "toString": return "HdZoomHook";
+          default: return null;
+        }
+      });
+      Class.forName("base.HdWorld").getField("zoomHook").set(null, hook);
+    } catch (Throwable t) {
+      System.out.println("[HD] khong co moc zoom canh: " + t);
+    }
+  }
+
+  static void updateZoom() {
+    worldZoom = fitZoom(Host.logicalW(), Host.logicalH(), mapW, mapH);
+  }
+
   /** Anh lon hon nguong nay (diem anh ban HD) nap o luong nen de khong khung hinh nao bi dung. */
   public static int ASYNC_PIXELS = 512 * 512;
   private static final Set<String> PENDING = new HashSet<>();

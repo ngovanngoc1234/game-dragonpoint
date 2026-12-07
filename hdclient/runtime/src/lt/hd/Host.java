@@ -85,6 +85,7 @@ public final class Host {
     int w0 = Integer.getInteger("lt.w", 1280), h0 = Integer.getInteger("lt.h", 720);
     SwingUtilities.invokeAndWait(() -> createWindow(w0, h0));
     String cls = PROPS.getProperty("MIDlet-1", "Long Tinh,/icon.png,game.CMidlet").split(",")[2].trim();
+    Hd.installZoomHook();
     MIDlet m = (MIDlet) Class.forName(cls).getDeclaredConstructor().newInstance();
     m.hdStart();
     shown = true;
@@ -211,6 +212,7 @@ public final class Host {
     lw = l[0]; lh = l[1];
     Hd.scale = Math.max((float) w / lw, (float) h / lh);
     Hd.mutableFactor = Math.max(1, Hd.pickFactor(Hd.scale));
+    Hd.updateZoom();
   }
 
   // ------------------------------------------------------------------ ve

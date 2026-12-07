@@ -16,7 +16,9 @@ public class Graphics {
   public static final int SOLID = 0, DOTTED = 1;
 
   final Graphics2D g;
-  final double base;
+  double base;              // he so dang dung (= base0, hoac base0 * worldZoom khi ve canh map)
+  private final double base0;
+  private int[] zoomSave;
   private int tx, ty, col, stroke;
   private int ax, ay, aw, ah;   // vung cat tuyet doi (chua tinh translate), don vi logic
   private final int limW, limH;
@@ -26,6 +28,7 @@ public class Graphics {
   public Graphics(Graphics2D g, double base, int w, int h) {
     this.g = g;
     this.base = base;
+    this.base0 = base;
     limW = w; limH = h;
     g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
     g.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);
@@ -41,6 +44,28 @@ public class Graphics {
     t.translate(tx, ty);
     g.setTransform(t);
     g.setClip(ax - tx, ay - ty, Math.max(0, aw), Math.max(0, ah));
+  }
+
+  /**
+   * Bat/tat phong rieng canh map (lt.hd.Hd.worldZoom). Bat: toa do logic cua canh nho lai 1/k, ve to len k;
+   * dich chuyen va vung cat dat lai cho ca khung canh. Tat: tra lai trang thai truoc khi bat. Client goi qua reflection.
+   */
+  public void worldZoom(boolean on) {
+    if (on) {
+      double k = Hd.worldZoom;
+      if (k <= 1 || zoomSave != null) return;
+      zoomSave = new int[] { tx, ty, ax, ay, aw, ah };
+      base = base0 * k;
+      tx = 0; ty = 0;
+      ax = 0; ay = 0; aw = (int) Math.ceil(limW / k); ah = (int) Math.ceil(limH / k);
+      apply();
+    } else if (zoomSave != null) {
+      int[] s = zoomSave;
+      zoomSave = null;
+      base = base0;
+      tx = s[0]; ty = s[1]; ax = s[2]; ay = s[3]; aw = s[4]; ah = s[5];
+      apply();
+    }
   }
 
   public void translate(int x, int y) {

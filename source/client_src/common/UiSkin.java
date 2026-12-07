@@ -325,12 +325,7 @@ public final class UiSkin {
     if (icon != null) {
       int bx = x + w - iconBox - 8, by = y + 8;
       equipSlot(bx, by, iconBox, titleColor == TEXT ? -1 : titleColor, false);
-      if (icon.getWidth() <= 20 && iconBox >= icon.getWidth() * 2) {
-        javax.microedition.lcdui.Image d = face.GameUI.getInstance().hudScaled(icon);
-        base.HdWorld.drawImageScaled(g, icon, d, bx + ((iconBox - d.getWidth()) >> 1), by + ((iconBox - d.getHeight()) >> 1), 2);
-      } else {
-        base.HdWorld.drawImage(g, icon, bx + ((iconBox - icon.getWidth()) >> 1), by + ((iconBox - icon.getHeight()) >> 1), 20);
-      }
+      base.HdWorld.drawIcon(g, icon, bx, by, iconBox, icon.getWidth() * 2);
     }
     int cy = y + 6;
     int tx = x + 10;

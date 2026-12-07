@@ -137,7 +137,7 @@ public final class ScreenScaler {
       }
       if (best < 0) best = bestValid;
       // Ban do hep hon khung nhin (ban do cu thiet ke cho man 640 diem) -> phong to them cho vua, khong de vien den
-      if (false && best >= 0 && mapW > 0 && mapH > 0) {   // tat tu phong to cho vua ban do: dia hinh da duoc mo rong ra ngoai mep
+      if (false && best >= 0 && mapW > 0 && mapH > 0) {   // ban HD (runtime lt.hd) tu zoom theo mapW/mapH trong Hd.chooseLogical
         int pick = best;
         while (pick < bestValid && (width * STEPS[pick][1] / STEPS[pick][0] > mapW + 16
             || height * STEPS[pick][1] / STEPS[pick][0] > mapH + 16)) {

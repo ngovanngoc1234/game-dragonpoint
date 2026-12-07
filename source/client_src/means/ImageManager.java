@@ -594,7 +594,12 @@ public class ImageManager {
   public void drawPropAndNum(Graphics g, short _imgid, short _num, int _x, int _y) {
     Image _img = GameUI.getInstance().getObjectImg(_imgid);
     if (_img != null) {
-      base.HdWorld.drawImage(g, _img, _x, _y, 20);   // icon vat pham: tu thay ban HD
+      if (_img.getWidth() == 16 && _img.getHeight() == 16) {
+        // moi noi goi dat icon 16 giua o 22: client HD ve icon lap 90% o
+        base.HdWorld.drawIconFill(g, _img, _x - 3, _y - 3, 22, 90);
+      } else {
+        base.HdWorld.drawImage(g, _img, _x, _y, 20);   // icon vat pham: tu thay ban HD
+      }
       if (_num > 1 || Param.getInstance().bytSelectType == 1 && _num > 0) {
         GameUI.getInstance().drawWhiteNum(g, _num, _x, _y + 11);
       }
@@ -608,13 +613,7 @@ public class ImageManager {
   public void drawPropInSlot(Graphics g, short _imgid, short _num, int x, int y, int s) {
     Image img = GameUI.getInstance().getObjectImg(_imgid);
     if (img == null) return;
-    boolean big = s >= 40 && img.getWidth() <= 20;
-    if (big) {
-      Image d = GameUI.getInstance().hudScaled(img);
-      base.HdWorld.drawImageScaled(g, img, d, x + ((s - d.getWidth()) >> 1), y + ((s - d.getHeight()) >> 1), 2);
-    } else {
-      base.HdWorld.drawImage(g, img, x + ((s - img.getWidth()) >> 1), y + ((s - img.getHeight()) >> 1), 20);
-    }
+    base.HdWorld.drawIcon(g, img, x, y, s, 40);
     if (_num > 1 || Param.getInstance().bytSelectType == 1 && _num > 0) {
       String n = String.valueOf(_num);
       common.UiSkin.shadowText(n, x + s - 3 - base.Macro.font.stringWidth(n), y + s - base.Macro.FONTHEIGHT - 1, 0xFFFFFF);

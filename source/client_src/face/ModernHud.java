@@ -63,7 +63,7 @@ public final class ModernHud {
 
   /** Chieu cao vach kinh nghiem mong o day man hinh. */
   private static int bottomH() {
-    return 3;
+    return Math.max(8, Macro.FONTHEIGHT - 6);
   }
 
   /** Ban kinh nut tron du chua chu dai nhat. */
@@ -82,12 +82,48 @@ public final class ModernHud {
     }
   }
 
+  /**
+   * He so thu nho ca HUD (client HD): bo cuc tinh tren khung W/K x H/K roi ve thu K lan -> moi khoi nho gon deu nhau,
+   * chu van net (phong vector). Ban J2ME khong co hop thu nho thi K = 1.
+   */
+  public static final double HUD_SCALE = 0.8;
+  /** He so dang dung o khung hinh vua ve (de doi toa do cham). */
+  private static double k = 1;
+
+  /** Doi toa do HUD (trong hop thu nho) ra toa do man hinh. */
+  private static int sc(int v) {
+    return (int) (v * k + 0.5);
+  }
+
+  /** Cham trong vung (toa do HUD). */
+  private static boolean hit(DCanvas c, int x, int y, int w, int h) {
+    return c.IsPointerDown(sc(x), sc(y), sc(w), sc(h));
+  }
+
   // ======================================================================== ve
   // Bo cuc gon theo mau longtinh.net: cac khoi sat mep, thanh mong, nut tron nho, khong con thanh kinh nghiem day.
   public static void draw(Graphics g, GameUI ui) {
+    int W0 = Macro.SCREEN_WIDTH, H0 = Macro.SCREEN_HEIGHT;
+    int cx0 = g.getClipX(), cy0 = g.getClipY(), cw0 = g.getClipWidth(), ch0 = g.getClipHeight();
+    if (base.HdWorld.boxBegin(g, 0, 0, W0, H0, HUD_SCALE)) {
+      k = HUD_SCALE;
+      try {
+        drawBody(g, ui, (int) (W0 / k), (int) (H0 / k));
+      } finally {
+        base.HdWorld.boxEnd(g);
+        g.setClip(cx0, cy0, cw0, ch0);
+      }
+    } else {
+      k = 1;
+      drawBody(g, ui, W0, H0);
+    }
+    // vung cham hieu ung (GameUI doc) theo toa do man hinh
+    Param.GAME_UI_ME_DRAWBUFFX = (short) sc(Param.GAME_UI_ME_DRAWBUFFX);
+    Param.GAME_UI_ME_DRAWBUFFY = (short) sc(Param.GAME_UI_ME_DRAWBUFFY);
+  }
+
+  private static void drawBody(Graphics g, GameUI ui, int W, int H) {
     btnCount = 0;
-    int W = Macro.SCREEN_WIDTH;
-    int H = Macro.SCREEN_HEIGHT;
     int fh = Macro.FONTHEIGHT;
     int barH = fh;
 
@@ -109,8 +145,8 @@ public final class ModernHud {
     // o VIP vuong nho ben phai thanh
     int vs = 2 * barH + 1;
     int vx = sx + sw + 3, vy = sy + barH + 1;
-    UiSkin.glass(vx, vy, vs, vs, 0x2A2A2E, 190);
-    g.setColor(0x8A8A90);
+    UiSkin.glass(vx, vy, vs, vs, 0x3A2A12, 200);
+    g.setColor(0xD9A441);
     g.drawRect(vx, vy, vs - 1, vs - 1);
     UiSkin.text("VIP", vx + ((vs - Macro.font.stringWidth("VIP")) >> 1), vy + vs - fh - 1, 0xF2C463);
     String vipLv = "0";
@@ -146,52 +182,61 @@ public final class ModernHud {
     addBtn(px1, 0, pw1, pillH + 4, F_RECHARGE);
     addBtn(px2, 0, pw2, pillH + 4, F_RECHARGE);
 
-    // ---- ban do nho co ten (toi da 2 dong) ----
+    // ---- ban do nho: hop co dinh vien vang, tieu de "Ten map · K1" o dai tren ----
     int mapW = ui.hudMiniWidth();
     int mapH = ui.hudMiniHeight();
     int topY = 2 + pillH + 4;
-    int mapX = W - 4 - mapW;
-    int mapBottom = topY;
+    int boxW = Math.max(112, Math.min(150, fh * 8));
+    int titleH = fh + 2;
+    int areaH = boxW * 7 / 10;
+    int boxH = titleH + areaH;
+    int mapX = W - 3 - boxW;
+    g.setColor(0x1A120C);
+    g.fillRect(mapX - 2, topY - 2, boxW + 4, boxH + 4);
+    g.setColor(0xC9A24A);
+    g.drawRect(mapX - 2, topY - 2, boxW + 3, boxH + 3);
+    g.setColor(0x6E5426);
+    g.drawRect(mapX - 1, topY - 1, boxW + 1, boxH + 1);
+    UiSkin.glass(mapX, topY, boxW, titleH, 0x2A1C10, 220);
+    String mname = (Map.getInstance().strName != null ? Map.getInstance().strName : "") + " · K1";
+    mname = clip(mname, boxW - 4);
+    UiSkin.text(mname, mapX + ((boxW - Macro.font.stringWidth(mname)) >> 1), topY + 1, 0xF6E6C4);
+    int ay = topY + titleH;
+    g.setColor(0x0E1418);
+    g.fillRect(mapX, ay, boxW, areaH);
     if (mapW > 0 && mapH > 0) {
-      String full = Map.getInstance().strName != null ? Map.getInstance().strName : "";
-      String l1 = full, l2 = null;
-      if (Macro.font.stringWidth(full) > mapW + 2) {
-        int cut = full.lastIndexOf(' ', full.length() - 1);
-        int n = full.length();
-        while (n > 1 && Macro.font.stringWidth(full.substring(0, n)) > mapW + 2) n--;
-        cut = full.lastIndexOf(' ', n);
-        if (cut <= 0) cut = n;
-        l1 = full.substring(0, cut).trim();
-        l2 = clip(full.substring(cut).trim(), mapW + 4);
+      double k = Math.min((double) (boxW - 4) / mapW, (double) (areaH - 4) / mapH);
+      if (k > 4) k = 4;
+      int dw = (int) (mapW * k), dh = (int) (mapH * k);
+      int dx = mapX + ((boxW - dw) >> 1), dy = ay + ((areaH - dh) >> 1);
+      int cx0 = g.getClipX(), cy0 = g.getClipY(), cw0 = g.getClipWidth(), ch0 = g.getClipHeight();
+      if (base.HdWorld.boxBegin(g, dx, dy, dw + 2, dh + 2, k)) {
+        try {
+          ui.hudDrawMiniMap(g, 0, 0);
+        } finally {
+          base.HdWorld.boxEnd(g);
+          g.setClip(cx0, cy0, cw0, ch0);
+        }
+      } else {
+        ui.hudDrawMiniMap(g, mapX + ((boxW - mapW) >> 1), ay + ((areaH - mapH) >> 1));
       }
-      int nameH = (l2 == null ? 1 : 2) * fh;
-      int mapY = topY + nameH + 1;
-      g.setColor(0x8A6A3E);
-      g.fillRect(mapX - 2, topY - 1, mapW + 4, mapH + nameH + 4);
-      g.setColor(0x1A120C);
-      g.fillRect(mapX - 1, topY, mapW + 2, nameH);
-      UiSkin.text(l1, mapX + ((mapW - Macro.font.stringWidth(l1)) >> 1), topY, 0xF6E6C4);
-      if (l2 != null) UiSkin.text(l2, mapX + ((mapW - Macro.font.stringWidth(l2)) >> 1), topY + fh, 0xF6E6C4);
-      ui.hudDrawMiniMap(g, mapX, mapY);
-      addBtn(mapX - 2, topY - 1, mapW + 4, mapH + nameH + 4, F_MAP);
-      mapBottom = mapY + mapH + 3;
-    } else {
-      mapX = W - 2;
     }
+    addBtn(mapX - 2, topY - 2, boxW + 4, boxH + 4, F_MAP);
+    int mapBottom = topY + boxH + 3;
 
-    // ---- nut tron Qua / Thu / Tin + BXH ben trai ban do ----
+    // ---- nut tron Menu / Thu / Tin hang ngang ben trai ban do, BXH duoi Tin ----
     int r = radiusFor("Menu", Math.max(9, fh - 3));
-    int step = 2 * r + 3;
-    int bx4 = mapX - 5 - r;                  // 4 nut xep 1 hang ngang, nut cuoi sat ban do
+    int step = 2 * r + 4;
+    int bx3 = mapX - 6 - r;
     int by1 = topY + r;
-    UiSkin.roundButton(bx4 - 3 * step, by1, r, "Menu", null, false);
-    addBtn(bx4 - 3 * step - r, by1 - r, 2 * r, 2 * r, F_MENU);
-    UiSkin.roundButton(bx4 - 2 * step, by1, r, "Thư", null, false);
-    addBtn(bx4 - 2 * step - r, by1 - r, 2 * r, 2 * r, F_MAIL);
-    UiSkin.roundButton(bx4 - step, by1, r, "Tin", null, true);
-    addBtn(bx4 - step - r, by1 - r, 2 * r, 2 * r, F_NEWS);
-    UiSkin.roundButton(bx4, by1, r, "BXH", null, false);
-    addBtn(bx4 - r, by1 - r, 2 * r, 2 * r, F_RANK);
+    UiSkin.roundButton(bx3 - 2 * step, by1, r, "Menu", null, false);
+    addBtn(bx3 - 2 * step - r, by1 - r, 2 * r, 2 * r, F_MENU);
+    UiSkin.roundButton(bx3 - step, by1, r, "Thư", null, false);
+    addBtn(bx3 - step - r, by1 - r, 2 * r, 2 * r, F_MAIL);
+    UiSkin.roundButton(bx3, by1, r, "Tin", null, true);
+    addBtn(bx3 - r, by1 - r, 2 * r, 2 * r, F_NEWS);
+    UiSkin.roundButton(bx3, by1 + step, r, "BXH", null, false);
+    addBtn(bx3 - r, by1 + step - r, 2 * r, 2 * r, F_RANK);
 
     // ---- bang nhiem vu (sat mep phai, duoi ban do) ----
     questW = Math.max(130, Math.min(Math.max(160, fh * 11), W / 4));
@@ -303,8 +348,10 @@ public final class ModernHud {
     }
     if (!questOpen) return;
     Vector v = Param.getInstance().vTaskList;
-    int lh = fh + 2;
     int n = v == null ? 0 : Math.min(3, v.size());
+    boolean two = false;
+    for (int i = 0; i < n; i++) if (cond((TaskObject) v.elementAt(i)) != null) two = true;
+    int lh = two ? 2 * fh + 3 : fh + 2;
     int h = Math.max(1, n) * lh + 6;
     UiSkin.glass(x, y + questHeadH + 1, w, h, 0x000000, 130);
     if (n == 0) {
@@ -319,7 +366,19 @@ public final class ModernHud {
       if (t.bnlOverType) s = s + " (xong)";
       s = clip(s, w - fh - 8);
       UiSkin.shadowText(s, x + fh + 2, ly, i == 0 ? 0xFFE08A : 0xF1E4C8);
+      String c = cond(t);
+      if (c != null) UiSkin.shadowText(clip(c, w - fh - 8), x + fh + 2, ly + fh, 0xC9D1D6);
     }
+  }
+
+  /** Dieu kien dau tien cua nhiem vu (vd "Nhat ... 0/5"), null neu chua co. */
+  private static String cond(TaskObject t) {
+    if (t == null || t.strCondition == null) return null;
+    for (int i = 0; i < t.strCondition.length; i++) {
+      String c = t.strCondition[i];
+      if (c != null && c.trim().length() > 0) return c.trim();
+    }
+    return null;
   }
 
   /** Vach kinh nghiem mong sat day man hinh (so % da hien o goc trai tren). */
@@ -331,14 +390,25 @@ public final class ModernHud {
     long cur = ORPMe.ME.ShowEXP, max = ORPMe.ME.ShowNextEXP;
     boolean maxed = cur < 0 || max <= 0 || cur > max;
     int fill = maxed ? W : (int) (cur * W / max);
-    g.setColor(0xD8A845);
-    g.fillRect(0, y + 1, fill, h - 1);
+    UiSkin.vGradient(0, y + 1, fill, h - 1, 0xF2C35A, 0xB07A22);
+    String t = maxed ? "MAX" : cur + " / " + max + " (" + (cur * 1000 / max) / 10 + "." + (cur * 1000 / max) % 10 + "%)";
+    // chu nho (0.6) de vua vach mong
+    double k = 0.72;
+    int tw = (int) (Macro.font.stringWidth(t) * k) + 2;
+    if (base.HdWorld.boxBegin(g, (W - tw) >> 1, y, tw + 2, h, k)) {
+      try {
+        UiSkin.shadowText(t, 0, (int) ((h / k - fh) / 2), 0xFFFFFF);
+      } finally {
+        base.HdWorld.boxEnd(g);
+        g.setClip(0, 0, W, H);
+      }
+    }
   }
 
   private static void drawChat(Graphics g, int W, int H, int fh) {
     int tabH = fh + 4;
     int inputH = fh + 6;
-    int lines = 2;
+    int lines = 4;
     chatX = 2;
     chatInputY = H - bottomH() - inputH - 2;
     chatTabY = chatInputY - tabH - 1;
@@ -350,13 +420,15 @@ public final class ModernHud {
         if (src.elementAt(i) instanceof Vector) have++;
       }
     }
-    chatH = chatOpen && have > 0 ? have * fh + 6 : 0;
+    chatH = chatOpen ? lines * fh + 6 : 0;
     chatY = chatTabY - chatH;
     if (chatH > 0) {
-      UiSkin.glass(chatX, chatY, chatW, chatH, 0x1A120C, 135);
+      UiSkin.glass(chatX, chatY, chatW, chatH, 0x3C2612, 175);
+      g.setColor(0x5A4026);
+      g.drawRect(chatX, chatY, chatW - 1, chatH - 1);
       int y = chatTabY - 3 - fh;
       int shown = 0;
-      for (int i = 0; i < src.size() && shown < lines; i++) {
+      for (int i = 0; src != null && i < src.size() && shown < lines; i++) {
         Object o = src.elementAt(i);
         if (!(o instanceof Vector)) continue;
         String[] msg = flatten((Vector) o);
@@ -379,7 +451,11 @@ public final class ModernHud {
         g.setColor(0x5A4030);
         g.fillRect(tx, chatTabY + 1, tw, tabH - 2);
       }
-      UiSkin.text(CHAT_TABS[i], tx + 2, chatTabY + 2, i == chatTab ? 0xFFFFFF : UiSkin.TEXT_MUTED);
+      UiSkin.text(CHAT_TABS[i], tx + 2, chatTabY + 2, i == chatTab ? 0xFFE08A : UiSkin.TEXT);
+      if (i > 0) {
+        g.setColor(0x4A3626);
+        g.drawLine(tx, chatTabY + 3, tx, chatTabY + tabH - 4);
+      }
       tx += tw;
       chatTabX[i + 1] = tx;
     }
@@ -486,22 +562,22 @@ public final class ModernHud {
     DCanvas c = DCanvas.getInstance();
     // tab chat
     for (int i = 0; i < CHAT_TABS.length; i++) {
-      if (chatTabX[i + 1] > chatTabX[i] && c.IsPointerDown(chatTabX[i], chatTabY, chatTabX[i + 1] - chatTabX[i] - 1, Macro.FONTHEIGHT + 4)) {
+      if (chatTabX[i + 1] > chatTabX[i] && hit(c, chatTabX[i], chatTabY, chatTabX[i + 1] - chatTabX[i] - 1, Macro.FONTHEIGHT + 4)) {
         chatTab = i;
         chatOpen = true;
         return true;
       }
     }
-    if (c.IsPointerDown(toggleChatX, toggleChatY, Macro.FONTHEIGHT + 4, Macro.FONTHEIGHT + 4)) {
+    if (hit(c, toggleChatX, toggleChatY, Macro.FONTHEIGHT + 4, Macro.FONTHEIGHT + 4)) {
       chatOpen = !chatOpen;
       return true;
     }
-    if (c.IsPointerDown(questX + questW - questHeadH, questY, questHeadH, questHeadH)) {
+    if (hit(c, questX + questW - questHeadH, questY, questHeadH, questHeadH)) {
       questOpen = !questOpen;
       return true;
     }
     for (int i = 0; i < btnCount; i++) {
-      if (c.IsPointerDown(btn[i][0], btn[i][1], btn[i][2], btn[i][3])) {
+      if (hit(c, btn[i][0], btn[i][1], btn[i][2], btn[i][3])) {
         int f = btn[i][4];
         if (f >= F_HOTBAR0 && f < F_HOTBAR0 + GameUI.HOTBAR_SLOTS) {
           ui.hotbarPress(f - F_HOTBAR0);
@@ -512,7 +588,7 @@ public final class ModernHud {
       }
     }
     // cham vao vung chat / bang nhiem vu: khong di chuyen nhan vat
-    if (chatOpen && chatH > 0 && c.IsPointerDown(chatX, chatY, chatW, chatH)) {
+    if (chatOpen && chatH > 0 && hit(c, chatX, chatY, chatW, chatH)) {
       ui.doFunction(F_CHAT_LOG);
       return true;
     }
@@ -525,6 +601,11 @@ public final class ModernHud {
     if (k == 0) return;
     pendingKey = 0;
     if (k >= 'A' && k <= 'Z') k += 32;
+    int hk = GameUI.HOTBAR_KEYS.toLowerCase().indexOf((char) k);
+    if (hk >= 0) {
+      ui.hotbarPress(hk);
+      return;
+    }
     switch (k) {
     case 'b':
       ui.doFunction(F_BAG);

@@ -75,6 +75,15 @@ public class TabStyle {
       this.fontwidtharray[tempMaxWidth] = Macro.font.stringWidth(this.strtabname[tempMaxWidth]);
     }
     tempMaxWidth = Common.Max(this.fontwidtharray) + this.fontoff + this.tabspace;
+    // moi lan init tinh lai le tu dau (truoc cong don phan du moi lan mo menu -> tab troi dan sang phai)
+    this.TriangleWidth = 9;
+    if (UiSkin.enabled()) {
+      // du cho thi tab rong them: chu khong cham mep, goc trang tri cua tab dang chon khong de len tab ben
+      int roomy = Common.Max(this.fontwidtharray) + 24 + this.spaceWidth;
+      if ((this.tabTopWidth - (this.TriangleWidth << 1)) / roomy >= this.getStringArrayLength) {
+        tempMaxWidth = roomy;
+      }
+    }
     this.default_row_count = (short)((this.tabTopWidth - (this.TriangleWidth << 1)) / tempMaxWidth);
     int tempRealWidth = (short)((this.tabTopWidth - (this.TriangleWidth << 1)) / this.default_row_count);
     int tempLeftVal = (short)((this.tabTopWidth - (this.TriangleWidth << 1)) % this.default_row_count);

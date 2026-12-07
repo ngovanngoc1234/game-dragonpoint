@@ -74,9 +74,13 @@ public class GameControl {
         break;
       case 3:
       case 9:
-        DCanvas.getInstance().setPanel(DCanvas.getInstance().UGameMain instanceof face.GameUI);
-        DCanvas.getInstance().UMenu = new MenuUI();
-        DCanvas.getInstance().UMenu.init();
+        {
+          // gan UMenu truoc khi bat khung giua: luong ve khong tat khung (UMenu == null) giua chung
+          MenuUI _m = new MenuUI();
+          DCanvas.getInstance().UMenu = _m;
+          DCanvas.getInstance().setPanel(DCanvas.getInstance().UGameMain instanceof face.GameUI);
+          _m.init();
+        }
         MenuUI.getInstance().bytDelState = _state;
         this.setGameState(_state);
         this.setFocus();

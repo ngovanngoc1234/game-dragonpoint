@@ -253,7 +253,7 @@ public class DCanvas extends Canvas implements Runnable {
   public static int fullW, fullH, panOX, panOY;
   public static boolean panOn, panWanted, relayoutLater;
   public static int trX, trY;   // do lech dang ap cho Graphics lop menu
-  private static final int PAN_W = 880, PAN_H = 560;
+  private static final int PAN_W = 780, PAN_H = 500;   // khung popup gon, can doi voi man 1000x562
 
   private static void derived(int w, int h) {
     Macro.bytMaxHintWidth = (byte)Math.max(0, Math.min(127, w / 16 - 2));
@@ -315,10 +315,36 @@ public class DCanvas extends Canvas implements Runnable {
   }
 
   private short[] panSave = new short[3];
+  private short[] panFullSave = new short[3];
+  /** Khoa giua luc tam dat kich thuoc toan man hinh (panFull) va luc doi man menu (MenuUI.setState). */
+  public static final Object PAN_LOCK = new Object();
+  private boolean panFullActive;
 
-  /** Tam ve kich thuoc toan man hinh (de ve/xu ly canh game khi dang mo menu khung giua). */
+  /** Dang trong panFull (luong nay hoac luong khac da giu PAN_LOCK): tra kich thuoc khung giua cho menu. */
+  public boolean panMenuBegin() {
+    if (!this.panFullActive) return false;
+    panFullSave[0] = Macro.SCREEN_WIDTH;
+    panFullSave[1] = Macro.SCREEN_HEIGHT;
+    panFullSave[2] = Macro.SCREEN_GAME_HEIGHT;
+    Macro.SCREEN_WIDTH = panSave[0];
+    Macro.SCREEN_HEIGHT = panSave[1];
+    Macro.SCREEN_GAME_HEIGHT = panSave[2];
+    this.panFullActive = false;
+    return true;
+  }
+
+  public void panMenuEnd(boolean did) {
+    if (!did) return;
+    Macro.SCREEN_WIDTH = panFullSave[0];
+    Macro.SCREEN_HEIGHT = panFullSave[1];
+    Macro.SCREEN_GAME_HEIGHT = panFullSave[2];
+    this.panFullActive = true;
+  }
+
+  /** Tam ve kich thuoc toan man hinh (de ve/xu ly canh game khi dang mo menu khung giua). Goi trong synchronized (PAN_LOCK). */
   private boolean panFull() {
     if (!panOn) return false;
+    this.panFullActive = true;
     panSave[0] = Macro.SCREEN_WIDTH;
     panSave[1] = Macro.SCREEN_HEIGHT;
     panSave[2] = Macro.SCREEN_GAME_HEIGHT;
@@ -330,6 +356,7 @@ public class DCanvas extends Canvas implements Runnable {
 
   private void panRestore(boolean did) {
     if (!did) return;
+    this.panFullActive = false;
     Macro.SCREEN_WIDTH = panSave[0];
     Macro.SCREEN_HEIGHT = panSave[1];
     Macro.SCREEN_GAME_HEIGHT = panSave[2];
@@ -473,6 +500,17 @@ public class DCanvas extends Canvas implements Runnable {
     }
     if (_x == -1) {
       return null;
+    }
+    // canh map phong rieng: diem cham (toa do man) -> toa do canh
+    _x = HdWorld.toWorld(_x, 0);
+    _y = HdWorld.toWorld(_y, 1);
+    if (model.MapBorder.bx > 0 || model.MapBorder.by > 0) {
+      // map co vanh: cham vao vanh (ngoai map goc) -> khong di chuyen
+      Map m = Map.getInstance();
+      int _tx = model.MapBorder.tileFromScreen(_x, Param.getInstance().CAMERAX, m.bytColumn & 255);
+      int _ty = model.MapBorder.tileFromScreen(_y, Param.getInstance().CAMERAY, m.bytRow & 255);
+      if (_tx == -1 || _ty == -1) return null;
+      return new byte[] { (byte) _tx, (byte) _ty };
     } else {
       byte[] _xy = new byte[] { (byte)((_x + Param.getInstance().CAMERAX) / 16),
         (byte)((_y + Param.getInstance().CAMERAY) / 16)
@@ -699,13 +737,15 @@ public class DCanvas extends Canvas implements Runnable {
         case 2:
           if (this.UGameMain != null && panOn && this.UGameMain instanceof face.LandUI) {
             // man dang nhap: nen = man hinh dang nhap (troi, may, logo) ca man hinh, bang chon dat giua
-            boolean _pf = this.panFull();
-            gameG.setClip(0, 0, fullW, fullH);
-            try {
-              ((face.LandUI) this.UGameMain).drawLoginBack(gameG);
-            } catch (Throwable t) {
-            } finally {
-              this.panRestore(_pf);
+            synchronized (PAN_LOCK) {
+              boolean _pf = this.panFull();
+              gameG.setClip(0, 0, fullW, fullH);
+              try {
+                ((face.LandUI) this.UGameMain).drawLoginBack(gameG);
+              } catch (Throwable t) {
+              } finally {
+                this.panRestore(_pf);
+              }
             }
             gameG.translate(panOX, panOY);
             trX = panOX;
@@ -719,12 +759,14 @@ public class DCanvas extends Canvas implements Runnable {
               gameG.setClip(0, 0, fullW, fullH);
             }
           } else if (this.UGameMain != null && (!this.blnIsFullScreen || this.UGameMain instanceof GameUI)) {
-            boolean _pf = this.UGameMain instanceof GameUI && this.panFull();
-            try {
-              this.UGameMain.paint(gameG);   // mo menu van ve canh game phia sau
-            } finally {
-              this.panRestore(_pf);
-              gameG.setClip(0, 0, fullW, fullH);
+            synchronized (PAN_LOCK) {
+              boolean _pf = this.UGameMain instanceof GameUI && this.panFull();
+              try {
+                this.UGameMain.paint(gameG);   // mo menu van ve canh game phia sau
+              } finally {
+                this.panRestore(_pf);
+                gameG.setClip(0, 0, fullW, fullH);
+              }
             }
           }
           break;
@@ -996,11 +1038,13 @@ public class DCanvas extends Canvas implements Runnable {
               case 1:
               case 2:
                 if (_type2 && this.UGameMain != null) {
-                  boolean _pf = this.UGameMain instanceof GameUI && this.panFull();
-                  try {
-                    this.UGameMain.logic(_time);
-                  } finally {
-                    this.panRestore(_pf);
+                  synchronized (PAN_LOCK) {
+                    boolean _pf = this.UGameMain instanceof GameUI && this.panFull();
+                    try {
+                      this.UGameMain.logic(_time);
+                    } finally {
+                      this.panRestore(_pf);
+                    }
                   }
                 }
                 break;

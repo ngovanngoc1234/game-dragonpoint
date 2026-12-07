@@ -120,7 +120,7 @@ public class PackageBox {
         int y = this.packageY + r * p;
         if (idx >= this.boxNum) {
           // o chua mo: chi ve them toi het hang hien tai + lockedRows hang
-          if (line < this.boxLineNum + this.lockedRows) {
+          if (this.lockedRows >= 0 && line < this.boxLineNum + this.lockedRows) {
             UiSkin.lockedSlot(x, y, s);
           }
           continue;
@@ -148,7 +148,7 @@ public class PackageBox {
         Param.popupDialogInstance.setShow(false);
       }
     }
-    int totalLines = this.boxLineNum + this.lockedRows;
+    int totalLines = this.boxLineNum + Math.max(0, this.lockedRows);
     if (totalLines > rowsVisible) {
       this.spoolr.setOptionSpoolr(DCanvas.gameG, this.packageX + this.boxColumnsNum * p + 4, this.packageY - 4, this.packageY + rowsVisible * p + 2, rowsVisible, this.boxLineNum, this.boxShowLineIndex + this.upDownScrollIndex, false);
     }

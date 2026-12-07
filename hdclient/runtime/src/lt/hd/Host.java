@@ -43,9 +43,11 @@ public final class Host {
   public static int logicalH() { return lh; }
   public static Displayable current() { return current; }
   public static double fps() { return fps; }
-  static volatile long paintNs, paintN, lastPaint;
+  static volatile long paintNs, paintN, lastPaint, paintMax;
+  static final long T0 = System.currentTimeMillis();
+  static boolean firstShown;
   static volatile boolean shown;
-  public static String paintStat() { long n = paintN, t = paintNs; paintN = 0; paintNs = 0; return n == 0 ? "-" : String.format("%.1fms x%d", t / 1e6 / n, n); }
+  public static String paintStat() { long n = paintN, t = paintNs; paintN = 0; paintNs = 0; long mx = paintMax; paintMax = 0; return n == 0 ? "-" : String.format("%.1fms max=%.0fms x%d", t / 1e6 / n, mx / 1e6, n); }
 
   public static void main(String[] a) throws Exception {
     String jar = a.length > 0 ? a[0] : "LongTinh.jar";
@@ -61,6 +63,7 @@ public final class Host {
     for (String k : System.getProperties().stringPropertyNames())
       if (k.startsWith("app.")) PROPS.put(k.substring(4), System.getProperty(k));
     Hd.load(hd);
+    Hd.onLoaded = () -> dirty = true;
     if (System.getProperty("microedition.platform") == null) System.setProperty("microedition.platform", "MicroEmulator-HD");
     if (System.getProperty("microedition.locale") == null) System.setProperty("microedition.locale", "vi-VN");
     try {
@@ -81,10 +84,30 @@ public final class Host {
       public void run() {
         Displayable d = current;
         // chi ve tu bo hen gio khi vong lap game khong tu ve (vd man hinh tinh), tranh ve chen ngang luc game dang nap
-        if (dirty && d instanceof Canvas && shown && System.currentTimeMillis() - lastPaint > 250) paintNow((Canvas) d);
+        if (dirty && d instanceof Canvas && shown && System.currentTimeMillis() - lastPaint > 1000) paintNow((Canvas) d);
       }
     }, 200, 100);
     if (System.getProperty("lt.ctl") != null) Ctl.start(System.getProperty("lt.ctl"));
+  }
+
+  // Game kiem tra "dang nhan chuot" moi nhip (100 ms). Cu nhap chuot nhanh hon 1 nhip se bi bo qua,
+  // nen giu trang thai nhan toi thieu MIN_PRESS ms roi moi bao nha chuot.
+  static final long MIN_PRESS = 160;
+  static volatile long pressAt;
+  static final ScheduledExecutorService LATER = Executors.newSingleThreadScheduledExecutor(r -> { Thread t = new Thread(r, "pointer"); t.setDaemon(true); return t; });
+
+  static void pointerDown(int x, int y) {
+    if (!(current instanceof Canvas)) return;
+    pressAt = System.currentTimeMillis();
+    ((Canvas) current).hdPointerPressed(x, y);
+  }
+
+  static void pointerUp(int x, int y) {
+    Displayable d = current;
+    if (!(d instanceof Canvas)) return;
+    long wait = pressAt + MIN_PRESS - System.currentTimeMillis();
+    if (wait <= 0) ((Canvas) d).hdPointerReleased(x, y);
+    else LATER.schedule(() -> ((Canvas) d).hdPointerReleased(x, y), wait, TimeUnit.MILLISECONDS);
   }
 
   static void resizeView(int w, int h) {
@@ -141,8 +164,8 @@ public final class Host {
     MouseAdapter ma = new MouseAdapter() {
       int lx(MouseEvent e) { return (int) (e.getX() / Hd.scale); }
       int ly(MouseEvent e) { return (int) (e.getY() / Hd.scale); }
-      public void mousePressed(MouseEvent e) { view.requestFocusInWindow(); if (current instanceof Canvas) ((Canvas) current).hdPointerPressed(lx(e), ly(e)); }
-      public void mouseReleased(MouseEvent e) { if (current instanceof Canvas) ((Canvas) current).hdPointerReleased(lx(e), ly(e)); }
+      public void mousePressed(MouseEvent e) { view.requestFocusInWindow(); pointerDown(lx(e), ly(e)); }
+      public void mouseReleased(MouseEvent e) { pointerUp(lx(e), ly(e)); }
       public void mouseDragged(MouseEvent e) { if (current instanceof Canvas) ((Canvas) current).hdPointerDragged(lx(e), ly(e)); }
     };
     view.addMouseListener(ma);
@@ -208,11 +231,14 @@ public final class Host {
         t.printStackTrace();
       } finally {
         g2.dispose();
-        paintNs += System.nanoTime() - t0;
+        long dt = System.nanoTime() - t0;
+        paintNs += dt;
+        if (dt > paintMax) paintMax = dt;
         paintN++;
       }
       BufferedImage t = front; front = back; back = t;
       frames++;
+      if (!firstShown) { firstShown = true; System.out.println("[HD] khung hinh dau tien sau " + (System.currentTimeMillis() - T0) + " ms"); }
       long now = System.currentTimeMillis();
       if (now - fpsT0 >= 2000) { fps = frames * 1000.0 / (now - fpsT0); frames = 0; fpsT0 = now; if (Boolean.getBoolean("lt.fps")) System.out.printf("[HD] %.1f khung/giay, %dx%d logic, he so %.2f%n", fps, lw, lh, Hd.scale); }
     }

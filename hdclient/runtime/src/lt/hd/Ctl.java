@@ -56,7 +56,7 @@ final class Ctl {
       case "tap": {
         String[] xy = arg.split(" ");
         int x = Integer.parseInt(xy[0]), y = Integer.parseInt(xy[1]);
-        if (d instanceof Canvas) { ((Canvas) d).hdPointerPressed(x, y); Thread.sleep(60); ((Canvas) d).hdPointerReleased(x, y); }
+        Host.pointerDown(x, y); Thread.sleep(60); Host.pointerUp(x, y);
         break;
       }
       case "form": {
@@ -94,7 +94,7 @@ final class Ctl {
         break;
       }
       case "info": {
-        StringBuilder sb = new StringBuilder("[CTL] man hinh=" + (d == null ? "null" : d.getClass().getName()) + " logic=" + Host.logicalW() + "x" + Host.logicalH() + " fps=" + String.format("%.1f", Host.fps()) + " paint=" + Host.paintStat() + " img=" + javax.microedition.lcdui.Graphics.nImg + " reg=" + javax.microedition.lcdui.Graphics.nReg + " fill=" + javax.microedition.lcdui.Graphics.nFill);
+        StringBuilder sb = new StringBuilder("[CTL] t=" + (System.currentTimeMillis() - Host.T0) + "ms man hinh=" + (d == null ? "null" : d.getClass().getName()) + " logic=" + Host.logicalW() + "x" + Host.logicalH() + " fps=" + String.format("%.1f", Host.fps()) + " paint=" + Host.paintStat() + " " + Hd.loadStat() + " img=" + javax.microedition.lcdui.Graphics.nImg + " reg=" + javax.microedition.lcdui.Graphics.nReg + " fill=" + javax.microedition.lcdui.Graphics.nFill);
         if (d != null) for (Command c : d.commandList()) sb.append(" cmd[").append(c.getLabel()).append("]");
         System.out.println(sb);
         break;

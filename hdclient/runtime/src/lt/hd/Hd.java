@@ -78,11 +78,17 @@ public final class Hd {
   private static int mapW, mapH;
   public static final double MAX_WORLD_ZOOM = 2;
 
-  /** He so phong canh de map (diem logic) phu kin khung (lw x lh), trong [1, MAX_WORLD_ZOOM]. */
+  /** Muc thu nho toi da cho map lon (nhin rong hon). */
+  public static final double MIN_WORLD_ZOOM = 0.8;
+
+  /**
+   * He so canh: nho nhat co the (>= MIN_WORLD_ZOOM) ma map (diem logic) van phu kin khung lw x lh -> khong vien den.
+   * Map hep hon khung thi phong vua du (toi da MAX_WORLD_ZOOM).
+   */
   public static double fitZoom(int lw, int lh, int mw, int mh) {
     if (mw <= 0 || mh <= 0 || lw <= 0 || lh <= 0) return 1;
-    double k = Math.max((double) lw / mw, (double) lh / mh);
-    return Math.max(1, Math.min(MAX_WORLD_ZOOM, k));
+    double cover = Math.max((double) lw / mw, (double) lh / mh);
+    return Math.max(MIN_WORLD_ZOOM, Math.min(MAX_WORLD_ZOOM, cover));
   }
 
   /** Client bao kich thuoc map moi (diem logic). */
@@ -115,11 +121,11 @@ public final class Hd {
     }
   }
 
-  /** He so canh map co dinh (-Dlt.zoom, mac dinh 0.5 = thu nho, nhin rong gap doi). */
-  public static final double ZOOM = Double.parseDouble(System.getProperty("lt.zoom", "0.5"));
+  /** -Dlt.zoom=He_so: ep he so co dinh (kiem tra); mac dinh tu tinh theo map. */
+  public static final double ZOOM = Double.parseDouble(System.getProperty("lt.zoom", "0"));
 
   static void updateZoom() {
-    worldZoom = ZOOM > 0 ? ZOOM : 1;
+    worldZoom = ZOOM > 0 ? ZOOM : fitZoom(Host.logicalW(), Host.logicalH(), mapW, mapH);
   }
 
   /** Anh lon hon nguong nay (diem anh ban HD) nap o luong nen de khong khung hinh nao bi dung. */

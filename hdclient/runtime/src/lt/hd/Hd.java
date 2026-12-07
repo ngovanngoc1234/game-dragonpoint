@@ -115,8 +115,11 @@ public final class Hd {
     }
   }
 
+  /** He so canh map co dinh (-Dlt.zoom, mac dinh 0.5 = thu nho, nhin rong gap doi). */
+  public static final double ZOOM = Double.parseDouble(System.getProperty("lt.zoom", "0.5"));
+
   static void updateZoom() {
-    worldZoom = fitZoom(Host.logicalW(), Host.logicalH(), mapW, mapH);
+    worldZoom = ZOOM > 0 ? ZOOM : 1;
   }
 
   /** Anh lon hon nguong nay (diem anh ban HD) nap o luong nen de khong khung hinh nao bi dung. */

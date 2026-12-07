@@ -120,6 +120,7 @@ public final class Hd {
     if (b != null) return b;
     synchronized (Hd.class) { if (MISSING.contains(key)) return null; }
     Path p = dir.resolve("x" + f).resolve(sha + ".png");
+    if (!Files.exists(p)) p = dir.resolve("x" + f).resolve(sha + ".jpg");   // ban goi: anh lon khong trong suot luu JPEG
     if (!Files.exists(p)) { synchronized (Hd.class) { MISSING.add(key); } return null; }
     try {
       // giai ma ngoai khoa: luong ve khong phai cho luong nen giai ma anh lon

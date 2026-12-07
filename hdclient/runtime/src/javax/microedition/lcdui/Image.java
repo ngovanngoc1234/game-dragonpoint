@@ -58,6 +58,8 @@ public class Image {
     return c;
   }
 
+  private static final String MISS_DIR = System.getProperty("lt.hdmiss");
+
   public static Image createImage(byte[] d, int o, int l) {
     try {
       BufferedImage raw = javax.imageio.ImageIO.read(new ByteArrayInputStream(d, o, l));
@@ -67,6 +69,15 @@ public class Image {
       if (Hd.has(sha)) {
         im.sha = sha;
         Hd.prefetch(sha, Hd.pickFactor(Hd.scale), im.w, im.h);   // nap truoc anh HD lon o luong nen
+      } else if (MISS_DIR != null) {
+        // -Dlt.hdmiss=THU_MUC: luu anh chua co ban HD (de nang cap sau)
+        try {
+          java.nio.file.Path p = java.nio.file.Paths.get(MISS_DIR, sha + ".png");
+          if (!java.nio.file.Files.exists(p)) {
+            java.nio.file.Files.createDirectories(p.getParent());
+            java.nio.file.Files.write(p, java.util.Arrays.copyOfRange(d, o, o + l));
+          }
+        } catch (IOException ignore) {}
       }
       return im;
     } catch (IOException e) {

@@ -109,6 +109,8 @@ public final class Hd {
           case "zoom": return worldZoom;
           case "map": setMap((Integer) a[0], (Integer) a[1]); return null;
           case "graphics": ((javax.microedition.lcdui.Graphics) a[0]).worldZoom((Boolean) a[1]); return null;
+          case "box": ((javax.microedition.lcdui.Graphics) a[0]).boxScale((Integer) a[1], (Integer) a[2], (Integer) a[3], (Integer) a[4], (Double) a[5]); return null;
+          case "boxEnd": ((javax.microedition.lcdui.Graphics) a[0]).boxEnd(); return null;
           case "hashCode": return System.identityHashCode(p);
           case "equals": return p == a[0];
           case "toString": return "HdZoomHook";

@@ -1,0 +1,1 @@
+package javax.microedition.lcdui;public class ImageItem extends Item{public ImageItem(String l,Image i,int a,String t){}}

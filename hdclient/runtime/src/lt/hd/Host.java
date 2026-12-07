@@ -33,8 +33,6 @@ public final class Host {
   static volatile boolean dirty;
   static volatile int lw = 1000, lh = 562;
   static int lastLw = -1, lastLh = -1;
-  /** Kich thuoc map hien tai (diem logic) de zoom vua map; 0 = ngoai game. */
-  static int mapW = 0, mapH = 0;
   static BufferedImage back, front;
   static final ExecutorService SERIAL = Executors.newSingleThreadExecutor(r -> { Thread t = new Thread(r, "callSerially"); t.setDaemon(true); return t; });
   static long frames, fpsT0 = System.currentTimeMillis();
@@ -209,7 +207,7 @@ public final class Host {
 
   static void relayout() {
     int w = Math.max(1, view.getWidth()), h = Math.max(1, view.getHeight());
-    int[] l = Hd.chooseLogical(w, h, mapW, mapH);
+    int[] l = Hd.chooseLogical(w, h);
     lw = l[0]; lh = l[1];
     Hd.scale = Math.max((float) w / lw, (float) h / lh);
     Hd.mutableFactor = Math.max(1, Hd.pickFactor(Hd.scale));
@@ -227,11 +225,6 @@ public final class Host {
       dirty = false;
       lastPaint = System.currentTimeMillis();
       int w = view == null ? lw : Math.max(1, view.getWidth()), h = view == null ? lh : Math.max(1, view.getHeight());
-      int[] m = Hd.clientMap();   // vao map khac / ra khoi game -> tinh lai zoom vua map
-      if (m[0] != mapW || m[1] != mapH) {
-        mapW = m[0]; mapH = m[1];
-        if (view != null) relayout();
-      }
       if (lw != lastLw || lh != lastLh) {
         lastLw = lw; lastLh = lh;
         try { c.fireSizeChanged(lw, lh); } catch (Throwable t) { t.printStackTrace(); }

@@ -92,9 +92,9 @@ public class RoleViewStyle {
       this.modernY[i] = cy - sin[i] * ry / 1000 - (s >> 1);
     }
     this.modernX[8] = cx - rx - (s >> 1);
-    this.modernY[8] = cy + ry + (s >> 1) + 2;
+    this.modernY[8] = cy + ry - (s >> 1) + 2;   // ngang hang day vong (truoc thap hon -> de len bang chi so)
     this.modernX[9] = cx + rx - (s >> 1);
-    this.modernY[9] = cy + ry + (s >> 1) + 2;
+    this.modernY[9] = cy + ry - (s >> 1) + 2;
     this.modernRingH = ry * 2;
     this.modernRoleX = cx;
     this.modernRoleY = cy + (ry >> 1);
@@ -133,12 +133,7 @@ public class RoleViewStyle {
       if (po != null) {
         Image img = i == item8 ? GameUI.getInstance().getObjectImg(po.shtIcon) : (Image) Param.getInstance().hImgObject.get(new Integer(po.shtIcon));
         if (img != null) {
-          if (s >= 40 && img.getWidth() <= 20) {
-            Image d = GameUI.getInstance().hudScaled(img);
-            base.HdWorld.drawImageScaled(g, img, d, slotX(i) + ((s - d.getWidth()) >> 1), slotY(i) + ((s - d.getHeight()) >> 1), 2);
-          } else {
-            base.HdWorld.drawImage(g, img, slotX(i) + ((s - img.getWidth()) >> 1), slotY(i) + ((s - img.getHeight()) >> 1), 20);
-          }
+          base.HdWorld.drawIcon(g, img, slotX(i), slotY(i), s, 40);
         }
       }
     }

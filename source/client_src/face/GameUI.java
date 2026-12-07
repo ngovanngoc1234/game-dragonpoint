@@ -595,11 +595,15 @@ IDefines {
   /** Ve rieng the gioi (khong HUD) lam nen cho cac khung giao dien toan man hinh. */
   public void paintWorldBackdrop(Graphics g) {
     try {
-      base.HdWorld.begin();
-      try {
-        this.drawWorld(g);
-      } finally {
-        base.HdWorld.end();
+      synchronized (DCanvas.PAN_LOCK) {
+        boolean _z = base.HdWorld.zoomBegin(g);
+        base.HdWorld.begin();
+        try {
+          this.drawWorld(g);
+        } finally {
+          base.HdWorld.end();
+          base.HdWorld.zoomEnd(g, _z);
+        }
       }
     } catch (Throwable t) {
       // nen khong ve duoc thi giu nen den
@@ -607,15 +611,20 @@ IDefines {
   }
 
   private void drawMain(Graphics g) {
+    if (ORPMe.ME == null) return;   // dang vao map, chua co du lieu nhan vat: bo qua khung nay
     // Pha ve the gioi: ban do, nha, nhan vat, quai, hieu ung -> ve HD o do phan giai that (HdWorld)
     long _tw = System.currentTimeMillis();
-    base.HdWorld.begin();
-    try {
-      this.drawWorld(g);
-    } catch (Exception e) {
-      e.printStackTrace();   // loi ve canh khong duoc lam mat HUD ben duoi
-    } finally {
-      base.HdWorld.end();
+    synchronized (DCanvas.PAN_LOCK) {   // canh map phong rieng: kich thuoc man tam = khung canh (xem HdWorld.zoomBegin)
+      boolean _z = base.HdWorld.zoomBegin(g);
+      base.HdWorld.begin();
+      try {
+        this.drawWorld(g);
+      } catch (Exception e) {
+        e.printStackTrace();   // loi ve canh khong duoc lam mat HUD ben duoi
+      } finally {
+        base.HdWorld.end();
+        base.HdWorld.zoomEnd(g, _z);
+      }
     }
     base.Prof.add(base.Prof.WORLD, System.currentTimeMillis() - _tw);
     this.drawMainUi(g);
@@ -1297,7 +1306,9 @@ IDefines {
   }
 
   // ======================= Thanh phim tat dong bo voi shortcut goc =======================
-  public static final int HOTBAR_SLOTS = 8;
+  public static final int HOTBAR_SLOTS = 7;
+  /** Nhan phim cua tung o thanh ky nang (Q W E R T | D F). */
+  public static final String HOTBAR_KEYS = "QWERTDF";
   private java.util.Hashtable hudIconCache = new java.util.Hashtable();
 
   /** Phong to icon x2 kieu pixel (co cache). */
@@ -1331,11 +1342,11 @@ IDefines {
 
   /** Vi tri x cua o thu i. */
   public int hotbarSlotX(int x, int i, int s, int gap) {
-    return x + i * (s + gap);
+    return x + i * (s + gap) + (i >= 5 ? (s >> 1) : 0);
   }
 
   public int hotbarWidth(int s, int gap) {
-    return HOTBAR_SLOTS * (s + gap) - gap;
+    return HOTBAR_SLOTS * (s + gap) - gap + (s >> 1);
   }
 
   private final java.util.Hashtable skillIconCache = new java.util.Hashtable();
@@ -1388,9 +1399,8 @@ IDefines {
       g.drawRect(sx, y, s - 1, s - 1);
       int idx = this.hotbarShortcutIndex(i);
       this.drawShortcutSlot(g, sx, y, s, idx);
-      int keyIndex = DCanvas.getInstance().bytDrawKeyIndex != null && i < DCanvas.getInstance().bytDrawKeyIndex.length
-          ? DCanvas.getInstance().bytDrawKeyIndex[i] : -1;
-      drawKeyLabel(g, keyIndex, sx + 1, y + 1);
+      String kl = HOTBAR_KEYS.substring(i, i + 1);
+      UiSkin.shadowText(kl, sx + 3, y + 1, 0xFFE9A8);
     }
   }
 
@@ -1399,7 +1409,6 @@ IDefines {
    * man hinh chinh va bang "Dat phim tat" de hai noi luon giong nhau. idx = chi so trong intShortcutKeys.
    */
   public void drawShortcutSlot(Graphics g, int sx, int y, int s, int idx) {
-    boolean big = s >= 34;
     int type = 0;
     Image icon = null;
     SkillObject direct = null;
@@ -1433,8 +1442,7 @@ IDefines {
       g.drawRect(sx, y, s - 1, s - 1);
       g.setColor(type == 3 ? 0x7A1A16 : 0x6B1A1C);
       g.fillRect(sx + 1, y + 1, s - 2, s - 2);
-      Image d = big ? this.hudScaled(icon) : icon;
-      base.HdWorld.drawImageScaled(g, icon, big ? d : null, sx + ((s - d.getWidth()) >> 1), y + ((s - d.getHeight()) >> 1), big ? 2 : 1);
+      base.HdWorld.drawIcon(g, icon, sx, y, s, 34);
       // hoi chieu: phu toi tu duoi len
       int frac = 0;   // 0..1000
       try {
@@ -4440,6 +4448,16 @@ IDefines {
 
   public void drawOptionImage(Graphics g, Image _img, short _x, short _y, byte _modi) {
     if (_img != null) {
+      // Icon vat pham dung truoc/sau chu: o vuong cao bang dong (toi da 20, chu bat dau cach 20), icon lap day o.
+      int w = _img.getWidth();
+      if (w <= 20 && _img.getHeight() <= 20 && (_modi == 20 || _modi == 24)) {
+        int s = Math.min(Macro.FONTHEIGHT, 20);
+        int ox = _modi == 20 ? _x : _x - s;
+        if (s > w) {
+          base.HdWorld.drawIconFill(g, _img, ox, _y + ((Macro.FONTHEIGHT - s) >> 1), s, 100);
+          return;
+        }
+      }
       short _tempy = (short)(_y + (Macro.FONTHEIGHT - _img.getHeight()) / 2);
       DrawBase.drawImage(_img, _x, _tempy, _modi);
     }

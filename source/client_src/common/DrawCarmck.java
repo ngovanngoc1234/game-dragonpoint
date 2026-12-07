@@ -32,8 +32,9 @@ public class DrawCarmck {
     PF_TOP = 0;
   }
   public static void createBg() {
-    PF_LV_WIDTH = Macro.SCREEN_WIDTH;
-    PF_LV_HEIGHT = Macro.SCREEN_GAME_HEIGHT;
+    // khung canh (ban HD co the phong rieng canh: nho hon man)
+    PF_LV_WIDTH = base.HdWorld.view(base.HdWorld.screen(0));
+    PF_LV_HEIGHT = base.HdWorld.view(base.HdWorld.screen(2));
     PF_WIDTH = PF_LV_WIDTH;
     PF_HEIGHT = PF_LV_HEIGHT;
     m_bufWidth = PF_LV_WIDTH - PF_LV_WIDTH % 16 + 32;
@@ -202,12 +203,8 @@ public class DrawCarmck {
     Map m = Map.getInstance();
     int cols = m.bytColumn & 0xFF, rows = m.bytRow & 0xFF;
     if (x >= 0 && y >= 0 && x < cols && y < rows) return keyAt(x, y);
-    buildExt();
-    if (ext == null) return -1;
-    int ex = x + EXT_M, ey = y + EXT_M;
-    if (ex < 0 || ey < 0 || ex >= extW || ey >= extH) return extFiller;
-    int k = ext[ey * extW + ex];
-    return k == -2 ? extFiller : k;
+    // ngoai mep map: khong ve gi (nen den), khong con dia hinh gia/nen tron mo rong
+    return -1;
   }
   public static void mappedDraw(int tileX0, int tileY0, int tileX1, int tileY1) {
     if (m_bufWidth <= 0 || m_bufHeight <= 0 || m_tileKit1 == null) return;   // ban do dang nap, bo dem chua tao
@@ -217,6 +214,10 @@ public class DrawCarmck {
       for (int i = tileX0; i <= tileX1; ++i) {
         int key = tileKey(i, j);
         Map.getInstance().gimgMap.setClip(posX, posY, 16, 16);
+        if (key < 0) {   // ngoai map: xoa o cu trong bo dem vong
+          Map.getInstance().gimgMap.setColor(0);
+          Map.getInstance().gimgMap.fillRect(posX, posY, 16, 16);
+        }
         if (key >= 0) {
           int drawX = key >> 3;
           m_tilePerLine1 = m_tileKit1.getWidth() / 16;
@@ -365,6 +366,7 @@ public class DrawCarmck {
       hdDraw(g, camX, camY);
       return;
     }
+    if (m_bufWidth <= 0 || m_bufHeight <= 0) return;   // bo dem nen chua tao (dang vao map)
     int alignedX0 = camX / 16;
     int alignedX1 = alignedX0 + Macro.SCREEN_WIDTH / 16 + 1;
     int alignedY0 = camY / 16;

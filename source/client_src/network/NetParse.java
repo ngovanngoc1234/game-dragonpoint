@@ -1578,7 +1578,8 @@ public class NetParse implements Runnable {
                     }
                   }
                   this.clearTwoRect();
-                  Param.getInstance().hNpcOursPackTable.put(tabName, _h);
+                  // tab tui khong co do: _h = null -> Hashtable.put(null) nem NPE, bo do phan con lai cua goi tin
+                  Param.getInstance().hNpcOursPackTable.put(tabName, _h != null ? _h : new Hashtable(1));
                   mo.bytType = 13;
                 }
               }

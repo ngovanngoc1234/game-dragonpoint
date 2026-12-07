@@ -92,6 +92,8 @@ public class LandUI implements UIbase {
   public short shtLandMove;
   public short shtLandRoll;
   private String[] strLandString;
+  private final LoginSkin skin = new LoginSkin();
+  private static final String[] REG_HINT = { "Điền tài khoản và mật khẩu mới", "Mỗi ô dài từ 6 đến 11 ký tự", "Nhấn Xác nhận để đăng ký" };
   private Image imgNumber;
   private Image imgButton;
   private boolean blnIsLogic;
@@ -288,6 +290,9 @@ public class LandUI implements UIbase {
     try {
       // cac bang (chon may chu, dang nhap, chon nhan vat...) dat giua man hinh, nen la man hinh dang nhap
       boolean form = _state == 3 || _state == 4 || _state == 5 || _state == 6 || _state == 9 || _state == 10 || _state == 11 || _state == 13;
+      if (form && this.background == null) {
+        this.loadBack();   // nen troi/logo cho cac bang (vd quay lai chon nhan vat)
+      }
       DCanvas.getInstance().setPanelLogin(form && this.background != null);
     } catch (Throwable t) {
     }
@@ -340,7 +345,7 @@ public class LandUI implements UIbase {
       this.blnIsLogic = true;
       break;
     case 7:
-      this.setTwoDialog("Xác nhận thoát trò chơi？", (byte) 0, (byte) 1);
+      this.setTwoDialog("Xác nhận thoát trò chơi?", (byte) 0, (byte) 1);
       break;
     case 8:
       this.setTwoDialog("Xác nhận vào trang chủ", (byte) 0, (byte) 1);
@@ -873,8 +878,10 @@ public class LandUI implements UIbase {
   }
 
   public void paint(Graphics g) {
-    g.setColor(0);
-    g.fillRect(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+    if (!(DCanvas.panOn && (this.landState == 4 || this.landState == 9))) {   // dang nhap kieu moi: de lo nen troi phia sau
+      g.setColor(0);
+      g.fillRect(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+    }
     switch (this.landState) {
     case 0:
       this.drawLogo();
@@ -1152,32 +1159,17 @@ public class LandUI implements UIbase {
           case 4:
           case 9:
             this.addTempString();
-            if (DCanvas.getInstance().IsPointerDown(this._tempaccountx, this._tempaccounty, this._tempw, this._tempH)) {
-              if (this.shtLandRoll == 0) {
-                DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
-              } else {
-                this.shtLandRoll = 0;
-              }
-            } else if (DCanvas.getInstance().IsPointerDown(this._temppasswordx, this._temppasswordy, this._tempw, this._tempH)) {
-              if (this.shtLandRoll == 1) {
-                DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
-              } else {
-                this.shtLandRoll = 1;
-              }
-            } else if (DCanvas.getInstance().IsPointerDown(this.sign_X, this.font_Y, Macro.FONTW, Macro.FONTHEIGHT)) {
-              this.shtLandRoll = 2;
-              DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
-            }
-            if (this.landState == 4) {
-              for (i = 1; i <= 4; ++i) {
-                if (DCanvas.getInstance().IsPointerDown(this.choose_frame_tab.getCell(i, 1).getCellX(), this.choose_frame_tab.getCell(i, 1).getCellY(), this.choose_frame_tab.getCell(i, 1).getCellW(), this.choose_frame_tab.getCell(i, 1).getCellH())) {
-                  temp = i + 2;
-                  if (temp == this.shtLandRoll) {
-                    DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
-                  } else {
-                    this.shtLandRoll = (short) temp;
-                  }
+            this.skin.layout(this.landState);
+            for (i = 0; i < 7; ++i) {
+              int[] _r = this.skin.rect[i];
+              if (_r[2] > 0 && DCanvas.getInstance().IsPointerDown(_r[0], _r[1], _r[2], _r[3])) {
+                if (i == 2 || i == this.shtLandRoll) {
+                  this.shtLandRoll = (short) i;
+                  DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
+                } else {
+                  this.shtLandRoll = (short) i;
                 }
+                break;
               }
             }
             break;
@@ -1563,70 +1555,28 @@ public class LandUI implements UIbase {
   }
 
   private void drawAccountsLand(Graphics g) {
-    this.drawGameBack(g);
-    this.drawTitleBox(g, this.landState == 4 ? "Đăng nhập" : "Đăng ký");
-    DrawBase.drawBox(this.up_frame_X, 38, this.up_frame_W, this.up_frame_H, new int[] {
-        IDefines.UI_THEME_GOLD,
-        IDefines.UI_THEME_PANEL_DARK
-      },
-      true);
-    for (int i = 0; i < 2; ++i) {
-      DrawBase.drawBox(this.gridtable.getCell(i + 1, 1).getCenterX() - (this.account_frame_width >> 1), this.gridtable.getCell(i + 1, 1).getCenterY() - (this.account_frame_height >> 1), this.account_frame_width, this.account_frame_height, i == 0 ? IDefines.ACCOUNT_ACCOUNT_COLOUR : IDefines.ACCOUNT_PASSWORD_COLOUR, true);
-      DrawBase.drawBox(this.gridtable.getCell(i + 1, 2).getCellX(), this.gridtable.getCell(i + 1, 2).getCellY() + 4, this.gridtable.getCell(i + 1, 2).getCellW(), this.gridtable.getCell(i + 1, 2).getCellH() - 8, IDefines.ACCOUNT_FRAME_COLOUR, true);
-      this.account.drawAnimationFrame(g, i, 0, this.gridtable.getCell(i + 1, 1).getCenterX(), this.gridtable.getCell(i + 1, 1).getCenterY());
+    if (!DCanvas.panOn) {
+      if (this.background != null) {
+        this.drawLoginBack(g);
+      } else {
+        this.drawGameBack(g);
+      }
     }
-    String _repalce_password;
-    String _replace_account;
-    if (Param.getInstance().Forma_ccount != null && Param.getInstance().Forma_password != null) {
-      _replace_account = Param.getInstance().Forma_ccount;
-      _repalce_password = Param.getInstance().Forma_password;
-    } else {
-      _replace_account = getInstance().strLandAccounts;
-      _repalce_password = getInstance().strLandPassword;
-    }
-    String _accound = this.landState == 4 ? _replace_account : Param.getInstance().accound;
-    String _password = this.landState == 4 ? _repalce_password : Param.getInstance().password;
-    if (_accound != null && !_accound.equals("")) {
-      this.drawInputNum(g, _accound, this.input_text_X, this.input_account_text_Y);
-    }
-    if (_password != null && !_password.equals("")) {
-      this.drawInputNum(g, _password, this.input_text_X, this.input_password_text_Y);
-    }
-    DrawBase.drawBox(this.up_frame_X, this.down_frame_Y, this.up_frame_W, this.down_frame_H, new int[] {
-        IDefines.UI_THEME_GOLD,
-        IDefines.UI_THEME_PANEL_DARK
-      },
-      true);
-    int i;
+    String _acc;
+    String _pwd;
     if (this.landState == 4) {
-      DrawBase.drawString(IDefines.ACCOUNT_SAVE_PASSWORD, Macro.SCREEN_WIDTH >> 1, this.font_Y, 9263661, 17);
-      DrawBase.drawBox(this.sign_X, this.font_Y, 15, 15, new int[] {
-          this.shtLandRoll == 2 ? 15864081 : 16777215,
-            0
-        },
-        true);
-      if (this.AutoLogin && this.sign != null) {
-        DrawBase.drawImage(this.sign, this.sign_X + 2, this.font_Y + 2, 20);
+      if (Param.getInstance().Forma_ccount != null && Param.getInstance().Forma_password != null) {
+        _acc = Param.getInstance().Forma_ccount;
+        _pwd = Param.getInstance().Forma_password;
+      } else {
+        _acc = getInstance().strLandAccounts;
+        _pwd = getInstance().strLandPassword;
       }
-      if (this.shtLandRoll > 2) {
-        LayoutStyle.getInstance().drawSelectBox(this.choose_frame_index_X, this.choose_frame_index_Y + this.choose_space * this.choose_index[this.shtLandRoll], this.choose_frame_index_W, this.choose_frame_index_H);
-      }
-      for (i = 1; i <= 4; ++i) {
-        this.account.drawAnimationFrame(g, this.font_array[i - 1], 0, this.choose_frame_tab.getCell(i, 1).getCenterX(), this.choose_frame_tab.getCell(i, 1).getCenterY());
-      }
-    } else if (this.landState == 9) {
-      StringManager.drawWordMove(g, this.strLandString, this.up_frame_X + 4, this.down_frame_Y + 4, this.down_frame_H - (Macro.FONTHEIGHT >> 1), 16762434, 20);
+    } else {
+      _acc = Param.getInstance().accound;
+      _pwd = Param.getInstance().password;
     }
-    if (this.shtLandRoll == 0 || this.shtLandRoll == 1) {
-      for (i = 0; i < 2; ++i) {
-        if (this.shtLandRoll == i) {
-          DrawBase.drawBox(this.gridtable.getCell(i + 1, 2).getCellX(), this.gridtable.getCell(i + 1, 2).getCellY() + 4, this.gridtable.getCell(i + 1, 2).getCellW(), this.gridtable.getCell(i + 1, 2).getCellH() - 8, new int[] {
-              3947763
-            },
-            false);
-        }
-      }
-    }
+    this.skin.draw(this.landState, this.shtLandRoll, _acc, _pwd, this.AutoLogin, REG_HINT);
   }
 
   private void updateRegister() {
@@ -1711,8 +1661,8 @@ public class LandUI implements UIbase {
     case 32768:
       if (this.shtLandRoll > 2) {
         ++this.shtLandRoll;
-        if (this.shtLandRoll > 8) {
-          this.shtLandRoll = 8;
+        if (this.shtLandRoll > 6) {
+          this.shtLandRoll = 6;
         }
       }
       break;
@@ -2661,6 +2611,11 @@ public class LandUI implements UIbase {
 
   private void drawButton(byte[] _button) {
     DrawBase.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+    if ((this.landState == 4 || this.landState == 9) && this.twodialog == null && (_button[0] == -1 || _button[0] <= 1) && (_button[2] == -1 || _button[2] <= 1)) {
+      if (_button[0] != -1) this.skin.drawSoftKey(true, _button[0] == 0 ? "Xác nhận" : "Trở về");
+      if (_button[2] != -1) this.skin.drawSoftKey(false, _button[2] == 0 ? "Xác nhận" : "Trở về");
+      return;
+    }
     if (_button[0] != -1) {
       DrawBase.drawRegion(this.imgButton, 0, Macro.SCREEN_HEIGHT - 24, 0, _button[0] * 24, 54, 24, 0, 20);
     }
@@ -2731,16 +2686,13 @@ public class LandUI implements UIbase {
   private void cleanAllResource() {
     this.anykey = null;
     this.logoImg = null;
-    this.background = null;
+    // GIU background / bird / logo / star / could: man chon nhan vat (10) va tao nhan vat (11) van ve nen dang nhap phia sau bang.
+    // LandUI bi bo (clean) khi vao game nen bo nho duoc giai phong luc do.
     this.arrows = null;
-    this.bird = null;
     this.font = null;
     this.default_font_left = null;
     this.default_font_right = null;
     this.flash_array = null;
-    this.logo = null;
-    this.star = null;
-    this.could = null;
     this.left_array = null;
     this.right_array = null;
     Param.getInstance().Forma_ccount = null;

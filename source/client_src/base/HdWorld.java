@@ -19,6 +19,92 @@ import javax.microedition.lcdui.Image;
  */
 public final class HdWorld {
 
+  // ---- Phong rieng canh map (giao dien giu co). Ban HD (runtime lt.hd) gan zoomHook; ban J2ME de null = khong phong. ----
+  public interface Zoom {
+    double zoom();
+    void map(int w, int h);
+    void graphics(Graphics g, boolean on);
+    void box(Graphics g, int x, int y, int w, int h, double k);
+    void boxEnd(Graphics g);
+  }
+
+  /** Ve phong k lan trong hop (x,y,w,h): sau goi nay toa do tinh tu goc hop. Tra ve false neu khong ho tro (ban J2ME). */
+  public static boolean boxBegin(Graphics g, int x, int y, int w, int h, double k) {
+    if (zoomHook == null) return false;
+    zoomHook.box(g, x, y, w, h, k);
+    return true;
+  }
+
+  public static void boxEnd(Graphics g) {
+    if (zoomHook != null) zoomHook.boxEnd(g);
+  }
+
+  public static Zoom zoomHook;
+
+  /** He so phong canh hien tai (1 = khong phong). */
+  public static double worldZoom() {
+    return zoomHook == null ? 1 : zoomHook.zoom();
+  }
+
+  /** Bao kich thuoc map (diem logic) khi vao map moi. */
+  public static void setMapSize(int w, int h) {
+    if (zoomHook != null) zoomHook.map(w, h);
+  }
+
+  /** Kich thuoc khung canh (diem logic) ung voi kich thuoc man hinh v. */
+  public static int view(int v) {
+    double k = worldZoom();
+    return k == 1 ? v : (int) Math.ceil(v / k);
+  }
+
+  /** Lech de dat map hep hon khung canh vao giua (0 khi map du lon). i: 0 ngang, 1 doc. */
+  public static int centerOff(int i) {
+    if (worldZoom() == 1) return 0;
+    model.Map m = model.Map.getInstance();
+    int v = view(screen(i == 0 ? 0 : 2));
+    int used = i == 0 ? m.shtMapImgWidth : m.shtMapImgHeight;
+    return used > 0 && used < v ? (v - used) / 2 : 0;
+  }
+
+  /** Doi toa do cham tren man hinh sang toa do canh (i: 0 x, 1 y). */
+  public static int toWorld(int v, int i) {
+    double k = worldZoom();
+    return k == 1 ? v : (int) (v / k) - centerOff(i);
+  }
+
+  private static volatile short[] zoomSave;   // luong logic doc qua screen() trong luc luong ve dang zoom
+
+  /** Kich thuoc man that (khong bi zoomBegin tam doi). i: 0 rong, 2 cao vung game. */
+  public static int screen(int i) {
+    short[] s = zoomSave;
+    if (s != null) return s[i];
+    return i == 0 ? Macro.SCREEN_WIDTH : i == 1 ? Macro.SCREEN_HEIGHT : Macro.SCREEN_GAME_HEIGHT;
+  }
+
+  /** Bat dau ve/xu ly canh: tam dat kich thuoc man = khung canh, bat phong cho g. Goi trong synchronized (DCanvas.PAN_LOCK). */
+  public static boolean zoomBegin(Graphics g) {
+    if (worldZoom() == 1 || zoomSave != null) return false;
+    zoomSave = new short[] { Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, Macro.SCREEN_GAME_HEIGHT };
+    Macro.SCREEN_WIDTH = (short) view(Macro.SCREEN_WIDTH);
+    Macro.SCREEN_HEIGHT = (short) view(Macro.SCREEN_HEIGHT);
+    Macro.SCREEN_GAME_HEIGHT = (short) view(Macro.SCREEN_GAME_HEIGHT);
+    if (g != null) {
+      zoomHook.graphics(g, true);
+      int ox = centerOff(0), oy = centerOff(1);
+      if (ox != 0 || oy != 0) g.translate(ox, oy);   // map hep: dat giua, xung quanh nen toi
+    }
+    return true;
+  }
+
+  public static void zoomEnd(Graphics g, boolean did) {
+    if (!did) return;
+    if (g != null) zoomHook.graphics(g, false);
+    Macro.SCREEN_WIDTH = zoomSave[0];
+    Macro.SCREEN_HEIGHT = zoomSave[1];
+    Macro.SCREEN_GAME_HEIGHT = zoomSave[2];
+    zoomSave = null;
+  }
+
   public static boolean enabled = true;
   /** Dang trong pha ve the gioi o do phan giai that. */
   public static boolean active = false;
@@ -145,6 +231,31 @@ public final class HdWorld {
     a[0] = sx; a[1] = sy; a[2] = w; a[3] = h; a[4] = trans; a[5] = dx + tx; a[6] = dy + ty; a[7] = anchor;
     a[8] = g.getClipX() + tx; a[9] = g.getClipY() + ty; a[10] = g.getClipWidth(); a[11] = g.getClipHeight(); a[12] = k;
     uiImg[uiCount++] = img;
+  }
+
+  /**
+   * Ve icon (vat pham, ky nang) can giua o vuong canh s. O to (s >= big) va icon nho -> phong x2 cho ro.
+   * Client HD (desktop) thay dong danh dau ben duoi bang lenh ve anh HD vua khit ~80% o.
+   */
+  public static void drawIcon(Graphics g, Image icon, int x, int y, int s, int big) {
+    if (icon == null) return;
+    /*HD-ICON*/
+    if (s >= big && icon.getWidth() <= 20) {
+      Image d = face.GameUI.getInstance().hudScaled(icon);
+      drawImageScaled(g, icon, d, x + ((s - d.getWidth()) >> 1), y + ((s - d.getHeight()) >> 1), 2);
+    } else {
+      drawImage(g, icon, x + ((s - icon.getWidth()) >> 1), y + ((s - icon.getHeight()) >> 1), 20);
+    }
+  }
+
+  /**
+   * Icon trong o canh s voi canh dai = fillPct% o (client HD, anh HD). Ban J2ME / icon khong co ban HD:
+   * ve anh goc can giua o nhu cu.
+   */
+  public static void drawIconFill(Graphics g, Image icon, int x, int y, int s, int fillPct) {
+    if (icon == null) return;
+    /*HD-ICONF*/
+    drawImage(g, icon, x + ((s - icon.getWidth()) >> 1), y + ((s - icon.getHeight()) >> 1), 20);
   }
 
   /** Icon phong to k lan o lop giao dien (vd thanh phim tat): ve ban k lan vao bo dem, ghi lenh de thay HD. */

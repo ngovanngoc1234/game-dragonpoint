@@ -204,7 +204,7 @@ public class LayoutStyle {
     for (i = 0; i < this.GetExplainArrayLength; ++i) {
       this.FontExplainWidth[i] = Macro.font.stringWidth(explain[i]);
     }
-    this.TitleMaxWidth = Common.Max(this.FontTitleWidth);
+    this.TitleMaxWidth = Common.Max(this.FontTitleWidth) + (common.UiSkin.enabled() ? 12 : 0);   // chu nhan khong dinh mep khung
     this.ExplainMaxWidth = Common.Max(this.FontExplainWidth) + Macro.FONTW;
     this.screenPercentRow = new short[this.GetTitleArrayLength];
     this.screenPercentList = new short[2];

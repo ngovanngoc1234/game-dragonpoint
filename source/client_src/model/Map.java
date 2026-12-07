@@ -167,20 +167,28 @@ public class Map {
   }
 
   public void reSetMap(boolean _type) {
-    this.shtMapImgWidth = Macro.SCREEN_WIDTH;
-    this.shtMapImgHeight = Macro.SCREEN_GAME_HEIGHT;
+    // nap anh nen (neu co) truoc de biet vanh MapBorder.bx/by cua map nay
+    this.getFullMapArt();
+    // canh map phong rieng (ban HD): bao kich thuoc map, khung camera = man that / he so phong
+    base.HdWorld.setMapSize((this.bytColumn & 255) * 16 + 2 * MapBorder.bx, (this.bytRow & 255) * 16 + 2 * MapBorder.by);
+    this.shtMapImgWidth = (short) base.HdWorld.view(base.HdWorld.screen(0));
+    this.shtMapImgHeight = (short) base.HdWorld.view(base.HdWorld.screen(2));
     Param.getInstance().shtMapMaxWidth = (short)(this.bytColumn * 16);
     Param.getInstance().shtMapMaxHeight = (short)(this.bytRow * 16);
-    this.bytTileWidth = (byte)(this.shtMapImgWidth / 16 + this.getTile(this.shtMapImgWidth));
-    this.bytTileHeight = (byte)(this.shtMapImgHeight / 16 + this.getTile(this.shtMapImgHeight));
-    if (this.bytTileHeight > this.bytRow) {
-      this.bytTileHeight = this.bytRow;
-      this.shtMapImgHeight = (short)(this.bytRow * 16);
+    // tinh bang int (canh thu nho: khung nhin co the > 127 o, tran byte)
+    int _tw = this.shtMapImgWidth / 16 + this.getTile(this.shtMapImgWidth);
+    int _th = this.shtMapImgHeight / 16 + this.getTile(this.shtMapImgHeight);
+    // map co vanh: khung nhin van la ca man hinh (vanh lap phan thua), khong thu nho ve kich thuoc map
+    if (_th > (this.bytRow & 255)) {
+      _th = this.bytRow & 255;
+      if (MapBorder.by == 0) this.shtMapImgHeight = (short)((this.bytRow & 255) * 16);
     }
-    if (this.bytTileWidth > this.bytColumn) {
-      this.bytTileWidth = this.bytColumn;
-      this.shtMapImgWidth = (short)(this.bytColumn * 16);
+    if (_tw > (this.bytColumn & 255)) {
+      _tw = this.bytColumn & 255;
+      if (MapBorder.bx == 0) this.shtMapImgWidth = (short)((this.bytColumn & 255) * 16);
     }
+    this.bytTileWidth = (byte) Math.min(127, _tw);
+    this.bytTileHeight = (byte) Math.min(127, _th);
     DrawCarmck.createBg();
     if (_type && ORPMe.ME != null) {
       this.setCameraTileXY(ORPMe.ME.bytTileX, ORPMe.ME.bytTileY);
@@ -373,7 +381,8 @@ public class Map {
     Image mapArt = this.getFullMapArt();
     if (mapArt != null) {
       base.HdWorld.fillRect(DCanvas.gameG, 0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, this.intFullMapArtBackgroundColor);
-      DrawBase.drawImage(mapArt, -Param.getInstance().CAMERAX, -Param.getInstance().CAMERAY, 20);
+      // anh co vanh: goc anh lech (-bx, -by) so voi o (0,0) cua map goc
+      DrawBase.drawImage(mapArt, -Param.getInstance().CAMERAX - MapBorder.bx, -Param.getInstance().CAMERAY - MapBorder.by, 20);
     } else {
       DrawCarmck.mapFastDraw(DCanvas.gameG, Param.getInstance().CAMERAX, Param.getInstance().CAMERAY);
     }
@@ -386,7 +395,10 @@ public class Map {
     if (this.shtFullMapArtId != this.shtMapId) {
       this.shtFullMapArtId = this.shtMapId;
       this.imgFullMapArt = null;
-      if (hasFullMapArt(this.shtMapId)) {
+      MapBorder.bx = 0;
+      MapBorder.by = 0;
+      int[] border = fullMapArtBorder(this.shtMapId);
+      if (border != null) {
         String path = "/mapfull/" + this.shtMapId + ".png";
         byte[] data = ImageManager.readFile(path);
         if (data == null) {
@@ -395,8 +407,8 @@ public class Map {
         }
         try {
           Image image = Image.createImage(data, 0, data.length);
-          int mapWidth = (this.bytColumn & 255) * 16;
-          int mapHeight = (this.bytRow & 255) * 16;
+          int mapWidth = ((this.bytColumn & 255) + 2 * border[0]) * 16;
+          int mapHeight = ((this.bytRow & 255) + 2 * border[1]) * 16;
           if (image.getWidth() != mapWidth || image.getHeight() != mapHeight) {
             DebugFrame.getInstance().logIn("[MapArt] Sai kich thuoc map " + this.shtMapId + ": "
                     + image.getWidth() + "x" + image.getHeight() + ", map "
@@ -404,6 +416,8 @@ public class Map {
           } else {
             this.intFullMapArtBackgroundColor = sampleMapArtBackground(image);
             this.imgFullMapArt = image;
+            MapBorder.bx = border[0] * 16;
+            MapBorder.by = border[1] * 16;
           }
         } catch (Exception e) {
           DebugFrame.getInstance().logIn("[MapArt] Khong doc duoc anh map " + this.shtMapId + ": " + e);
@@ -436,14 +450,14 @@ public class Map {
     return bestColor & 0xFFFFFF;
   }
 
-  private static boolean hasFullMapArt(short mapId) {
+  /** {Bx, By} (o) neu map co anh nen ({0,0} = khong vanh), null neu khong co anh. ids.txt: dong "id" hoac "id:Bx,By". */
+  private static int[] fullMapArtBorder(short mapId) {
     if (!mapFullArtIdsLoaded) {
       mapFullArtIdsLoaded = true;
       byte[] data = ImageManager.readFile("/mapfull/ids.txt");
-      if (data != null) mapFullArtIds = "," + new String(data).replace('\r', ',').replace('\n', ',') + ",";
-      else mapFullArtIds = ",";
+      mapFullArtIds = data != null ? new String(data) : "";
     }
-    return mapFullArtIds.indexOf("," + mapId + ",") >= 0;
+    return MapBorder.parse(mapFullArtIds, mapId);
   }
 
   public void drawMapFloat(Graphics g, int tileY) {
@@ -451,7 +465,8 @@ public class Map {
       Image mapArt = this.getFullMapArt();
       for (int i = 0; i < this.shtsMap_FloatIndex[tileY][0]; ++i) {
         short tileX = this.bytsMap_Float[this.shtsMap_FloatIndex[tileY][1] + i][0];
-        if (mapArt != null && tileX * 16 < mapArt.getWidth() && tileY * 16 < mapArt.getHeight()) continue;
+        // vat noi nam trong map goc da co san trong anh nen (anh co vanh van phu kin map goc)
+        if (mapArt != null && tileX < (this.bytColumn & 255) && tileY < (this.bytRow & 255)) continue;
         short _id = this.bytsMap_Float[this.shtsMap_FloatIndex[tileY][1] + i][1];
         short _buildingId = getInstance().shtBuildingId[_id];
         byte bytTrans;
@@ -585,6 +600,7 @@ public class Map {
     this.bytDrawColumnS = this.bytDrawColumnS < 0 ? 0 : this.bytDrawColumnS;
     this.bytDrawColumnE = (byte)(this.bytColumnE + 1);
     this.bytDrawColumnE = this.bytDrawColumnE > this.bytColumn ? this.bytColumn: this.bytDrawColumnE;
+    this.syncBorderDrawRange();
   }
 
   private void moveMapUp(int _y) {
@@ -601,11 +617,15 @@ public class Map {
     this.bytDrawRowS = this.bytDrawRowS < 0 ? 0 : this.bytDrawRowS;
     this.bytDrawRowE = (byte)(this.bytRowE + 1);
     this.bytDrawRowE = this.bytDrawRowE > this.bytRow ? this.bytRow: this.bytDrawRowE;
+    this.syncBorderDrawRange();
   }
 
   private void moveMapRight(int _x) {
     int var10000 = _x % 2;
-    if (Param.getInstance().CAMERAX + _x < getInstance().bytColumn * 16 - DrawCarmck.PF_LV_WIDTH) {
+    int _to = Param.getInstance().CAMERAX + _x;
+    // map co vanh: chi can dich con trong [ -bx, map + bx - khung ]; map khong vanh giu dieu kien cu
+    if (MapBorder.bx > 0 ? _to == MapBorder.clamp(_to, (getInstance().bytColumn & 255) * 16, this.shtMapImgWidth, MapBorder.bx)
+        : _to < getInstance().bytColumn * 16 - DrawCarmck.PF_LV_WIDTH) {
       Param var7 = Param.getInstance();
       var7.CAMERAX = (short)(var7.CAMERAX + _x);
     }
@@ -620,10 +640,13 @@ public class Map {
     this.bytDrawColumnS = this.bytDrawColumnS < 0 ? 0 : this.bytDrawColumnS;
     this.bytDrawColumnE = (byte)(this.bytColumnE + 1);
     this.bytDrawColumnE = this.bytDrawColumnE > this.bytColumn ? this.bytColumn: this.bytDrawColumnE;
+    this.syncBorderDrawRange();
   }
 
   private void moveMapDown(int _y) {
-    if (Param.getInstance().CAMERAY + _y < getInstance().bytRow * 16 - DrawCarmck.PF_LV_HEIGHT) {
+    int _to = Param.getInstance().CAMERAY + _y;
+    if (MapBorder.by > 0 ? _to == MapBorder.clamp(_to, (getInstance().bytRow & 255) * 16, this.shtMapImgHeight, MapBorder.by)
+        : _to < getInstance().bytRow * 16 - DrawCarmck.PF_LV_HEIGHT) {
       Param var10000 = Param.getInstance();
       var10000.CAMERAY = (short)(var10000.CAMERAY + _y);
     }
@@ -638,6 +661,7 @@ public class Map {
     this.bytDrawRowS = this.bytDrawRowS < 0 ? 0 : this.bytDrawRowS;
     this.bytDrawRowE = (byte)(this.bytRowE + 1);
     this.bytDrawRowE = this.bytDrawRowE > this.bytRow ? this.bytRow: this.bytDrawRowE;
+    this.syncBorderDrawRange();
   }
 
   private byte getTile(int _sht) {
@@ -661,18 +685,24 @@ public class Map {
     } else if (_temp_y + this.shtMapImgHeight > Param.getInstance().shtMapMaxHeight) {
       _temp_y = Param.getInstance().shtMapMaxHeight - this.shtMapImgHeight;
     }
-    if (_temp_x > (getInstance().bytColumn - 1) * 16 - Macro.SCREEN_WIDTH) {
-      _temp_x = (getInstance().bytColumn - 1) * 16 - Macro.SCREEN_WIDTH;
+    if (_temp_x > (getInstance().bytColumn - 1) * 16 - this.shtMapImgWidth) {   // khung canh (co the da phong rieng)
+      _temp_x = (getInstance().bytColumn - 1) * 16 - this.shtMapImgWidth;
     }
     if (_temp_x < 0) {
       _temp_x = 0;
     }
+    if (MapBorder.bx > 0) {
+      _temp_x = MapBorder.clamp(_x * 16 + 8 - this.shtMapImgWidth / 2, (this.bytColumn & 255) * 16, this.shtMapImgWidth, MapBorder.bx);
+    }
     Param.getInstance().CAMERAX = (short) _temp_x;
-    if (_temp_y > (getInstance().bytRow - 1) * 16 - Macro.SCREEN_GAME_HEIGHT) {
-      _temp_y = (getInstance().bytRow - 1) * 16 - Macro.SCREEN_GAME_HEIGHT;
+    if (_temp_y > (getInstance().bytRow - 1) * 16 - this.shtMapImgHeight) {
+      _temp_y = (getInstance().bytRow - 1) * 16 - this.shtMapImgHeight;
     }
     if (_temp_y < 0) {
       _temp_y = 0;
+    }
+    if (MapBorder.by > 0) {
+      _temp_y = MapBorder.clamp(_y * 16 + 8 - this.shtMapImgHeight / 2, (this.bytRow & 255) * 16, this.shtMapImgHeight, MapBorder.by);
     }
     Param.getInstance().CAMERAY = (short) _temp_y;
     byte _tempBlockColumnS = (byte)(_temp_x / 16);
@@ -691,19 +721,45 @@ public class Map {
     this.bytDrawColumnS = this.bytDrawColumnS < 0 ? 0 : this.bytDrawColumnS;
     this.bytDrawColumnE = (byte)(this.bytColumnE + 1);
     this.bytDrawColumnE = this.bytDrawColumnE > this.bytColumn ? this.bytColumn: this.bytDrawColumnE;
+    this.syncBorderDrawRange();
+  }
+
+  /**
+   * Map co vanh: camera co the am hoac vuot map -> phep tinh byte cu (cong don) co the ra chi so am / tran byte.
+   * Tinh lai toan bo vung o can ve tu camera, bang int, kep vao [0, cot] / [0, hang]. Map khong vanh: khong lam gi.
+   */
+  private void syncBorderDrawRange() {
+    if (MapBorder.bx == 0 && MapBorder.by == 0) return;
+    int cols = this.bytColumn & 255;
+    int rows = this.bytRow & 255;
+    int camX = Param.getInstance().CAMERAX;
+    int camY = Param.getInstance().CAMERAY;
+    int cs = clampInt(floorDiv16(camX), 0, cols);
+    int ce = clampInt(floorDiv16(camX + this.shtMapImgWidth) + this.getTile(camX + this.shtMapImgWidth), 0, cols);
+    int rs = clampInt(floorDiv16(camY), 0, rows);
+    int re = clampInt(floorDiv16(camY + this.shtMapImgHeight) + this.getTile(camY + this.shtMapImgHeight), 0, rows);
+    this.bytColumnS = (byte) cs;
+    this.bytColumnE = (byte) ce;
+    this.bytRowS = (byte) rs;
+    this.bytRowE = (byte) re;
+    this.bytDrawColumnS = (byte) clampInt(cs - 1, 0, cols);
+    this.bytDrawColumnE = (byte) clampInt(ce + 1, 0, cols);
+    this.bytDrawRowS = (byte) clampInt(rs - 1, 0, rows);
+    this.bytDrawRowE = (byte) clampInt(re + 1, 0, rows);
+  }
+
+  private static int floorDiv16(int v) {
+    return v >= 0 ? v / 16 : -((-v + 15) / 16);
+  }
+
+  private static int clampInt(int v, int lo, int hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
   }
 
   public void moveMap(int _x, int _y) {
-    if (Param.getInstance().CAMERAX + _x < 0) {
-      _x = -Param.getInstance().CAMERAX;
-    } else if (Param.getInstance().CAMERAX + this.shtMapImgWidth + _x > Param.getInstance().shtMapMaxWidth) {
-      _x = Param.getInstance().shtMapMaxWidth - (Param.getInstance().CAMERAX + this.shtMapImgWidth);
-    }
-    if (Param.getInstance().CAMERAY + _y < 0) {
-      _y = -Param.getInstance().CAMERAY;
-    } else if (Param.getInstance().CAMERAY + this.shtMapImgHeight + _y > Param.getInstance().shtMapMaxHeight) {
-      _y = Param.getInstance().shtMapMaxHeight - (Param.getInstance().CAMERAY + this.shtMapImgHeight);
-    }
+    // kep camera vao [-vanh, map + vanh - khung]; vanh = 0 cho dung khoang cu [0, map - khung]
+    _x = MapBorder.clamp(Param.getInstance().CAMERAX + _x, Param.getInstance().shtMapMaxWidth, this.shtMapImgWidth, MapBorder.bx) - Param.getInstance().CAMERAX;
+    _y = MapBorder.clamp(Param.getInstance().CAMERAY + _y, Param.getInstance().shtMapMaxHeight, this.shtMapImgHeight, MapBorder.by) - Param.getInstance().CAMERAY;
     if (_x < 0) {
       this.moveMapLeft(_x);
     } else if (_x > 0) {
@@ -728,15 +784,15 @@ public class Map {
     } else if (_temp_y + this.shtMapImgHeight > mapSizeHeight) {
       _temp_y = mapSizeHeight - this.shtMapImgHeight;
     }
-    if (_temp_x > mapSizeWidth - Macro.SCREEN_WIDTH) {
-      _temp_x = mapSizeWidth - Macro.SCREEN_WIDTH;
+    if (_temp_x > mapSizeWidth - base.HdWorld.screen(0)) {
+      _temp_x = mapSizeWidth - base.HdWorld.screen(0);
     }
     if (_temp_x < 0) {
       _temp_x = 0;
     }
     Param.getInstance().SMALL_MAP_CAMERAX = (short) _temp_x;
-    if (_temp_y > mapSizeHeight - Macro.SCREEN_GAME_HEIGHT) {
-      _temp_y = mapSizeHeight - Macro.SCREEN_GAME_HEIGHT;
+    if (_temp_y > mapSizeHeight - base.HdWorld.screen(2)) {
+      _temp_y = mapSizeHeight - base.HdWorld.screen(2);
     }
     if (_temp_y < 0) {
       _temp_y = 0;
@@ -745,11 +801,11 @@ public class Map {
     // Anh ban do (the gioi / khu vuc) nho hon man hinh (x1.5 rong hon) -> dat vao giua thay vi dinh trai/tren
     this.smallMapW = mapSizeWidth;
     this.smallMapH = mapSizeHeight;
-    if (mapSizeWidth > 0 && mapSizeWidth < Macro.SCREEN_WIDTH) {
-      Param.getInstance().SMALL_MAP_CAMERAX = (short) -((Macro.SCREEN_WIDTH - mapSizeWidth) / 2);
+    if (mapSizeWidth > 0 && mapSizeWidth < base.HdWorld.screen(0)) {
+      Param.getInstance().SMALL_MAP_CAMERAX = (short) -((base.HdWorld.screen(0) - mapSizeWidth) / 2);
     }
-    if (mapSizeHeight > 0 && mapSizeHeight < Macro.SCREEN_GAME_HEIGHT) {
-      Param.getInstance().SMALL_MAP_CAMERAY = (short) -((Macro.SCREEN_GAME_HEIGHT - mapSizeHeight) / 2);
+    if (mapSizeHeight > 0 && mapSizeHeight < base.HdWorld.screen(2)) {
+      Param.getInstance().SMALL_MAP_CAMERAY = (short) -((base.HdWorld.screen(2) - mapSizeHeight) / 2);
     }
   }
 
@@ -758,8 +814,8 @@ public class Map {
 
   public void moveMap_SmallMap(int _x, int _y) {
     // anh nho hon man hinh: dang can giua, khong cuon theo truc do
-    if (this.smallMapW > 0 && this.smallMapW < Macro.SCREEN_WIDTH) _x = 0;
-    if (this.smallMapH > 0 && this.smallMapH < Macro.SCREEN_GAME_HEIGHT) _y = 0;
+    if (this.smallMapW > 0 && this.smallMapW < base.HdWorld.screen(0)) _x = 0;
+    if (this.smallMapH > 0 && this.smallMapH < base.HdWorld.screen(2)) _y = 0;
     if (Param.getInstance().SMALL_MAP_CAMERAX + _x < 0) {
       _x = -Param.getInstance().SMALL_MAP_CAMERAX;
     } else if (Param.getInstance().SMALL_MAP_CAMERAX + this.shtMapImgWidth + _x > this.shtSmallMapMaxWidth) {
@@ -818,6 +874,8 @@ public class Map {
     this.blnShowArea = false;
     this.imgFullMapArt = null;
     this.shtFullMapArtId = -1;
+    MapBorder.bx = 0;
+    MapBorder.by = 0;
     this.imgSmallMap = null;
     this.imgSmallMap = null;
     this.sprOutJump = null;

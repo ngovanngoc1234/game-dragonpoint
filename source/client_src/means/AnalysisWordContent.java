@@ -13,202 +13,154 @@ public class AnalysisWordContent {
     14257966
   };
   private Vector _vector = null;
-  private int intWidht = 0;
-  private int intChatX = 0;
-  private boolean blnNewLine;
   private byte bytLineNum;
   public short shtLenght;
 
   public AnalysisWordContent() {}
 
   public void analysisChatContent(String _info, final int _color, final int _w) {
-    this.shtLenght = 0;
-    this.blnNewLine = false;
-    this.bytLineNum = 0;
-    this.intChatX = this.intWidht = 0;
-    int _contentIndex = -1;
-    this._vector = new Vector(1, 1);
-    for (int i = 0; i < _info.length(); ++i) {
-      int _indexs = _info.indexOf("#S");
-      if (_indexs != -1) {
-        if (_indexs != 0) {
-          String _temp0 = _info.substring(0, _indexs);
-          int _index = _temp0.indexOf("\n");
-          if (_index == -1) {
-            this.intWidht = Macro.font.stringWidth(_temp0);
-            this.addWordSection(this.intWidht, _w, _color, _temp0, false);
-          } else {
-            String _tempT = _temp0.substring(0, _index);
-            intWidht += Macro.font.stringWidth(_tempT);
-            this.addWordSection(this.intWidht, _w, _color, _tempT, true);
-            this.blnNewLine = true;
-            this.intWidht = 0;
-            _info = _info.substring(_index + 1);
-            i = -1;
-            continue;
-          }
-
-        }++_contentIndex;
-        String _aa = _info.substring(_indexs + 2, _indexs + 3);
-        int _bb = 1;
-        try {
-          _bb = Integer.parseInt(_aa);
-        } catch(Exception e) {
-          _bb = 1;
-        }
-        if ((_bb < 0) || (_bb > (this.INTSCOLOR.length + 1))) {
-          _bb = 1;
-        }
-        final int _tempcolor = this.INTSCOLOR[_bb - 1];
-        _info = _info.substring(_indexs + 3);
-        int _indexe0 = _info.indexOf("#E");
-        int _nextindex = _info.indexOf("#S");
-        boolean isEnd = false;
-        if (_indexe0 == -1) {
-          if (_nextindex != -1) {
-            _indexe0 = _nextindex;
-          } else {
-            _indexe0 = _info.length();
-            isEnd = true;
-          }
-        } else if ((_indexe0 != -1) && (_nextindex != -1) && (_indexe0 > _nextindex)) {
-          _indexe0 = _nextindex;
-        }
-        String _temp2 = _info.substring(0, _indexe0);
-        this.intWidht += Macro.font.stringWidth(" " + _temp2 + " ");
-        this.addWordSection(this.intWidht, _w, _tempcolor, " " + _temp2 + " ", false);
-        if (isEnd) {
-          _info = _info.substring(_indexe0);
-        } else {
-          _info = _info.substring(_indexe0 + 2);
-        }
-        i = -1;
-      } else {
-        int _index2 = _info.indexOf("\n");
-        if (_index2 == -1) {
-          int test = Macro.font.stringWidth(_info);
-          this.intWidht += test;
-          this.addWordSection(this.intWidht, _w, _color, _info, false);
-          _info = "";
-        } else {
-          String _tempT2 = _info.substring(0, _index2);
-          this.intWidht += Macro.font.stringWidth(_tempT2);
-          this.addWordSection(this.intWidht, _w, _color, _tempT2, true);
-          this.blnNewLine = true;
-          this.intWidht = 0;
-          _info = _info.substring(_index2 + 1);
-          i = -1;
-        }
-      }
-    }
-    //this.a();
+    this.layout(_info, _color, _w, false);
   }
 
-  private void addWordSection(final int _w, final int _mw, final int _color, String _s, final boolean _bln) {
-    ChatContent _cc = null;
-    final int _lenght = _w - Macro.font.stringWidth(_s);
-    if (_w > _mw) {
-      int _tempw = _mw - _lenght;
-      int _index = 0;
-      int _index2 = 0;
-      if (_tempw != 0 || (_w / _mw) >= 1) {
-        for (int j1 = 1; j1 <= _s.length(); ++j1) {
-          _index2 = 0;
-          final int _temp = Macro.font.stringWidth(_s.substring(0, j1));
-          if (_temp > _tempw) {
-            final String s3 = _s.substring(0, j1 - 1);
-            _cc = new ChatContent();
-            _cc.type = 1;
-            _cc.character = s3;
-            _cc.fontColor = _color;
-            if (this.blnNewLine) {
-              _cc.mY = 1;
-              this.blnNewLine = false;
-            } else {
-              _cc.mY = (_bln ? 1 : ((_index == 0) ? 0 : 1));
-            }
-            if (_cc.mY == 1) {} else {
-              _cc.mX = this.intChatX;
-              this.intChatX += Macro.font.stringWidth(s3);
-            }
-            if (_cc.mY == 1) {++this.bytLineNum;
-            }
-            this._vector.addElement(_cc);
-            _s = _s.substring(j1 - 1);
-            _tempw = _mw;
-            j1 = 0; ++_index;
-            _index2 = -1;
-          }
-        }
-        if (_index2 == 0) {
-          _cc = new ChatContent();
-          _cc.type = 1;
-          _cc.character = _s;
-          _cc.fontColor = _color;
-          if (this.blnNewLine) {
-            _cc.mY = 1;
-            this.blnNewLine = false;
-          } else {
-            _cc.mY = (_bln ? 1 : ((_index == 0) ? 0 : 1));
-          }
-          if (_cc.mY == 1) {
-            _cc.mX = 0; ++this.shtLenght;
-            final int stringWidth2 = Macro.font.stringWidth(_s);
-            this.intWidht = stringWidth2;
-            this.intChatX = stringWidth2;
-          } else {
-            _cc.mX = 0;
-            this.intChatX += Macro.font.stringWidth(_s);
-          }
-          if (_cc.mY == 1) {++this.bytLineNum;
-          }
-          this._vector.addElement(_cc);
-        }
-      } else {
-        _cc = new ChatContent();
-        _cc.type = 1;
-        _cc.character = _s;
-        _cc.fontColor = _color;
-        _cc.mY = 1;
-        if (_cc.mY == 1) {
-          _cc.mX = 0; ++this.shtLenght;
-          final int stringWidth3 = Macro.font.stringWidth(_s);
-          this.intWidht = stringWidth3;
-          this.intChatX = stringWidth3;
-        } else {
-          _cc.mX = this.intChatX;
-          this.intChatX += Macro.font.stringWidth(_s);
-        }
-        if (_cc.mY == 1) {++this.bytLineNum;
-        }
-        this._vector.addElement(_cc);
-      }
-    } else {
-      _cc = new ChatContent();
-      _cc.type = 1;
-      _cc.character = _s;
-      _cc.fontColor = _color;
-      if (this.blnNewLine) {
-        _cc.mY = 1;
-        this.blnNewLine = false;
-      } else {
-        _cc.mY = (_bln ? 1 : 0);
-      }
-      if (_cc.mY == 1) {
-        _cc.mX = 0; ++this.shtLenght;
-        final int stringWidth4 = Macro.font.stringWidth(_s);
-        this.intWidht = stringWidth4;
-        this.intChatX = stringWidth4;
-      } else {
-        _cc.mX = this.intChatX;
-        this.intChatX += Macro.font.stringWidth(_s);
-      }
+  /** Nhu analysisChatContent nhung doan chu mau (#Sn...#E) luon bat dau dong moi (mo ta nhiem vu). */
+  public void analysisChatContent1(String _info, final int _color, final int _w) {
+    this.layout(_info, _color, _w, true);
+  }
 
-      if (_cc.mY == 1) {
-        this.bytLineNum = (byte)(this.bytLineNum + 1);
+  // ---- chia dong: doan mau -> tu -> dong; ngat o khoang trang, tu dai hon dong moi cat theo ky tu ----
+  private int lineX;            // vi tri x hien tai tren dong
+  private int lineIndex;        // so thu tu dong hien tai
+  private boolean lineHasItem;  // dong hien tai da co doan nao
+  private StringBuffer run = new StringBuffer();
+  private int runX;
+  private int runColor;
+  private int maxW;
+
+  private void layout(String info, int color, int w, boolean colorOnNewLine) {
+    this._vector = new Vector(1, 1);
+    this.bytLineNum = 0;
+    this.lineX = 0;
+    this.lineIndex = 0;
+    this.lineHasItem = false;
+    this.run.setLength(0);
+    this.maxW = w < 8 ? 8 : w;
+    if (info == null) info = "";
+    int n = info.length();
+    int i = 0;
+    while (i < n) {
+      int s = info.indexOf("#S", i);
+      this.flow(info.substring(i, s < 0 ? n : s), color);
+      if (s < 0) break;
+      int ci = s + 2;
+      int c = 1;
+      if (ci < n && info.charAt(ci) >= '0' && info.charAt(ci) <= '9') {
+        c = info.charAt(ci) - '0';
+        ++ci;
       }
-      this._vector.addElement(_cc);
+      if (c < 1 || c > this.INTSCOLOR.length) c = 1;
+      int e = info.indexOf("#E", ci);
+      int ns = info.indexOf("#S", ci);
+      int stop;
+      int next;
+      if (e < 0 || (ns >= 0 && ns < e)) {
+        stop = ns < 0 ? n : ns;
+        next = stop;
+      } else {
+        stop = e;
+        next = e + 2;
+      }
+      if (colorOnNewLine && this.lineX > 0) this.newLine();
+      this.flow(" " + info.substring(ci, stop) + " ", this.INTSCOLOR[c - 1]);
+      i = next;
     }
+    this.flush();
+    this.shtLenght = (short)(this.bytLineNum + 1);
+  }
+
+  /** Dat chu cung mau vao dong; ky tu xuong dong thi xuong dong. */
+  private void flow(String t, int color) {
+    if (t.length() == 0) return;
+    if (color != this.runColor) this.flush();
+    this.runColor = color;
+    int n = t.length();
+    int i = 0;
+    while (i < n) {
+      char ch = t.charAt(i);
+      if (ch == '\n') {
+        this.newLine();
+        this.runColor = color;
+        ++i;
+        continue;
+      }
+      // mot "tu": cac ky tu khong phai khoang trang, kem khoang trang theo sau
+      int we = i;
+      while (we < n && t.charAt(we) != ' ' && t.charAt(we) != '\n') ++we;
+      int te = we;
+      while (te < n && t.charAt(te) == ' ') ++te;
+      String word = t.substring(i, we);
+      String tail = t.substring(we, te);
+      int ww = Macro.font.stringWidth(word);
+      if (this.lineX > 0 && this.lineX + ww > this.maxW) {
+        this.newLine();
+        this.runColor = color;
+      }
+      if (ww > this.maxW) {
+        // tu dai hon ca dong: cat theo ky tu
+        for (int k = 0; k < word.length(); ++k) {
+          int cw = Macro.font.charWidth(word.charAt(k));
+          if (this.lineX > 0 && this.lineX + cw > this.maxW) {
+            this.newLine();
+            this.runColor = color;
+          }
+          this.put(String.valueOf(word.charAt(k)), cw);
+        }
+      } else {
+        this.put(word, ww);
+      }
+      if (tail.length() > 0) this.put(tail, Macro.font.stringWidth(tail));
+      i = te;
+    }
+  }
+
+  private void put(String s, int w) {
+    if (this.run.length() == 0) this.runX = this.lineX;
+    this.run.append(s);
+    this.lineX += w;
+  }
+
+  /** Ghi doan dang gom thanh mot ChatContent. */
+  private void flush() {
+    if (this.run.length() == 0) return;
+    this.emit(this.run.toString());
+    this.run.setLength(0);
+  }
+
+  private void emit(String s) {
+    ChatContent cc = new ChatContent();
+    cc.type = 1;
+    cc.character = s;
+    cc.fontColor = this.runColor;
+    if (!this.lineHasItem && this.lineIndex > 0) {
+      cc.mY = 1;
+      cc.mX = 0;
+      ++this.bytLineNum;
+    } else {
+      cc.mY = 0;
+      cc.mX = this.runX;
+    }
+    this.lineHasItem = true;
+    this._vector.addElement(cc);
+  }
+
+  private void newLine() {
+    this.flush();
+    if (!this.lineHasItem) {
+      this.runX = 0;
+      this.emit("");   // dong trong van chiem mot dong
+    }
+    ++this.lineIndex;
+    this.lineX = 0;
+    this.lineHasItem = false;
   }
 
   public String[] wenZi() {
@@ -291,210 +243,5 @@ public class AnalysisWordContent {
   public void drawWord(final Graphics g, final int _x, final int _y, final int maxH) {
 
     StringManager.drawColorWordPage(g, this._vector, _x, _y, maxH, this.bytLineNum, 20);
-  }
-
-  ////////////////////////
-  public void analysisChatContent1(String _info, final int _color, final int _w) {
-
-    shtLenght = 0;
-    blnNewLine = false;
-    bytLineNum = 0;
-    intChatX = intWidht = 0;
-    int _contentIndex = -1;
-    _vector = new Vector(1, 1);
-
-    for (int i = 0; i < _info.length(); ++i) {
-      int _indexs = _info.indexOf("#S");
-      int FirstWidth = 0;
-      if (_indexs != -1) {
-
-        if (_indexs != 0) {
-          String _temp0 = _info.substring(0, _indexs);
-          int _index = _temp0.indexOf("\n");
-          if (_index == -1) {
-            FirstWidth += Macro.font.stringWidth(_temp0);
-            this.intWidht = Macro.font.stringWidth(_temp0);
-            this.addWordSection1(this.intWidht, _w, _color, _temp0, false);
-          } else {
-            String _tempT = _temp0.substring(0, _index);
-            intWidht += Macro.font.stringWidth(_tempT);
-            this.addWordSection1(this.intWidht, _w, _color, _tempT, true);
-            this.blnNewLine = true;
-            this.intWidht = 0;
-            _info = _info.substring(_index + 1);
-            i = -1;
-            continue;
-          }
-
-        }++_contentIndex;
-        String _aa = _info.substring(_indexs + 2, _indexs + 3);
-        int _bb = 1;
-        try {
-          _bb = Integer.parseInt(_aa);
-        } catch(Exception e) {
-          _bb = 1;
-        }
-        if ((_bb < 0) || (_bb > (this.INTSCOLOR.length + 1))) {
-          _bb = 1;
-        }
-        final int _tempcolor = this.INTSCOLOR[_bb - 1];
-        _info = _info.substring(_indexs + 3);
-        int _indexe0 = _info.indexOf("#E");
-        int _nextindex = _info.indexOf("#S");
-        boolean isEnd = false;
-        if (_indexe0 == -1) {
-          if (_nextindex != -1) {
-            _indexe0 = _nextindex;
-          } else {
-            _indexe0 = _info.length();
-            isEnd = true;
-          }
-        } else if ((_indexe0 != -1) && (_nextindex != -1) && (_indexe0 > _nextindex)) {
-          _indexe0 = _nextindex;
-        }
-        String _temp2 = _info.substring(0, _indexe0);
-        this.intWidht += Macro.font.stringWidth(" " + _temp2 + " ");
-        //Check Here
-        FirstWidth += Macro.font.stringWidth(" " + _temp2 + " ");
-        this.addWordSection1(this.intWidht, _w, _tempcolor, " " + _temp2 + " ", true);
-        //End
-        if (isEnd) {
-          _info = _info.substring(_indexe0);
-        } else {
-          _info = _info.substring(_indexe0 + 2);
-        }
-        i = -1;
-      } else {
-        int _index2 = _info.indexOf("\n");
-        if (_index2 == -1) {
-          int test = Macro.font.stringWidth(_info);
-          this.intWidht += test;
-          this.addWordSection1(this.intWidht, _w, _color, _info, false);
-          _info = "";
-        } else {
-          String _tempT2 = _info.substring(0, _index2);
-          this.intWidht += Macro.font.stringWidth(_tempT2);
-          this.addWordSection1(this.intWidht, _w, _color, _tempT2, true);
-          this.blnNewLine = true;
-          this.intWidht = 0;
-          _info = _info.substring(_index2 + 1);
-          i = -1;
-        }
-      }
-    }
-    //this.a();
-  }
-
-  private void addWordSection1(final int _w, final int _mw, final int _color, String _s, final boolean _bln) {
-
-    ChatContent _cc = null;
-    final int _lenght = _w - Macro.font.stringWidth(_s);
-    if (_w > _mw) {
-      int _tempw = _mw - _lenght;
-      int _index = 0;
-      int _index2 = 0;
-      if (_tempw != 0 || (_w / _mw) >= 1) {
-        for (int j1 = 1; j1 <= _s.length(); ++j1) {
-          _index2 = 0;
-          final int _temp = Macro.font.stringWidth(_s.substring(0, j1));
-          if (_temp > _tempw) {
-            final String s3 = _s.substring(0, j1 - 1);
-            _cc = new ChatContent();
-            _cc.type = 1;
-            _cc.character = s3;
-            _cc.fontColor = _color;
-            if (this.blnNewLine) {
-              _cc.mY = 1;
-              this.blnNewLine = false;
-            } else {
-              _cc.mY = (_bln ? 1 : ((_index == 0) ? 0 : 1));
-            }
-            if (_cc.mY == 1) {
-              _cc.mX = 0; ++this.shtLenght;
-              final int stringWidth2 = Macro.font.stringWidth(_s);
-              this.intWidht = stringWidth2;
-              this.intChatX = stringWidth2;
-            } else {
-              _cc.mX = this.intChatX;
-              this.intChatX += Macro.font.stringWidth(s3);
-            }
-            if (_cc.mY == 1) {++this.bytLineNum;
-            }
-            this._vector.addElement(_cc);
-            _s = _s.substring(j1 - 1);
-            _tempw = _mw;
-            j1 = 0; ++_index;
-            _index2 = -1;
-          }
-        }
-        if (_index2 == 0) {
-          _cc = new ChatContent();
-          _cc.type = 1;
-          _cc.character = _s;
-          _cc.fontColor = _color;
-          if (this.blnNewLine) {
-            _cc.mY = 1;
-            this.blnNewLine = false;
-          } else {
-            _cc.mY = (_bln ? 1 : ((_index == 0) ? 0 : 1));
-          }
-          if (_cc.mY == 1) {
-            _cc.mX = 0; ++this.shtLenght;
-            final int stringWidth2 = Macro.font.stringWidth(_s);
-            this.intWidht = stringWidth2;
-            this.intChatX = stringWidth2;
-          } else {
-            _cc.mX = 0;
-            this.intChatX += Macro.font.stringWidth(_s);
-          }
-          if (_cc.mY == 1) {++this.bytLineNum;
-          }
-          this._vector.addElement(_cc);
-        }
-      } else {
-        _cc = new ChatContent();
-        _cc.type = 1;
-        _cc.character = _s;
-        _cc.fontColor = _color;
-        _cc.mY = 1;
-        if (_cc.mY == 1) {
-          _cc.mX = 0; ++this.shtLenght;
-          final int stringWidth3 = Macro.font.stringWidth(_s);
-          this.intWidht = stringWidth3;
-          this.intChatX = stringWidth3;
-        } else {
-          _cc.mX = this.intChatX;
-          this.intChatX += Macro.font.stringWidth(_s);
-        }
-        if (_cc.mY == 1) {++this.bytLineNum;
-        }
-        this._vector.addElement(_cc);
-      }
-    } else {
-      _cc = new ChatContent();
-      _cc.type = 1;
-      _cc.character = _s;
-      _cc.fontColor = _color;
-      if (this.blnNewLine) {
-        _cc.mY = 1;
-        this.blnNewLine = false;
-      } else {
-        _cc.mY = (_bln ? 1 : 0);
-      }
-      if (_cc.mY == 1) {
-        _cc.mX = 0; ++this.shtLenght;
-        final int stringWidth4 = Macro.font.stringWidth(_s);
-        this.intWidht = stringWidth4;
-        this.intChatX = stringWidth4;
-      } else {
-        _cc.mX = this.intChatX;
-        this.intChatX += Macro.font.stringWidth(_s);
-      }
-
-      if (_cc.mY == 1) {
-        this.bytLineNum = (byte)(this.bytLineNum + 1);
-      }
-      this._vector.addElement(_cc);
-    }
   }
 }

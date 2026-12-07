@@ -72,43 +72,6 @@ public final class Hd {
     return new int[] { lw, lh };
   }
 
-  /** Chieu cao logic nho nhat khi phong to cho vua map (giao dien van dung duoc). */
-  public static final int MIN_FIT_H = 300;
-
-  /**
-   * Nhu chooseLogical, nhung neu map (diem logic, 0 = chua biet / ngoai game) nho hon khung nhin thi thu khung nhin
-   * (giu ti le cua so) cho map phu kin man: khong lo mep map. Khong nho hon MIN_FIT_H.
-   */
-  public static int[] chooseLogical(int winW, int winH, int mapW, int mapH) {
-    int[] l = chooseLogical(winW, winH);
-    if (mapW <= 0 || mapH <= 0) return l;
-    float f = Math.min(1f, Math.min((float) mapW / l[0], (float) mapH / l[1]));
-    f = Math.max(f, (float) MIN_FIT_H / l[1]);
-    if (f >= 1f) return l;
-    return new int[] { (int) (l[0] * f), (int) (l[1] * f) };
-  }
-
-  private static java.lang.reflect.Field fMapW, fMapH, fInGame;
-  private static boolean noMapFields;
-
-  /** Kich thuoc map hien tai do client bao (base.ScreenScaler.mapW/mapH), {0,0} khi ngoai game. */
-  public static int[] clientMap() {
-    if (noMapFields) return new int[2];
-    try {
-      if (fMapW == null) {
-        Class<?> c = Class.forName("base.ScreenScaler");
-        fMapW = c.getDeclaredField("mapW"); fMapW.setAccessible(true);
-        fMapH = c.getDeclaredField("mapH"); fMapH.setAccessible(true);
-        fInGame = c.getDeclaredField("inGame"); fInGame.setAccessible(true);
-      }
-      if (!fInGame.getBoolean(null)) return new int[2];
-      return new int[] { fMapW.getInt(null), fMapH.getInt(null) };
-    } catch (Throwable t) {
-      noMapFields = true;
-      return new int[2];
-    }
-  }
-
   /** Anh lon hon nguong nay (diem anh ban HD) nap o luong nen de khong khung hinh nao bi dung. */
   public static int ASYNC_PIXELS = 512 * 512;
   private static final Set<String> PENDING = new HashSet<>();

@@ -890,6 +890,66 @@ public final class MapExpander {
      * o nen + lat/xoay lat theo, o bi chan (vach/ho den) doi bang o di duoc gan nhat -> toan bo vung moi di duoc.
      * Vat trang tri (decorateObjectList va elementCanvasData dang danh sach x,y,anh) cung duoc lat guong sang vung moi.
      */
+    /** Che do "di lai theo anh": conf/mapexpand-prov/<id>.txt cho biet moi o moi lay anh tu o goc nao; o moi chan khi o goc tuong ung chan. Tat: -Dlongtinh.mapexpand.artpass=off. */
+    static final boolean ART_PASS = !"off".equalsIgnoreCase(System.getProperty("longtinh.mapexpand.artpass", "on"));
+
+    static int[][] loadProv(int id, int w, int h, int nw, int nh) {
+        if (!ART_PASS) return null;
+        java.io.File f = new java.io.File("conf/mapexpand-prov/" + id + ".txt");
+        if (!f.isFile()) return null;
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(new java.io.FileInputStream(f), "UTF-8"))) {
+            String[] hd = r.readLine().trim().split("\\s+");
+            if (hd.length < 4 || Integer.parseInt(hd[0]) != nw || Integer.parseInt(hd[1]) != nh || Integer.parseInt(hd[2]) != w || Integer.parseInt(hd[3]) != h) {
+                System.out.println("[MapExpand] " + id + ": mapexpand-prov khong khop kich thuoc (" + join(hd) + " != " + nw + " " + nh + " " + w + " " + h + ") -> bo qua");
+                return null;
+            }
+            int[][] pv = new int[nh][nw];
+            for (int[] row : pv) java.util.Arrays.fill(row, -1);
+            String line;
+            int n = 0;
+            while ((line = r.readLine()) != null) {
+                String[] t = line.trim().split("\\s+");
+                if (t.length < 4) continue;
+                int x = Integer.parseInt(t[0]), y = Integer.parseInt(t[1]), sx = Integer.parseInt(t[2]), sy = Integer.parseInt(t[3]);
+                if (x < 0 || y < 0 || x >= nw || y >= nh || sx < 0 || sy < 0 || sx >= w || sy >= h) continue;
+                pv[y][x] = sy * 1000 + sx;
+                n++;
+            }
+            System.out.println("[MapExpand] " + id + ": di lai theo anh (" + n + " o moi)");
+            return pv;
+        } catch (Exception e) {
+            System.out.println("[MapExpand] " + id + ": loi doc mapexpand-prov: " + e);
+            return null;
+        }
+    }
+
+    /** conf/mapexpand-prov/<id>.open: moi dong "x y" la o cua ban do cu duoc mo (tuong bien vo hinh giap vung moi). */
+    static int applyOpenList(int id, byte[][] b, int w, int h) {
+        java.io.File f = new java.io.File("conf/mapexpand-prov/" + id + ".open");
+        if (!f.isFile()) return 0;
+        int n = 0;
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(new java.io.FileInputStream(f), "UTF-8"))) {
+            String line;
+            while ((line = r.readLine()) != null) {
+                String[] t = line.trim().split("\\s+");
+                if (t.length < 2) continue;
+                int x = Integer.parseInt(t[0]), y = Integer.parseInt(t[1]);
+                if (x < 0 || y < 0 || x >= w || y >= h) continue;
+                b[y][x] = 0;
+                n++;
+            }
+        } catch (Exception e) {
+            System.out.println("[MapExpand] " + id + ": loi doc mapexpand-prov .open: " + e);
+        }
+        return n;
+    }
+
+    private static String join(String[] hd) {
+        StringBuilder sb = new StringBuilder();
+        for (String x : hd) sb.append(x).append(' ');
+        return sb.toString().trim();
+    }
+
     private static void apply(Object o, Plan p) throws Exception {
         int w = p.w, h = p.h, nw = p.nw, nh = p.nh;
         byte[][] mark = (byte[][]) get(o, "unpassMarkArray");
@@ -968,18 +1028,34 @@ public final class MapExpander {
                 b[y][x] = mark[sy][sx];
             }
         }
-        // "tuong vo hinh" cot cuoi / hang cuoi cua ban do cu: mo ra
-        if (WALK_ALL) {
+        int[][] artProv = loadProv(p.id, w, h, nw, nh);
+        if (artProv != null) {
+            for (int y = 0; y < nh; y++) {
+                for (int x = 0; x < nw; x++) {
+                    if (x < w && y < h) continue;
+                    int pv = artProv[y][x];
+                    if (pv >= 0) b[y][x] = mark[pv / 1000][pv % 1000];
+                }
+            }
+            int blk = 0, tot = 0;
+            for (int y = 0; y < nh; y++) for (int x = 0; x < nw; x++) if (x >= w || y >= h) { tot++; if (b[y][x] != 0) blk++; }
+            System.out.println("[MapExpand] " + p.id + ": vung moi " + tot + " o, chan theo anh " + blk + " o (" + (100 * blk / Math.max(1, tot)) + "%)");
+        }
+        // "tuong vo hinh" cot cuoi / hang cuoi cua ban do cu: mo ra (che do theo anh: chi mo cac o ghi trong <id>.open)
+        if (artProv != null) {
+            int opened = applyOpenList(p.id, b, w, h);
+            System.out.println("[MapExpand] " + p.id + ": theo anh, mo " + opened + " o mep cu, khong lap/dao duong");
+        } else if (WALK_ALL) {
             if (nw > w) for (int y = 0; y < h; y++) b[y][w - 1] = 0;
             if (nh > h) for (int x = 0; x < w; x++) b[h - 1][x] = 0;
         }
-        if (WALK_ALL) openAndConnect(o, p, mark, b);
+        if (WALK_ALL && artProv == null) openAndConnect(o, p, mark, b);
         set(o, "unpassMarkArray", b);
         if (p.unpassFmt >= 0) set(o, "unpassData", encodeUnpass(b, nw, nh, p.unpassFmt));
-        // vat trang tri dang danh sach (x, y, ...)
+        // vat trang tri dang danh sach (x, y, ...). Che do theo anh: KHONG nhan ban (anh vung moi khong phai anh lat guong, vat se nam sai cho)
         String decName = field(o, "decorateObjectList") != null ? "decorateObjectList" : "decoraterList";
         Object dobj = get(o, decName);
-        if (dobj instanceof hero.map.detail.OtherObjectData[]) {
+        if (artProv == null && dobj instanceof hero.map.detail.OtherObjectData[]) {
             hero.map.detail.OtherObjectData[] cur = (hero.map.detail.OtherObjectData[]) dobj;
             ArrayList<hero.map.detail.OtherObjectData> all = new ArrayList<hero.map.detail.OtherObjectData>();
             for (hero.map.detail.OtherObjectData d : cur) all.add(d);
@@ -1014,7 +1090,7 @@ public final class MapExpander {
         }
         // vat trang tri dang luoi cu (hiem): giu nguyen. Dang danh sach bo ba (x, y, anh):
         short[] elem = (short[]) get(o, "elementCanvasData");
-        if (elem != null && elem.length != w * h && elem.length % 3 == 0 && elem.length > 0) {
+        if (artProv == null && elem != null && elem.length != w * h && elem.length % 3 == 0 && elem.length > 0) {
             ArrayList<Short> all = new ArrayList<Short>();
             for (short v : elem) all.add(Short.valueOf(v));
             java.util.HashMap<Short, Integer> eCnt = new java.util.HashMap<Short, Integer>();
@@ -1041,6 +1117,6 @@ public final class MapExpander {
                 set(o, "elementCanvasData", n);
             }
         }
-        if (WALK_ALL) plantTrees(o, p, b);
+        if (WALK_ALL && artProv == null) plantTrees(o, p, b);
     }
 }

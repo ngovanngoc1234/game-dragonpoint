@@ -1,0 +1,19 @@
+# File nang (>20MB) de rieng, khong dua len git
+_file_nang/
+_tmp_loc.git/
+*.zip
+client/*.jar
+backups/**/*.jar
+# Log, du lieu chay server
+server/log/
+server/server/currentlog/
+server/lib_backup/
+# Thu muc tam / cong cu
+.claude/worktrees/
+.pytest_cache/
+.superpowers/
+# Anh map sinh ra (nang, de rieng)
+client_mapmorong/
+client_mapfull_npc/
+client_mapnpc/
+backup_mapmorong_*/

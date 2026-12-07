@@ -41,7 +41,7 @@ public class Graphics {
 
   private void apply() {
     AffineTransform t = AffineTransform.getScaleInstance(base, base);
-    t.translate(tx, ty);
+    t.translate(tx + boxOX, ty + boxOY);
     g.setTransform(t);
     g.setClip(ax - tx, ay - ty, Math.max(0, aw), Math.max(0, ah));
   }
@@ -50,6 +50,34 @@ public class Graphics {
    * Bat/tat phong rieng canh map (lt.hd.Hd.worldZoom). Bat: toa do logic cua canh nho lai 1/k, ve to len k;
    * dich chuyen va vung cat dat lai cho ca khung canh. Tat: tra lai trang thai truoc khi bat. Client goi qua reflection.
    */
+  private double boxOX, boxOY;
+  /** trang thai truoc moi hop (long nhau duoc: HUD thu nho chua ban do nho) */
+  private final java.util.ArrayDeque<double[]> boxStack = new java.util.ArrayDeque<>();
+
+  /**
+   * Ve phong k lan trong hop (x,y,w,h) (toa do hien tai): toa do ve tinh tu goc hop, cat theo hop.
+   * Long nhau duoc (vd HUD thu nho 0.8 chua ban do nho). boxEnd() tra lai muc truoc.
+   */
+  public void boxScale(int x, int y, int w, int h, double k) {
+    if (k <= 0 || boxStack.size() >= 8) return;
+    boxStack.push(new double[] { tx, ty, ax, ay, aw, ah, base, boxOX, boxOY });
+    // diem q trong hop -> diem cu x + q*k -> thiet bi base*(x + q*k + tx + boxOX)
+    double X = tx + boxOX + x, Y = ty + boxOY + y;
+    base = base * k;
+    tx = 0; ty = 0;
+    boxOX = X / k; boxOY = Y / k;
+    ax = 0; ay = 0; aw = (int) Math.ceil(w / k); ah = (int) Math.ceil(h / k);
+    apply();
+  }
+
+  public void boxEnd() {
+    double[] s = boxStack.poll();
+    if (s == null) return;
+    tx = (int) s[0]; ty = (int) s[1]; ax = (int) s[2]; ay = (int) s[3]; aw = (int) s[4]; ah = (int) s[5];
+    base = s[6]; boxOX = s[7]; boxOY = s[8];
+    apply();
+  }
+
   public void worldZoom(boolean on) {
     if (on) {
       double k = Hd.worldZoom;

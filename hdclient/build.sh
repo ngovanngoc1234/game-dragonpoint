@@ -12,6 +12,9 @@ find runtime/src -name "*.java" > build/rt.args
 cp -r "$CLIENT_SRC"/. build/src/
 # Tuong thich Java hien dai: String.class nam trong module java.base nen khong thay tai nguyen cua jar game.
 sed -i 's|(new String()).getClass().getResourceAsStream(strFileName)|ImageManager.class.getResourceAsStream(strFileName.startsWith("/") ? strFileName : "/" + strFileName)|' build/src/means/ImageManager.java
+# Icon trong o: client HD ve anh HD vua khit o (Graphics.hdIcon), khong co ban HD thi ve kieu cu.
+sed -i 's|/\*HD-ICON\*/|if (g.hdIcon(icon, x, y, s)) return;|' build/src/base/HdWorld.java
+grep -q "g.hdIcon(icon" build/src/base/HdWorld.java || echo "CANH BAO: khong tim thay dau /*HD-ICON*/ trong HdWorld.java (icon se ve kieu cu)"
 find "$(cd build/src && pwd -W 2>/dev/null || pwd)" -name "*.java" > build/cl.args
 "$JP/javac" --release 17 -nowarn -Xlint:none -encoding UTF-8 -cp build/runtime -d build/client @build/cl.args 2>&1 | grep -E "error|^[^ ].*\.java:[0-9]+: error" || true
 echo "xong: build/runtime + build/client"

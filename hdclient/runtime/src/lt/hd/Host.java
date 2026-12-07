@@ -49,8 +49,17 @@ public final class Host {
   static volatile boolean shown;
   public static String paintStat() { long n = paintN, t = paintNs; paintN = 0; paintNs = 0; long mx = paintMax; paintMax = 0; return n == 0 ? "-" : String.format("%.1fms max=%.0fms x%d", t / 1e6 / n, mx / 1e6, n); }
 
+  /** Ban goi (java -jar LongTinhHD.jar): manifest game nam ngay trong jar dang chay. */
+  static String selfJar() {
+    try {
+      Path p = Paths.get(Host.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+      if (p.toString().endsWith(".jar")) return p.toString();
+    } catch (Exception e) { }
+    return "LongTinh.jar";
+  }
+
   public static void main(String[] a) throws Exception {
-    String jar = a.length > 0 ? a[0] : "LongTinh.jar";
+    String jar = a.length > 0 ? a[0] : selfJar();
     Path hd = Paths.get(a.length > 1 ? a[1] : "assets-hd");
     Path fonts = Paths.get(a.length > 2 ? a[2] : "fonts");
     try (JarFile jf = new JarFile(jar)) {

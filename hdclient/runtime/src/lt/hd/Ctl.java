@@ -85,6 +85,7 @@ final class Ctl {
         SwingUtilities.invokeAndWait(() -> Host.resizeView(Integer.parseInt(wh[0]), Integer.parseInt(wh[1])));
         break;
       }
+      case "full": SwingUtilities.invokeAndWait(Host::toggleFull); break;
       case "trace": {
         java.io.PrintStream ps = new java.io.PrintStream(new java.io.FileOutputStream(arg), true, "UTF-8");
         javax.microedition.lcdui.Graphics.trace = ps;

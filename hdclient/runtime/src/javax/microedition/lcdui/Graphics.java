@@ -223,9 +223,14 @@ public class Graphics {
    * (khong nho hon kich thuoc goc). Tra false neu icon khong co ban HD (de client ve kieu cu).
    */
   public boolean hdIcon(Image i, int x, int y, int s) {
+    return hdIcon(i, x, y, s, ICON_FILL);
+  }
+
+  /** Nhu tren, canh dai icon = fill * s (vd 1.0 cho icon dung truoc chu, cao bang dong). */
+  public boolean hdIcon(Image i, int x, int y, int s, double fill) {
     if (i == null || i.back != null) return false;
     int w = i.getWidth(), h = i.getHeight(), m = Math.max(w, h);
-    double target = Math.min(s, Math.max(m, Math.round(s * ICON_FILL)));
+    double target = Math.min(s, Math.max(m, Math.round(s * fill)));
     int needPx = (int) Math.ceil(target * base);
     BufferedImage b = null;
     int f = 0;

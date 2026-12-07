@@ -53,7 +53,7 @@ public class Graphics {
   public void worldZoom(boolean on) {
     if (on) {
       double k = Hd.worldZoom;
-      if (k <= 1 || zoomSave != null) return;
+      if (k == 1 || zoomSave != null) return;
       zoomSave = new int[] { tx, ty, ax, ay, aw, ah };
       base = base0 * k;
       tx = 0; ty = 0;

@@ -21,6 +21,13 @@ public final class Hd {
   private static final Set<String> KNOWN = new HashSet<>();
   private static final Map<String, SoftReference<BufferedImage>> CACHE = new HashMap<>();
   private static final Set<String> MISSING = new HashSet<>();
+  /** thong ke nap anh HD (kiem tra hieu nang) */
+  public static volatile long loads, loadNs, maxLoadNs;
+  public static String loadStat() {
+    String r = String.format("hdLoad=%d %.0fms max=%.1fms", loads, loadNs / 1e6, maxLoadNs / 1e6);
+    loads = 0; loadNs = 0; maxLoadNs = 0;
+    return r;
+  }
 
   public static void load(Path hdDir) {
     dir = hdDir;
@@ -44,7 +51,11 @@ public final class Hd {
   }
 
   /** Chon bo anh: 1 (goc), 2 hoac 3 theo he so man hinh. */
+  /** -Dlt.factor=2|3: ep bo anh (kiem tra hieu nang) */
+  static final int FORCE = Integer.getInteger("lt.factor", 0);
+
   public static int pickFactor(float s) {
+    if (FORCE > 0) return FORCE;
     if (s <= 1.25f) return 1;
     if (s <= 2.4f) return 2;
     return 3;
@@ -61,21 +72,64 @@ public final class Hd {
     return new int[] { lw, lh };
   }
 
+  /** Anh lon hon nguong nay (diem anh ban HD) nap o luong nen de khong khung hinh nao bi dung. */
+  public static int ASYNC_PIXELS = 512 * 512;
+  private static final Set<String> PENDING = new HashSet<>();
+  private static final java.util.concurrent.ExecutorService LOADER = java.util.concurrent.Executors.newFixedThreadPool(2, r -> {
+    Thread t = new Thread(r, "hd-loader"); t.setDaemon(true); t.setPriority(Thread.MIN_PRIORITY + 1); return t;
+  });
+  /** goi lai khi mot anh HD nap xong o luong nen (ve lai man hinh) */
+  public static volatile Runnable onLoaded;
+
+  /** Lay anh HD; anh lon chua co trong bo nho thi tra null va nap o luong nen (ve tam ban x1). */
+  public static BufferedImage hdImage(String sha, int f, int w, int h) {
+    if (f <= 1 || !has(sha)) return null;
+    if ((long) w * h * f * f <= ASYNC_PIXELS) return hdImage(sha, f);
+    BufferedImage b = cached(f + "/" + sha);
+    if (b != null) return b;
+    prefetch(sha, f, w, h);
+    return null;
+  }
+
+  /** Bat dau nap truoc anh HD lon (khong cho). */
+  public static void prefetch(String sha, int f, int w, int h) {
+    if (f <= 1 || !has(sha) || (long) w * h * f * f <= ASYNC_PIXELS) return;
+    String key = f + "/" + sha;
+    synchronized (Hd.class) {
+      if (cached(key) != null || MISSING.contains(key) || !PENDING.add(key)) return;
+    }
+    LOADER.execute(() -> {
+      try {
+        if (hdImage(sha, f) != null) { Runnable r = onLoaded; if (r != null) r.run(); }
+      } finally {
+        synchronized (Hd.class) { PENDING.remove(key); }
+      }
+    });
+  }
+
+  private static synchronized BufferedImage cached(String key) {
+    SoftReference<BufferedImage> ref = CACHE.get(key);
+    return ref == null ? null : ref.get();
+  }
+
   /** Anh HD he so f cua anh co sha1 (null neu khong co). */
-  public static synchronized BufferedImage hdImage(String sha, int f) {
+  public static BufferedImage hdImage(String sha, int f) {
     if (f <= 1 || !has(sha) || dir == null) return null;
     String key = f + "/" + sha;
-    SoftReference<BufferedImage> ref = CACHE.get(key);
-    BufferedImage b = ref == null ? null : ref.get();
+    BufferedImage b = cached(key);
     if (b != null) return b;
-    if (MISSING.contains(key)) return null;
+    synchronized (Hd.class) { if (MISSING.contains(key)) return null; }
     Path p = dir.resolve("x" + f).resolve(sha + ".png");
-    if (!Files.exists(p)) { MISSING.add(key); return null; }
+    if (!Files.exists(p)) { synchronized (Hd.class) { MISSING.add(key); } return null; }
     try {
+      // giai ma ngoai khoa: luong ve khong phai cho luong nen giai ma anh lon
+      long t0 = System.nanoTime();
       BufferedImage raw = javax.imageio.ImageIO.read(p.toFile());
       if (raw == null) return null;
       b = toArgb(raw);
-      CACHE.put(key, new SoftReference<>(b));
+      long dt = System.nanoTime() - t0;
+      loads++; loadNs += dt; if (dt > maxLoadNs) maxLoadNs = dt;
+      synchronized (Hd.class) { CACHE.put(key, new SoftReference<>(b)); }
       return b;
     } catch (IOException e) {
       return null;

@@ -19,6 +19,9 @@ public class Image {
   /** anh HD gan san (vd vung cat cua anh HD) */
   BufferedImage hdFixed;
   int hdFixedF;
+  /** anh cat tu anh goc (createImage(Image,x,y,w,h,t)): lay ban HD tu anh cha khi can */
+  Image parent;
+  int px, py, pt;
 
   Image(BufferedImage b) {
     bi = b; w = b.getWidth(); h = b.getHeight();
@@ -61,7 +64,10 @@ public class Image {
       if (raw == null) throw new IllegalArgumentException("anh loi");
       Image im = new Image(Hd.toArgb(raw));
       String sha = Hd.sha1(d, o, l);
-      if (Hd.has(sha)) im.sha = sha;
+      if (Hd.has(sha)) {
+        im.sha = sha;
+        Hd.prefetch(sha, Hd.pickFactor(Hd.scale), im.w, im.h);   // nap truoc anh HD lon o luong nen
+      }
       return im;
     } catch (IOException e) {
       throw new IllegalArgumentException(e);
@@ -80,11 +86,9 @@ public class Image {
   public static Image createImage(Image i, int x, int y, int w, int h, int t) {
     BufferedImage x1 = Gfx.region(i.toX1(), x, y, w, h, t, 1);
     Image r = new Image(x1);
-    Object[] src = i.source(Hd.pickFactor(Hd.scale));
-    int f = (Integer) src[1];
-    if (f > 1) {
-      r.hdFixed = Gfx.region((BufferedImage) src[0], x, y, w, h, t, f);
-      r.hdFixedF = f;
+    // vung cat cua anh co ban HD: cat ban HD khi ve lan dau (anh HD lon co the dang nap o luong nen)
+    if (i.back == null && (i.sha != null || i.parent != null)) {
+      r.parent = i; r.px = x; r.py = y; r.pt = t;
     }
     return r;
   }
@@ -138,9 +142,17 @@ public class Image {
   /** {BufferedImage, Integer he so} tot nhat de ve o he so muon co. */
   Object[] source(int want) {
     if (back != null) return new Object[] { back, mf };
-    if (hdFixed != null) return new Object[] { hdFixed, hdFixedF };
+    if (parent != null && want > 1 && hdFixedF != want) {
+      Object[] ps = parent.source(want);
+      int f = (Integer) ps[1];
+      if (f == want) {
+        hdFixed = Gfx.region((BufferedImage) ps[0], px, py, w, h, pt, f);
+        hdFixedF = f;
+      }
+    }
+    if (hdFixed != null && (want > 1 || parent == null)) return new Object[] { hdFixed, hdFixedF };
     if (sha != null && want > 1) {
-      BufferedImage b = Hd.hdImage(sha, want);
+      BufferedImage b = Hd.hdImage(sha, want, w, h);
       if (b != null && b.getWidth() == w * want && b.getHeight() == h * want) return new Object[] { b, want };
     }
     return new Object[] { bi, 1 };

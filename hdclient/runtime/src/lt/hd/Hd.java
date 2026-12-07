@@ -20,6 +20,7 @@ public final class Hd {
   private static Path dir;
   private static final Set<String> KNOWN = new HashSet<>();
   private static final Map<String, SoftReference<BufferedImage>> CACHE = new HashMap<>();
+  private static final Set<String> MISSING = new HashSet<>();
 
   public static void load(Path hdDir) {
     dir = hdDir;
@@ -67,7 +68,9 @@ public final class Hd {
     SoftReference<BufferedImage> ref = CACHE.get(key);
     BufferedImage b = ref == null ? null : ref.get();
     if (b != null) return b;
+    if (MISSING.contains(key)) return null;
     Path p = dir.resolve("x" + f).resolve(sha + ".png");
+    if (!Files.exists(p)) { MISSING.add(key); return null; }
     try {
       BufferedImage raw = javax.imageio.ImageIO.read(p.toFile());
       if (raw == null) return null;

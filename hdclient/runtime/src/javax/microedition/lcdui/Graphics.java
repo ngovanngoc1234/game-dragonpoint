@@ -207,12 +207,47 @@ public class Graphics {
     BufferedImage sub = b.getSubimage(sx, sy, sw, sh);
     interp(f);
     AffineTransform keep = g.getTransform();
-    AffineTransform at = new AffineTransform(keep);
+    AffineTransform at = new AffineTransform();   // drawImage(img, at) noi tiep bien doi hien tai cua g
     at.translate(xd, yd);
     at.scale(1.0 / f, 1.0 / f);
     at.concatenate(Gfx.trans(t, sw, sh));
     g.drawImage(sub, at, null);
     g.setTransform(keep);
+  }
+
+  /** Ty le icon / canh o khi ve icon HD trong o vuong. */
+  public static double ICON_FILL = 0.8;
+
+  /**
+   * Ve icon (vat pham, ky nang) bang anh HD, can giua o vuong canh s (don vi logic), canh dai icon ~80% o
+   * (khong nho hon kich thuoc goc). Tra false neu icon khong co ban HD (de client ve kieu cu).
+   */
+  public boolean hdIcon(Image i, int x, int y, int s) {
+    if (i == null || i.back != null) return false;
+    int w = i.getWidth(), h = i.getHeight(), m = Math.max(w, h);
+    double target = Math.min(s, Math.max(m, Math.round(s * ICON_FILL)));
+    int needPx = (int) Math.ceil(target * base);
+    BufferedImage b = null;
+    int f = 0;
+    for (int k : new int[] { 2, 3, 4 }) {
+      BufferedImage c = Hd.hdImage(i.sha, k);
+      if (c == null || c.getWidth() != w * k || c.getHeight() != h * k) continue;
+      b = c; f = k;
+      if (m * k >= needPx) break;
+    }
+    if (trace != null) tr("icon " + w + "x" + h + " @" + x + "," + y + " s" + s + " f" + f + " T=" + g.getTransform());
+    if (b == null) return false;
+    double k = target / m;
+    double dw = w * k, dh = h * k;
+    AffineTransform keep = g.getTransform();
+    AffineTransform at = new AffineTransform();   // drawImage(img, at) noi tiep bien doi hien tai cua g
+    at.translate(x + (s - dw) / 2, y + (s - dh) / 2);
+    at.scale(dw / b.getWidth(), dh / b.getHeight());
+    g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+    g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+    g.drawImage(b, at, null);
+    g.setTransform(keep);
+    return true;
   }
 
   public void copyArea(int xs, int ys, int w, int h, int xd, int yd, int a) {

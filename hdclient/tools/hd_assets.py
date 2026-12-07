@@ -178,14 +178,29 @@ def _write_png(path, rgba):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--jar', required=True); ap.add_argument('--out', required=True)
+    ap.add_argument('--jar', default=''); ap.add_argument('--out', required=True)
+    ap.add_argument('--dir', default='', help='thu muc goc anh (vd server/downloads/highend), dung cung --sub')
+    ap.add_argument('--sub', default='prop,prop_v5', help='cac thu muc con trong --dir')
+    ap.add_argument('--factors', default='2,3', help='he so can sinh, vd 2,3,4 cho icon vat pham')
+    ap.add_argument('--no-hdset', action='store_true', help='khong dung bo client_hd co san (luon nang bang AI)')
+    ap.add_argument('--append', action='store_true', help='giu cac dong index.tsv cu, chi them/ghi de')
     ap.add_argument('--hd', default='D:/game-dragonpoint/client_hd'); ap.add_argument('--hd2', default='D:/game-dragonpoint/client_hd2')
     ap.add_argument('--only', default=''); ap.add_argument('--limit', type=int, default=0)
     a = ap.parse_args()
-    for d in ('x2', 'x3'):
-        os.makedirs(os.path.join(a.out, d), exist_ok=True)
-    z = zipfile.ZipFile(a.jar)
-    names = [n for n in z.namelist() if n.lower().endswith('.png') and not n.startswith(('hd/', 'hd2/', 'hd15/'))]
+    facs = [int(x) for x in a.factors.split(',')]
+    for f in facs:
+        os.makedirs(os.path.join(a.out, 'x%d' % f), exist_ok=True)
+    if a.dir:
+        names = []
+        for sub in a.sub.split(','):
+            d = os.path.join(a.dir, sub)
+            if os.path.isdir(d):
+                names += [sub + '/' + n for n in sorted(os.listdir(d)) if n.lower().endswith('.png')]
+        read = lambda n: open(os.path.join(a.dir, n), 'rb').read()
+    else:
+        z = zipfile.ZipFile(a.jar)
+        names = [n for n in z.namelist() if n.lower().endswith('.png') and not n.startswith(('hd/', 'hd2/', 'hd15/'))]
+        read = z.read
     if a.only:
         names = [n for n in names if n.startswith(tuple(a.only.split(',')))]
     if a.limit:
@@ -193,7 +208,7 @@ def main():
     idx_rows, rep = [], []
     seen = {}
     for i, n in enumerate(names):
-        data = z.read(n)
+        data = read(n)
         sha = hashlib.sha1(data).hexdigest()
         img = _read_png(data)
         if img is None:
@@ -203,8 +218,20 @@ def main():
             idx_rows.append((sha, n, w, h, seen[sha])); continue
         p2, p3 = os.path.join(a.out, 'x2', sha + '.png'), os.path.join(a.out, 'x3', sha + '.png')
         src = 'esrgan'
-        if os.path.exists(p2) and os.path.exists(p3):
+        if all(os.path.exists(os.path.join(a.out, 'x%d' % f, sha + '.png')) for f in facs):
             src = 'cache'
+        elif facs != [2, 3] or a.no_hdset:
+            ups = {}
+            try:
+                ups = {f: upscale(img, f) for f in facs}
+                q = min(psnr_back(img, u, f) for f, u in ups.items())
+            except Exception:
+                q = -1
+            if q < 28:
+                ups = {f: (scale_nx(img, f) if f in (2, 3) else _scale2x(_scale2x(img)) if f == 4 else cv2.resize(scale_nx(img, 2), (w * f, h * f), interpolation=cv2.INTER_NEAREST)) for f in facs}
+                src = 'algo'
+            for f, u in ups.items():
+                _write_png(os.path.join(a.out, 'x%d' % f, sha + '.png'), u)
         else:
             hd3 = os.path.join(a.hd, n.replace('/', os.sep)); hd2 = os.path.join(a.hd2, n.replace('/', os.sep))
             if os.path.exists(hd3):
@@ -227,6 +254,11 @@ def main():
         idx_rows.append((sha, n, w, h, src))
         if i % 100 == 0:
             print(i, len(names), n, src, flush=True)
+    if a.append and os.path.exists(os.path.join(a.out, 'index.tsv')):
+        mine = {r[0] for r in idx_rows}
+        with open(os.path.join(a.out, 'index.tsv'), encoding='utf-8') as f:
+            old = [tuple(l.rstrip('\n').split('\t')) for l in f if l.strip()]
+        idx_rows = [r for r in old if r[0] not in mine] + idx_rows
     with open(os.path.join(a.out, 'index.tsv'), 'w', encoding='utf-8') as f:
         for r in idx_rows:
             f.write('\t'.join(map(str, r)) + '\n')

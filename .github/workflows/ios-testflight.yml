@@ -2,7 +2,7 @@
 # Chay tay: tab Actions > "iOS TestFlight" > Run workflow.
 # Can (mot lan):
 #  - Secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (noi dung file AuthKey_XXXX.p8 ma hoa base64), tuy chon LT_SERVER (IP:7000)
-#  - Ban nhap Release ten "ios-assets" (de nhap = chi chu repo tai duoc) chua 2 tep:
+#  - Nhanh claude/ios-assets (khong lien quan lich su code) chua 2 tep chia nho <50 MB + SHA256SUMS:
 #      android-assets.zip      = noi dung mobile/android/assets (tao bang python tools/pack_android_assets.py)
 #      LongTinh_DangNhap.jar   = client/LongTinh_DangNhap.jar
 #  - Ung dung vn.longtinh.mobile da tao tren App Store Connect
@@ -12,7 +12,7 @@ name: iOS TestFlight
 on:
   # day len nhanh nay cung tu build (khi da co secrets) - dung truoc khi quy trinh vao main
   push:
-    branches: ['claude/project-thread-azqrmy']
+    branches: ['claude/project-thread-azqrmy', 'claude/project-thread-widiof']
     paths: ['.github/workflows/ios-testflight.yml', 'mobile/**', 'source/client_src/**']
   workflow_dispatch:
     inputs:
@@ -22,7 +22,7 @@ on:
         default: ''
 
 permissions:
-  contents: write   # doc tep cua ban nhap Release "ios-assets"
+  contents: read
 
 concurrency:
   group: ios-testflight
@@ -54,34 +54,21 @@ jobs:
           sudo xcode-select -s "$X/Contents/Developer"
           xcodebuild -version
 
-      - name: Tai anh HD va jar game tu ban nhap Release "ios-assets"
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Tai anh HD va jar game (nhanh claude/ios-assets)
         run: |
           set -e
-          R=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.name=="ios-assets" or .tag_name=="ios-assets")][0].id')
-          if [ -z "$R" ] || [ "$R" = "null" ]; then
-            if [ "$HAS_KEY" = "true" ]; then echo "::error::Chua co Release 'ios-assets' (xem mobile/README.md)"; exit 1; fi
-            echo "::warning::Chua co Release 'ios-assets': build thu voi jar/anh rong"
-            mkdir -p client mobile/android/assets/assets-hd
-            python3 -c "import zipfile;z=zipfile.ZipFile('client/LongTinh_DangNhap.jar','w');z.writestr('META-INF/MANIFEST.MF','Manifest-Version: 1.0\\n');z.close()"
-            touch mobile/android/assets/assets-hd/index.tsv
-            exit 0
-          fi
-          get() {
-            id=$(gh api "repos/$GITHUB_REPOSITORY/releases/$R/assets?per_page=100" --jq ".[] | select(.name==\"$1\") | .id")
-            [ -n "$id" ] || { echo "::error::Release 'ios-assets' thieu tep $1"; exit 1; }
-            gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "$2"
-            ls -la "$2"
-          }
+          git clone -q --depth 1 --branch claude/ios-assets "https://github.com/$GITHUB_REPOSITORY.git" /tmp/ios-assets
+          cd /tmp/ios-assets
+          cat android-assets.zip.part* > android-assets.zip
+          cat LongTinh_DangNhap.jar.part* > LongTinh_DangNhap.jar
+          shasum -a 256 -c SHA256SUMS
+          cd "$GITHUB_WORKSPACE"
           mkdir -p client mobile/android/assets
-          get LongTinh_DangNhap.jar client/LongTinh_DangNhap.jar
-          get android-assets.zip /tmp/android-assets.zip
-          unzip -q -o /tmp/android-assets.zip -d mobile/android/assets
-          # zip nen tu Windows co the boc them mot thu muc "assets/"
+          mv /tmp/ios-assets/LongTinh_DangNhap.jar client/
+          unzip -q -o /tmp/ios-assets/android-assets.zip -d mobile/android/assets
           if [ -d mobile/android/assets/assets/assets-hd ]; then mv mobile/android/assets/assets/* mobile/android/assets/ && rmdir mobile/android/assets/assets; fi
           test -f mobile/android/assets/assets-hd/index.tsv || { echo "::error::android-assets.zip khong dung cau truc (can assets-hd/, fonts/, MANIFEST.MF o goc)"; exit 1; }
-          du -sh mobile/android/assets
+          du -sh mobile/android/assets client/LongTinh_DangNhap.jar
           echo "REAL_ASSETS=true" >> "$GITHUB_ENV"
 
       - name: So build tang dan

@@ -67,9 +67,8 @@ Apple Distribution + provisioning profile tam bang khoa API, ky, tai len TestFli
 3. GitHub repo > Settings > Secrets and variables > Actions, them: `ASC_KEY_ID`, `ASC_ISSUER_ID`,
    `ASC_KEY_P8` (base64 cua file .p8: PowerShell `[Convert]::ToBase64String([IO.File]::ReadAllBytes("AuthKey_XXXX.p8"))`),
    `LT_SERVER` (IP_CONG_KHAI:7000).
-4. Tao ban nhap Release ten `ios-assets` (Releases > Draft a new release, KHONG bam Publish) va dinh kem:
-   `android-assets.zip` (PowerShell: `Compress-Archive mobile\android\assets\* android-assets.zip`) va
-   `client/LongTinh_DangNhap.jar`. Cap nhat lai hai tep nay moi khi anh HD / jar game doi.
+4. Anh HD + jar game nam o nhanh `claude/ios-assets` (chia nho <50 MB, xem README cua nhanh do). Khi anh HD / jar
+   doi: chia lai bang `split -b 45m -d -a 2`, cap nhat SHA256SUMS, commit --amend va force push nhanh do.
 5. Actions > iOS TestFlight > Run workflow. Khoang 20-40 phut sau ban moi hien trong TestFlight
    (so build = so lan chay). File .ipa cung duoc giu 7 ngay trong muc Artifacts cua lan chay.
 

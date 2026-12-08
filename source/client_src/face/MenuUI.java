@@ -1817,19 +1817,17 @@ public class MenuUI implements UIbase {
       posY = (short)(posY + 25);
       this.drawOption(g, this.bytMenuState, Param.getInstance().vSkillOccupationLater, (short) 12, posY, this.shtOneMenuMove, this.shtOneMenuRoll, this.bytWordMaxH);
     } else if (this.bytTitleMove == 2 && UiSkin.enabled()) {
-      posX = 12;
-      posY = this.tabStyleInstance.getTabFrameRect()[1];
-      this.beginCompact(g, 43);
+      // Bang Thien Thu nam gon trong khung duoi hang tab (truoc day dung beginCompact: khung hep o giua, tran len de tab)
       short[] hfr = this.tabStyleInstance.getTabFrameRect();
-      int hw = Macro.SCREEN_WIDTH - 24;
-      if (hfr != null && hfr.length >= 3 && hfr[2] > 40 && hfr[2] - 16 < hw) {
-        hw = hfr[2] - 16;
-      }
+      int fx = hfr[0] > 0 ? hfr[0] : 8;
+      int hw = (hfr[2] > 40 ? hfr[2] : Macro.SCREEN_WIDTH - 16) - 16 - this.scroll_OFF;
+      short hx = (short) (fx + 8);
+      posY = (short)(hfr[1] + 4);
       this.heavenW = hw;
-      this.drawHeavenBanner(g, posX, posY, hw);
-      posY = (short)(posY + Macro.FONTHEIGHT * 2 + 22);
-      this.drawOption(g, this.bytMenuState, Param.getInstance().vSkillBook, posX, posY, this.shtOneMenuMove, this.shtOneMenuRoll, (byte) 3, 40);
-      this.endCompact(g);
+      this.drawHeavenBanner(g, hx, posY, hw);
+      posY = (short)(posY + Macro.FONTHEIGHT * 2 + 14 + 8);
+      this.heavenRowY = posY;
+      this.drawOption(g, this.bytMenuState, Param.getInstance().vSkillBook, hx, posY, this.shtOneMenuMove, this.shtOneMenuRoll, (byte) 3, HEAVEN_ROW_H);
     } else if (this.bytTitleMove == 2) {
       posX = 12;
       posY = this.tabStyleInstance.getTabFrameRect()[1];
@@ -6235,6 +6233,10 @@ public class MenuUI implements UIbase {
             lineHeight = Macro.FONTHEIGHT;
             if (this.bytTitleMove == 2) {
               lineHeight = 25;
+              if (UiSkin.enabled() && this.heavenRowY > 0) {
+                pressX = this.heavenRowY;
+                lineHeight = HEAVEN_ROW_H;
+              }
             }
             _index = (short)((this.shtMenuMoveLength > this.bytWordMaxH ? this.bytWordMaxH: this.shtMenuMoveLength) * lineHeight);
             if (DCanvas.getInstance().IsPointerDown(12, pressX, StringManager.getNewLineW(), _index - 2)) {
@@ -10516,6 +10518,9 @@ public class MenuUI implements UIbase {
   }
 
   private int heavenW;
+  /** Toa do y hang Thien Thu dau tien (de cham dung hang). */
+  private int heavenRowY;
+  private static final int HEAVEN_ROW_H = 40;
 
   private void drawHeavenBanner(Graphics g, int x, int y, int w) {
     UiSkin.section(x, y, w, Macro.FONTHEIGHT * 2 + 14);

@@ -892,9 +892,20 @@ public final class UiSkin {
     if (label != null) {
       shadowText(label, x + 3, y + ((h - Macro.FONTHEIGHT) >> 1), 0xFFFFFF);
     }
+    // so lon khong de len chu HP/MP: rut gon (197K), van chat thi chi hien gia tri hien tai
+    int room = w - h - 2 - (label != null ? Macro.font.stringWidth(label) + 8 : 3);
     String num = value + " / " + max;
+    if (Macro.font.stringWidth(num) > room) num = shortNum(value) + "/" + shortNum(max);
+    if (Macro.font.stringWidth(num) > room) num = shortNum(value);
     int tw = Macro.font.stringWidth(num);
     shadowText(num, x + w - h - 2 - tw, y + ((h - Macro.FONTHEIGHT) >> 1), 0xFFFFFF);
+  }
+
+  /** 43884 -> 43.8K, 1250000 -> 1.2M (so nho giu nguyen). */
+  public static String shortNum(int v) {
+    if (v < 10000) return String.valueOf(v);
+    if (v < 1000000) return (v / 1000) + (v < 100000 ? "." + (v / 100) % 10 : "") + "K";
+    return (v / 1000000) + "." + (v / 100000) % 10 + "M";
   }
 
   /** Chu co bong den cho de doc tren nen game. */

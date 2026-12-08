@@ -254,6 +254,8 @@ public class DCanvas extends Canvas implements Runnable {
   public static boolean panOn, panWanted, relayoutLater;
   public static int trX, trY;   // do lech dang ap cho Graphics lop menu
   private static final int PAN_W = 780, PAN_H = 500;   // khung popup gon, can doi voi man 1000x562
+  /** Ti le toi da cua the popup so voi man (phan tram). */
+  public static int PAN_MAX_W_PCT = 76, PAN_MAX_H_PCT = 86;
 
   private static void derived(int w, int h) {
     Macro.bytMaxHintWidth = (byte)Math.max(0, Math.min(127, w / 16 - 2));
@@ -309,8 +311,11 @@ public class DCanvas extends Canvas implements Runnable {
     }
     panWanted = on;
     int fw = fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fh = fullH > 0 ? fullH : Macro.SCREEN_HEIGHT;
-    if (on && (fw >= panW + panMX || fh >= panH + panMY)) {
-      int pw = Math.min(fw, panW), ph = Math.min(fh, panH);
+    // the popup gon giua man: khong qua 76% be ngang va 86% be cao man (dien thoai ngang thap), chu van to
+    boolean inGame = this.UGameMain instanceof GameUI;   // man dang nhap giu khung rieng (680x440) da can chinh
+    int cw = inGame ? Math.min(panW, fw * PAN_MAX_W_PCT / 100) : panW, ch = inGame ? Math.min(panH, fh * PAN_MAX_H_PCT / 100) : panH;
+    if (on && (fw >= cw + panMX || fh >= ch + panMY)) {
+      int pw = Math.min(fw, cw), ph = Math.min(fh, ch);
       panOX = (fw - pw) / 2;
       panOY = (fh - ph) / 2;
       Macro.SCREEN_WIDTH = (short) pw;
@@ -748,6 +753,11 @@ public class DCanvas extends Canvas implements Runnable {
         byte _st = GameControl.getInstance().bytGamePaint[i];
         if (panOn && !_tr && _st != 1 && _st != 2) {
           _tr = true;
+          if (this.UGameMain instanceof GameUI && common.UiSkin.enabled()) {
+            // nen mo toi phia sau the popup (kieu game di dong): canh game van thay nhung khong lan voi popup
+            gameG.setClip(0, 0, fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fullH > 0 ? fullH : Macro.SCREEN_HEIGHT);
+            common.UiSkin.glass(0, 0, fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fullH > 0 ? fullH : Macro.SCREEN_HEIGHT, 0x000000, 100);
+          }
           gameG.translate(panOX, panOY);
           trX = panOX;
           trY = panOY;

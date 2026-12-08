@@ -3077,7 +3077,7 @@ public class MenuUI implements UIbase {
       String[] explainname = new String[] {
         Param.getInstance().partner.strNickName,
         "" + Param.getInstance().partner.shtLevel,
-        ORole.getOccName(Param.getInstance().partner.bytOccupation),
+        ORole.getVocName(Param.getInstance().partner.bytOccupation),
         Param.getInstance().partner.bytCountry == 1 ? "Truyền Nhân Rồng": "Ác Ma",
         Param.getInstance().partner.strConsortia
       };
@@ -3233,14 +3233,14 @@ public class MenuUI implements UIbase {
       DrawBase.drawString(_to.blnIsOnLine ? "" + _to.shtLevel: "-- ", Macro.SCREEN_WIDTH >> 1, _y, _to.blnIsOnLine ? 16762434 : 12697792, 17);
       occupation = "";
       if (_to.blnIsOnLine) {
-        occupation = ORole.getOccName(_to.bytOcc);
+        occupation = ORole.getVocName(_to.bytOcc);
       }
       DrawBase.drawString(_to.blnIsOnLine ? occupation: "--", Macro.SCREEN_WIDTH - 12 - this.scroll_OFF, _y, _to.blnIsOnLine ? 16762434 : 12697792, 24);
     } else {
       DrawBase.drawString(_to.blnIsOnLine ? "" + _to.shtLevel: "-- ", Macro.SCREEN_WIDTH >> 1, _y, _to.blnIsOnLine ? 16762434 : 12697792, 17);
       occupation = "";
       if (_to.blnIsOnLine) {
-        occupation = ORole.getOccName(_to.bytOcc);
+        occupation = ORole.getVocName(_to.bytOcc);
       }
       DrawBase.drawString(_to.blnIsOnLine ? occupation: "--", Macro.SCREEN_WIDTH - 12 - this.scroll_OFF, _y, _to.blnIsOnLine ? 16762434 : 12697792, 24);
     }
@@ -5311,7 +5311,7 @@ public class MenuUI implements UIbase {
         sb.append(ORPMe.ME.strNickName);
         sb.append("\n");
         sb.append(STRING_SAY_JOB);
-        sb.append(ORole.getOccName(ORPMe.ME.bytOccupation));
+        sb.append(ORole.getVocName(ORPMe.ME.bytOccupation));
         sb.append("\n");
         sb.append(STRING_SAY_LV);
         sb.append(ORPMe.ME.shtLevel);
@@ -5350,7 +5350,7 @@ public class MenuUI implements UIbase {
       this.strOneDescribeChar = StringManager.wenZi(sb.toString(), this.Font_Show_Width);
       this.PRORERTY_UI_EXPLAIN = new String[] {
         ORPMe.ME.strNickName,
-        ORole.getOccName(ORPMe.ME.bytOccupation),
+        ORole.getVocName(ORPMe.ME.bytOccupation),
         "" + ORPMe.ME.shtLevel,
         ORPMe.ME.bytIsMale == 1 ? "Nam": "Nữ",
         ORPMe.ME.bytCountry == 1 ? "Truyền Nhân Rồng": "Ác Ma"
@@ -5450,7 +5450,7 @@ public class MenuUI implements UIbase {
       sb.append(Param.getInstance().oSelectRole.strNickName);
       sb.append("\n");
       sb.append(STRING_SAY_JOB);
-      sb.append(ORole.getOccName(Param.getInstance().oSelectRole.bytOccupation));
+      sb.append(ORole.getVocName(Param.getInstance().oSelectRole.bytOccupation));
       sb.append("\n");
       sb.append(STRING_SAY_LV);
       sb.append(Param.getInstance().oSelectRole.shtLevel);

@@ -786,7 +786,7 @@ public class HandleUI implements UIbase {
         sb.append("\n");
         MenuUI.getInstance().getClass();
         sb.append(MenuUI.STRING_SAY_JOB);
-        sb.append(ORole.getOccName(((TeamObject) Param.getInstance().vCommonList.elementAt(MenuUI.getInstance().getOneMove())).bytOcc));
+        sb.append(ORole.getVocName(((TeamObject) Param.getInstance().vCommonList.elementAt(MenuUI.getInstance().getOneMove())).bytOcc));
         sb.append("\n");
         MenuUI.getInstance().getClass();
         sb.append(MenuUI.STRING_SAY_LV);

@@ -58,7 +58,7 @@ public final class RubiFix {
                 rs.close();
                 ps.close();
                 if (uid == 0) return;
-                if (voc == 1) { fixShortcut(c, uid); c.commit(); return; }   // da la Luc Si: chi dam bao phim tat
+                if (voc == 1 || (voc >= 5 && voc <= 8)) { fixShortcut(c, uid); c.commit(); return; }   // da la Luc Si (hoac da chuyen chuc Luc Si): chi dam bao phim tat
                 ps = c.prepareStatement("UPDATE player SET vocation = 1 WHERE user_id = ?");
                 ps.setInt(1, uid);
                 ps.executeUpdate();

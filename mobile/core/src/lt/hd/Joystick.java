@@ -22,7 +22,10 @@ public final class Joystick {
   private static int pointer = -1;       // ngon tay dang giu joystick
   private static int heldKey;            // phim dang giu
   private static float kx, ky;           // vi tri num (diem anh man hinh)
-  private static float fx = -1, fy;      // tam noi (joystick noi: dat tai cho ngon cai cham), -1 = vi tri mac dinh
+  private static float fx = -1, fy;
+  private static long downAt;            // cham nhanh khong keo = cham cho game (chon quai, NPC...)
+  private static int downX, downY;
+  private static boolean moved;      // tam noi (joystick noi: dat tai cho ngon cai cham), -1 = vi tri mac dinh
   private static Texture ring, knob;
   /** Do dam luc nghi (0-1). */
   public static volatile float IDLE_A = 0.16f;
@@ -31,9 +34,18 @@ public final class Joystick {
   static float cx(int w, int h) { return fx >= 0 ? fx : Math.max(r(w, h) * 1.35f, w * 0.10f); }
   static float cy(int w, int h) { return fx >= 0 ? fy : h * 0.53f; }
 
-  /** Vung cham de goi joystick noi: phan trai man, tren khung chat. */
+  /**
+   * Vung cham de goi joystick noi: ca nua trai man, tru cac nut that (thanh HP/MP tren trai, khung chat + o nhap
+   * duoi trai, thanh ky nang duoi giua, thanh mau muc tieu tren giua) - cham vao do van cho game.
+   */
   static boolean inZone(int sx, int sy, int w, int h) {
-    return sx < w * 0.30f && sy > h * 0.22f && sy < h * 0.68f;
+    float x = sx / (float) w, y = sy / (float) h;
+    if (x >= 0.5f) return false;
+    if (y < 0.20f && x < 0.30f) return false;     // HP/MP, cap do, VIP
+    if (y < 0.12f) return false;                  // thanh mau muc tieu / ten ban do
+    if (y > 0.66f && x < 0.33f) return false;     // khung chat va o nhap
+    if (y > 0.80f) return false;                  // thanh ky nang / kinh nghiem
+    return true;
   }
   static float r(int w, int h) { return h * 0.15f; }
 
@@ -64,6 +76,9 @@ public final class Joystick {
       fy = Math.max(R, Math.min(h - R, sy));
     }
     pointer = p;
+    downAt = System.currentTimeMillis();
+    downX = sx; downY = sy;
+    moved = false;
     move(sx, sy, w, h);
     return true;
   }
@@ -76,7 +91,14 @@ public final class Joystick {
 
   static boolean up(int p) {
     if (p != pointer) return false;
+    boolean tap = !moved && System.currentTimeMillis() - downAt < 300;
     release();
+    if (tap) {
+      // cham nhanh: chuyen cho game nhu mot lan cham thuong
+      int lx = Host.lx(downX), ly = Host.ly(downY);   // cung quy doi nhu Host.INPUT
+      Host.pointerDown(lx, ly);
+      Host.pointerUp(lx, ly);
+    }
     return true;
   }
 
@@ -88,6 +110,7 @@ public final class Joystick {
     if (d > lim) { dx = dx * lim / d; dy = dy * lim / d; }
     kx = ox + dx; ky = oy + dy;
     int k = 0;
+    if (d > R * 0.22f) moved = true;
     if (d > R * 0.22f) k = Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? RIGHT : LEFT) : (dy > 0 ? DOWN : UP);
     setKey(k);
   }

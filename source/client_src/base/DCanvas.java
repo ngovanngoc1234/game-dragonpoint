@@ -400,6 +400,13 @@ public class DCanvas extends Canvas implements Runnable {
     return dcanvas;
   }
 
+  /** Danh thuc vong lap khi co cham/phim luc dang mo cua so (bot do tre toi 100ms moi nhip). */
+  private static final Object INPUT_WAKE = new Object();
+
+  private static void wakeLoop() {
+    synchronized (INPUT_WAKE) { INPUT_WAKE.notifyAll(); }
+  }
+
   protected void pointerPressed(int x, int y) {
     x = panX(ScreenScaler.toLogicalX(x));
     y = panY(ScreenScaler.toLogicalY(y));
@@ -409,6 +416,7 @@ public class DCanvas extends Canvas implements Runnable {
     this.PressedY = y;
     this.HoldX = x;
     this.HoldY = y;
+    wakeLoop();   // sau khi ghi xong toa do
   }
 
   protected void pointerReleased(int x, int y) {
@@ -420,6 +428,7 @@ public class DCanvas extends Canvas implements Runnable {
     this.ReleasedY = y;
     this.HoldX = -1;
     this.HoldY = -1;
+    wakeLoop();
   }
 
   protected void pointerDragged(int x, int y) {
@@ -556,6 +565,7 @@ public class DCanvas extends Canvas implements Runnable {
       this.keyHoldState |= Code;
       this.htTimeKeyHoldStart.put(new Integer(Code), new Long(System.currentTimeMillis()));
     }
+    wakeLoop();
   }
 
   public void keyReleased(int keyCode) {
@@ -1169,7 +1179,12 @@ public class DCanvas extends Canvas implements Runnable {
           Prof.add(Prof.FRAME, this.timePerFrame);
           Prof.frameDone();
           if (this.costTime < 100L) {
-            Thread.sleep(100L - this.costTime);
+            if (this.UMenu != null || this.UHandle != null || this.USystemMenu != null) {
+              // dang mo cua so/popup: cham la xu ly ngay, khong doi het nhip 100ms
+              synchronized (INPUT_WAKE) { INPUT_WAKE.wait(100L - this.costTime); }
+            } else {
+              Thread.sleep(100L - this.costTime);
+            }
           }
           continue;
         }
@@ -1448,8 +1463,15 @@ public class DCanvas extends Canvas implements Runnable {
       int h = Macro.FONTHEIGHT + 8;
       int y = Macro.SCREEN_HEIGHT - h - 5;
       int wl = 0, wr = 0;
-      boolean anch = softAnchored();
-      if (anch) y = softAnchorY;
+      // Chi dat nut giua man theo popup trong dung khung hinh popup goi anchorSoftkeys. Truoc day con giu
+      // them 2 khung hinh (~0.25 giay) sau khi popup dong: 2 nut cua cua so chinh hien o giua roi moi nhay ve goc.
+      boolean anch = common.UiSkin.enabled() && frameCount == softAnchorFrame;
+      if (anch) {
+        y = softAnchorY;
+      } else {
+        softAnchorFrame = -10;   // popup da dong: vung cham cua nut tro lai goc ngay
+        softL = softR = null;
+      }
       if (_wordL != 100) {
         wl = Math.max(92, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL]) + 28);
         int lx = anch ? softAnchorCX - SOFT_GAP / 2 - wl : 14;

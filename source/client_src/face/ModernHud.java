@@ -516,16 +516,26 @@ public final class ModernHud {
     StringBuffer b = new StringBuffer();
     int color = 0xF1E4C8;
     boolean first = true;
+    int nText = 0;
+    int last = parts.size() - 1;
     for (int j = 0; j < parts.size(); j++) {
       Object o = parts.elementAt(j);
       if (!(o instanceof ChatContent)) continue;
       ChatContent c = (ChatContent) o;
       if (c.type == 1 && c.character != null) {
+        String t = c.character.trim();
+        if (t.length() == 0) continue;
+        // tach kenh / ten / noi dung (truoc day dinh lien: "The GioiThien VuCo ai...")
         if (first) {
           color = c.fontColor;
           first = false;
+          b.append(t.startsWith("[") ? t : "[" + t + "]").append(' ');
+        } else if (nText == 1 && j < last) {
+          b.append(t).append(t.endsWith(":") ? " " : ": ");
+        } else {
+          b.append(c.character);
         }
-        b.append(c.character);
+        ++nText;
       }
     }
     return new String[] { b.toString(), String.valueOf(color) };

@@ -348,7 +348,11 @@ public class BotServiceImpl extends AbsServiceAdaptor<BotConfig> {
                         Thread.sleep(3000);   // doi RMI cua game server san sang
                         gw.getMethod("main", String[].class).invoke(null, (Object) new String[]{ config.loginConfig });
                     } catch (Throwable e) {
-                        System.out.println("[Login] khong khoi dong duoc may chu dang nhap: " + e);
+                        // main() goi qua reflection -> loi that nam trong getCause()
+                        Throwable cause = e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null
+                                ? e.getCause() : e;
+                        System.out.println("[Login] khong khoi dong duoc may chu dang nhap: " + cause.getMessage());
+                        System.err.println("[Login] khong khoi dong duoc may chu dang nhap: " + cause);
                     }
                 }
             }, "LongTinh-LoginStarter");

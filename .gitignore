@@ -28,3 +28,8 @@ mobile/*.apk
 mobile/local.properties
 mobile/android/libs/
 mobile/build/
+# Cau hinh chua mat khau / token: chi giu file .example tren git
+server/conf/gateway.local.properties
+server/conf/server.xml
+server/service/gm.xml
+server/service/share.xml

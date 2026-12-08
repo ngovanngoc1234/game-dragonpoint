@@ -43,7 +43,7 @@
 			<db_driver>com.mysql.jdbc.Driver</db_driver>
 			<url>jdbc:mysql://127.0.0.1:3306/xj_gameserver_9?useUnicode=true&amp;characterEncoding=utf-8&amp;connectTimeout=0&amp;autoReconnect=true&amp;failOverReadOnly=false</url>
 			<user_name>root</user_name>
-			<password>123456</password>
+			<password>DOI_MAT_KHAU_DB</password>
 			<maximum-connection-count>500</maximum-connection-count>
 			<minimum-connection-count>10</minimum-connection-count>
 			<simultaneous-build-throttle>5</simultaneous-build-throttle>

@@ -35,14 +35,14 @@ CAC BUOC
    - Chi chay MOT trong hai cach. ChayServer.bat se tu bao neu server dang chay roi.
    - Server mo bang QuanLyServer ghi log vao server\log\console.log (lan truoc: console.prev.log).
    - "Dung an toan" gui lenh tat toi http://127.0.0.1:999/admin/shutdown (chi localhost, kem token
-     topup_admin_token trong server\conf\gateway.properties) -> server luu nhan vat roi moi tat.
-     Neu server khong nhan lenh (ban cu / sai token) se hoi truoc khi buoc dung.
+     topup_admin_token trong server\conf\gateway.local.properties) -> server luu nhan vat roi moi tat.
+     Neu server khong nhan lenh (ban cu / sai token) se buoc dung.
    - "Cap nhat code" (= CapNhatMaNguon.bat): bien dich source\compat_src, server_ext_src, login_src
      ra jar MOI (--release 8, chay duoc voi moi Java >= 8). Loi bien dich -> dung lai, server khong
      bi dong. Bien dich xong moi dung server an toan, sao luu jar cu vao server\lib_backup\<ngay_gio>
      (giu 5 ban), thay jar, khoi dong. Server moi khong len -> tu khoi phuc jar cu va chay lai.
      Chi cap nhat mot phan: tools\QuanLyServer.ps1 -Action Update -Module login (hoac ext / compat).
-     Doi token quan tri: tools\QuanLyServer.ps1 -Action Update -AdminToken <token_moi>.
+     Doi token quan tri: tools\QuanLyServer.ps1 -Action Update -AdminToken <token_moi_it_nhat_32_ky_tu>.
 
 4. Truoc khi bao tri/cap nhat code:
    - Dong server bang Ctrl+C trong cua so ChayServer.bat (cho den khi thay "Server da dung."),
@@ -110,8 +110,8 @@ Choi tren dien thoai / may khac trong mang LAN:
    Mo Windows Firewall cho cong TCP 7000 va 6751.
 
 NAP DIEM THU CONG (khong ket noi nha cung cap thanh toan):
-   - Trong server\conf\gateway.properties, dat topup_admin_token thanh mot chuoi bi mat ngau nhien
-     it nhat 32 ky tu, khong chia se; de trong thi trang nap bi vo hieu hoa.
+   - Token quan tri (topup_admin_token) nam trong server\conf\gateway.local.properties. CaiDat_Database.bat,
+     ChayServer.bat va QuanLyServer.bat tu tao chuoi ngau nhien 48 ky tu neu chua co. Khong chia se.
    - Mo http://127.0.0.1:999/admin/topup tren chinh may chu. Nhap token, ten tai khoan va so tien VND.
    - Ty le hien tai: 10 VND = 1 diem; toi da 100.000.000 VND (10.000.000 diem) moi giao dich.
      So tien phai chia het cho 10. Giao dich va so du sau nap duoc ghi trong
@@ -121,7 +121,7 @@ NAP DIEM THU CONG (khong ket noi nha cung cap thanh toan):
 
 TRANG QUAN TRI GAME:
    - Dung cung topup_admin_token lam mat khau dang nhap; can chuoi it nhat 32 ky tu va khoi dong lai server
-     sau khi sua cau hinh.
+     sau khi sua cau hinh. Token trong hoac ngan hon 32 ky tu -> may chu dang nhap (7000/999) KHONG khoi dong.
    - Mo http://127.0.0.1:999/admin tren chinh may chu. Trang quan tri chi chap nhan ket noi localhost;
      khong chuyen tiep cong 999 ra Internet/LAN.
    - Co the tim tai khoan/nhan vat, khoa/mo khoa tai khoan, xem giao dich nap va lich su,
@@ -182,6 +182,13 @@ CAU HINH
 server\service\bot.xml          bat/tat bot, so bot, chu ky di pho ban, may chu dang nhap tich hop
 server\conf\gateway.properties  cong dang nhap (7000), ten may chu, tu dang ky tai khoan, meo
 server\conf\server.xml          ket noi DB chinh (CaiDat_Database.bat tu ghi)
+
+MAT KHAU VA TOKEN (KHONG DUA LEN GIT):
+   Cac file sau chua mat khau DB / token nen da bi .gitignore; git chi giu ban mau *.example
+   (mat khau mau DOI_MAT_KHAU_DB). CaiDat_Database.bat tu tao chung tu ban mau va ghi mat khau that:
+     server\conf\server.xml, server\service\gm.xml, server\service\share.xml
+     server\conf\gateway.local.properties  (db_password, topup_admin_token; ghi de gateway.properties)
+   Thieu file -> ChayServer.bat / QuanLyServer.bat bao loi va yeu cau chay CaiDat_Database.bat (chon giu du lieu).
 
 LICH SU HOAT DONG: bang xj_gameserver_9.game_activity_log
    SELECT * FROM game_activity_log ORDER BY id DESC LIMIT 100;

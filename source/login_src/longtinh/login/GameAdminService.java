@@ -43,7 +43,6 @@ final class GameAdminService implements HttpHandler {
     private static final int MAX_FORM_BYTES = 16384;
     private static final int MAX_ENHANCE_LEVEL = 12;
     private static final int MAX_BAG_SIZE = 40;
-    private static final String DEFAULT_ADMIN_TOKEN = "adminrubi";
     private static final Pattern DATA_BLOCK = Pattern.compile("<data\\s*>(.*?)</data>", Pattern.DOTALL);
     private static final Pattern ITEM_ID = Pattern.compile("<id>\\s*(\\d+)\\s*</id>");
     private static final Pattern ITEM_NAME = Pattern.compile("<name>\\s*(.*?)\\s*</name>", Pattern.DOTALL);
@@ -66,8 +65,7 @@ final class GameAdminService implements HttpHandler {
     }
 
     private String adminSecret() {
-        String secret = gw.c("topup_admin_token", "").trim();
-        return secret.isEmpty() ? DEFAULT_ADMIN_TOKEN : secret;
+        return gw.adminToken();
     }
 
     public void handle(HttpExchange ex) {
@@ -148,7 +146,7 @@ final class GameAdminService implements HttpHandler {
             }
             String secret = adminSecret();
             String message = secret.isEmpty()
-                    ? "Trang quản trị đang khóa. Hãy đặt topup_admin_token trong gateway.properties."
+                    ? "Trang quản trị đang khóa. Hãy đặt topup_admin_token trong gateway.local.properties."
                     : "";
             send(ex, 200, loginPage(message));
             return;
@@ -159,7 +157,7 @@ final class GameAdminService implements HttpHandler {
         }
         String secret = adminSecret();
         if (secret.isEmpty()) {
-            send(ex, 503, loginPage("Trang quản trị đang khóa. Hãy đặt topup_admin_token trong gateway.properties."));
+            send(ex, 503, loginPage("Trang quản trị đang khóa. Hãy đặt topup_admin_token trong gateway.local.properties."));
             return;
         }
         Map<String, String> form = readForm(ex);

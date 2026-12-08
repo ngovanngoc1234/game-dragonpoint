@@ -1863,7 +1863,17 @@ public class NetSend {
         }
     }
 
+    /** Doi nhan vat: may chu dang nhap (LoginGateway) khong co goi 630 "tai lai", nen dang nhap lai
+     *  bang tai khoan da luu; khi nhan 735 se tu chon lai may chu cu -> danh sach nhan vat (750). */
+    public static boolean reloadPending;
+
     public void sendReloadLand() {
+        String user = Rms.strRmsName, pass = Rms.strRmsPassword;
+        if (user != null && user.length() > 0 && pass != null) {
+            reloadPending = true;
+            this.sendLand(user, pass, (byte) 2);
+            return;
+        }
         try {
             DataOutputStream dos = NetManager.getDOS((short) 630);
             dos.writeInt(Macro.RELOAD_ROLE_ID);

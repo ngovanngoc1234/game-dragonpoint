@@ -186,11 +186,14 @@ final class LoginSkin {
 
   /** Hang nut (trai / giua / phai) dat giua theo cx, dinh hang y; dang ky vung cham cho tung nut. */
   void drawKeyRow(byte[] b, int cx, int y) {
-    int h = keyH(), gap = 16, total = 0, n = 0;
+    int h = keyH(), total = 0, n = 0, kw = 0;
     String[] t = new String[3];
     for (int i = 0; i < 3; i++) {
-      if (b[i] >= 0 && b[i] < KEY_LABEL.length) { t[i] = KEY_LABEL[b[i]]; total += keyW(t[i]); n++; }
+      if (b[i] >= 0 && b[i] < KEY_LABEL.length) { t[i] = KEY_LABEL[b[i]]; kw = Math.max(kw, keyW(t[i])); n++; }
     }
+    // cac nut cung rong, cach nhau thoang (truoc: gap 16, nut dinh sat nhau)
+    int gap = Math.max(40, Macro.SCREEN_WIDTH / (n >= 3 ? 14 : 9));
+    total = kw * n;
     if (t[0] == null) base.DCanvas.softRect(true, 0, 0, 0, 0);
     if (t[2] == null) base.DCanvas.softRect(false, 0, 0, 0, 0);
     if (n == 0) { midRect = null; return; }
@@ -199,7 +202,7 @@ final class LoginSkin {
     midRect = null;
     for (int i = 0; i < 3; i++) {
       if (t[i] == null) continue;
-      int w = keyW(t[i]);
+      int w = kw;
       img("sk", w, h, h / 2, 0x6A4224, 0x2A190C, 0xF0, new int[] { 0x1A0F06, 0xD9A24A }, 1, x, y);
       DrawBase.drawString(t[i], x + w / 2, y + (h - Macro.FONTHEIGHT) / 2, 0xFFE6A0, 17);
       if (i == 0) base.DCanvas.softRect(true, x, y, w, h);

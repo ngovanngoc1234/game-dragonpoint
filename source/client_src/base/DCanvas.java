@@ -1723,7 +1723,7 @@ public class DCanvas extends Canvas implements Runnable {
   }
 
   // ---- nut Xac Nhan / Tro Ve dat sat duoi popup (popup goi anchorSoftkeys moi khung hinh) ----
-  public static final int SOFT_GAP = 24;
+  public static final int SOFT_GAP = 60;   // khoang cach 2 nut giua popup (24 cu: dinh sat nhau)
   private static int softAnchorCX, softAnchorY;
   /** Le toi thieu tu mep trai/phai va khoang nhich len tu day man cho 2 nut goc duoi (don vi toa do logic). */
   private static final int SOFT_EDGE_MIN = 30, SOFT_LIFT = 14;

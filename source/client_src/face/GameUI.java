@@ -839,7 +839,8 @@ IDefines {
   }
 
   private void drawMainUi(Graphics g) {
-    if (DCanvas.getInstance().blnIsTouch && ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && this.blnIsThis || this.bytDrawType == 1 && this.blnIsThis)) {
+    boolean _selKeys = DCanvas.getInstance().blnIsTouch && ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && this.blnIsThis || this.bytDrawType == 1 && this.blnIsThis);
+    if (_selKeys && !ModernHud.on()) {
       this.Menukey.drawAnimationFrame(g, 0, 0, this.LeftUpX, this.LeftUpY);
       this.Menukey.drawAnimationFrame(g, 1, 0, this.RightUpX, this.RightUpY);
     }
@@ -855,6 +856,11 @@ IDefines {
         this.drawFrightInformation(g);
       }
       ModernHud.draw(g, this);
+      // nut xac nhan / huy khi chon doi tuong: ve sau HUD de khung chat khong che mat
+      if (_selKeys) {
+        this.Menukey.drawAnimationFrame(g, 0, 0, this.LeftUpX, this.LeftUpY);
+        this.Menukey.drawAnimationFrame(g, 1, 0, this.RightUpX, this.RightUpY);
+      }
       return;
     }
     this.drawSkin(g);

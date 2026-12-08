@@ -4005,7 +4005,8 @@ public class MenuUI implements UIbase {
     if (this.strOneMenuOption != null) {
       for (short i = 0; i < this.strOneMenuOption.length; ++i) {
         if (i == 0) {
-          StringManager.drawMarginateString2(g, 0, 16711680, this.strOneMenuOption[i], 14, _y, 20);
+          // dong "Thuong": chu vang vien toi, chu do tren nen go nau rat kho doc
+          StringManager.drawMarginateString2(g, 0x2A1A0A, 0xFFE08A, this.strOneMenuOption[i], 14, _y, 20);
           _y += Macro.FONTHEIGHT + 2;
         } else {
           g.drawString(this.strOneMenuOption[i], 14, _y, 20);
@@ -4026,7 +4027,7 @@ public class MenuUI implements UIbase {
       _y += this.packageH;
     }
     if (Param.getInstance().awardSelectPackage != null && this._temp0 != null) {
-      DrawBase.drawString(this.strSelect, _x, _y, fontcolour, 20);
+      StringManager.drawMarginateString2(g, 0x2A1A0A, 0xFFE08A, this.strSelect, _x, _y, 20);
       _y += Macro.FONTHEIGHT;
       this.selectBoxY = _y;
       if (Param.getInstance().awardSelectPackage.packageY != _y) {
@@ -4985,6 +4986,9 @@ public class MenuUI implements UIbase {
     } else if (this.vTempVessel == null) {
       this.shtMenuMoveLength = 0;
       this.setButton(1, 23, 2);
+      // tu tai danh sach nhiem vu co the nhan khi mo tab, khong bat nguoi choi bam "Tim Kiem" moi thay
+      DCanvas.getInstance().setNetLoad(true);
+      NetSend.getInstance().sendSearchTaskList();
     } else {
       this.shtMenuMoveLength = (short) this.vTempVessel.size();
       this.setButton(1, 20, 2);

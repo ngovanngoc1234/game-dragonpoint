@@ -98,13 +98,30 @@ public final class MapExpander {
                 + md.bornX + T + md.bornY + T + (md.monsterModelIDAbout == null ? "" : md.monsterModelIDAbout) + "\n";
     }
 
+    private static long leadId(String line) {
+        int t = line.indexOf('\t');
+        try { return Long.parseLong(t < 0 ? line.trim() : line.substring(0, t)); } catch (NumberFormatException e) { return Long.MAX_VALUE; }
+    }
+
     private static void writeTypes(java.util.List<String> lines) {
         try {
+            // sap theo id ban do: thu tu duyet HashMap doi moi lan chay lam git bao sua ca tep
+            java.util.List<String> sorted = new java.util.ArrayList<String>(lines);
+            java.util.Collections.sort(sorted, new java.util.Comparator<String>() {
+                public int compare(String a, String b) {
+                    long x = leadId(a), y = leadId(b);
+                    return x != y ? (x < y ? -1 : 1) : a.compareTo(b);
+                }
+            });
             StringBuilder sb = new StringBuilder();
-            for (String l : lines) sb.append(l);
+            for (String l : sorted) sb.append(l);
+            byte[] data = sb.toString().getBytes("UTF-8");
             java.io.File f = new java.io.File("conf/mapexpand-types.tsv");
+            // noi dung khong doi thi khong ghi lai (giu nguyen ngay sua, khong lam ban git)
+            if (f.isFile() && f.length() == data.length
+                    && java.util.Arrays.equals(java.nio.file.Files.readAllBytes(f.toPath()), data)) return;
             java.io.OutputStream os = new java.io.FileOutputStream(f);
-            try { os.write(sb.toString().getBytes("UTF-8")); } finally { os.close(); }
+            try { os.write(data); } finally { os.close(); }
         } catch (Throwable e) {
             System.out.println("[MapExpand] khong ghi duoc mapexpand-types.tsv: " + e);
         }

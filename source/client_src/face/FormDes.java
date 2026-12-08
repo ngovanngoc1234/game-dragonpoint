@@ -991,6 +991,9 @@ public class FormDes extends Form implements CommandListener {
         break;
       case 19:
         if (c == this.backCommand) {
+          if (base.HdWorld.zoomHook != null) {
+            DCanvas.getInstance().setCanvasState(true);
+          }
           this.backScreen();
         } else if (c == this.okCommand) {
           if (this.nameField.getString().indexOf(" ") == -1 && this.nameField.getString().indexOf("　") == -1) {
@@ -1005,8 +1008,15 @@ public class FormDes extends Form implements CommandListener {
               _namestr = this.nameField.getString().trim();
               LandUI.getInstance().strName = _namestr;
               LandUI.getInstance().bytReelMove = 1;
+              // Ban HD: nut OK nam tren hop thoai Swing nen khong co phim nha thua roi vao canvas;
+              // tra lai trang thai canvas ngay de lan bam "Tao" dau tien khong bi nuot.
+              if (base.HdWorld.zoomHook != null) {
+                DCanvas.getInstance().setCanvasState(true);
+              }
               this.backScreen();
               LandUI.getInstance().updataInfo();
+            } else {
+              this.addTicker("Tên tối đa 6 ký tự");
             }
           } else {
             this.addTicker("Biệt danh không chứ khoảng trắng");

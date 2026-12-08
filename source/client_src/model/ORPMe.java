@@ -1033,6 +1033,65 @@ public class ORPMe extends ORPlayer {
     }
   }
 
+  /**
+   * Doi muc tieu (nut tren dien thoai): moi lan cham chon doi tuong ke tiep quanh nhan vat, gan truoc xa sau.
+   * Thu tu: quai, roi NPC, roi nguoi choi; trong moi nhom theo khoang cach. Het vong thi quay lai dau.
+   */
+  public void cycleTarget() {
+    if (super.blnStall) return;
+    final int RANGE = 24;   // o (tile), xap xi mot man hinh
+    int mx = super.bytTileX & 0xFF, my = super.bytTileY & 0xFF;
+    java.util.Vector cand = new java.util.Vector();
+    java.util.Vector keys = new java.util.Vector();
+    Param p = Param.getInstance();
+    if (p.htRoleMonster != null) {
+      for (Enumeration e = p.htRoleMonster.elements(); e.hasMoreElements();) {
+        ORMonster o = (ORMonster) e.nextElement();
+        if (o.bytConceal == 2 || o.bytState == 5) continue;
+        addTarget(cand, keys, o, 0, (o.bytTileX & 0xFF) - mx, (o.bytTileY & 0xFF) - my, RANGE);
+      }
+    }
+    if (p.htRoleNPC != null) {
+      for (Enumeration e = p.htRoleNPC.elements(); e.hasMoreElements();) {
+        ONpc o = (ONpc) e.nextElement();
+        addTarget(cand, keys, o, 1, (o.bytTileX & 0xFF) - mx, (o.bytTileY & 0xFF) - my, RANGE);
+      }
+    }
+    if (Rms.blnShowRole && p.htRolePlayer != null) {
+      for (Enumeration e = p.htRolePlayer.elements(); e.hasMoreElements();) {
+        ORPlayer o = (ORPlayer) e.nextElement();
+        if (o.intUserId == super.intUserId || o.bytConceal == 2) continue;
+        addTarget(cand, keys, o, 2, (o.bytTileX & 0xFF) - mx, (o.bytTileY & 0xFF) - my, RANGE);
+      }
+    }
+    if (cand.isEmpty()) return;
+    int cur = -1;
+    for (int i = 0; i < cand.size(); i++) {
+      Object o = cand.elementAt(i);
+      int id = o instanceof ONpc ? ((ONpc) o).intUserId : ((ORole) o).intUserId;
+      if (id == p.intSelectId && (o instanceof ONpc ? p.oSelectNpc == o : p.oSelectRole == o)) { cur = i; break; }
+    }
+    Object next = cand.elementAt((cur + 1) % cand.size());
+    if (next instanceof ONpc) this.setSelectRole((ONpc) next);
+    else this.setSelectRole((ORole) next);
+    this.pointFrame = true;
+  }
+
+  /** Them vao danh sach da sap: nhom truoc, khoang cach sau. */
+  private static void addTarget(java.util.Vector cand, java.util.Vector keys, Object o, int group, int dx, int dy, int range) {
+    if (dx < -range || dx > range || dy < -range || dy > range) return;
+    // chi lay doi tuong dang thay tren man hinh (tranh chon quai ngoai tam nhin)
+    ORole r = (ORole) o;
+    int sx = r.shtJudgeX - Param.getInstance().CAMERAX, sy = r.shtJudgeY - Param.getInstance().CAMERAY;
+    Map m = Map.getInstance();
+    if (sx < 0 || sx > m.shtMapImgWidth || sy < 0 || sy > m.shtMapImgHeight + 16) return;
+    int key = group * 100000 + dx * dx + dy * dy;
+    int i = 0;
+    while (i < keys.size() && ((Integer) keys.elementAt(i)).intValue() <= key) i++;
+    keys.insertElementAt(new Integer(key), i);
+    cand.insertElementAt(o, i);
+  }
+
   public void setSelectBox(Box _o) {
     if (!super.blnStall && _o != null) {
       Param.getInstance().intSelectId = _o.intUserId;

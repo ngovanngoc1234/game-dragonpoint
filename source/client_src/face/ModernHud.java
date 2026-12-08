@@ -389,7 +389,7 @@ public final class ModernHud {
   /** Nut danh thuong lon goc phai + cac o ky nang xep vong cung ben trai/phia tren; tren hang Tui/Bang/Ban. */
   private static void drawActionPad(Graphics g, GameUI ui, int W, int H, int rowTop, int fh) {
     int A = Math.max(30, H * 13 / 100);                 // ban kinh nut danh
-    int cx = W - 14 - A, cy = rowTop - 10 - A;
+    int cx = W - 6 - A, cy = rowTop - 8 - A;            // sat mep phai man
     int s = Math.max(26, A * 4 / 5);                     // canh o ky nang
     int R = A + s / 2 + 14;                              // ban kinh vong cung
     // nut danh thuong
@@ -407,19 +407,19 @@ public final class ModernHud {
     int n = Math.min(PAD_SKILLS, GameUI.HOTBAR_SLOTS);
     int r = s / 2 + 4;
     for (int i = 0; i < n; i++) {
-      double ang = Math.toRadians(190 - i * (110.0 / Math.max(1, n - 1)));
+      double ang = Math.toRadians(200 - i * (75.0 / Math.max(1, n - 1)));   // 200 -> 125: khong o nao ben phai tam, cho trong cho nut xac nhan/huy
       padSlot(g, ui, i, cx + (int) Math.round(Math.cos(ang) * R), cy - (int) Math.round(Math.sin(ang) * R), r, s);
     }
     // cac o con lai (T D F): hang ngang ben trai o Q, cung do cao (cho trong cua thanh phim tat cu)
     int m = GameUI.HOTBAR_SLOTS - n;
-    double a0 = Math.toRadians(190);
+    double a0 = Math.toRadians(200);
     int qx = cx + (int) Math.round(Math.cos(a0) * R), qy = cy - (int) Math.round(Math.sin(a0) * R);
     for (int j = 0; j < m; j++) {
       padSlot(g, ui, n + j, qx - (j + 1) * (2 * r + 6), qy, r, s);
     }
     // diem neo (toa do man hinh) cho nut xac nhan / huy dat ngay tren cum ky nang, ben phai
-    padTopY = sc(cy - R - r - 8);
-    padRightX = sc(W - 8);
+    padTopY = sc(cy - A - 6);            // ngay tren nut Danh, ben phai vong ky nang
+    padRightX = sc(W - 4);
     padUnit = sc(Math.max(18, A * 2 / 3));
   }
 

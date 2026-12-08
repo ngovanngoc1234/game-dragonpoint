@@ -1,7 +1,8 @@
-﻿# Quan ly ban APK Long Tinh: cap nhat code -> build APK -> cai len may ao/dien thoai, bat/tat may ao Android.
+# Quan ly ban APK Long Tinh: cap nhat code -> build APK -> cai len may ao/dien thoai, bat/tat may ao Android.
 # Chay qua CapNhatAPK.bat (cap nhat + cai) hoac MayAo.bat (menu may ao). Hoac goi thang:
 #   QuanLyAPK.ps1 -Action Menu | Update | Install | Launch | EmuStart | EmuStop | Devices
-#   QuanLyAPK.ps1 -Action Update -Clean -Pack -Server 192.168.1.5:7000 -Pull
+#   QuanLyAPK.ps1 -Action Update -Clean -Pack -Server 192.168.1.5:7000 -Pull -Version 1.2 -KeepVersion
+# So phien ban: mobile\version.properties. Moi lan "Cap nhat APK" tu tang 0.1 (1.0 -> 1.1), file APK ten LongTinh_<ban>.apk.
 [CmdletBinding()]
 param(
     [ValidateSet("Menu", "Update", "Install", "Launch", "EmuStart", "EmuStop", "Devices")]
@@ -10,7 +11,9 @@ param(
     [switch]$Pack,           # dong goi lai toan bo anh HD (tools/pack_android_assets.py), chi can khi anh HD doi
     [switch]$Pull,           # keo code moi nhat cua nhanh hien tai tu GitHub truoc khi build
     [string]$Server = "",    # dia chi may chu cho APK, vd 192.168.1.5:7000 (mac dinh: trong mobile/android/build.gradle)
-    [string]$Avd = ""        # ten may ao (mac dinh: may ao dau tien)
+    [string]$Avd = "",       # ten may ao (mac dinh: may ao dau tien)
+    [string]$Version = "",   # dat so phien ban, vd 1.2 (mac dinh: tu tang 0.1 so voi ban truoc)
+    [switch]$KeepVersion     # build lai dung so phien ban hien tai, khong tang
 )
 
 # "Continue": PowerShell 5.1 coi chu adb in ra stderr la loi neu de "Stop"
@@ -38,9 +41,9 @@ function Find-Sdk {
     foreach ($p in $c) { if ($p -and (Test-Path (Join-Path $p "platform-tools\adb.exe"))) { return $p } }
     Fail "Khong tim thay Android SDK. Cai Android Studio (co SDK) roi chay lai."
 }
-$Sdk = Find-Sdk
-$Adb = Join-Path $Sdk "platform-tools\adb.exe"
-$Emu = Join-Path $Sdk "emulator\emulator.exe"
+$VerFile = Join-Path $Mobile "version.properties"
+# $Sdk/$Adb/$Emu gan trong khoi try cuoi file (de loi thieu SDK hien thong bao gon, khong vang loi PowerShell)
+$Sdk = $null; $Adb = $null; $Emu = $null
 
 function Find-Java {
     $c = @("C:\Program Files\Android\Android Studio\jbr", $env:JAVA_HOME)
@@ -66,13 +69,18 @@ function Start-Emulator {
     if ($d) { Say "May ao dang chay: $($d -join ', ')" Green; return }
     $name = Get-AvdName
     Say "Dang bat may ao '$name'..." Cyan
-    Start-Process -FilePath $Emu -ArgumentList @("-avd", $name, "-no-snapshot-save", "-no-boot-anim") -WindowStyle Normal | Out-Null
-    & $Adb wait-for-device | Out-Null
+    # -no-snapshot: khoi dong lanh, ghi thang vao o dia may ao. (Truoc day dung -no-snapshot-save: may ao nap lai
+    # snapshot cu moi lan bat nen game vua cai/du lieu dang nhap bien mat sau khi tat-bat.)
+    $p = Start-Process -FilePath $Emu -ArgumentList @("-avd", $name, "-no-snapshot", "-no-boot-anim") -WindowStyle Normal -PassThru
+    # khong dung "adb wait-for-device": neu may ao loi khong len thi lenh do treo mai
     $t = 0
     while ($t -lt 240) {
-        $b = (& $Adb shell getprop sys.boot_completed 2>$null) -join ""
-        if ($b.Trim() -eq "1") { Say "May ao da san sang ($t giay)." Green; return }
         Start-Sleep 3; $t += 3
+        if ($p.HasExited) { Fail "May ao '$name' tat ngay khi khoi dong (ma $($p.ExitCode)). Mo Android Studio > Device Manager de xem loi." }
+        $s = Get-Devices | Where-Object { $_ -like "emulator-*" } | Select-Object -First 1
+        if (-not $s) { continue }
+        $b = (& $Adb -s $s shell getprop sys.boot_completed 2>$null) -join ""
+        if ($b.Trim() -eq "1") { Say "May ao da san sang ($t giay)." Green; return }
     }
     Fail "May ao khoi dong qua 4 phut chua xong. Xem cua so may ao."
 }
@@ -80,8 +88,14 @@ function Start-Emulator {
 function Stop-Emulator {
     $d = Get-Devices | Where-Object { $_ -like "emulator-*" }
     if (-not $d) { Say "Khong co may ao nao dang chay." Yellow; return }
-    foreach ($s in $d) { Say "Tat $s..." Cyan; & $Adb -s $s emu kill 2>$null | Out-Null }
-    Start-Sleep 3
+    # Tat may ao dung cach (reboot -p) de Android ghi xong danh sach ung dung/du lieu. "emu kill" ngat dien ngay:
+    # game vua cai se bien mat o lan bat sau. Chi dung emu kill khi may ao khong tu tat sau 40 giay.
+    foreach ($s in $d) { Say "Tat $s..." Cyan; & $Adb -s $s shell sync 2>$null | Out-Null; & $Adb -s $s shell reboot -p 2>$null | Out-Null }
+    for ($i = 0; $i -lt 40 -and (Get-Process -Name "qemu-system-*" -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
+    if (Get-Process -Name "qemu-system-*" -ErrorAction SilentlyContinue) {
+        foreach ($s in $d) { & $Adb -s $s emu kill 2>$null | Out-Null }
+        for ($i = 0; $i -lt 10 -and (Get-Process -Name "qemu-system-*" -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
+    }
     Get-Process -Name "qemu-system-*" -ErrorAction SilentlyContinue | ForEach-Object {
         try { Stop-Process -Id $_.Id -Force -ErrorAction Stop } catch {}
     }
@@ -93,13 +107,14 @@ function Pick-Device {
     if ($d.Count -eq 0) {
         Say "Chua co may ao/dien thoai nao ket noi." Yellow
         $a = Read-Host "Bat may ao ngay bay gio? (C/k)"
-        if ($a -eq "" -or $a -match '^[cCyY]') { Start-Emulator; $d = @(Get-Devices) } else { Fail "Khong co thiet bi de cai." }
+        if ($a -eq "" -or $a -match '^[cCyY]') { Start-Emulator; $d = @(Get-Devices) } else { Fail "Chua co may ao/dien thoai nao." }
     }
     if ($d.Count -eq 1) { return $d[0] }
     Say "Co nhieu thiet bi:" Cyan
     for ($i = 0; $i -lt $d.Count; $i++) { Say "  $($i + 1). $($d[$i])" }
-    $n = Read-Host "Chon so"
-    return $d[[int]$n - 1]
+    $n = 0
+    if (-not [int]::TryParse((Read-Host "Chon so"), [ref]$n) -or $n -lt 1 -or $n -gt $d.Count) { Fail "Chon so tu 1 den $($d.Count)." }
+    return $d[$n - 1]
 }
 
 function Install-Apk([string]$apk) {
@@ -110,6 +125,9 @@ function Install-Apk([string]$apk) {
     $r = (& $Adb -s $dev install -r $apk 2>&1) -join "`n"
     if ($r -notmatch 'Success') {
         Say $r Yellow
+        if ($r -match 'INSUFFICIENT_STORAGE') {
+            Fail "May ao het bo nho. Xoa bot ung dung tren may ao, hoac Android Studio > Device Manager > Wipe Data (mat du lieu luu tren may ao) roi cai lai."
+        }
         if ($r -match 'INSTALL_FAILED_UPDATE_INCOMPATIBLE') {
             Say "Ban cu ky bang khoa khac: go ban cu (mat du lieu luu tren may) roi cai lai..." Yellow
             & $Adb -s $dev uninstall $Package | Out-Null
@@ -123,6 +141,8 @@ function Install-Apk([string]$apk) {
 
 function Launch-Game([string]$dev = "") {
     if (-not $dev) { $dev = Pick-Device }
+    $installed = (& $Adb -s $dev shell pm path $Package 2>$null) -join ""
+    if ($installed -notmatch 'package:') { Fail "Game chua duoc cai tren $dev. Chon 'Cap nhat APK' hoac 'Cai lai APK' truoc." }
     & $Adb -s $dev shell am force-stop $Package 2>$null | Out-Null
     & $Adb -s $dev shell monkey -p $Package -c android.intent.category.LAUNCHER 1 2>$null | Out-Null
     Say "Da mo game tren $dev." Green
@@ -139,6 +159,7 @@ function Update-Apk {
         }
         $assets = Join-Path $Mobile "android\assets\assets-hd"
         if ($Pack -or -not (Test-Path (Join-Path $assets "index.tsv"))) {
+            if (-not (Get-Command python -ErrorAction SilentlyContinue)) { Fail "Can Python de dong goi anh HD (cai Python 3 va tick 'Add to PATH')." }
             Say "Dong goi anh HD cho APK (lau vai phut)..." Cyan
             python (Join-Path $Root "tools\pack_android_assets.py")
             if ($LASTEXITCODE -ne 0) { Fail "Dong goi anh khong thanh cong." }
@@ -146,15 +167,33 @@ function Update-Apk {
         # bo giao dien (theme) thay doi thuong xuyen: chep lai moi lan (nhanh)
         $ui = Join-Path $assets "ui"
         New-Item -ItemType Directory -Force $ui | Out-Null
-        robocopy (Join-Path $Root "hdclient\assets-hd\ui") $ui /E /NFL /NDL /NJH /NJS /NP | Out-Null
+        $uiSrc = Join-Path $Root "hdclient\assets-hd\ui"
+        if (Test-Path $uiSrc) {
+            robocopy $uiSrc $ui /E /NFL /NDL /NJH /NJS /NP | Out-Null
+            if ($LASTEXITCODE -ge 8) { Fail "Chep bo giao dien (hdclient\assets-hd\ui) loi (robocopy $LASTEXITCODE)." }
+        } else { Say "Khong thay $uiSrc, giu bo giao dien dang co trong APK." Yellow }
+
+        # so phien ban: tu tang 0.1 (hoac -Version / -KeepVersion)
+        $cur = Read-Version
+        if ($Version) {
+            $d = 0.0
+            if (-not [double]::TryParse($Version, [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$d)) { Fail "So phien ban '$Version' khong hop le (vd 1.2)." }
+            $vName = $Version; $vCode = $cur.Code + 1
+        } elseif ($KeepVersion) {
+            $vName = $cur.Name; $vCode = $cur.Code
+        } else {
+            $d = 0.0
+            [void][double]::TryParse($cur.Name, [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$d)
+            $vName = ($d + 0.1).ToString("0.0", [Globalization.CultureInfo]::InvariantCulture); $vCode = $cur.Code + 1
+        }
 
         $env:JAVA_HOME = Find-Java
         $tasks = @()
         if ($Clean) { $tasks += "clean" }
         $tasks += ":android:assembleDebug"
-        $gp = @()
+        $gp = @("-PversionName=$vName", "-PversionCode=$vCode")
         if ($Server) { $gp += "-Pserver=$Server" }
-        Say "Build APK ($($tasks -join ' '))... lan dau co the mat 5-10 phut." Cyan
+        Say "Build APK ban $vName ($($tasks -join ' '))... lan dau co the mat 5-10 phut." Cyan
         Push-Location $Mobile
         try {
             & .\gradlew.bat @tasks @gp --offline -q
@@ -165,9 +204,10 @@ function Update-Apk {
             if ($LASTEXITCODE -ne 0) { Fail "Build APK khong thanh cong (xem loi o tren)." }
         } finally { Pop-Location }
 
+        if (-not (Test-Path $ApkOut)) { Fail "Build xong nhung khong thay $ApkOut." }
+        Write-Version $vName $vCode
         New-Item -ItemType Directory -Force $ApkDir | Out-Null
-        $stamp = Get-Date -Format "yyyyMMdd_HHmm"
-        $dst = Join-Path $ApkDir "LongTinh_$stamp.apk"
+        $dst = Join-Path $ApkDir "LongTinh_$vName.apk"
         Copy-Item $ApkOut $dst -Force
         Copy-Item $ApkOut (Join-Path $ApkDir "LongTinh.apk") -Force
         # chi giu 5 ban gan nhat
@@ -179,6 +219,22 @@ function Update-Apk {
     } finally { Pop-Location }
 }
 
+function Read-Version {
+    $v = @{ Name = "0.1"; Code = 1 }
+    if (Test-Path $VerFile) {
+        foreach ($l in Get-Content $VerFile) {
+            if ($l -match '^\s*versionName\s*=\s*(.+?)\s*$') { $v.Name = $Matches[1] }
+            if ($l -match '^\s*versionCode\s*=\s*(\d+)\s*$') { $v.Code = [int]$Matches[1] }
+        }
+    }
+    return $v
+}
+
+function Write-Version([string]$name, [int]$code) {
+    $txt = "# Phien ban APK hien tai (ban da build gan nhat). CapNhatAPK.bat tang len 0.1 moi lan build.`nversionName=$name`nversionCode=$code`n"
+    [IO.File]::WriteAllText($VerFile, $txt, (New-Object Text.UTF8Encoding($false)))
+}
+
 function Show-Devices {
     $d = @(Get-Devices)
     if ($d.Count -eq 0) { Say "Khong co may ao/dien thoai nao ket noi." Yellow } else { Say "Thiet bi: $($d -join ', ')" Green }
@@ -187,7 +243,7 @@ function Show-Devices {
 function Show-Menu {
     while ($true) {
         Write-Host ""
-        Say "===== QUAN LY APK LONG TINH =====" Cyan
+        Say "===== QUAN LY APK LONG TINH (ban hien tai $((Read-Version).Name)) =====" Cyan
         Show-Devices
         Say " 1. Cap nhat APK (build ban moi + cai + mo game)"
         Say " 2. Cap nhat APK, build sach tu dau (clean)"
@@ -200,7 +256,7 @@ function Show-Menu {
         try {
             switch ($c) {
                 "1" { Update-Apk }
-                "2" { $script:Clean = $true; Update-Apk; $script:Clean = $false }
+                "2" { $script:Clean = $true; try { Update-Apk } finally { $script:Clean = $false } }
                 "3" { Install-Apk (Join-Path $ApkDir "LongTinh.apk") }
                 "4" { Start-Emulator }
                 "5" { Stop-Emulator }
@@ -213,6 +269,9 @@ function Show-Menu {
 }
 
 try {
+    $Sdk = Find-Sdk
+    $Adb = Join-Path $Sdk "platform-tools\adb.exe"
+    $Emu = Join-Path $Sdk "emulator\emulator.exe"
     switch ($Action) {
         "Menu"     { Show-Menu }
         "Update"   { Update-Apk }

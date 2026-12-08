@@ -749,7 +749,8 @@ public class DCanvas extends Canvas implements Runnable {
         byte _st = GameControl.getInstance().bytGamePaint[i];
         if (panOn && !_tr && _st != 1 && _st != 2) {
           _tr = true;
-          if (this.UGameMain instanceof GameUI && common.UiSkin.enabled()) {
+          if (this.UGameMain instanceof GameUI && common.UiSkin.enabled()
+              && !(this.UMenu != null && face.MenuUI.getInstance() != null && face.MenuUI.getInstance().waitingNpcMenu())) {
             // nen mo toi phia sau the popup (kieu game di dong): canh game van thay nhung khong lan voi popup
             gameG.setClip(0, 0, fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fullH > 0 ? fullH : Macro.SCREEN_HEIGHT);
             common.UiSkin.glass(0, 0, fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fullH > 0 ? fullH : Macro.SCREEN_HEIGHT, 0x000000, 100);

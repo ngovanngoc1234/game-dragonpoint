@@ -5,7 +5,7 @@ import javax.microedition.lcdui.Image;
  * Chay code giao dien THAT (ModernHud, MenuUI, TwoDialogUI, PopupDialog...) tren thu vien MIDP gia lap bang AWT
  * (lib/midp-awt-preview.jar) va xuat anh PNG.
  *   java -cp <lop client da bien dich cho preview>;lib/midp-awt-preview.jar UiPreview <canh> <thu muc ra> <LongTinh.jar> [anh nen]
- * canh: hud | setkey | bag | tip | npc | all
+ * canh: hud | setkey | bag | tip | npc | shop | task | full | login | all
  * Co chu gia lap: -Dfs=11 -Dfm=13 -Dfl=16 (px cho SIZE_SMALL / MEDIUM / LARGE).
  */
 public class UiPreview {
@@ -15,8 +15,8 @@ public class UiPreview {
   static Image icon(int n) throws Exception { ZipEntry e = JAR.getEntry("prop/" + n + ".png"); if (e == null) { int[] px = new int[256]; java.util.Arrays.fill(px, 0xFF8A5A1C); return Image.createRGBImage(px, 16, 16, true); } byte[] b = JAR.getInputStream(e).readAllBytes(); return Image.createImage(b, 0, b.length); }
   public static void main(String[] a) throws Exception {
     Field uf = sun.misc.Unsafe.class.getDeclaredField("theUnsafe"); uf.setAccessible(true); U = (sun.misc.Unsafe) uf.get(null);
-    if (a.length < 3) { System.out.println("UiPreview <hud|setkey|bag|tip|npc|all> <thu muc ra> <LongTinh.jar> [anh nen]"); return; }
-    if (a[0].equals("all")) { for (String sc : new String[] { "hud", "setkey", "bag", "tip", "npc" }) { String[] b = a.clone(); b[0] = sc; run(b); } return; }
+    if (a.length < 3) { System.out.println("UiPreview <hud|setkey|bag|tip|npc|shop|task|full|login|all> <thu muc ra> <LongTinh.jar> [anh nen]"); return; }
+    if (a[0].equals("all")) { for (String sc : new String[] { "hud", "setkey", "bag", "tip", "npc", "shop", "task", "full", "login" }) { String[] b = a.clone(); b[0] = sc; run(b); } return; }
     run(a);
   }
 
@@ -26,6 +26,7 @@ public class UiPreview {
     int W = Integer.getInteger("w", 798), H = Integer.getInteger("h", 503);
     base.Macro.SCREEN_WIDTH = (short) W; base.Macro.SCREEN_HEIGHT = (short) H; base.Macro.SCREEN_GAME_HEIGHT = (short) H;
     base.Macro.applyFont(W, H);
+    base.Macro.bytMaxFullRow = (byte) Math.max(1, Math.min(127, (H - 38 - 31 - 12) / Math.max(1, base.Macro.FONTHEIGHT)));
     new base.Param();
     Object dc = alloc(base.DCanvas.class); set(base.DCanvas.class, "dcanvas", dc);
     set(dc, "bytDrawKeyIndex", new byte[] { 0, 1, 2, 3, 4, 5, 6, 7, 8 });
@@ -41,6 +42,9 @@ public class UiPreview {
     for (int[] r : sc) { p.intShortcutKeys[r[0]][4] = r[1]; p.intShortcutKeys[r[0]][0] = 7; p.intShortcutKeys[r[0]][5] = 20 + r[0]; p.imgShortcutKeys[r[0]] = icon(r[2]); }
     face.GameUI ui = new face.GameUI() { public int hudMiniWidth(){return 96;} public int hudMiniHeight(){return 60;} public void hudDrawMiniMap(javax.microedition.lcdui.Graphics g,int x,int y){ g.setColor(0x3E6E8C); g.fillRect(x,y,96,60);} };
     new model.Map(); model.Map.getInstance().strName = "Nguyệt Quế Thảo Nguyên · K1";
+    set(means.ImageManager.class,"im",alloc(means.ImageManager.class));
+    try { common.ScrollText.arrowhead = means.ImageManager.loadSpriteById(0, means.ImageManager.EncodespriteId("up", "up"), "up", "up", "ui"); } catch (Throwable t) { System.out.println("arrowhead: " + t); }
+    try { p.moneyQs = means.ImageManager.loadSpriteById(1, "money", "money", "money", "ui"); } catch (Throwable t) { System.out.println("money: " + t); }
     String scene = a[0];
     BufferedImage img = new BufferedImage(W, H, BufferedImage.TYPE_INT_RGB); Graphics2D G = img.createGraphics();
     if (a.length > 3 && new File(a[3]).exists()) {
@@ -86,6 +90,47 @@ public class UiPreview {
       String[] opts = { "[Tuần Hoàn · EXP] Săn Giết Thanh Nha Ma Vương", "Mua phòng cụ", "Sửa chữa trang bị", "Rời đi" };
       for (int i = 0; i < opts.length; i++) { int yy = y0 + i * base.Macro.FONTHEIGHT; if (i == 0) common.LayoutStyle.getInstance().drawSelectBox(12, yy, lw, base.Macro.FONTHEIGHT); common.UiSkin.text(opts[i], W / 4, yy, i == 0 ? 0xFFFFFF : common.UiSkin.TEXT); }
       ((base.DCanvas) dc).drawSoftkey(g, (byte) 0, (byte) 0, (byte) 2, true);
+    } else if (scene.equals("shop")) {
+      set(means.ImageManager.class,"im",alloc(means.ImageManager.class));
+      face.MenuUI mu=(face.MenuUI)alloc(face.MenuUI.class); set(face.MenuUI.class,"menu",mu);
+      set(mu,"tabStyleInstance",new common.TabStyle()); set(mu,"MENU_HEIGHT",(short)(H-18)); set(mu,"bytButtonType",new byte[3]);
+      p.packageBoxMaxNum=16; p.hPackage=new java.util.Hashtable(); p.hPackageEquip=new java.util.Hashtable();
+      p.npcShopBarTabArray=new String[]{"Vũ khí","Phòng cụ","Trang sức"};
+      java.util.Hashtable bar=new java.util.Hashtable();
+      for(int i=0;i<10;i++){ model.PackageObject po=new model.PackageObject(); po.shtIcon=(short)ic[i%ic.length]; po.bytQuality=(byte)(2+i%4); po.strName="Hàng "+i; po.intPrice=1000+i*250; bar.put(Integer.valueOf(i),po);}
+      p.hNpcBarPackTable=new java.util.Hashtable(); p.hNpcBarPackTable.put(Integer.valueOf(0),bar);
+      p.npcShopOursTabArray=new String[]{"Túi đồ"}; p.npcShopOursNumPack=new byte[]{24};
+      java.util.Hashtable ours=new java.util.Hashtable();
+      for(int i=0;i<5;i++){ model.PackageObject po=new model.PackageObject(); po.shtIcon=(short)ic[(i+4)%ic.length]; po.bytQuality=(byte)(2+i%4); po.shtPOnum=(short)(i==1?20:1); ours.put(Integer.valueOf(i),po);}
+      p.hNpcOursPackTable=new java.util.Hashtable(); p.hNpcOursPackTable.put("Túi đồ",ours);
+      Method si=face.MenuUI.class.getDeclaredMethod("setStateInner",byte.class,String.class); si.setAccessible(true); si.invoke(mu,(byte)-39,"Bích Tỷ Vệ Sĩ");
+      mu.drawNpcShop(g);
+      ((base.DCanvas) dc).drawSoftkey(g, (byte) 1, (byte) 0, (byte) 2, true);
+    } else if (scene.equals("task")) {
+      face.MenuUI mu=(face.MenuUI)alloc(face.MenuUI.class); set(face.MenuUI.class,"menu",mu);
+      set(mu,"MENU_HEIGHT",(short)(H-18)); set(mu,"bytButtonType",new byte[3]); set(mu,"strSelect","Có thể chọn: "); set(mu,"bytWordMaxH",base.Macro.bytMaxFullRow);
+      model.TaskObject to=new model.TaskObject(); to.strName="Săn Giết Thanh Nha Ma Vương"; to.shtLevel=95; to.intEXP=12000; to.intMoney=500;
+      to.strInfo="Thanh Nha Ma Vương đang quấy phá Nguyệt Quế Thảo Nguyên. Hãy đến phía đông bản đồ, tiêu diệt Thanh Nha rồi quay lại gặp ta để nhận thưởng.";
+      to.strCondition=new String[]{"Tiêu diệt Thanh Nha 12/30","Nhặt Lông Quạ Đen 5/5"}; to.bytConditionType=new byte[]{0,1}; to.bytIsCarry=new byte[]{0,0};
+      to.vSelectObject=new java.util.Hashtable(); to.vNSelectObject=new java.util.Hashtable();
+      for(int i=0;i<3;i++){ model.PackageObject po=new model.PackageObject(); po.shtIcon=(short)ic[i]; po.bytQuality=(byte)(3+i%3); po.shtPOnum=(short)1; to.vSelectObject.put(Integer.valueOf(i),po);}
+      for(int i=0;i<2;i++){ model.PackageObject po=new model.PackageObject(); po.shtIcon=(short)ic[i+5]; po.bytQuality=(byte)(2+i); po.shtPOnum=(short)1; to.vNSelectObject.put(Integer.valueOf(i),po);}
+      p.vCommonList=new java.util.Vector(); p.vCommonList.addElement(to);
+      mu.setTaskInfo((short)0); set(mu,"strOneTitlestr",to.strName);
+      Method dm=face.MenuUI.class.getDeclaredMethod("drawTaskMessage", javax.microedition.lcdui.Graphics.class); dm.setAccessible(true); dm.invoke(mu,g);
+      g.setClip(0,0,W,H);
+      ((base.DCanvas) dc).drawSoftkey(g, (byte) 1, (byte) 20, (byte) 2, true);
+    } else if (scene.equals("full")) {
+      face.FullInfo fi=new face.FullInfo("Triêu Nguyên Hạng Liên+12", 0xC86BFF, (byte)8);
+      fi.setFullRectMenu("Cấp yêu cầu: 80 · Bộ phận: Hạng liên · Đã khóa. Công +210, Thủ +350, Sinh lực +110, Pháp lực +88. Khảm 9/12 lỗ. Độ bền 210/210. Giá bán 23411 bạc. Vật phẩm được rèn từ tinh hoa Nguyệt Quế, đeo vào tăng 251% hiệu quả hồi phục.");
+      fi.paint(g);
+    } else if (scene.equals("login")) {
+      Class<?> lc=Class.forName("face.LoginSkin"); Constructor<?> k=lc.getDeclaredConstructor(); k.setAccessible(true); Object ls=k.newInstance();
+      Method d=lc.getDeclaredMethod("draw",int.class,int.class,String.class,String.class,boolean.class,String[].class); d.setAccessible(true);
+      d.invoke(ls,4,3,"rubi","123456",true,null);
+      Method sk=lc.getDeclaredMethod("drawKeyRow",byte[].class,int.class,int.class); sk.setAccessible(true);
+      Field cy=lc.getDeclaredField("cardY"), ch=lc.getDeclaredField("cardH"); cy.setAccessible(true); ch.setAccessible(true);
+      sk.invoke(ls,new byte[]{0,-1,1},W/2,cy.getInt(ls)+ch.getInt(ls)-12-(Math.max(24,base.Macro.FONTHEIGHT+8)));
     } else if (scene.equals("tip")) {
       common.UiSkin.dim(150);
       common.UiSkin.panel(20, 20, W - 40, H - 60);

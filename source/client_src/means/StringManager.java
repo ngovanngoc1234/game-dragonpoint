@@ -284,11 +284,12 @@ public class StringManager {
       int nc = 0;
       for (i = 0; i < vContent.size(); ++i) {
         ChatContent _cc = (ChatContent) vContent.elementAt(i);
-        g.setColor(_cc.fontColor);
+        int _fc = common.UiSkin.ink(_cc.fontColor);   // chu den goc -> chu kem tren nen toi (UiSkin)
+        g.setColor(_fc);
         if (i != 0 && _cc.mY == 1) {
           nc += Macro.FONTHEIGHT;
         }
-        DrawBase.drawString(_cc.character, posX + _cc.mX, posY + nc, _cc.fontColor, _modi);
+        DrawBase.drawString(_cc.character, posX + _cc.mX, posY + nc, _fc, _modi);
       }
       DrawBase.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
     }

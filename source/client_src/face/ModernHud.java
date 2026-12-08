@@ -240,6 +240,10 @@ public final class ModernHud {
 
     // ---- bang nhiem vu (sat mep phai, duoi ban do) ----
     questW = Math.max(130, Math.min(Math.max(160, fh * 11), W / 4));
+    // thanh tieu de phai du cho "Dang lam" + nut "So" + "Chua nhan" + nut thu gon, khong de chu de len nhau
+    int qText = Math.max(Macro.font.stringWidth("Đang làm"), Macro.font.stringWidth("Chưa nhận"));
+    int qNeed = 2 * qText + 2 * ((fh + 6) / 2 + 2) + (fh + 6) + 22;
+    if (questW < qNeed) questW = Math.min(qNeed, W / 3);
     questX = W - questW;
     questY = mapBottom + 4;
     drawQuest(g, fh);
@@ -333,10 +337,11 @@ public final class ModernHud {
     // thanh tieu de: Dang lam <So> Chua nhan  [-]
     UiSkin.glass(x, y, w - questHeadH - 2, questHeadH, 0x1A120C, 185);
     int cx = x + (w - questHeadH - 2) / 2;
-    UiSkin.text("Đang làm", x + 4, y + 3, 0xFFE08A);
-    String cn = "Chưa nhận";
+    int dr = (questHeadH >> 1) + 2;
+    UiSkin.text(clip("Đang làm", cx - dr - 3 - (x + 4)), x + 4, y + 3, 0xFFE08A);
+    String cn = clip("Chưa nhận", x + w - questHeadH - 6 - (cx + dr + 3));
     UiSkin.text(cn, x + w - questHeadH - 6 - Macro.font.stringWidth(cn), y + 3, UiSkin.TEXT);
-    UiSkin.diamondTab(cx, y + (questHeadH >> 1), (questHeadH >> 1) + 2, "Sổ");
+    UiSkin.diamondTab(cx, y + (questHeadH >> 1), dr, "Sổ");
     addBtn(cx - questHeadH, y, questHeadH * 2, questHeadH, F_TASK);
     // nut thu gon
     int tx = x + w - questHeadH;

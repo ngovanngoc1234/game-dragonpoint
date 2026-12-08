@@ -77,6 +77,7 @@ try {
         # anh HD se lay lai tu HdDir -> bo ban cu trong jar goc (truoc day bi chep 2 lan, jar phinh gap doi moi lan build)
         if ($addHd -and ($en.FullName.StartsWith('hd/') -or $en.FullName.StartsWith('hd2/') -or $en.FullName.StartsWith('hd15/'))) { continue }
         if ($addMapFull -and $en.FullName.StartsWith('mapfull/')) { continue }
+        if ($en.FullName.StartsWith('uiskin/')) { continue }   # skin anh lay lai tu source\client_res
         if ($seen.ContainsKey($en.FullName)) { continue }   # bo muc trung ten (jar cu da bi nhan doi)
         $seen[$en.FullName] = $true
         $ne = $zout.CreateEntry($en.FullName); $a = $en.Open(); $b = $ne.Open(); $a.CopyTo($b); $b.Close(); $a.Close()
@@ -120,6 +121,18 @@ try {
             $mapCount++
         }
         Write-Host "      + $mapCount tai nguyen ban do tu $mapRoot"
+    }
+    # skin anh 9 manh cho UiSkin (source\client_res\uiskin, sinh bang source\tools\gen_uiskin.py)
+    $resDir = Join-Path $root 'source\client_res'
+    if (Test-Path $resDir) {
+        $resRoot = (Resolve-Path $resDir).Path
+        $resCount = 0
+        foreach ($f in Get-ChildItem -Recurse $resRoot -File) {
+            $rel = $f.FullName.Substring($resRoot.Length + 1).Replace('\', '/')
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zout, $f.FullName, $rel) | Out-Null
+            $resCount++
+        }
+        Write-Host "      + $resCount anh skin giao dien tu $resRoot"
     }
     $clsRoot = (Resolve-Path "$tmp\cls").Path
     foreach ($f in Get-ChildItem -Recurse $clsRoot -File) {

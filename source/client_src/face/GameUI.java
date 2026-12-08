@@ -1393,10 +1393,8 @@ IDefines {
     boolean big = s >= 34;
     for (int i = 0; i < HOTBAR_SLOTS; i++) {
       int sx = this.hotbarSlotX(x, i, s, gap);
-      // o: nen mo trong suot (nhin xuyen ban do), vien nhat
-      UiSkin.glass(sx + 1, y + 1, s - 2, s - 2, 0x24323C, 150);
-      g.setColor(0x6E7C86);
-      g.drawRect(sx, y, s - 1, s - 1);
+      // o: nen go mo trong suot (nhin xuyen ban do), vien dong cung kieu o tui (UiSkin)
+      UiSkin.hotbarSlot(sx, y, s);
       int idx = this.hotbarShortcutIndex(i);
       this.drawShortcutSlot(g, sx, y, s, idx);
       String kl = HOTBAR_KEYS.substring(i, i + 1);

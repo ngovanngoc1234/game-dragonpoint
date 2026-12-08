@@ -125,6 +125,7 @@ function Initialize-AdminToken([string]$serverRoot, [string]$requested = "") {
 
 # Goi bang -File (khong phai dot-source): tao/kiem tra token roi thoat; loi -> ma thoat 1.
 if ($InitAdminToken) {
+    $ErrorActionPreference = 'Stop'   # loi (vd o dia khong ton tai) -> chi in mot dong o catch
     try {
         [void](Initialize-AdminToken $InitAdminToken)
         exit 0

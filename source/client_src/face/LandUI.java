@@ -598,6 +598,10 @@ public class LandUI implements UIbase {
   }
 
   private void drawFlash() {
+    if (this.modernMainMenu()) {
+      this.drawMainMenu();   // giao dien moi: khong chay chu anh cu bay vao, hien luon luoi nut lon
+      return;
+    }
     this.drawSplash();
     int i;
     for (i = 0; i < this.default_font_left.length; ++i) {
@@ -614,7 +618,7 @@ public class LandUI implements UIbase {
     this.landUiCounter += this.SpeedG;
     this.Move_LeftMan_X += this.landUiCounter;
     this.Move_RightMan_X -= this.landUiCounter;
-    if (this.Move_LeftMan_X >= this.begin_fontLeftx && this.Move_RightMan_X <= this.begin_fontRightx) {
+    if (this.modernMainMenu() || this.Move_LeftMan_X >= this.begin_fontLeftx && this.Move_RightMan_X <= this.begin_fontRightx) {
       this.Move_LeftMan_X = this.begin_fontLeftx;
       this.Move_RightMan_X = this.begin_fontRightx;
       this.setState((byte) 2);

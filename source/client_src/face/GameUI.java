@@ -1422,11 +1422,11 @@ IDefines {
     ORPMe.ME.doLeftKey();
   }
 
-  private int tgX() { return this.ruX(); }
-  /** Nut doi muc tieu nam ngay tren nut huy (cot sat mep phai), khong de len o ky nang. */
-  private int tgY() { return this.ruY() - this.selStep() - 6; }
+  private int tgX() { return this.luX() - this.selStep() - 6; }
+  /** Nut doi muc tieu cung hang voi xac nhan/huy, ben trai (hang nam tren ca cum ky nang). */
+  private int tgY() { return this.ruY(); }
 
-  /** Nut doi muc tieu: vong tron toi + tam ngam vang, tren nut huy. */
+  /** Nut doi muc tieu: vong tron toi + tam ngam vang, ben trai nut xac nhan. */
   private void drawTargetButton(Graphics g) {
     int cx = this.tgX(), cy = this.tgY(), r = 18;
     g.setColor(0x000000);

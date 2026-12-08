@@ -1394,6 +1394,23 @@ IDefines {
     this.drawShortcutSlot(g, x, y, s, this.hotbarShortcutIndex(slot));
   }
 
+  /** Ten ngan cua o phim tat (ten ky nang), "" neu khong co. Dung cho nhan duoi o ky nang ban dien thoai. */
+  public String hotbarLabel(int slot) {
+    try {
+      int idx = this.hotbarShortcutIndex(slot);
+      Param p = Param.getInstance();
+      if (idx < 0 || p.intShortcutKeys == null || idx >= p.intShortcutKeys.length
+          || p.intShortcutKeys[idx] == null || p.intShortcutKeys[idx].length <= 4) return "";
+      if (p.intShortcutKeys[idx][4] == 2) {
+        SkillObject so = this.hotbarSkill(idx);
+        if (so == null) so = (SkillObject) p.vSkillList.elementAt(p.intShortcutKeys[idx][3]);
+        return so != null && so.strName != null ? so.strName : "";
+      }
+    } catch (Exception e) {
+    }
+    return "";
+  }
+
   public void drawModernHotbar(Graphics g, int x, int y, int s, int gap) {
     boolean big = s >= 34;
     for (int i = 0; i < HOTBAR_SLOTS; i++) {

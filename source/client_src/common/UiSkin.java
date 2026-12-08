@@ -66,17 +66,114 @@ public final class UiSkin {
 
   /** Ve mot phan giao dien theo bo theme (assets-hd/ui/<bo>/theme.properties); false = ve kieu cu. */
   public static boolean part(String name, int x, int y, int w, int h) {
-    return Hd_FRAME && g().part(name, x, y, w, h);
+    if (!Hd_FRAME || noTheme) return false;
+    try {
+      return g().part(name, x, y, w, h);
+    } catch (Throwable t) {
+      noTheme = true;   // may J2ME that: Graphics khong co part() -> ve bang skin anh / code
+      return false;
+    }
   }
+
+  private static boolean noTheme = false;
 
   /** Mau theo theme (color.<key>), khong co thi def. */
   public static int themeColor(String key, int def) {
-    return g().themeColor(key, def);
+    if (noTheme) return def;
+    try {
+      return g().themeColor(key, def);
+    } catch (Throwable t) {
+      noTheme = true;
+      return def;
+    }
   }
 
   /** Vien o do kieu go (assets-hd/ui/slot.png) phu len o da to nen. */
   private static void slotRim(int x, int y, int s) {
     if (s >= 16) part("slot", x, y, s, s);
+  }
+
+  // ======================= skin anh 9 manh (/uiskin/*.png) cho ban J2ME =======================
+  // Ten anh + do day vien. Thieu anh / loi nap / dang chay client co theme -> ve nhu cu. Sinh lai anh: tools/gen_uiskin.py
+  private static final String[] NINE_NAME = { "panel", "frame", "slot" };
+  private static final int[] NINE_BORDER = { 16, 10, 5 };
+  private static final javax.microedition.lcdui.Image[] nineImg = new javax.microedition.lcdui.Image[3];
+  private static final boolean[] nineTried = new boolean[3];
+  /** Dat true de tat skin anh (ve bang code nhu cu), vd de so sanh. */
+  public static boolean skinOff = false;
+  static final int NINE_PANEL = 0, NINE_FRAME = 1, NINE_SLOT = 2;
+
+  private static int themeRt = -1;
+
+  /** Client HD / di dong co bo theme rieng (lt.hd.Theme, assets-hd/ui) -> de theme ve, skin anh chi dung cho J2ME. */
+  private static boolean themeRuntime() {
+    if (themeRt < 0) {
+      try {
+        Class.forName("lt.hd.Theme");
+        themeRt = 1;
+      } catch (Throwable t) {
+        themeRt = 0;
+      }
+    }
+    return themeRt == 1;
+  }
+
+  private static javax.microedition.lcdui.Image nineImage(int k) {
+    if (skinOff || themeRuntime()) return null;
+    if (!nineTried[k]) {
+      nineTried[k] = true;
+      try {
+        java.io.InputStream in = UiSkin.class.getResourceAsStream("/uiskin/" + NINE_NAME[k] + ".png");
+        if (in != null) {
+          try {
+            nineImg[k] = javax.microedition.lcdui.Image.createImage(in);
+          } finally {
+            in.close();
+          }
+        }
+      } catch (Throwable t) {
+        nineImg[k] = null;
+      }
+    }
+    return nineImg[k];
+  }
+
+  /** Ve anh 9 manh k phu vung (x,y,w,h): goc giu nguyen, canh va giua lap lai. false neu khong co anh. */
+  static boolean nine(int k, int x, int y, int w, int h) {
+    javax.microedition.lcdui.Image im = nineImage(k);
+    if (im == null) return false;
+    int b = NINE_BORDER[k];
+    if (w < 2 * b || h < 2 * b) return false;
+    Graphics g = g();
+    int iw = im.getWidth(), ih = im.getHeight();
+    int cw = iw - 2 * b, ch = ih - 2 * b;          // canh manh giua trong anh
+    int mw = w - 2 * b, mh = h - 2 * b;            // canh vung giua can phu
+    // 4 goc
+    g.drawRegion(im, 0, 0, b, b, 0, x, y, Graphics.TOP | Graphics.LEFT);
+    g.drawRegion(im, iw - b, 0, b, b, 0, x + w - b, y, Graphics.TOP | Graphics.LEFT);
+    g.drawRegion(im, 0, ih - b, b, b, 0, x, y + h - b, Graphics.TOP | Graphics.LEFT);
+    g.drawRegion(im, iw - b, ih - b, b, b, 0, x + w - b, y + h - b, Graphics.TOP | Graphics.LEFT);
+    // canh tren / duoi
+    for (int dx = 0; dx < mw; dx += cw) {
+      int pw = Math.min(cw, mw - dx);
+      g.drawRegion(im, b, 0, pw, b, 0, x + b + dx, y, Graphics.TOP | Graphics.LEFT);
+      g.drawRegion(im, b, ih - b, pw, b, 0, x + b + dx, y + h - b, Graphics.TOP | Graphics.LEFT);
+    }
+    // canh trai / phai
+    for (int dy = 0; dy < mh; dy += ch) {
+      int ph = Math.min(ch, mh - dy);
+      g.drawRegion(im, 0, b, b, ph, 0, x, y + b + dy, Graphics.TOP | Graphics.LEFT);
+      g.drawRegion(im, iw - b, b, b, ph, 0, x + w - b, y + b + dy, Graphics.TOP | Graphics.LEFT);
+    }
+    // giua
+    for (int dy = 0; dy < mh; dy += ch) {
+      int ph = Math.min(ch, mh - dy);
+      for (int dx = 0; dx < mw; dx += cw) {
+        int pw = Math.min(cw, mw - dx);
+        g.drawRegion(im, b, b, pw, ph, 0, x + b + dx, y + b + dy, Graphics.TOP | Graphics.LEFT);
+      }
+    }
+    return true;
   }
 
   /** Khung chinh bo goc. */
@@ -87,6 +184,11 @@ public final class UiSkin {
       g.fillRect(x + 3, y + 4, w, h);                       // bong do
       vGradient(x, y, w, h, themeColor("bg_top", 0x4E3722), themeColor("bg_bottom", 0x33241A));
       if (goldFrame(x, y, w, h, 22)) return;
+    }
+    if (nineImage(NINE_PANEL) != null && w >= 32 && h >= 32) {
+      g.setColor(0x000000);
+      g.fillRoundRect(x + 2, y + 3, w, h, 14, 14);          // bong do
+      if (nine(NINE_PANEL, x, y, w, h)) return;
     }
     g.setColor(0x000000);
     g.fillRoundRect(x + 2, y + 3, w, h, 14, 14);          // bong do
@@ -100,6 +202,7 @@ public final class UiSkin {
 
   /** Khu vuc con (nen toi hon, vien manh). */
   public static void section(int x, int y, int w, int h) {
+    if (nine(NINE_FRAME, x, y, w, h)) return;
     Graphics g = g();
     g.setColor(SECTION);
     g.fillRoundRect(x, y, w, h, 8, 8);
@@ -127,6 +230,10 @@ public final class UiSkin {
 
   /** O tui do. */
   public static void bagSlot(int x, int y, int s, int qualityColor, boolean focus) {
+    if (qualityColor < 0 && nine(NINE_SLOT, x, y, s, s)) {   // o trong: anh o lom
+      if (focus) focus(x, y, s, s);
+      return;
+    }
     Graphics g = g();
     g.setColor(SLOT_BAG_EDGE);
     g.fillRect(x, y, s, s);
@@ -585,6 +692,7 @@ public final class UiSkin {
 
   /** Nen toan man hinh cho menu: go toi chuyen mau, vien dong 2 lop, hoa van goc. */
   public static void screenBackground(int x, int y, int w, int h) {
+    if (nine(NINE_PANEL, x, y, w, h)) return;
     Graphics g = g();
     vGradient(x, y, w, h, themeColor("bg_top", 0x4E3722), themeColor("bg_bottom", 0x33241A));
     if (Hd_FRAME && goldFrame(x, y, w, h, 28)) return;
@@ -659,6 +767,14 @@ public final class UiSkin {
   /** Khung noi dung chinh cua menu: nen toi hon, vien dong mong, bo goc. */
   public static void contentFrame(int x, int y, int w, int h, boolean titleBand) {
     Graphics g = g();
+    if (nineImage(NINE_FRAME) != null && w >= 20 && h >= 20) {
+      g.setColor(0x0A0604);
+      g.fillRoundRect(x, y + 1, w, h, 10, 10);
+      if (nine(NINE_FRAME, x, y, w, h)) {
+        if (titleBand) vGradient(x + 4, y + 4, w - 8, Macro.FONTHEIGHT + 6, 0x5A1A12, 0x34100A);
+        return;
+      }
+    }
     g.setColor(0x0A0604);
     g.fillRoundRect(x, y + 1, w, h, 10, 10);
     g.setColor(0x6A4A2E);

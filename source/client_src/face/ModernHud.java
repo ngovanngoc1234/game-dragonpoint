@@ -40,7 +40,7 @@ public final class ModernHud {
   /** Ban dien thoai: cum nut danh thuong + ky nang goc phai duoi (kieu game nhap vai hanh dong). Launcher APK/iOS bat. */
   public static volatile boolean actionPad = false;
   /** So o ky nang quanh nut danh (lay tu thanh phim tat Q W E R ...). */
-  public static final int PAD_SKILLS = 4;
+  public static final int PAD_SKILLS = 5;
   public static final int F_TOGGLE_TOP = 301, F_TOGGLE_BOT = 302;
   /**
    * Neo cho nut xac nhan (v) / huy (x) tren dien thoai (toa do man hinh, cap nhat moi khung): dat 2 nut canh nhau,
@@ -387,10 +387,19 @@ public final class ModernHud {
 
   /** Nut danh thuong lon goc phai + cac o ky nang xep vong cung ben trai/phia tren; tren hang Tui/Bang/Ban. */
   private static void drawActionPad(Graphics g, GameUI ui, int W, int H, int rowTop, int fh) {
-    int A = Math.max(30, H * 13 / 100);                 // ban kinh nut danh
-    int cx = W - 6 - A, cy = rowTop - 8 - A;            // sat mep phai man
-    int s = Math.max(26, A * 4 / 5);                     // canh o ky nang
-    int R = A + s / 2 + 14;                              // ban kinh vong cung
+    // Bo cuc theo mau Rubi gui: nut Danh lon, phim 1..5 noi vong cung tu duoi-trai len tren-phai,
+    // 2 o con lai xen ke o vong ngoai ben trai; hang icon nho (xac nhan/huy...) nam tren cum.
+    int A = Math.max(28, H * 12 / 100);                 // ban kinh nut danh
+    int s = Math.max(24, A * 7 / 10);                    // canh icon ky nang
+    int r = s / 2 + 4;                                   // ban kinh o ky nang
+    int n = Math.min(PAD_SKILLS, GameUI.HOTBAR_SLOTS);   // so o vong trong
+    double a0 = 235, a1 = 80;                            // goc o dau (duoi-trai) -> o cuoi (tren-phai)
+    double stepDeg = (a0 - a1) / Math.max(1, n - 1);
+    int R = A + r + 8;
+    R = Math.max(R, (int) Math.ceil((2 * r + 8) / (2 * Math.sin(Math.toRadians(stepDeg) / 2))));
+    // dat tam sao cho o duoi cung cham day va o phai nhat khong ra ngoai man
+    int cx = W - 6 - Math.max(A, (int) Math.round(Math.cos(Math.toRadians(a1)) * R) + r);
+    int cy = rowTop - 4 - Math.max(A, (int) Math.round(-Math.sin(Math.toRadians(a0)) * R) + r);
     // nut danh thuong
     g.drawImage(padCircle(A, 0x1A120C, 95, 0xF2D28A, 150, 2), cx - A, cy - A, Graphics.TOP | Graphics.LEFT);
     g.drawImage(padCircle(A * 2 / 3, 0x6B1A1C, 120, 0xF2C463, 120, 2), cx - A * 2 / 3, cy - A * 2 / 3, Graphics.TOP | Graphics.LEFT);
@@ -402,32 +411,31 @@ public final class ModernHud {
     UiSkin.shadowText(t, cx - tw / 2, cy - b.getHeight() / 2, 0xFFE9A8);
     g.setFont(old);
     addBtn(cx - A, cy - A, 2 * A, 2 * A, F_ATTACK);
-    // o ky nang: vong trong Q W E R (goc 190 -> 80), vong ngoai cac o con lai T D F (goc 175 -> 95)
-    int n = Math.min(PAD_SKILLS, GameUI.HOTBAR_SLOTS);
-    int r = s / 2 + 4;
-    // vong du rong de cac o cach nhau it nhat 6 (day cung giua 2 o canh nhau >= 2r + 6)
-    double step = Math.toRadians(75.0 / Math.max(1, n - 1));
-    R = Math.max(R, (int) Math.ceil((2 * r + 6) / (2 * Math.sin(step / 2))));
+    int top = cy - A;
     for (int i = 0; i < n; i++) {
-      double ang = Math.toRadians(200 - i * (75.0 / Math.max(1, n - 1)));   // 200 -> 125: khong o nao ben phai tam, cho trong cho nut xac nhan/huy
-      padSlot(g, ui, i, cx + (int) Math.round(Math.cos(ang) * R), cy - (int) Math.round(Math.sin(ang) * R), r, s);
+      double ang = Math.toRadians(a0 - i * stepDeg);
+      int sy = cy - (int) Math.round(Math.sin(ang) * R);
+      padSlot(g, ui, i, cx + (int) Math.round(Math.cos(ang) * R), sy, r, s);
+      top = Math.min(top, sy - r);
     }
-    // cac o con lai: 2 o dau nam ngang hang ben trai phim 1 / phim 2; cac o sau noi tiep vong cung sau phim 4
+    // vong ngoai: cac o con lai xen giua phim 1-2, 2-3... (kieu to ong) ben trai
     int m = GameUI.HOTBAR_SLOTS - n;
-    double stepDeg = 75.0 / Math.max(1, n - 1);
-    for (int j = 0; j < m; j++) {
-      if (j < 2 && j < n) {
-        double ang = Math.toRadians(200 - j * stepDeg);
-        int ix = cx + (int) Math.round(Math.cos(ang) * R), iy = cy - (int) Math.round(Math.sin(ang) * R);
-        padSlot(g, ui, n + j, ix - (2 * r + 8), iy, r, s);
-      } else {
-        double ang = Math.toRadians(200 - (n + j - 2) * stepDeg);
-        int sy = cy - (int) Math.round(Math.sin(ang) * R);
-        padSlot(g, ui, n + j, cx + (int) Math.round(Math.cos(ang) * R), sy, r, s);
+    if (m > 0) {
+      int gap = 2 * r + 8, R2 = R + r;
+      for (; R2 < R + 4 * r; R2++) {
+        double dIn = Math.sqrt((double) R * R + (double) R2 * R2 - 2.0 * R * R2 * Math.cos(Math.toRadians(stepDeg / 2)));
+        double dOut = 2 * R2 * Math.sin(Math.toRadians(stepDeg) / 2);
+        if (dIn >= gap && dOut >= gap) break;
+      }
+      for (int j = 0; j < m; j++) {
+        double ang = Math.toRadians(a0 - stepDeg / 2 - j * stepDeg);
+        int sy = cy - (int) Math.round(Math.sin(ang) * R2);
+        padSlot(g, ui, n + j, cx + (int) Math.round(Math.cos(ang) * R2), sy, r, s);
+        top = Math.min(top, sy - r);
       }
     }
-    // diem neo (toa do man hinh) cho nut xac nhan / huy dat ngay tren cum ky nang, ben phai
-    padTopY = sc(cy - A - 6);            // ngay tren nut Danh (o phim 5 o tren-trai, khong de)
+    // diem neo (toa do man hinh): hang icon nho xac nhan/huy nam ngay tren cum, sat phai
+    padTopY = sc(top - 6);
     padRightX = sc(W - 4);
     padUnit = sc(Math.max(18, A * 2 / 3));
   }

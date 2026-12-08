@@ -16,7 +16,7 @@ import java.util.Random;
  * Them quai vao ban do thuong NGAY TRONG PHAM VI MAP GOC (khong noi rong map).
  * - Chi nhan ban cac loai quai THUONG dang co tren chinh ban do do (khong boss, khong quai su kien tam thoi).
  * - So quai them = so quai thuong x percent / 100, toi da maxPerMap moi ban do.
- * - Vi tri: o di duoc gan cho quai goc (ban kinh 6 o, cung khu vuc), cach quai khac >= 2 o,
+ * - Vi tri: o di duoc, co dat (lop nen khac 255) ca 3x3 o, gan cho quai goc (ban kinh 6 o, cung khu vuc), cach quai khac >= 2 o,
  *   cach cong dich chuyen / diem hoi sinh / NPC >= 4 o. Hoi sinh giong quai goc.
  * - Chay mot lan luc khoi dong, chi trong bo nho, khong ghi file ban do.
  * Cau hinh (service\bot.xml): extra_monster_percent, extra_monster_max, extra_monster_maps (all | danh sach id).
@@ -44,7 +44,7 @@ public final class MonsterDensity {
             try {
                 Map m = MapServiceImpl.getInstance().getNormalMapByID(md.id);
                 if (m == null) continue;
-                int n = addTo(m, percent, maxPerMap);
+                int n = addTo(m, md, percent, maxPerMap);
                 if (n > 0) { maps++; added += n; }
             } catch (Throwable e) {
                 System.out.println("[MonsterDensity] loi ban do " + md.id + ": " + e);
@@ -54,7 +54,7 @@ public final class MonsterDensity {
                 + maxPerMap + "/ban do" + (only == null ? "" : ", chi ban do " + only) + ", " + (System.currentTimeMillis() - t0) + " ms)");
     }
 
-    private static int addTo(Map m, int percent, int maxPerMap) {
+    private static int addTo(Map m, MapModelData md, int percent, int maxPerMap) {
         ArrayList<Monster> src = new ArrayList<Monster>();
         HashSet<Integer> busy = new HashSet<Integer>();   // o da co quai (x * 1000 + y)
         for (Object o : m.getMonsterList().toArray()) {
@@ -70,6 +70,9 @@ public final class MonsterDensity {
         byte[][] mk = m.unpassMarkArray;
         if (mk == null) return 0;
         int h = mk.length, w = h == 0 ? 0 : mk[0].length;
+        // lop nen: o 255 = troi/khong co dat (o cam cua map goc khong danh dau troi -> quai them bi dung giua troi)
+        byte[] bottom = md.bottomCanvasData;
+        if (bottom == null || bottom.length != w * h) bottom = null;
 
         // diem can tranh: cong dich chuyen, diem hoi sinh, NPC
         ArrayList<int[]> avoid = new ArrayList<int[]>();
@@ -87,6 +90,10 @@ public final class MonsterDensity {
             int x = tpl.getOrgX() + rnd.nextInt(13) - 6, y = tpl.getOrgY() + rnd.nextInt(13) - 6;
             if (x < 1 || y < 1 || x >= w - 1 || y >= h - 1 || mk[y][x] != 0) continue;
             boolean bad = false;
+            // ca o va 8 o quanh phai co dat va di duoc (khong dung mep vuc / giua troi)
+            for (int dy = -1; dy <= 1 && !bad; dy++) for (int dx = -1; dx <= 1; dx++) {
+                if (mk[y + dy][x + dx] != 0 || (bottom != null && (bottom[(y + dy) * w + x + dx] & 0xFF) == 255)) { bad = true; break; }
+            }
             for (int dy = -2; dy <= 2 && !bad; dy++) for (int dx = -2; dx <= 2; dx++) if (busy.contains((x + dx) * 1000 + y + dy)) { bad = true; break; }
             for (int k = 0; k < avoid.size() && !bad; k++) {
                 int[] a = avoid.get(k);

@@ -1707,7 +1707,7 @@ public class ORPMe extends ORPlayer {
         GameUI.getInstance().drawHP(g, super.shtJudgeX + super.shtDrawNameX - Param.getInstance().CAMERAX, super.shtJudgeY + super.shtDrawNameY - Param.getInstance().CAMERAY - _roleHpNameHeight, super.intHP, super.intHPMax, 516456, 429586);
       } else {
 
-        if (super.strDanhHieu != "") {
+        if (super.strDanhHieu != null && super.strDanhHieu.length() > 0) {
           try {
             String[] lstSTR = Helper.split(new StringBuffer(super.strDanhHieu), "-");
             String dh_name = lstSTR[0];

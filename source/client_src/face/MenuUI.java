@@ -2212,7 +2212,7 @@ public class MenuUI implements UIbase {
       DrawBase.drawString("Vị trí", Macro.SCREEN_WIDTH - 12 - this.scroll_OFF, this.tabStyleInstance.GettabBottomY + 2, 16762434, 24);
     }
     this.drawOption(g, this.bytMenuState, this.bytTitleMove == 0 ? Param.getInstance().vTaskList: this.vTempVessel, (short) 12, (short) _y, this.shtOneMenuMove, this.shtOneMenuRoll, this.bytWordMaxH);
-    DrawBase.drawString("N.V tuần hoàn" + Param.getInstance().Recv_Task + "/" + Param.getInstance().Recv_Total_Task, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT - Macro.FONTHEIGHT - 4, 16762434, 17);
+    DrawBase.drawString("N.V tuần hoàn " + Param.getInstance().Recv_Task + "/" + Param.getInstance().Recv_Total_Task, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT - Macro.FONTHEIGHT - 4, 16762434, 17);
   }
 
   // ======================= Tui do kieu moi (template UiSkin) =======================

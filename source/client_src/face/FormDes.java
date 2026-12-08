@@ -25,6 +25,8 @@ import network.NetSend;
 public class FormDes extends Form implements CommandListener {
 
   public static FormDes fd;
+  /** Ban di dong/HD: o nhap nguoi choi vua cham tren man hinh (0 tai khoan, 1 mat khau), -1 = hoi lan luot. Lop nen doc roi tra ve -1. */
+  public static int hdFocus = -1;
   private final String STRING_TITLE_INPUT_NAME = "Nhập Tên Nhân Vật:";
   private final String STRING_TITLE_INPUT_CARD = "Nhập Thông Tin Thẻ Nạp:";
   private final String STRING_TITLE_MAIL = "Viết Thư";

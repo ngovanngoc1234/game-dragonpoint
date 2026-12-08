@@ -1758,6 +1758,7 @@ public class LandUI implements UIbase {
         case 0:
         case 1:
           DCanvas.getInstance().setCanvasState(false);
+          FormDes.hdFocus = this.shtLandRoll;   // chi mo o vua cham (tai khoan hoac mat khau)
           FormDes.getInstance().setLandState(IDefines.STR_LAND_GAME, (byte) 0);
           return;
         case 2:

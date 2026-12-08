@@ -2576,7 +2576,7 @@ public class LandUI implements UIbase {
       g.setColor(IDefines.UI_THEME_TEXT);
       String name = _orplayer.strNickName;
       short level = _orplayer.shtLevel;
-      String Occupation = ORole.getOccName(_orplayer.bytOccupation);
+      String Occupation = ORole.getVocName(_orplayer.bytOccupation);
       String country = _orplayer.bytCountry == 1 ? "Truyền Nhân Rồng" : "Ác Ma";
       String[] info = new String[] {
         FormDes.STRING_INPUT_NAME,

@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 
 /**
- * Phim di chuyen ao (joystick) cho ban dien thoai: vong trang mo ben trai man choi (joystick noi: cham dau trong vung trai thi hien tai do), keo ngon tay de di 4 huong
+ * Phim di chuyen ao (joystick) cho ban dien thoai: chi hien khi cham vao nua trai man (hien ngay duoi ngon cai, nha tay la an), keo ngon tay de di 4 huong
  * (game chi co len/xuong/trai/phai). Gui phim mui ten J2ME (-1 len, -2 xuong, -3 trai, -4 phai) nhu ban phim that.
  * Chi hien khi dang o man choi thuong (DCanvas.joystickWanted), an khi mo menu / popup.
  */
@@ -27,8 +27,8 @@ public final class Joystick {
   private static int downX, downY;
   private static boolean moved;      // tam noi (joystick noi: dat tai cho ngon cai cham), -1 = vi tri mac dinh
   private static Texture ring, knob;
-  /** Do dam luc nghi (0-1). */
-  public static volatile float IDLE_A = 0.16f;
+  /** Do dam khi dang cham (0-1); khong cham thi khong ve. */
+  public static volatile float TOUCH_A = 0.4f;
 
   /** Tam va ban kinh theo kich thuoc man that (diem anh). Dat tren khung chat, ben trai. */
   static float cx(int w, int h) { return fx >= 0 ? fx : Math.max(r(w, h) * 1.35f, w * 0.10f); }
@@ -67,14 +67,11 @@ public final class Joystick {
   /** true = ngon tay nay thuoc joystick (khong gui cho game). */
   static boolean down(int sx, int sy, int p, int w, int h) {
     if (!visible || pointer != -1) return false;
-    float dx = sx - cx(w, h), dy = sy - cy(w, h), R = r(w, h);
-    boolean onRing = dx * dx + dy * dy <= R * R * 2.25f;
-    if (!onRing && !inZone(sx, sy, w, h)) return false;
-    if (!onRing) {
-      // joystick noi: tam dat ngay cho ngon cai (giu trong man)
-      fx = Math.max(R, Math.min(w - R, sx));
-      fy = Math.max(R, Math.min(h - R, sy));
-    }
+    if (!inZone(sx, sy, w, h)) return false;
+    // joystick noi: chi hien khi cham, tam dat ngay duoi ngon cai (giu trong man)
+    float R = r(w, h);
+    fx = Math.max(R, Math.min(w - R, sx));
+    fy = Math.max(R, Math.min(h - R, sy));
     pointer = p;
     downAt = System.currentTimeMillis();
     downX = sx; downY = sy;
@@ -130,16 +127,15 @@ public final class Joystick {
 
   /** Ve len tren khung hinh game (toa do man hinh, y xuong). */
   static void draw(Batch b, int w, int h) {
-    if (!visible) return;
+    if (!visible || pointer == -1) return;   // khong cham: khong ve gi
     if (ring == null) { ring = circle(128, true); knob = circle(64, false); }
     float ox = cx(w, h), oy = cy(w, h), R = r(w, h);
     float px = pointer != -1 ? kx : ox, py = pointer != -1 ? ky : oy;
     float kr = R * 0.45f;
     b.begin();
-    // mo nhat co the: luc nghi chi la vong mong rat nhat, khi cham hien ro hon mot chut
-    b.setColor(1, 1, 1, pointer != -1 ? IDLE_A * 2.6f : IDLE_A);
+    b.setColor(1, 1, 1, TOUCH_A);
     b.draw(ring, ox - R, oy - R, R * 2, R * 2);
-    b.setColor(1, 1, 1, pointer != -1 ? IDLE_A * 3.2f : IDLE_A * 1.2f);
+    b.setColor(1, 1, 1, TOUCH_A * 1.25f);
     b.draw(knob, px - kr, py - kr, kr * 2, kr * 2);
     b.setColor(1, 1, 1, 1);
     b.end();

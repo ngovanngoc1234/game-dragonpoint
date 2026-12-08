@@ -46,6 +46,29 @@ public final class Hd {
     System.out.println("[HD] kho anh: " + KNOWN.size() + " anh, he so toi da x" + maxFactor);
   }
 
+  /** sha anh da nen lai luc build (ban do JPEG) -> sha anh goc, de van tim thay ban HD */
+  private static final Map<String, String> ALIAS = new HashMap<>();
+  static {
+    try (java.io.InputStream in = Hd.class.getResourceAsStream("/lt-sha-alias.tsv")) {
+      if (in != null) {
+        BufferedReader r = new BufferedReader(new java.io.InputStreamReader(in, "UTF-8"));
+        String l;
+        while ((l = r.readLine()) != null) {
+          int t = l.indexOf('\t');
+          if (t > 0) ALIAS.put(l.substring(0, t), l.substring(t + 1).trim());
+        }
+      }
+    } catch (Exception e) {
+      System.err.println("[HD] khong doc duoc lt-sha-alias.tsv: " + e);
+    }
+  }
+
+  /** sha dung de tra kho anh HD (theo anh goc). */
+  public static String key(String sha) {
+    String o = sha == null ? null : ALIAS.get(sha);
+    return o != null ? o : sha;
+  }
+
   public static boolean has(String sha) {
     return sha != null && KNOWN.contains(sha);
   }

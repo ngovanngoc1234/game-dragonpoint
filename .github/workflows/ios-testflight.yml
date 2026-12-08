@@ -10,6 +10,10 @@
 name: iOS TestFlight
 
 on:
+  # day len nhanh nay cung tu build (khi da co secrets) - dung truoc khi quy trinh vao main
+  push:
+    branches: ['claude/project-thread-azqrmy']
+    paths: ['.github/workflows/ios-testflight.yml', 'mobile/**', 'source/client_src/**']
   workflow_dispatch:
     inputs:
       server:
@@ -28,7 +32,12 @@ jobs:
   testflight:
     runs-on: macos-26
     timeout-minutes: 120
+    env:
+      HAS_KEY: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_KEY_P8 != '' }}
     steps:
+      - name: Kiem tra secrets
+        if: env.HAS_KEY != 'true'
+        run: echo "::warning::Chua co secrets ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_P8 -> chi build thu (khong ky, khong tai len). Xem mobile/README.md"
       - uses: actions/checkout@v4
         with:
           lfs: false
@@ -51,7 +60,14 @@ jobs:
         run: |
           set -e
           R=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.name=="ios-assets" or .tag_name=="ios-assets")][0].id')
-          [ -n "$R" ] && [ "$R" != "null" ] || { echo "::error::Chua co Release 'ios-assets' (xem mobile/README.md)"; exit 1; }
+          if [ -z "$R" ] || [ "$R" = "null" ]; then
+            if [ "$HAS_KEY" = "true" ]; then echo "::error::Chua co Release 'ios-assets' (xem mobile/README.md)"; exit 1; fi
+            echo "::warning::Chua co Release 'ios-assets': build thu voi jar/anh rong"
+            mkdir -p client mobile/android/assets/assets-hd
+            python3 -c "import zipfile;z=zipfile.ZipFile('client/LongTinh_DangNhap.jar','w');z.writestr('META-INF/MANIFEST.MF','Manifest-Version: 1.0\\n');z.close()"
+            touch mobile/android/assets/assets-hd/index.tsv
+            exit 0
+          fi
           get() {
             id=$(gh api "repos/$GITHUB_REPOSITORY/releases/$R/assets?per_page=100" --jq ".[] | select(.name==\"$1\") | .id")
             [ -n "$id" ] || { echo "::error::Release 'ios-assets' thieu tep $1"; exit 1; }
@@ -81,6 +97,11 @@ jobs:
           FASTLANE_HIDE_CHANGELOG: '1'
         run: |
           chmod +x ../gradlew
+          if [ "$HAS_KEY" != "true" ]; then
+            # build thu: bien dich + lien ket RoboVM cho iPhone that, khong ky
+            cd .. && ./gradlew -PwithIos -PnoAndroid -PiosSkipSigning=true ios:robovmInstall --stacktrace
+            exit 0
+          fi
           command -v fastlane >/dev/null || brew install fastlane
           fastlane beta
 

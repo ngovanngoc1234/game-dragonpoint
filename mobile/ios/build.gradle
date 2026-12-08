@@ -34,6 +34,7 @@ robovm {
   // (quy trinh GitHub Actions ios-testflight.yml tu tao chung chi + profile bang khoa App Store Connect API)
   if (project.hasProperty('iosSignIdentity')) iosSignIdentity = project.property('iosSignIdentity')
   if (project.hasProperty('iosProvisioningProfile')) iosProvisioningProfile = project.property('iosProvisioningProfile')
+  if (project.findProperty('iosSkipSigning') == 'true') iosSkipSigning = true
   archs = 'arm64'
 }
 

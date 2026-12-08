@@ -45,3 +45,4 @@ mobile/keystore.properties
 *.keystore
 mobile/ios/build/
 mobile/ios/robovm-build/
+mobile/apk/

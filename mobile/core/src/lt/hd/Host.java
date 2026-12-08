@@ -136,8 +136,19 @@ public final class Host {
         t.printStackTrace();
       }
       post(Host::swap);
+      // do toc do ve (bat bang -Dlt.fps=true)
+      if (FPS_LOG) {
+        long now = System.currentTimeMillis();
+        fpsN++; fpsMs += now - lastPaint; if (now - lastPaint > fpsMax) fpsMax = now - lastPaint;
+        if (now - fpsT0 >= 2000) {
+          System.out.println("[HD] fps " + (fpsN * 1000 / Math.max(1, now - fpsT0)) + " ve tb " + (fpsMs / Math.max(1, fpsN)) + "ms max " + fpsMax + "ms");
+          fpsT0 = now; fpsN = 0; fpsMs = 0; fpsMax = 0;
+        }
+      }
     }
   }
+  static final boolean FPS_LOG = Boolean.getBoolean("lt.fps");
+  static long fpsT0, fpsMs, fpsMax; static int fpsN;
 
   /** Luong GL: khung vua ve xong thanh 'front'. */
   static void swap() {

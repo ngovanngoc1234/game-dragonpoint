@@ -65,6 +65,21 @@ public class Graphics {
     });
   }
 
+  /**
+   * Nhu emit nhung khong dat vung cat GL: dung cho hinh da tu cat theo vung cat (region t==0).
+   * Diem anh phu boi hinh da cat trung voi vung cat lam tron, nen bo scissor khong doi ket qua,
+   * nhung cac o lien tiep cua mot tam ghep (ban do, nhan vat) gop duoc thanh mot lan ve thay vi
+   * flush moi o (ban do the gioi hang nghin o -> do may).
+   */
+  private void emitFree(Draw d) {
+    final Object t = target;
+    if (cW() <= 0 || cH() <= 0) return;
+    Host.post(() -> {
+      Gr.use(t, 0, 0, -1, -1);
+      d.draw();
+    });
+  }
+
   private interface Draw { void draw(); }
 
   public void boxScale(int x, int y, int w, int h, double k) {
@@ -340,7 +355,7 @@ public class Graphics {
     }
     final int wf = want();
     final float fxs = (float) xs, fys = (float) ys, fw = (float) w, fh = (float) h;
-    emit(() -> {
+    Draw dr = () -> {
       Image.Src s = i.source(wf);
       Texture tx0 = s.t;
       float tw = tx0.getWidth(), th = tx0.getHeight();
@@ -357,8 +372,10 @@ public class Graphics {
       if (s.flipV) { v0 = 1 - v0; v1 = 1 - v1; }
       float wc = Gr.color(0xFFFFFF, 1f);
       Gr.tex(tx0, dp[0], dp[1], u0, v0, dp[2], dp[3], u1, v0, dp[4], dp[5], u1, v1, dp[6], dp[7], u0, v1, wc);
-    });
+    };
+    if (t == 0 && FREE_CLIP) emitFree(dr); else emit(dr);
   }
+  static final boolean FREE_CLIP = !"false".equals(System.getProperty("lt.freeclip"));
 
   public static double ICON_FILL = 0.8;
   static final int TRACE_X = Integer.getInteger("lt.tracex", -1);

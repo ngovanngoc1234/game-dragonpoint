@@ -424,7 +424,7 @@ public final class ModernHud {
    * phim 1..5 xoan oc tu duoi-trai len tren-phai, 2 o phu ben trai ngoai cung.
    */
   private static final int[][] PAD_POS = {
-    {-95, 57}, {-80, 0}, {-48, -55}, {6, -78}, {72, -72},   // phim 1..5 (5 thap xuong cho xac nhan/huy duoi bang nhiem vu)
+    {-95, 57}, {-80, 0}, {-62, -50}, {-22, -80}, {30, -68},   // phim 1..5 (5 thap xuong cho xac nhan/huy duoi bang nhiem vu)
     {-132, 2}, {-149, 60},                                  // o phu 6, 7
   };
 
@@ -434,13 +434,11 @@ public final class ModernHud {
     int A = 40 * k1000 / 1000;                            // ban kinh nut danh
     int r = Math.max(18, 22 * k1000 / 1000);              // ban kinh o ky nang
     int s = r * 2 * 3 / 4;                                // canh icon trong o
-    int rd = Math.max(16, 20 * k1000 / 1000);             // nut ne
     int lh = javax.microedition.lcdui.Font.getFont(0, 0, javax.microedition.lcdui.Font.SIZE_SMALL).getHeight();
     int safe = Math.max(14, W * 2 / 100);                 // tranh goc bo tron cua dien thoai
-    int cx = W - safe - (78 * k1000 / 1000 + rd);
+    int cx = W - safe - Math.max(A + 2, 30 * k1000 / 1000 + r - 8);   // Rubi bo nut Ne: phim 5 / nut Danh sat mep
     int cy = rowTop - (62 * k1000 / 1000 + r + 2);   // khong con nhan chu duoi o
     // nut danh thuong: hinh tron dac + vong. Rubi: dich cheo vao goc phai duoi them chut (cac o ky nang giu nguyen)
-    cx += 16 * k1000 / 1000;
     cy += 11 * k1000 / 1000;
     final int sx0 = cx, sy0 = cy;                         // ca cum dich cung nut Danh
     g.drawImage(padCircle(A, 0x24160E, 215, 0xF2D28A, 235, 3), cx - A, cy - A, Graphics.TOP | Graphics.LEFT);
@@ -452,8 +450,6 @@ public final class ModernHud {
     UiSkin.shadowText(t, cx - b.stringWidth(t) / 2, cy - b.getHeight() / 2, 0xFFE9A8);
     g.setFont(old);
     addBtn(cx - A, cy - A, 2 * A, 2 * A, F_ATTACK);
-    // nut ne ben phai nut Danh
-    padSmall(g, sx0 + 62 * k1000 / 1000, sy0 - 19 * k1000 / 1000, rd, "»", "Né", F_DODGE);
     // cac o ky nang
     int n = Math.min(PAD_POS.length, GameUI.HOTBAR_SLOTS);
     for (int i = 0; i < n; i++) {

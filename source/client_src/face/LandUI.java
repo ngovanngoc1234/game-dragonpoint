@@ -71,7 +71,7 @@ public class LandUI implements UIbase {
   private final String STRING_WORD_STAR = "Phím * xóa";
   private final String STRING_WORD_SERVER_CLOSE = "Sever này hiện đang đóng";
   private final String LAND_UI_HELP_STR = "Hướng dẫn thao tác:[Phím trái] [Phím giữa] Đồng ý, công kích, nhặt vật phẩm, khóa NPC hoặc những chức năng khác [Phím phải] Bảng, hủy & trở lại [Phím điều hướng] điều khiển hướng di chuyển của nhân vật; [1-8] tương ứng các phím tắt kỹ năng, [9] đổi phím tắt; [0] chức năng chat; [#] thay đổi toàn bộ mục tiêu; [*] đổi mục tiêu bạn;năng chat; [#] thay đổi toàn bộ mục tiêu; [*] đổi mục tiêu bạn";
-  private final String LAND_UI_ABOUT_STR = "Nhà phát hành: Nguyễn Văn Luyện\nFanpage: Long Tinh Truyền Thuyết\nGroup: Long tinh 2 - NVL games";
+  private final String LAND_UI_ABOUT_STR = "Game by Rubi\nFanpage: Long Tinh Truyền Thuyết";
   private final String STRING_CUE_LONGSHAN = "Truyền Nhân Rồng cũng là hậu duệ của Long Tộc vừa lương thiện nhưng cũng có phần hiếu thắng, thời thượng cổ họ từng liên thủ với Thần Tộc đánh bại Ma Tộc, sau đó nhờ trí tuệ vượt trội đã sinh sống phát triển trên Thần Long Đại Lục, trở thành chủ nhân của nơi này.";
   private final String STRING_CUE_HEMUDU = "Hậu duệ của Ma Tộc, từ khi sinh ra đã khắc cốt ghi tâm mối thù hận giữa Nhân Tộc và Ma Tộc. Họ có khả năng thích nghi hoàn cảnh cực tốt, năng lực sinh tồn mãnh liệt và luôn tâm niệm ý chí phục";
   private String OCCUPATION;

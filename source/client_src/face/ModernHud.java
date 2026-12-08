@@ -243,7 +243,7 @@ public final class ModernHud {
     int bx3 = mapX - 6 - r;
     int by1 = topY + r;
     if (actionPad) {
-      // ban dien thoai: gom thanh an/hien - nut 3 gach, cham de mo hang Menu/Thu/Tin/BXH ben trai
+      // ban dien thoai: gom thanh an/hien - 1 nut 3 gach, cham de mo hang Menu/Thu/Tin/BXH va hang Tui/Bang/Ban ben trai
       toggleButton(g, bx3, by1, r, topOpen, true);
       addBtn(bx3 - r, by1 - r, 2 * r, 2 * r, F_TOGGLE_TOP);
       if (topOpen) {
@@ -253,6 +253,17 @@ public final class ModernHud {
           int x = bx3 - (4 - i) * step;
           UiSkin.roundButton(x, by1, r, lb[i], null, i == 2);
           addBtn(x - r, by1 - r, 2 * r, 2 * r, fn[i]);
+        }
+      }
+      // cung nut do mo them hang thu hai ngay duoi: Tui / Bang / Ban (truoc o goc phai duoi, vuong tay)
+      int by2 = by1 + step;
+      if (topOpen) {
+        String[] lb = { "Túi", "Bang", "Bạn" };
+        int[] fn = { F_BAG, F_GUILD, F_FRIEND };
+        for (int i = 0; i < 3; i++) {
+          int x = bx3 - (3 - i) * step;
+          UiSkin.roundButton(x, by2, r, lb[i], null, i == 2);
+          addBtn(x - r, by2 - r, 2 * r, 2 * r, fn[i]);
         }
       }
     } else {
@@ -313,20 +324,8 @@ public final class ModernHud {
     int x2 = x3 - 2 * rr - 4;
     int x1 = x2 - 2 * rr - 4;
     if (actionPad) {
-      // ban dien thoai: Tui/Bang/Ban gom vao thanh an/hien (nut 3 gach goc phai duoi), mo ra sang trai
-      int ty = H - bot - 4 - rr;
-      toggleButton(g, x3, ty, rr, botOpen, true);
-      addBtn(x3 - rr, ty - rr, 2 * rr, 2 * rr, F_TOGGLE_BOT);
-      if (botOpen) {
-        String[] lb = { "Túi", "Bang", "Bạn" };
-        int[] fn = { F_BAG, F_GUILD, F_FRIEND };
-        for (int i = 0; i < 3; i++) {
-          int x = x3 - (3 - i) * (2 * rr + 4);
-          UiSkin.roundButton(x, ty, rr, lb[i], null, i == 2);
-          addBtn(x - rr, ty - rr, 2 * rr, 2 * rr, fn[i]);
-        }
-      }
-      drawActionPad(g, ui, W, H, ty - rr, fh);
+      // ban dien thoai: Tui/Bang/Ban da gom vao nut an/hien goc phai tren; goc phai duoi danh cho cum chien dau
+      drawActionPad(g, ui, W, H, H - bot - 4, fh);
     } else {
     UiSkin.roundButton(x1, baseY, rr, "Túi", "B", false);
     addBtn(x1 - rr, baseY - rr, 2 * rr, 2 * rr + fh, F_BAG);

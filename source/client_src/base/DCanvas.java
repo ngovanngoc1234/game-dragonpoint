@@ -254,8 +254,6 @@ public class DCanvas extends Canvas implements Runnable {
   public static boolean panOn, panWanted, relayoutLater;
   public static int trX, trY;   // do lech dang ap cho Graphics lop menu
   private static final int PAN_W = 780, PAN_H = 500;   // khung popup gon, can doi voi man 1000x562
-  /** Ti le toi da cua the popup so voi man (phan tram). */
-  public static int PAN_MAX_W_PCT = 76, PAN_MAX_H_PCT = 86;
 
   private static void derived(int w, int h) {
     Macro.bytMaxHintWidth = (byte)Math.max(0, Math.min(127, w / 16 - 2));
@@ -312,10 +310,8 @@ public class DCanvas extends Canvas implements Runnable {
     panWanted = on;
     int fw = fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fh = fullH > 0 ? fullH : Macro.SCREEN_HEIGHT;
     // the popup gon giua man: khong qua 76% be ngang va 86% be cao man (dien thoai ngang thap), chu van to
-    boolean inGame = this.UGameMain instanceof GameUI;   // man dang nhap giu khung rieng (680x440) da can chinh
-    int cw = inGame ? Math.min(panW, fw * PAN_MAX_W_PCT / 100) : panW, ch = inGame ? Math.min(panH, fh * PAN_MAX_H_PCT / 100) : panH;
-    if (on && (fw >= cw + panMX || fh >= ch + panMY)) {
-      int pw = Math.min(fw, cw), ph = Math.min(fh, ch);
+    if (on && (fw >= panW + panMX || fh >= panH + panMY)) {
+      int pw = Math.min(fw, panW), ph = Math.min(fh, panH);
       panOX = (fw - pw) / 2;
       panOY = (fh - ph) / 2;
       Macro.SCREEN_WIDTH = (short) pw;
@@ -1442,19 +1438,19 @@ public class DCanvas extends Canvas implements Runnable {
   public void drawSoftkey(Graphics g, byte _wordtype, byte _wordL, byte _wordR, boolean _type) {
     if (_type && common.UiSkin.enabled()) {
       // nut Xac Nhan / Tro Ve kieu moi: nut vang to, de bam
-      int h = Macro.FONTHEIGHT + 14;
+      int h = Macro.FONTHEIGHT + 8;
       int y = Macro.SCREEN_HEIGHT - h - 5;
       int wl = 0, wr = 0;
       boolean anch = softAnchored();
       if (anch) y = softAnchorY;
       if (_wordL != 100) {
-        wl = Math.max(110, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL]) + 40);
+        wl = Math.max(92, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL]) + 28);
         int lx = anch ? softAnchorCX - SOFT_GAP / 2 - wl : 14;
         common.UiSkin.goldButton(lx, y, wl, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], this.buttonLeftFlash != 0);
         if (anch) softL = new int[] { lx, y, wl, h };
       }
       if (_wordR != 100) {
-        wr = Math.max(110, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 40);
+        wr = Math.max(92, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 28);
         int rx = anch ? (_wordL != 100 ? softAnchorCX + SOFT_GAP / 2 : softAnchorCX - wr / 2) : Macro.SCREEN_WIDTH - 14 - wr;
         common.UiSkin.goldButton(rx, y, wr, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], this.buttonRightFlash != 0);
         if (anch) softR = new int[] { rx, y, wr, h };

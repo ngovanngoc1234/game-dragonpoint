@@ -7,8 +7,8 @@ def theme = project.findProperty('theme') ?: 'modern'
 // Khung logic toi thieu tren dien thoai (desktop 1000x560): nho hon = chu, nut to hon. -PuiW=1000 -PuiH=560 de nhu desktop
 def uiW = project.findProperty('uiW') ?: '900'
 def uiH = project.findProperty('uiH') ?: '420'
-// Co chu lon (don vi logic, desktop 16): -PfontPx=16 de nhu desktop
-def fontPx = project.findProperty('fontPx') ?: '18'
+// Co chu lon (don vi logic, desktop 16): -PfontPx=18 cho chu to hon
+def fontPx = project.findProperty('fontPx') ?: '16'
 
 // Khoa ky APK co dinh: tao mot lan (xem mobile/README.md), ghi vao mobile/keystore.properties (KHONG dua len git):
 //   storeFile=C:/Users/Admin/longtinh-release.jks  storePassword=...  keyAlias=longtinh  keyPassword=...

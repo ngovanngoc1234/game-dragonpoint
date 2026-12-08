@@ -33,7 +33,8 @@ compileJava {
   options.compilerArgs += ['-nowarn', '-Xlint:none']
 }
 java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
-compileJava.options.release = 17
+// Java 8: ban iOS (RoboVM/MobiVM) chi doc duoc bytecode va API muc Java 8
+compileJava.options.release = 8
 dependencies {
   api "com.badlogicgames.gdx:gdx:$gdxVersion"
   api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"

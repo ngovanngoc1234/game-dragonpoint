@@ -35,3 +35,8 @@ client_hd15/
 backups/
 # Ban trung voi anh_map
 client_mapfull/
+mobile/keystore.properties
+*.jks
+*.keystore
+mobile/ios/build/
+mobile/ios/robovm-build/

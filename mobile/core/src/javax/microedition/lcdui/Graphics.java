@@ -307,6 +307,20 @@ public class Graphics {
 
   /** Ve vung (xs,ys,w,h) cua anh, bien doi t, vao o (xd,yd) kich thuoc (dw,dh) logic. */
   private void region(Image i, double xs, double ys, double w, double h, int t, double xd, double yd, double dw, double dh) {
+    if (t == 0) {
+      // ve ca anh ghep kem setClip (cach J2ME cat mot o tu tam ghep): chi ve phan nam trong vung cat, nhu ve mot vung con.
+      // Nho vay buoc lui nua diem anh ben duoi giu cho loc tuyen tinh khong lay mau o ben canh trong tam ghep
+      // (vet ke mo giua cac o khi he so man hinh khac 1).
+      double gx = xd + tx, gy = yd + ty;
+      double L = Math.max(gx, ax), R = Math.min(gx + dw, ax + aw), T = Math.max(gy, ay), B = Math.min(gy + dh, ay + ah);
+      if (R <= L || B <= T) return;
+      if (L > gx || R < gx + dw || T > gy || B < gy + dh) {
+        double kx = w / dw, ky = h / dh;
+        xs += (L - gx) * kx; ys += (T - gy) * ky;
+        w = (R - L) * kx; h = (B - T) * ky;
+        xd = L - tx; yd = T - ty; dw = R - L; dh = B - T;
+      }
+    }
     double[] m = Gfx.trans(t, w, h);
     double sx = dw / (Gfx.swaps(t) ? h : w), sy = dh / (Gfx.swaps(t) ? w : h);
     double[][] sc = { { 0, 0 }, { w, 0 }, { w, h }, { 0, h } };
@@ -330,8 +344,11 @@ public class Graphics {
       if (DBG_NEAREST && s.flipV) tx0.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
       float u0 = (s.ox + fxs) * s.f / tw, u1 = (s.ox + fxs + fw) * s.f / tw;
       float v0 = (s.oy + fys) * s.f / th, v1 = (s.oy + fys + fh) * s.f / th;
-      // lui nua diem anh vao trong: loc tuyen tinh khong lay mau o vung ke ben (vet ke giua cac o gach)
-      float in = 0.5f;
+      // ve mot phan cua texture (o trong tam ghep): lui nua diem anh vao trong de loc tuyen tinh khong lay mau o ben canh.
+      // ve ca texture (thuong kem setClip de cat o): KHONG lui, neu khong anh bi gian lech toi nua diem anh
+      // va canh cac o cat ra lo vet ke (man dang nhap: title.png 710x415 ve tung o bang clip).
+      boolean sub = u0 > 1e-4f || v0 > 1e-4f || u1 < 1 - 1e-4f || v1 < 1 - 1e-4f;
+      float in = sub ? 0.5f : 0f;
       float iu = Math.min(in / tw, (u1 - u0) / 2), iv = Math.min(in / th, (v1 - v0) / 2);
       u0 += iu; u1 -= iu; v0 += iv; v1 -= iv;
       if (s.flipV) { v0 = 1 - v0; v1 = 1 - v1; }

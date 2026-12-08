@@ -181,6 +181,8 @@ public final class Host {
     Gr.batch.draw(front.getColorBufferTexture(), 0, 0, front.getWidth(), front.getHeight(), 0, 0, front.getWidth(), front.getHeight(), false, FLIP);
     Gr.batch.end();
     Gr.batch.enableBlending();
+    Joystick.update();
+    Joystick.draw(Gr.batch, w, h);
     String p = shotReq;
     if (p != null) {
       shotReq = null;
@@ -417,11 +419,26 @@ public final class Host {
       key(Keys.from(k, shift), false);
       return true;
     }
-    @Override public boolean touchDown(int x, int y, int p, int b) { if (p == 0) pointerDown(lx(x), ly(y)); return true; }
-    @Override public boolean touchUp(int x, int y, int p, int b) { if (p == 0) pointerUp(lx(x), ly(y)); return true; }
+    // ngon tay giu phim di chuyen ao khong gui cho game; ngon tay con lai (ngon dau tien cham ngoai joystick) la con tro cua game
+    int gameP = -1;
+    @Override public boolean touchDown(int x, int y, int p, int b) {
+      if (Joystick.down(x, y, p, Gdx.graphics.getWidth(), Gdx.graphics.getHeight())) return true;
+      if (gameP != -1 && gameP != p) return true;
+      gameP = p;
+      pointerDown(lx(x), ly(y));
+      return true;
+    }
+    @Override public boolean touchUp(int x, int y, int p, int b) {
+      if (Joystick.up(p)) return true;
+      if (p != gameP) return true;
+      gameP = -1;
+      pointerUp(lx(x), ly(y));
+      return true;
+    }
     @Override public boolean touchDragged(int x, int y, int p) {
+      if (Joystick.drag(x, y, p, Gdx.graphics.getWidth(), Gdx.graphics.getHeight())) return true;
       Displayable d = current;
-      if (p == 0 && d instanceof Canvas) { int X = lx(x), Y = ly(y); EVENTS.execute(() -> ((Canvas) d).hdPointerDragged(X, Y)); }
+      if (p == gameP && d instanceof Canvas) { int X = lx(x), Y = ly(y); EVENTS.execute(() -> ((Canvas) d).hdPointerDragged(X, Y)); }
       return true;
     }
   };
@@ -458,6 +475,9 @@ public final class Host {
     switch (a[0]) {
       case "shot": shot(new java.io.File(arg).getAbsolutePath()); break;
       case "wait": Thread.sleep(Long.parseLong(arg)); break;
+      case "touch": { String[] q = arg.split(" "); INPUT.touchDown(Integer.parseInt(q[0]), Integer.parseInt(q[1]), 0, 0); break; }
+      case "drag": { String[] q = arg.split(" "); INPUT.touchDragged(Integer.parseInt(q[0]), Integer.parseInt(q[1]), 0); break; }
+      case "release": { String[] q = arg.split(" "); INPUT.touchUp(Integer.parseInt(q[0]), Integer.parseInt(q[1]), 0, 0); break; }
       case "key": { int k = Integer.parseInt(arg); key(k, true); Thread.sleep(60); key(k, false); break; }
       case "tap": {
         String[] xy = arg.split(" ");

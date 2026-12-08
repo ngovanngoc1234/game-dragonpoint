@@ -16,6 +16,7 @@ public class AndroidLauncher extends AndroidApplication {
     c.useCompass = false;
     LtGame.server = BuildConfig.SERVER;
     lt.hd.Theme.defaultName = BuildConfig.THEME;
+    lt.hd.Joystick.enabled = true;   // phim di chuyen ao
     lt.hd.Hd.minW = BuildConfig.UI_W;
     lt.hd.Hd.minH = BuildConfig.UI_H;
     javax.microedition.lcdui.Font.setLargePx(BuildConfig.FONT_PX);

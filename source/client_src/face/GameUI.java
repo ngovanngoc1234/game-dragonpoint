@@ -1409,6 +1409,19 @@ IDefines {
   private int luX() { return this.selOnPad() ? ModernHud.padRightX - this.selStep() * 3 / 2 - 6 : this.LeftUpX; }
   private int luY() { return this.selOnPad() ? this.ruY() : this.LeftUpY; }
 
+  /**
+   * Nut xac nhan (v): voi NPC / ruong / vat pham nhiem vu thi xac nhan nhu cu; voi quai va nguoi choi
+   * khong danh nua (danh chi bang nut Danh) ma chuyen sang muc tieu ke tiep.
+   */
+  private void selConfirm() {
+    byte t = Param.getInstance().bytSelectType;
+    if (ModernHud.actionPad && (t == 2 || t == 3) && !ORPMe.ME.blnStall) {
+      ORPMe.ME.cycleTarget();
+      return;
+    }
+    ORPMe.ME.doLeftKey();
+  }
+
   private int tgX() { return this.luX() - this.selStep() - 6; }
 
   /** Nut doi muc tieu: vong tron toi + tam ngam vang, ben trai nut xac nhan. */
@@ -3455,7 +3468,7 @@ IDefines {
         return;
       }
       if (DCanvas.getInstance().IsPointerDown(this.luX() - 16, this.luY() - 16, 32, 32)) {
-        ORPMe.ME.doLeftKey();
+        this.selConfirm();
         return;
       }
     }
@@ -3474,7 +3487,7 @@ IDefines {
           ORPMe.ME.doRightKey();
         }
       } else if ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && DCanvas.getInstance().IsPointerDown(this.luX() - 16, this.luY() - 16, 32, 32)) {
-        ORPMe.ME.doLeftKey();
+        this.selConfirm();
       } else if (DCanvas.getInstance().IsPointerDown(this.LeftDownX - 16, this.LeftDownY - 16, 32, 32)) {
         DCanvas.getInstance().buttonRightFlash = 1;
         DCanvas.getInstance().buttonRightFlash = 0;

@@ -21,6 +21,7 @@ public class IOSLauncher extends IOSApplication.Delegate {
     LtGame.server = IosConfig.SERVER;
     lt.hd.Theme.defaultName = IosConfig.THEME;
     lt.hd.Joystick.enabled = true;   // phim di chuyen ao
+    face.ModernHud.actionPad = true;  // nut danh + ky nang goc phai, thanh phim tat an/hien
     lt.hd.Hd.minW = 900;
     lt.hd.Hd.minH = 420;
     javax.microedition.lcdui.Font.setLargePx(16);

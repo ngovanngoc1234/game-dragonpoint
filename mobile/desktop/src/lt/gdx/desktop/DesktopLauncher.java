@@ -12,6 +12,7 @@ public class DesktopLauncher {
   public static void main(String[] a) {
     String root = System.getProperty("lt.root", "../hdclient");
     String jar = System.getProperty("lt.jar", "../client/LongTinh_DangNhap.jar");
+    if (Boolean.getBoolean("lt.joy")) face.ModernHud.actionPad = true;   // thu giao dien dien thoai tren may tinh
     Lwjgl3ApplicationConfiguration c = new Lwjgl3ApplicationConfiguration();
     c.setTitle("Long Tinh");
     c.setWindowedMode(Integer.getInteger("lt.w", 1280), Integer.getInteger("lt.h", 720));

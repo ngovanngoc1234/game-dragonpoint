@@ -1395,6 +1395,11 @@ IDefines {
     this.doMoveKey(keyIndex);
   }
 
+  /** Ve icon + hoi chieu cua o phim tat thu slot (0 = Q ...) tai (x, y) canh s. */
+  public void drawHotbarSlot(Graphics g, int slot, int x, int y, int s) {
+    this.drawShortcutSlot(g, x, y, s, this.hotbarShortcutIndex(slot));
+  }
+
   public void drawModernHotbar(Graphics g, int x, int y, int s, int gap) {
     boolean big = s >= 34;
     for (int i = 0; i < HOTBAR_SLOTS; i++) {

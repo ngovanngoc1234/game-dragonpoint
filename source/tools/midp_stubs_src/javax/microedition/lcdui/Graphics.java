@@ -15,4 +15,8 @@ public void drawChar(char c,int x,int y,int a){}public void drawChars(char[] d,i
 public void drawImage(Image i,int x,int y,int a){}
 public void drawRegion(Image i,int xs,int ys,int w,int h,int t,int xd,int yd,int a){}
 public void copyArea(int xs,int ys,int w,int h,int xd,int yd,int a){}
-public void drawRGB(int[] d,int o,int s,int x,int y,int w,int h,boolean al){}}
+public void drawRGB(int[] d,int o,int s,int x,int y,int w,int h,boolean al){}
+// Chi co tren client HD / di dong (bo theme); may J2ME that khong co -> UiSkin bat loi va ve kieu khac.
+public boolean part(String n,int x,int y,int w,int h){return false;}
+public int themeColor(String k,int d){return d;}
+}

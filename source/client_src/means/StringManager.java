@@ -373,11 +373,12 @@ public class StringManager {
       for (int i = 1; i <= _tempstr.length(); ++i) {
         short _place = (short) _tempstr.indexOf("#");
         if (_place != -1) {
-          String _str0 = _tempstr.substring(0, _place);
-          _vector.addElement(_str0);
           if (_place + 3 > _tempstr.length()) {
+            // ma # cuoi chuoi (vd "#E" ket thuc doan mau): giu nguyen phan con lai, khong them lan hai
             break;
           }
+          String _str0 = _tempstr.substring(0, _place);
+          _vector.addElement(_str0);
           String _str1 = _tempstr.substring(_place, _place + 3);
           if (_str1.equals("#NC")) {
             _str1 = ORPMe.ME.strNickName;

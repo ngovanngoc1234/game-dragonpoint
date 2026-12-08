@@ -1123,7 +1123,7 @@ public class ORPlayer extends ORole implements IRoleDefine {
             _fcolor = 2809068;
             _bcolor = 156560;
           }
-          if (super.strDanhHieu != "") {
+          if (super.strDanhHieu != null && super.strDanhHieu.length() > 0) {
             try {
               String[] lstSTR = Helper.split(new StringBuffer(super.strDanhHieu), "-");
               String dh_name = lstSTR[0];
@@ -1138,7 +1138,7 @@ public class ORPlayer extends ORole implements IRoleDefine {
           }
           StringManager.drawMarginateString2(g, 0, _fcolor, super.strDrawName + super.strDebugInfo, super.shtJudgeX + super.shtDrawNameX - Param.getInstance().CAMERAX, super.shtJudgeY + super.shtDrawNameY - Param.getInstance().CAMERAY - _roleHpNameHeight, 33);
         } else {
-          if (super.strDanhHieu != "") {
+          if (super.strDanhHieu != null && super.strDanhHieu.length() > 0) {
             try {
               String[] lstSTR = Helper.split(new StringBuffer(super.strDanhHieu), "-");
               String dh_name = lstSTR[0];

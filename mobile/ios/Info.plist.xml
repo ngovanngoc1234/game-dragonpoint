@@ -55,6 +55,9 @@
         <key>NSAllowsArbitraryLoads</key>
         <true/>
     </dict>
+    <!-- chi dung TCP thuong, khong ma hoa rieng: TestFlight khong hoi lai giay to xuat khau ma hoa -->
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
     <key>UIRequiresFullScreen</key>
     <true/>
 </dict>

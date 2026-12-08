@@ -2,6 +2,8 @@ pluginManagement {
   repositories { google(); mavenCentral(); gradlePluginPortal() }
 }
 rootProject.name = 'longtinh-mobile'
-include 'core', 'desktop', 'android'
+include 'core', 'desktop'
+// -PnoAndroid: bo module Android (may build iOS tren CI khong can Android SDK)
+if (!providers.gradleProperty('noAndroid').isPresent()) include 'android'
 // iOS chi build tren Mac (can Xcode); tren Windows bo qua de khong tai plugin RoboVM
 if (System.getProperty('os.name').toLowerCase().contains('mac') || providers.gradleProperty('withIos').isPresent()) include 'ios'

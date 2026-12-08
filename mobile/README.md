@@ -54,11 +54,28 @@ Module `ios/` chi duoc nap khi chay tren Mac (hoac them `-PwithIos`).
 2. Thu tren may ao: `./gradlew ios:launchIPhoneSimulator -Pserver=IP:7000`
 3. Cai len iPhone that: dien `robovm.iosSignIdentity` va `robovm.iosProvisioningProfile` trong `ios/build.gradle`
    (ten lay tu Xcode > Settings > Accounts), roi `./gradlew ios:launchIOSDevice`.
-4. Phat qua TestFlight: `./gradlew ios:createIPA`, tai file .ipa len App Store Connect bang ung dung Transporter.
+4. Phat qua TestFlight tren Mac: `./gradlew ios:createIPA`, tai file .ipa len App Store Connect bang ung dung Transporter.
+
+### TestFlight khong can may Mac (GitHub Actions)
+Quy trinh `.github/workflows/ios-testflight.yml` build tren may Mac ao cua GitHub (macos-26, Xcode 26), tu tao chung chi
+Apple Distribution + provisioning profile tam bang khoa API, ky, tai len TestFlight roi thu hoi chung chi tam
+(`ios/fastlane/Fastfile`). Lam mot lan:
+1. Tham gia Apple Developer Program. Trong App Store Connect > Users and Access > Integrations > App Store Connect API:
+   tao khoa quyen **Admin**, ghi Issuer ID, Key ID, tai file `AuthKey_XXXX.p8` (chi tai duoc 1 lan).
+2. App Store Connect > Apps > (+) New App: iOS, ten "Long Tinh", bundle id `vn.longtinh.mobile`
+   (chua co trong danh sach thi chay quy trinh mot lan, no tu dang ky bundle id roi bao loi, sau do tao app).
+3. GitHub repo > Settings > Secrets and variables > Actions, them: `ASC_KEY_ID`, `ASC_ISSUER_ID`,
+   `ASC_KEY_P8` (base64 cua file .p8: PowerShell `[Convert]::ToBase64String([IO.File]::ReadAllBytes("AuthKey_XXXX.p8"))`),
+   `LT_SERVER` (IP_CONG_KHAI:7000).
+4. Tao ban nhap Release ten `ios-assets` (Releases > Draft a new release, KHONG bam Publish) va dinh kem:
+   `android-assets.zip` (PowerShell: `Compress-Archive mobile\android\assets\* android-assets.zip`) va
+   `client/LongTinh_DangNhap.jar`. Cap nhat lai hai tep nay moi khi anh HD / jar game doi.
+5. Actions > iOS TestFlight > Run workflow. Khoang 20-40 phut sau ban moi hien trong TestFlight
+   (so build = so lan chay). File .ipa cung duoc giu 7 ngay trong muc Artifacts cua lan chay.
 
 Ghi chu ky thuat:
-- iOS chay bang RoboVM/MobiVM (`robovmVersion` trong `gradle.properties`, khop libGDX 1.13.1). Neu Xcode moi bao loi,
-  nang ca `gdxVersion` (1.14.x) va `robovmVersion` (2.3.26 hoac 3.0.x) cung luc.
+- iOS chay bang RoboVM/MobiVM 3.0.2 (`robovmVersion`) voi libGDX `iosGdxVersion` 1.14.2 (Apple bat buoc Xcode 26 tu 28/04/2026);
+  Android/desktop van dung `gdxVersion`. `-PnoAndroid` bo module Android khi chi build iOS.
 - `core` bien dich muc Java 8 va chi dung API co trong RoboVM (da kiem tra bien dich voi robovm-rt 2.3.22).
 - Dia chi may chu cho iOS cung qua `-Pserver=IP:7000`; may chu dung TCP thuong nen Info.plist cho phep ket noi khong TLS.
 

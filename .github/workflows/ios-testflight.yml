@@ -1,0 +1,94 @@
+# Build ban iOS (RoboVM) tren may Mac cua GitHub va tai len TestFlight.
+# Chay tay: tab Actions > "iOS TestFlight" > Run workflow.
+# Can (mot lan):
+#  - Secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (noi dung file AuthKey_XXXX.p8 ma hoa base64), tuy chon LT_SERVER (IP:7000)
+#  - Ban nhap Release ten "ios-assets" (de nhap = chi chu repo tai duoc) chua 2 tep:
+#      android-assets.zip      = noi dung mobile/android/assets (tao bang python tools/pack_android_assets.py)
+#      LongTinh_DangNhap.jar   = client/LongTinh_DangNhap.jar
+#  - Ung dung vn.longtinh.mobile da tao tren App Store Connect
+# Huong dan day du: mobile/README.md muc iOS / TestFlight.
+name: iOS TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      server:
+        description: 'Dia chi may chu cho iPhone (IP:7000). De trong = dung secret LT_SERVER'
+        required: false
+        default: ''
+
+permissions:
+  contents: write   # doc tep cua ban nhap Release "ios-assets"
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Chon Xcode 26 moi nhat
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          echo "Dung $X"
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
+
+      - name: Tai anh HD va jar game tu ban nhap Release "ios-assets"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          R=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.name=="ios-assets" or .tag_name=="ios-assets")][0].id')
+          [ -n "$R" ] && [ "$R" != "null" ] || { echo "::error::Chua co Release 'ios-assets' (xem mobile/README.md)"; exit 1; }
+          get() {
+            id=$(gh api "repos/$GITHUB_REPOSITORY/releases/$R/assets?per_page=100" --jq ".[] | select(.name==\"$1\") | .id")
+            [ -n "$id" ] || { echo "::error::Release 'ios-assets' thieu tep $1"; exit 1; }
+            gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "$2"
+            ls -la "$2"
+          }
+          mkdir -p client mobile/android/assets
+          get LongTinh_DangNhap.jar client/LongTinh_DangNhap.jar
+          get android-assets.zip /tmp/android-assets.zip
+          unzip -q -o /tmp/android-assets.zip -d mobile/android/assets
+          # zip nen tu Windows co the boc them mot thu muc "assets/"
+          if [ -d mobile/android/assets/assets/assets-hd ]; then mv mobile/android/assets/assets/* mobile/android/assets/ && rmdir mobile/android/assets/assets; fi
+          test -f mobile/android/assets/assets-hd/index.tsv || { echo "::error::android-assets.zip khong dung cau truc (can assets-hd/, fonts/, MANIFEST.MF o goc)"; exit 1; }
+          du -sh mobile/android/assets
+
+      - name: So build tang dan
+        run: sed -i '' "s/^app.build=.*/app.build=${{ github.run_number }}/" mobile/ios/robovm.properties
+
+      - name: Build, ky va tai len TestFlight
+        working-directory: mobile/ios
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          LT_SERVER: ${{ inputs.server != '' && inputs.server || secrets.LT_SERVER }}
+          FASTLANE_SKIP_UPDATE_CHECK: '1'
+          FASTLANE_HIDE_CHANGELOG: '1'
+        run: |
+          chmod +x ../gradlew
+          command -v fastlane >/dev/null || brew install fastlane
+          fastlane beta
+
+      - name: Giu file .ipa (7 ngay)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LongTinh-ios-${{ github.run_number }}
+          path: mobile/ios/build/LongTinh.ipa
+          retention-days: 7
+          if-no-files-found: ignore

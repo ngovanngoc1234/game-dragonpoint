@@ -445,9 +445,9 @@ public final class ModernHud {
     int cx = W - safe - (78 * k1000 / 1000 + rd);
     int cy = rowTop - (62 * k1000 / 1000 + r + lh);
     // nut danh thuong: hinh tron dac + vong. Rubi: dich cheo vao goc phai duoi them chut (cac o ky nang giu nguyen)
-    final int sx0 = cx, sy0 = cy;
     cx += 9 * k1000 / 1000;
     cy += 11 * k1000 / 1000;
+    final int sx0 = cx, sy0 = cy;                         // ca cum dich cung nut Danh
     g.drawImage(padCircle(A, 0x24160E, 215, 0xF2D28A, 235, 3), cx - A, cy - A, Graphics.TOP | Graphics.LEFT);
     g.drawImage(padCircle(A * 3 / 4, 0x7A2A1C, 235, 0xF2C463, 200, 2), cx - A * 3 / 4, cy - A * 3 / 4, Graphics.TOP | Graphics.LEFT);
     javax.microedition.lcdui.Font old = g.getFont();
@@ -458,7 +458,7 @@ public final class ModernHud {
     g.setFont(old);
     addBtn(cx - A, cy - A, 2 * A, 2 * A, F_ATTACK);
     // nut ne ben phai nut Danh
-    padSmall(g, sx0 + 75 * k1000 / 1000, sy0 - 8 * k1000 / 1000, rd, "»", "Né", F_DODGE);
+    padSmall(g, sx0 + 66 * k1000 / 1000, sy0 - 19 * k1000 / 1000, rd, "»", "Né", F_DODGE);
     // cac o ky nang
     int n = Math.min(PAD_POS.length, GameUI.HOTBAR_SLOTS);
     for (int i = 0; i < n; i++) {
@@ -470,7 +470,8 @@ public final class ModernHud {
     int clusterTop = cy - A;
     for (int i = 0; i < n; i++) clusterTop = Math.min(clusterTop, sy0 + PAD_POS[i][1] * k1000 / 1000 - r);
     // ngay duoi bang nhiem vu, sat mep phai (Rubi: thu nho bang nhiem vu, dat xac nhan/huy ben duoi)
-    int right = W - safe, bottom = questBottom + 6 + unit;
+    // Rubi: xac nhan/huy dat len tren cum ky nang, sat mep phai
+    int right = W - safe, bottom = Math.max(questBottom + 4 + unit, clusterTop - 4);
     padTopY = sc(bottom);
     padRightX = sc(right);
     padUnit = sc(unit);

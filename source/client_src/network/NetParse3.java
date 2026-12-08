@@ -178,7 +178,16 @@ public class NetParse3 {
                         Rms.saveID(Rms.strRmsName, Rms.strRmsPassword, Rms.blnIsSaveLandInfo);
                         Rms.saveUseCode(Rms.blnIsSava);
                     }
-                    if (Param.getInstance().Tip_Content == null) {
+                    if (NetSend.reloadPending) {
+                        // Doi nhan vat: vua dang nhap lai -> bo qua man chon may chu, chon lai may chu cu de nhan
+                        // danh sach nhan vat (750). Phai tat chooseServise: LandUI xet co nay truoc chooseRole.
+                        NetSend.reloadPending = false;
+                        LandUI.getInstance().chooseServise = false;
+                        if (Macro.RELOAD_Server_ID <= 0 && Macro.shtsServerList != null && Macro.shtsServerList.length > 0) {
+                            Macro.RELOAD_Server_ID = Macro.shtsServerList[0];
+                        }
+                        NetSend.getInstance().sendSelectServer(Macro.RELOAD_Server_ID);
+                    } else if (Param.getInstance().Tip_Content == null) {
                         NetSend.getInstance().sendLoadingTips();
                     }
                     break;

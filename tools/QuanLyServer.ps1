@@ -149,8 +149,13 @@ function Update-AdminTokenConfig {
 # ------------------------------------------------------------------ tien trinh server
 
 function Get-ServerProcesses {
+    # Server mo bang quyen Administrator (ChayServer.bat "Run as administrator") thi CommandLine = null khi
+    # QuanLyServer chay quyen thuong -> nhan them tien trinh java dang giu cong cua server.
+    $ownerPids = @(Get-NetTCPConnection -State Listen -LocalPort $serverPorts -ErrorAction SilentlyContinue |
+        ForEach-Object { [int]$_.OwningProcess } | Sort-Object -Unique)
     return @(Get-CimInstance Win32_Process -Filter "Name='java.exe' OR Name='javaw.exe'" |
-        Where-Object { $_.CommandLine -like '*hero.entrance.R_HeroStart*' })
+        Where-Object { $_.CommandLine -like '*hero.entrance.R_HeroStart*' -or
+            ((-not $_.CommandLine) -and ($ownerPids -contains [int]$_.ProcessId)) })
 }
 
 function Get-Listeners {
@@ -232,7 +237,7 @@ function Stop-Server {
         Stop-Process -Id $process.ProcessId -Force -ErrorAction SilentlyContinue
         Write-Host "Da buoc dung server PID $($process.ProcessId)"
     }
-    if (-not (Wait-ServerExit 15)) { throw "Khong dung duoc tien trinh server." }
+    if (-not (Wait-ServerExit 15)) { throw "Khong dung duoc tien trinh server. Neu server mo bang quyen Administrator, hay chay QuanLyServer.bat bang quyen Administrator (chuot phai > Run as administrator)." }
     Start-Sleep -Seconds 1   # cho Windows nha cong va file jar
 }
 
@@ -366,6 +371,30 @@ function Build-Module([string]$name, $jdk, [string[]]$releaseArgs, [string]$work
     Write-Host "[$name] bien dich $($files.Count) file..."
     $code = Invoke-NativeTool -Executable $jdk.Javac -ArgumentText (Quote-Arg ("@" + $argFile))
     if ($code -ne 0) { throw "[$name] bien dich that bai (xem loi o tren). Server chua bi thay doi." }
+
+    # ext: va CEService.magicHarmBySkill -> SkillBalance.magicHarm (chi so Phep tinh dung ti le).
+    # Class da va nam trong longtinh-ext.jar, duoc nap truoc xjGameServer.jar. Can JDK 24+ (java.lang.classfile).
+    if ($name -eq "ext") {
+        $patcher = Join-Path $srcRoot "tools\PatchCEService.java"
+        if (Test-Path $patcher) {
+            $gameJar = Join-Path $serverRoot "xjGameServer.jar"
+            $code = Invoke-NativeTool -Executable $jdk.Java -ArgumentText ("{0} {1} {2}" -f (Quote-Arg $patcher), (Quote-Arg $gameJar), (Quote-Arg $classes))
+            $patched = Join-Path $classes "hero\expressions\service\CEService.class"
+            if ($code -ne 0 -or -not (Test-Path $patched)) {
+                Write-Host "[$name] CANH BAO: khong va duoc CEService (can JDK 24+). Ky nang phep se tinh Phep theo cong thuc goc." -ForegroundColor Yellow
+            }
+        } else {
+            Write-Host "[$name] Khong co $patcher - bo qua buoc va CEService." -ForegroundColor Yellow
+        }
+        # va Trade: ten tab cua hang giap/trang suc tieng Viet (ArmorType.getDesc la tieng Trung -> tab trong)
+        $patcher2 = Join-Path $srcRoot "tools\PatchTrade.java"
+        if (Test-Path $patcher2) {
+            $code = Invoke-NativeTool -Executable $jdk.Java -ArgumentText ("{0} {1} {2}" -f (Quote-Arg $patcher2), (Quote-Arg (Join-Path $serverRoot "xjGameServer.jar")), (Quote-Arg $classes))
+            if ($code -ne 0 -or -not (Test-Path (Join-Path $classes "hero\npc\function\system\Trade.class"))) {
+                Write-Host "[$name] CANH BAO: khong va duoc Trade. Tab cua hang giap se de trong." -ForegroundColor Yellow
+            }
+        }
+    }
 
     # Dong goi jar MOI tu dau (khong dung 'jar uf' -> khong sot class cu da xoa khoi ma nguon)
     $newJar = Join-Path $moduleDir $m.Jar

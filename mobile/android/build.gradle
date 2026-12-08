@@ -1,0 +1,55 @@
+plugins { id 'com.android.application' }
+
+// Dia chi may chu dang nhap cho dien thoai: -Pserver=IP:7000 (mac dinh IP LAN cua may nay)
+def server = project.findProperty('server') ?: '192.168.100.10:7000'
+
+android {
+  namespace 'lt.gdx.android'
+  compileSdk 37
+  defaultConfig {
+    applicationId 'vn.longtinh.mobile'
+    minSdk 26
+    targetSdk 36
+    versionCode 1
+    versionName '0.1'
+    buildConfigField 'String', 'SERVER', "\"${server}\""
+  }
+  buildFeatures { buildConfig true }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  sourceSets {
+    main {
+      manifest.srcFile 'AndroidManifest.xml'
+      java.srcDirs = ['src']
+      res.srcDirs = ['res']
+      assets.srcDirs = ['assets']
+      jniLibs.srcDirs = ['libs']
+    }
+  }
+  androidResources { noCompress += ['png', 'ttf'] }
+  packaging { resources { excludes += ['META-INF/*'] } }
+  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+}
+
+configurations { natives }
+dependencies {
+  implementation project(':core')
+  implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
+  ['armeabi-v7a', 'arm64-v8a', 'x86_64'].each { a ->
+    natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-$a"
+    natives "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-$a"
+  }
+}
+
+// chep thu vien .so cua libGDX vao libs/<abi>
+tasks.register('copyAndroidNatives') {
+  doFirst {
+    configurations.natives.copy().files.each { jar ->
+      def abi = jar.name.replaceAll(/.*natives-(.*)\.jar/, '$1')
+      copy { from zipTree(jar); into file("libs/$abi"); include '*.so' }
+    }
+  }
+}
+tasks.matching { it.name.contains('merge') && it.name.contains('JniLibFolders') }.configureEach { dependsOn 'copyAndroidNatives' }

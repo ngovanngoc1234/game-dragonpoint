@@ -1,0 +1,19 @@
+plugins { id 'application' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+dependencies {
+  implementation project(':core')
+  implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+  implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+  implementation "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
+}
+application { mainClass = 'lt.gdx.desktop.DesktopLauncher' }
+sourceSets { main { java { srcDirs = ['src'] } } }
+run {
+  workingDir = rootProject.projectDir
+  if (project.hasProperty('shot')) systemProperty 'lt.shot', project.property('shot')
+}
+run {
+  jvmArgs '-Xmx2g'
+  if (project.hasProperty('ctl')) systemProperty 'lt.ctl', project.property('ctl')
+  if (project.hasProperty('jvm')) jvmArgs project.property('jvm').toString().split(' ')
+}

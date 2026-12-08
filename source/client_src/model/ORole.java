@@ -119,6 +119,10 @@ public class ORole {
   public boolean blnIsUpdate;
   public byte[] bytSpecialtiesState;
   protected String strDrawName;
+
+  public String getDrawName() {
+    return this.strDrawName;
+  }
   public byte bytDrawNameType = -1;
   public byte bytConceal;
   public int sprAnimation = -1;

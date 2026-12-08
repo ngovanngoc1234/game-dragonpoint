@@ -676,7 +676,22 @@ public class MenuUI implements UIbase {
     pb.packageX = 4 + ((w - (c * (cell + 3) - 3)) >> 1);
   }
 
+  /** Hoi thoai NPC: khung giua gon rieng (rong NPC_PAN_W, cao theo noi dung); menu khac: khung mac dinh. */
+  private static final int NPC_PAN_W = 600, NPC_PAN_MAXH = 500;
+
+  private static void npcPanel(int w, int h) {
+    synchronized (DCanvas.PAN_LOCK) {
+      boolean sw = DCanvas.getInstance().panMenuBegin();
+      try {
+        DCanvas.getInstance().setPanelSize(w, h);
+      } finally {
+        DCanvas.getInstance().panMenuEnd(sw);
+      }
+    }
+  }
+
   private void setStateInner(byte _menustate, String _title) {
+    npcPanel(_menustate == 1 ? NPC_PAN_W : 0, NPC_PAN_MAXH);
     this.strOneTitlestr = _title;
     this.bytWordMaxH = Macro.bytMaxFullRow;
     this.blnGrille = false;
@@ -2233,9 +2248,13 @@ public class MenuUI implements UIbase {
     int ringBottom = this.pkStatsY - 8;
     int ringH = Math.max(80, ringBottom - ringTop);
     // o trang bi to, xep sat quanh nhan vat (giong ban web), khong dat sat mep khung
-    int slot = Math.max(28, Math.min(46, Math.min(ringH / 5, lw / 6)));
-    int ry = Math.min((ringH - slot) >> 1, slot * 2);
-    int rx = Math.min((lw >> 1) - (slot >> 1) - 6, slot * 5 / 2);
+    int slot = Math.max(28, Math.min(42, Math.min(ringH / 5, lw / 7)));
+    // vong tron deu (ban kinh ngang = doc) nhu ban web
+    int ry = Math.min(Math.min((ringH - slot) >> 1, (lw >> 1) - (slot >> 1) - 6), slot * 5 / 2);
+    // 10 o tren vong: khoang cach 2 o canh nhau = 0.618 * ban kinh, phai > canh o
+    if (slot * 165 > ry * 100) slot = Math.max(24, ry * 100 / 165);
+    // vong rong ngang them ~20% de o khong che nhan vat (khong vuot mep cot)
+    int rx = Math.min((lw >> 1) - (slot >> 1) - 2, ry * 120 / 100);
     int cx = lx + (lw >> 1);
     int cy = ringTop + (ringH >> 1) - (slot >> 2);
     this.pkRingCX = cx;
@@ -2271,10 +2290,17 @@ public class MenuUI implements UIbase {
   }
 
   private int pkRingCX, pkRingCY, pkRingRX, pkRingRY;
+  private int pkSortX, pkSortW;
+
+  /** Nut Sap xep chi co o tui cua minh (khong o cua hang). */
+  private boolean pkSortable() {
+    return this.bytMenuState != -35 && this.bytMenuState != -72 && !this.blnTabPet && Param.getInstance().personalPackage != null;
+  }
 
   private void drawPackModern(Graphics g) {
     UiSkin.dim(150);
-    UiSkin.panel(this.pkX, this.pkY, this.pkW, this.pkH);
+    // khung keo xuong tan day: nut Thao Tac / Tro Ve nam gon trong khung
+    UiSkin.panel(this.pkX, this.pkY, this.pkW, Math.max(this.pkH, Macro.SCREEN_HEIGHT - 4 - this.pkY));
     int fh = Macro.FONTHEIGHT;
     int lx = this.pkX + 10;
     int lw = this.pkLeftW - 16;
@@ -2309,21 +2335,44 @@ public class MenuUI implements UIbase {
       UiSkin.glass(lx, sy - 2, lw, 3 * lh + 1, 0x000000, 70);
       g.setColor(0x4A3524);
       g.drawLine(mid, sy, mid, sy + 3 * lh - 3);
-      UiSkin.text(clipW(ORPMe.ME.strNickName, mid - lx - 10), lx + 6, sy, UiSkin.TEXT_GOLD);
-      statLine("HP", String.valueOf(ORPMe.ME.intHP), lx + 6, sy + lh, mid - 6);
-      statLine("MP", String.valueOf(ORPMe.ME.intMP), lx + 6, sy + 2 * lh, mid - 6);
-      statLine("Công", ORPMe.ME.AttackMin + "-" + ORPMe.ME.AttackMax, mid + 8, sy, lx + lw - 6);
-      statLine("Thủ", String.valueOf(ORPMe.ME.Recovery), mid + 8, sy + lh, lx + lw - 6);
-      statLine("Phép", String.valueOf(ORPMe.ME.MagicAttrack), mid + 8, sy + 2 * lh, lx + lw - 6);
+      // chu nho (0.85) nhu ban web; toa do trong hop tinh tu (lx, sy)
+      double k = 0.85;
+      int cx0 = g.getClipX(), cy0 = g.getClipY(), cw0 = g.getClipWidth(), ch0 = g.getClipHeight();
+      boolean box = base.HdWorld.boxBegin(g, lx, sy, lw, 3 * lh, k);
+      int ox = box ? lx : 0, oy = box ? sy : 0;
+      double f = box ? k : 1;
+      int L = (int) ((lx + 6 - ox) / f), M = (int) ((mid - 6 - ox) / f), R = (int) ((mid + 8 - ox) / f), E = (int) ((lx + lw - 6 - ox) / f);
+      int Y0 = (int) ((sy - oy) / f) + (box ? 2 : 0), LH = (int) (lh / f);
+      try {
+        UiSkin.text(clipW(ORPMe.ME.strNickName, M - L - 4), L, Y0, UiSkin.TEXT_GOLD);
+        statLine("HP", String.valueOf(ORPMe.ME.intHP), L, Y0 + LH, M);
+        statLine("MP", String.valueOf(ORPMe.ME.intMP), L, Y0 + 2 * LH, M);
+        statLine("Công", ORPMe.ME.AttackMin + "-" + ORPMe.ME.AttackMax, R, Y0, E);
+        statLine("Thủ", String.valueOf(ORPMe.ME.Recovery), R, Y0 + LH, E);
+        statLine("Phép", String.valueOf(ORPMe.ME.MagicAttrack), R, Y0 + 2 * LH, E);
+      } finally {
+        if (box) {
+          base.HdWorld.boxEnd(g);
+          g.setClip(cx0, cy0, cw0, ch0);
+        }
+      }
     }
-    UiSkin.button(this.pkBtn1X, this.pkBtnY, this.pkBtnW, this.pkBtnH, "Kỹ năng", false);
-    UiSkin.button(this.pkBtn2X, this.pkBtnY, this.pkBtnW, this.pkBtnH, "Thiên Thư", false);
+    UiSkin.buttonWide(this.pkBtn1X, this.pkBtnY, this.pkBtnW, this.pkBtnH, "Kỹ năng", false);
+    UiSkin.buttonWide(this.pkBtn2X, this.pkBtnY, this.pkBtnW, this.pkBtnH, "Thiên Thư", false);
+    // bang chi tiet vat pham hien o cot phai (de lo vong trang bi), nhu ban web
+    common.PopupDialog.anchorX = this.pkLeftW + this.pkX - 4;
+    common.PopupDialog.anchorY = this.pkY + 8;
     // ---- cot phai ----
     Hashtable bag = this.bytMenuState != -35 && this.bytMenuState != -72 ? Param.getInstance().hPackage : Param.getInstance().hShopPackage;
     int used = bag != null ? bag.size() : 0;
     UiSkin.text("Túi đồ", this.pkRightX + 4, this.pkY + 10, UiSkin.TEXT_GOLD);
     UiSkin.text("ô dùng " + used + "/" + Param.getInstance().packageBoxMaxNum, this.pkRightX + 10 + Macro.font.stringWidth("Túi đồ"), this.pkY + 10, UiSkin.TEXT_MUTED);
     UiSkin.closeButton(this.pkCloseX, this.pkCloseY, this.pkCloseS);
+    if (this.pkSortable()) {
+      this.pkSortW = (int) (Macro.font.stringWidth(STRING_OPTION_SORT) * UiSkin.BTN_K) + 20;
+      this.pkSortX = this.pkCloseX - 8 - this.pkSortW;
+      UiSkin.buttonWide(this.pkSortX, this.pkCloseY, this.pkSortW, this.pkCloseS, STRING_OPTION_SORT, false);
+    }
     this.tabStyleInstance.drawTabStyle(g);
     UiSkin.section(this.pkRightX, this.pkGridY, this.pkRightW, this.pkGridH);
     Param.getInstance().personalPackage.reset(Param.getInstance().packageBoxMaxNum);
@@ -2374,6 +2423,12 @@ public class MenuUI implements UIbase {
       return true;
     }
     if (this.ChooseJewel) return false;
+    if (this.pkSortable() && this.pkSortW > 0 && UiSkin.hit(this.pkSortX, this.pkCloseY, this.pkSortW, this.pkCloseS)) {
+      Param.popupDialogInstance.setShow(false);
+      DCanvas.getInstance().setNetLoad(true);
+      network.NetSend.getInstance().sendFrameEquip((byte) 5, Param.getInstance().personalPackage.getCellBoxIndex(), 0);
+      return true;
+    }
     if (UiSkin.hit(this.pkBtn1X, this.pkBtnY, this.pkBtnW, this.pkBtnH)) {
       openSkillTab = 0;
       Param.popupDialogInstance.setShow(false);
@@ -2465,8 +2520,17 @@ public class MenuUI implements UIbase {
     this.drawMoney(g, ORPMe.Gold, -1, this.MENU_HEIGHT + 1, true);
   }
 
+  /** Tieu de cua hang = ten NPC (vd "Chu Tiem Phong Cu") thay cho chu chung "Giao dich". */
+  private String shopTitle() {
+    String n = Param.getInstance().shopNpcName;
+    model.ONpc npc = Param.getInstance().oSelectNpc;
+    if ((n == null || n.trim().length() == 0) && npc != null) n = npc.getNpcName();
+    if (n != null && n.trim().length() > 0) return n;
+    return UiSkin.enabled() ? "Cửa hàng" : this.strOneTitlestr;
+  }
+
   public void drawNpcShop(Graphics g) {
-    DCanvas.getInstance().drawTitleFullsee(g, this.strOneTitlestr, 16762434, this.strOneMenuOption == null ? 0 : this.strOneMenuOption.length, this.getOneMove(), this.bytWordMaxH);
+    DCanvas.getInstance().drawTitleFullsee(g, this.shopTitle(), 16762434, this.strOneMenuOption == null ? 0 : this.strOneMenuOption.length, this.getOneMove(), this.bytWordMaxH);
     Param.getInstance().npcShopBarTabStyle.drawTabStyle(g);
     Hashtable _hashtable = (Hashtable) Param.getInstance().hNpcBarPackTable.get(new Integer(Param.getInstance().npcShopBarTabStyle.getTabCurrentIndex()));
     int boxsum = _hashtable.size();
@@ -2652,6 +2716,16 @@ public class MenuUI implements UIbase {
 
   public void setNpcDialog() {
     Param.popupDialogInstance.setShow(false);
+    if (this.bytMenuState == 1 && this.strOneMenuOption != null) {
+      int fh = Macro.FONTHEIGHT;
+      int top = 2 * (Macro.npcRectY + Macro.npcRectH + 14);   // bong bong thoai nam tron nua tren
+      int opt = 2 * (this.strOneMenuOption.length * fh + 47 + 10);
+      if (this.strOneDescribeChar == null) {
+        top = fh + Macro.NPC_HEIGHT + this.strOneMenuOption.length * fh + 47 + 10;
+        opt = 0;
+      }
+      npcPanel(NPC_PAN_W, Math.max(300, Math.min(NPC_PAN_MAXH, Math.max(top, opt))));
+    }
     short _ey = (short)(Macro.SCREEN_HEIGHT / 2);
     byte _sumrow = (byte)((this.strOneDescribeChar != null ? this.strOneDescribeChar.length: 0) + this.strOneMenuOption.length + 1);
     if (_sumrow > Macro.bytMaxFullRow) {
@@ -2717,7 +2791,16 @@ public class MenuUI implements UIbase {
   }
 
   public void drawNpcOneDialog(Graphics g) {
-    DCanvas.getInstance().drawTitleFullsee(g, this.strOneTitlestr, 16762434, this.strOneMenuOption == null ? 0 : this.strOneMenuOption.length, this.getOneMove(), this.bytWordMaxH);
+    if (UiSkin.enabled() && DCanvas.panCustom) {
+      int w = Macro.SCREEN_WIDTH, h = Macro.SCREEN_HEIGHT;
+      UiSkin.screenBackground(0, 0, w, h);
+      String t = this.strOneTitlestr == null ? "" : this.strOneTitlestr;
+      int pw = Macro.font.stringWidth(t) + 60;
+      UiSkin.titlePlate((w - pw) >> 1, 6, pw, Macro.FONTHEIGHT + 10, t);
+      DCanvas.anchorSoftkeys(w >> 1, h - 36);
+    } else {
+      DCanvas.getInstance().drawTitleFullsee(g, this.strOneTitlestr, 16762434, this.strOneMenuOption == null ? 0 : this.strOneMenuOption.length, this.getOneMove(), this.bytWordMaxH);
+    }
     byte i;
     if (this.strBakInfo != null && !this.strBakInfo.equals("")) {
       int strWidth = Macro.font.stringWidth(this.strBakInfo);
@@ -3352,7 +3435,7 @@ public class MenuUI implements UIbase {
 
   private void initRankList(String index) {
     this.clearMove();
-    this.strOneTitlestr = ((String[]) Param.getInstance().Main_List.elementAt(Integer.parseInt(index)))[1] + "Bảng Xếp Hạng";
+    this.strOneTitlestr = ((String[]) Param.getInstance().Main_List.elementAt(Integer.parseInt(index)))[1] + " Bảng Xếp Hạng";
     byte _MainmenuID = Byte.parseByte(((String[]) Param.getInstance().Main_List.elementAt(Integer.parseInt(index)))[0]);
     this.MainmenuID = _MainmenuID;
     this.mainIndex = Byte.parseByte(index);
@@ -3408,7 +3491,8 @@ public class MenuUI implements UIbase {
 
   private void drawRankMemberList(Graphics g, TeamObject _to, short _x, short _y, short index, short _move) {
     this.scroll_OFF = DCanvas.getInstance().blnSpoolr ? ScrollText.arrowhead_width: 0;
-    int _color = _to.blnIsOnLine ? 12697792 : IDefines.UI_THEME_BACKGROUND;
+    // moi dong cung mot mau chu de doc (truoc day nguoi offline mau nen -> khong thay)
+    int _color = common.UiSkin.enabled() ? common.UiSkin.TEXT : (_to.blnIsOnLine ? 12697792 : IDefines.UI_THEME_BACKGROUND);
     byte _rank = _to.ranking;
     String _name = _to.strName;
     String _occ = _to.occupation;

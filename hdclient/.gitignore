@@ -1,4 +1,5 @@
-assets-hd/
+assets-hd/*
+!assets-hd/ui/
 build/
 shots/
 dist/

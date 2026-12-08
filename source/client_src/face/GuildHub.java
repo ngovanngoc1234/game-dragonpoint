@@ -29,10 +29,10 @@ public final class GuildHub {
   static final String OPT_HELP = "Hướng dẫn";
 
   private static int[] ids;
-  private static String[] names, presidents;
-  private static byte[] levels;
-  private static short[] members, maxes, wins;
-  private static byte[] onlines;
+  public static String[] names, presidents;
+  public static byte[] levels;
+  public static short[] members, maxes, wins;
+  public static byte[] onlines;
   private static byte listMode;
   public static int selected = -1;
 
@@ -53,19 +53,19 @@ public final class GuildHub {
   /** Chon dong trong popup. Tra ve false neu popup tu xu ly viec dong. */
   static boolean onOption(byte state, String option, int index) {
     if (state == STATE_HUB) {
-      if (OPT_MEMBERS.equals(option)) {
+      if (option.endsWith(OPT_MEMBERS)) {
         DCanvas.getInstance().setNetLoad(true);
         NetSend.getInstance().sendConsortia((byte) 1, (byte) 1, 1);
-      } else if (OPT_LIST.equals(option)) {
+      } else if (option.endsWith(OPT_LIST)) {
         requestList("");
-      } else if (OPT_SEARCH.equals(option)) {
+      } else if (option.endsWith(OPT_SEARCH)) {
         FormDes.getInstance().showForm(FORM_SEARCH);
-      } else if (OPT_CREATE.equals(option)) {
+      } else if (option.endsWith(OPT_CREATE)) {
         FormDes.getInstance().showForm(FORM_CREATE);
-      } else if (OPT_WAR.equals(option)) {
+      } else if (option.endsWith(OPT_WAR)) {
         DCanvas.getInstance().setNetLoad(true);
         NetSend.getInstance().sendGuildExt((byte) 4, null, 0);
-      } else if (OPT_HELP.equals(option)) {
+      } else if (option.endsWith(OPT_HELP)) {
         showInfo("Bang hội",
             "Vào bang: chọn bang trong Bảng xếp hạng hoặc Tìm theo tên, rồi Xin gia nhập (bang còn chỗ là vào ngay).\n"
           + "Lập bang: cần Thẻ Thành Lập Bang (Thương Thành), cấp 20 và 30 vạn vàng.\n"
@@ -96,6 +96,29 @@ public final class GuildHub {
       return true;
     }
     return true;
+  }
+
+  /** Xep hang: cap bang giam dan, bang cap thi nhieu thanh vien hon dung truoc (sap xep chen, n nho). */
+  private static void sortList(int n, String[] rows) {
+    for (int i = 1; i < n; ++i) {
+      for (int j = i; j > 0 && better(j, j - 1); --j) {
+        int a = j, b = j - 1;
+        int t = ids[a]; ids[a] = ids[b]; ids[b] = t;
+        String u = names[a]; names[a] = names[b]; names[b] = u;
+        u = presidents[a]; presidents[a] = presidents[b]; presidents[b] = u;
+        u = rows[a]; rows[a] = rows[b]; rows[b] = u;
+        byte c = levels[a]; levels[a] = levels[b]; levels[b] = c;
+        c = onlines[a]; onlines[a] = onlines[b]; onlines[b] = c;
+        short d = members[a]; members[a] = members[b]; members[b] = d;
+        d = maxes[a]; maxes[a] = maxes[b]; maxes[b] = d;
+        d = wins[a]; wins[a] = wins[b]; wins[b] = d;
+      }
+    }
+  }
+
+  private static boolean better(int a, int b) {
+    if (levels[a] != levels[b]) return levels[a] > levels[b];
+    return members[a] > members[b];
   }
 
   public static void requestList(String keyword) {
@@ -141,6 +164,7 @@ public final class GuildHub {
         wins[i] = dis.readShort();
         rows[i] = names[i] + "  ·  Cấp " + levels[i] + "  ·  " + members[i] + "/" + maxes[i];
       }
+      sortList(n, rows);
       if (n == 0) {
         DCanvas.getInstance().addInformation(listMode == 0 ? "Chưa có bang hội nào" : "Không tìm thấy bang phù hợp");
         return;

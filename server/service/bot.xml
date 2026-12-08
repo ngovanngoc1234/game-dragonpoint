@@ -36,17 +36,45 @@
 		<log_bot_kills>false</log_bot_kills>
 		<!-- he so kinh nghiem cua bot (1 = nhu nguoi choi, toi da 6) de bot len cap nhanh hon -->
 		<bot_exp_rate>3</bot_exp_rate>
-		<!-- Can bang ky nang nguoi choi (ky nang yeu hon danh thuong): ky nang vat ly: he so vu khi x boost, toi thieu floor;
-		     ky nang phep: sat thuong phep co dinh x magic_boost. Dat 1/1/1 de tat (giu du lieu goc). -->
-		<skill_phys_boost>1.5</skill_phys_boost>
-		<skill_phys_floor>1.2</skill_phys_floor>
+		<!-- Can bang ky nang nguoi choi, tinh THEO TI LE chi so (xem longtinh/ext/SkillBalance.java):
+		     ky nang vat ly: he so vu khi = max(goc x phys_boost, phys_floor) + phys_per_level x cap ky nang  (nhan voi Cong)
+		     ky nang phep:  sat thuong co dinh x magic_boost + Phep x (magic_attr + magic_per_level x cap ky nang)
+		     (goc: Phep chi tinh 0.29-0.57 lan). Dat 1/1/1 va 0/0/0 de tat (giu du lieu goc). -->
+		<skill_phys_boost>1.6</skill_phys_boost>
+		<skill_phys_floor>1.3</skill_phys_floor>
+		<skill_phys_per_level>0.08</skill_phys_per_level>
 		<skill_magic_boost>5</skill_magic_boost>
-		<!-- thuoc tinh them cho ky nang PHAI: sat thuong co dinh cong them moi cap ky nang (vat ly / phep), hoi chieu x, tieu hao MP x, them muc tieu cho ky nang nhieu muc tieu -->
-		<skill_flat_phys>800</skill_flat_phys>
-		<skill_flat_magic>1200</skill_flat_magic>
+		<skill_magic_attr>1.0</skill_magic_attr>
+		<skill_magic_per_level>0.1</skill_magic_per_level>
+		<!-- thuoc tinh them cho ky nang PHAI: hoi chieu x (giay, toi thieu 1), tieu hao MP x, them muc tieu cho ky nang nhieu muc tieu.
+		     skill_flat_*: sat thuong CO DINH cong them moi cap - de 0 (so co dinh lam cap thap danh 1 phat chet, cap cao vo nghia) -->
+		<skill_flat_phys>0</skill_flat_phys>
+		<skill_flat_magic>0</skill_flat_magic>
 		<skill_cd_scale>0.7</skill_cd_scale>
 		<skill_mp_scale>0.6</skill_mp_scale>
 		<skill_extra_targets>2</skill_extra_targets>
+		<!-- CHUAN HOA sat thuong ky nang phai (thay cho phys_boost/floor/per_level va co dinh goc cua tung ky nang):
+		     suc manh o cap toi da P = (norm_base + norm_per_cd x hoi chieu goc (giay, toi da norm_cd_cap))
+		                               x norm_aoe (ky nang danh nhom) x norm_control (choang/cam/troi) x norm_slow (lam cham)
+		     cap 1 = norm_lv1 x P, tang deu toi P o cap toi da.
+		     vat ly: Cong x P.  phep: sat thuong co dinh theo cung ti le (ky nang phep 4 giay don muc tieu = muc chuan).
+		     Mo ta ky nang trong game (so lan, sat thuong, thoi gian hoi) duoc sua theo gia tri that. norm_base 0 = tat. -->
+		<skill_norm_base>2.4</skill_norm_base>
+		<skill_norm_per_cd>0.15</skill_norm_per_cd>
+		<skill_norm_cd_cap>20</skill_norm_cd_cap>
+		<skill_norm_aoe>0.6</skill_norm_aoe>
+		<skill_norm_control>0.7</skill_norm_control>
+		<skill_norm_slow>0.8</skill_norm_slow>
+		<skill_norm_lv1>0.55</skill_norm_lv1>
+		<!-- ghi N dong [SkillDmg] (Cong/Phep, he so, sat thuong ky nang) vao log\console.log de kiem tra; 0 = tat -->
+		<skill_debug_log>0</skill_debug_log>
+		<!-- THEM QUAI vao ban do thuong, ngay trong pham vi map goc (khong noi rong map):
+		     so quai them = so quai thuong cua map x extra_monster_percent / 100 (100 = gap doi), toi da extra_monster_max moi map.
+		     Chi nhan ban loai quai thuong dang co cua map do, dat gan cho quai goc, tranh cong / NPC / diem hoi sinh.
+		     extra_monster_maps: all = moi map, hoac danh sach id cach nhau dau phay (vd 58,41). extra_monster_percent 0 = tat. -->
+		<extra_monster_percent>100</extra_monster_percent>
+		<extra_monster_max>20</extra_monster_max>
+		<extra_monster_maps>all</extra_monster_maps>
 		<!-- Lich event theo gio Viet Nam; boss tuan vao Chu nhat thay cho boss hang ngay -->
 		<world_boss_enabled>true</world_boss_enabled>
 		<world_boss_map_id>415</world_boss_map_id>

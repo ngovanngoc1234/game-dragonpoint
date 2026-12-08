@@ -34,11 +34,19 @@ public class BotConfig extends AbsConfig {
     public int botChatIntervalMin = 5;
     public int botChatJitterMin = 8;
     public int botWorldChatIntervalMin = 30;
-    public float skillPhysBoost = 1.5f;
-    public float skillPhysFloor = 1.2f;
+    public float skillPhysBoost = 1.6f;
+    public float skillPhysFloor = 1.3f;
     public float skillMagicBoost = 5.0f;
-    public int skillFlatPhys = 800, skillFlatMagic = 1200, skillExtraTargets = 2;
+    /** he so vu khi cong them moi cap ky nang / phan Phep: he so co ban + them moi cap ky nang */
+    public float skillPhysPerLevel = 0.08f, skillMagicAttr = 1.0f, skillMagicPerLevel = 0.1f;
+    public int skillFlatPhys = 0, skillFlatMagic = 0, skillExtraTargets = 2, skillDebugLog = 0;
     public float skillCdScale = 0.7f, skillMpScale = 0.6f;
+    /** Them quai trong pham vi map goc (MonsterDensity): % so quai thuong, toi da moi ban do, danh sach ban do. */
+    public int extraMonsterPercent = 0, extraMonsterMax = 20;
+    public String extraMonsterMaps = "all";
+    /** Chuan hoa sat thuong ky nang theo hoi chieu/loai (SkillBalance.normalize); normBase <= 0 = tat, dung he so goc. */
+    public float skillNormBase = 2.4f, skillNormPerCd = 0.15f, skillNormCdCap = 20f, skillNormAoe = 0.6f,
+            skillNormControl = 0.7f, skillNormSlow = 0.8f, skillNormLv1 = 0.55f;
     public int botGroupChatChancePercent = 35;
     public boolean botGuildEnabled = true;
     public String botGuildNames = "Long Tinh Các,Thiên Kiếm Môn,Huyết Ảnh Bang,Vân Tiêu Điện";
@@ -94,14 +102,30 @@ public class BotConfig extends AbsConfig {
         botChatJitterMin = Math.max(0, Math.min(240, num(p, "bot_chat_jitter_min", botChatJitterMin)));
         botWorldChatIntervalMin = Math.max(30,
                 Math.min(1440, num(p, "bot_world_chat_interval_min", botWorldChatIntervalMin)));
-        skillPhysBoost = Math.max(1f, Math.min(20f, decimal(p, "skill_phys_boost", skillPhysBoost)));
-        skillPhysFloor = Math.max(1f, Math.min(20f, decimal(p, "skill_phys_floor", skillPhysFloor)));
-        skillMagicBoost = Math.max(1f, Math.min(50f, decimal(p, "skill_magic_boost", skillMagicBoost)));
-        skillFlatPhys = Math.max(0, Math.min(1000000, Math.round(decimal(p, "skill_flat_phys", skillFlatPhys))));
-        skillFlatMagic = Math.max(0, Math.min(1000000, Math.round(decimal(p, "skill_flat_magic", skillFlatMagic))));
-        skillExtraTargets = Math.max(0, Math.min(10, Math.round(decimal(p, "skill_extra_targets", skillExtraTargets))));
-        skillCdScale = Math.max(0.1f, Math.min(1f, decimal(p, "skill_cd_scale", skillCdScale)));
-        skillMpScale = Math.max(0.05f, Math.min(1f, decimal(p, "skill_mp_scale", skillMpScale)));
+        // ky nang: doc bang real() (decimal() ep 1..6 -> 800 thanh 6, 0.7 thanh 1 = cau hinh bi bo qua)
+        skillPhysBoost = real(p, "skill_phys_boost", skillPhysBoost, 1f, 20f);
+        skillPhysFloor = real(p, "skill_phys_floor", skillPhysFloor, 0f, 20f);
+        skillMagicBoost = real(p, "skill_magic_boost", skillMagicBoost, 1f, 50f);
+        skillPhysPerLevel = real(p, "skill_phys_per_level", skillPhysPerLevel, 0f, 2f);
+        skillMagicAttr = real(p, "skill_magic_attr", skillMagicAttr, 0f, 10f);
+        skillMagicPerLevel = real(p, "skill_magic_per_level", skillMagicPerLevel, 0f, 2f);
+        skillFlatPhys = Math.round(real(p, "skill_flat_phys", skillFlatPhys, 0f, 1000000f));
+        skillFlatMagic = Math.round(real(p, "skill_flat_magic", skillFlatMagic, 0f, 1000000f));
+        skillExtraTargets = Math.round(real(p, "skill_extra_targets", skillExtraTargets, 0f, 10f));
+        skillCdScale = real(p, "skill_cd_scale", skillCdScale, 0.1f, 1f);
+        skillMpScale = real(p, "skill_mp_scale", skillMpScale, 0.05f, 1f);
+        skillDebugLog = Math.round(real(p, "skill_debug_log", skillDebugLog, 0f, 100000f));
+        extraMonsterPercent = Math.round(real(p, "extra_monster_percent", extraMonsterPercent, 0f, 500f));
+        extraMonsterMax = Math.round(real(p, "extra_monster_max", extraMonsterMax, 0f, 200f));
+        String em = p.elementTextTrim("extra_monster_maps");
+        if (em != null && em.length() > 0) extraMonsterMaps = em;
+        skillNormBase = real(p, "skill_norm_base", skillNormBase, 0f, 20f);
+        skillNormPerCd = real(p, "skill_norm_per_cd", skillNormPerCd, 0f, 2f);
+        skillNormCdCap = real(p, "skill_norm_cd_cap", skillNormCdCap, 0f, 600f);
+        skillNormAoe = real(p, "skill_norm_aoe", skillNormAoe, 0.05f, 2f);
+        skillNormControl = real(p, "skill_norm_control", skillNormControl, 0.05f, 2f);
+        skillNormSlow = real(p, "skill_norm_slow", skillNormSlow, 0.05f, 2f);
+        skillNormLv1 = real(p, "skill_norm_lv1", skillNormLv1, 0.05f, 1f);
         botGroupChatChancePercent = Math.max(0,
                 Math.min(100, num(p, "bot_group_chat_chance_percent", botGroupChatChancePercent)));
         botGuildEnabled = bool(p, "bot_guild_enabled", botGuildEnabled);
@@ -134,6 +158,21 @@ public class BotConfig extends AbsConfig {
         String v = p.elementTextTrim(k);
         if (v == null || v.length() == 0) return def;
         return v.equalsIgnoreCase("true") || v.equals("1") || v.equalsIgnoreCase("yes");
+    }
+
+    /** so thuc trong khoang [min, max], khong ep ve 1..6 nhu decimal() */
+    private static float real(Element p, String k, float def, float min, float max) {
+        String v = p.elementTextTrim(k);
+        float value = def;
+        if (v != null && v.length() > 0) {
+            try {
+                value = Float.parseFloat(v);
+            } catch (NumberFormatException e) {
+                value = def;
+            }
+        }
+        if (Float.isNaN(value) || Float.isInfinite(value)) value = def;
+        return Math.max(min, Math.min(max, value));
     }
 
     private static float decimal(Element p, String k, float def) {

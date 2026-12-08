@@ -98,8 +98,11 @@ public class HandleUI implements UIbase {
 
   public void setHandleOption(byte UIstate, byte _state, String[] _option) {
     this.bytTemp = UIstate;
+    this.bytHandleMaxH = Macro.bytMaxFullRow;
     this.setTwoMenu(_option);
     this.bytState = _state;
+    this.tableMode = _state == GuildHub.STATE_LIST;
+    if (this.tableMode) this.layoutTable();
     if (_state != -3 && _state != -4) {
       if (_state == -1) {
         this.setButton(1, 100, 100);
@@ -111,9 +114,27 @@ public class HandleUI implements UIbase {
     }
   }
 
+  private int laidSW, laidSH;
+
   public void paint(Graphics g) {
+    // kich thuoc khung ve co the doi sau khi dat bo cuc (vd vua dong menu khung giua) -> dat lai cho giua man
+    if (this.strHandleOption != null && (this.laidSW != Macro.SCREEN_WIDTH || this.laidSH != Macro.SCREEN_HEIGHT)) {
+      if (this.tableMode) {
+        this.layoutTable();
+      } else {
+        byte mh = this.bytHandleMaxH;
+        this.setTwoMenu(this.strHandleOption);
+        this.bytHandleMaxH = mh;
+      }
+    }
     this.drawTwoMenuRect(g);
     this.drawDetails(g);
+    if (this.tableMode) {
+      DCanvas.anchorSoftkeys(this.tblX + this.tblW / 2, this.tblY + this.tblH - 14 - (Macro.FONTHEIGHT + 10));
+    } else if (this.shtOptionPlace != null && this.shtOptionPlace.length >= 4) {
+      short[] f = this.getFrameRect();
+      DCanvas.anchorSoftkeys(f[0] + f[2] / 2, f[1] + f[3] + 8);
+    }
     DCanvas.getInstance().drawSoftkey(g, this.bytButtonType[0], this.bytButtonType[1], this.bytButtonType[2], this.blnIsThis);
   }
 
@@ -2683,18 +2704,44 @@ public class HandleUI implements UIbase {
     return this.shtOptionPlace[2] + i * (optRowH() + OPT_GAP);
   }
 
+  /** Tach "Ten · Cap 1 · 11/20" thanh cac cot (khong co String.split tren CLDC). */
+  private static String[] optParts(String s) {
+    java.util.Vector v = new java.util.Vector();
+    int from = 0;
+    while (true) {
+      int k = s.indexOf(" · ", from);
+      if (k < 0) { v.addElement(s.substring(from).trim()); break; }
+      v.addElement(s.substring(from, k).trim());
+      from = k + 3;
+    }
+    String[] r = new String[v.size()];
+    v.copyInto(r);
+    return r;
+  }
+
+  private static final int OPT_COL_GAP = 18;
+  /** do rong toi da tung cot phu (cot 1..n) de cac dong thang hang */
+  private int[] optColW;
+  private int optNameW;
+
   public void setTwoMenu(String[] _str) {
     this.strHandleOption = new String[_str.length];
-    int _w = 0;
+    int cols = 0;
+    for (int i = 0; i < _str.length; ++i) cols = Math.max(cols, optParts(_str[i]).length - 1);
+    this.optColW = new int[cols];
+    this.optNameW = 0;
     for (byte i = 0; i < this.strHandleOption.length; ++i) {
-      this.strHandleOption[i] = i + 1 + "." + _str[i];
-      int _tempw = Macro.font.stringWidth(this.strHandleOption[i]);
-      if (_w < _tempw) {
-        _w = _tempw;
-      }
+      this.strHandleOption[i] = _str[i];
+      String[] p = optParts(_str[i]);
+      this.optNameW = Math.max(this.optNameW, Macro.font.stringWidth(p[0]));
+      for (int j = 1; j < p.length; ++j) this.optColW[j - 1] = Math.max(this.optColW[j - 1], Macro.font.stringWidth(p[j]));
     }
+    int extra = 0;
+    for (int j = 0; j < cols; ++j) extra += OPT_COL_GAP + this.optColW[j];
+    int badge = optRowH() - 8;
     int vis = optVisible();
-    int rowW = Math.max(_w + 24, 90);
+    int rowW = Math.max(10 + badge + 10 + this.optNameW + extra + 12 + 14, 300);
+    rowW = Math.min(rowW, Macro.SCREEN_WIDTH - 2 * OPT_PAD - 40);
     int frameW = rowW + 2 * OPT_PAD;
     int frameH = vis * optRowH() + Math.max(0, vis - 1) * OPT_GAP + 2 * OPT_PAD;
     int frameX = (Macro.SCREEN_WIDTH - frameW) / 2;
@@ -2702,9 +2749,121 @@ public class HandleUI implements UIbase {
     // [0] cao khung, [1] rong dong, [2] y dong dau, [3] x dong
     this.shtOptionPlace = new short[] { (short) frameH, (short) rowW, (short)(frameY + OPT_PAD), (short)(frameX + OPT_PAD) };
     this.shtFramePlace = this.getFrameRect();
+    this.laidSW = Macro.SCREEN_WIDTH;
+    this.laidSH = Macro.SCREEN_HEIGHT;
+  }
+
+  // ---- Bang xep hang bang: bang rieng co tieu de, cot, huy hieu top 3 ----
+  private boolean tableMode;
+  private int tblX, tblY, tblW, tblH, tblHeadY;
+  private static final String[] TBL_HEAD = { "Hạng", "Tên bang", "Bang chủ", "Cấp", "Thành viên", "Online" };
+
+  private void layoutTable() {
+    this.tblW = Math.min(780, Macro.SCREEN_WIDTH - 40);
+    this.tblH = Math.min(500, Macro.SCREEN_HEIGHT - 60);
+    this.tblX = (Macro.SCREEN_WIDTH - this.tblW) / 2;
+    this.tblY = (Macro.SCREEN_HEIGHT - this.tblH) / 2;
+    int titleH = Macro.FONTHEIGHT + 12;
+    this.tblHeadY = this.tblY + 14 + titleH + 10;
+    int rowsTop = this.tblHeadY + Macro.FONTHEIGHT + 12;
+    int rowsBottom = this.tblY + this.tblH - 14 - (Macro.FONTHEIGHT + 10) - 12;
+    int step = optRowH() + OPT_GAP;
+    int vis = Math.max(1, (rowsBottom - rowsTop + OPT_GAP) / step);
+    this.bytHandleMaxH = (byte) Math.min(vis, 100);
+    int rowX = this.tblX + 18, rowW = this.tblW - 36;
+    this.shtOptionPlace = new short[] { (short) this.tblH, (short) rowW, (short) rowsTop, (short) rowX };
+    this.shtFramePlace = new short[] { (short) this.tblX, (short) this.tblY, (short) this.tblW, (short) this.tblH };
+    this.laidSW = Macro.SCREEN_WIDTH;
+    this.laidSH = Macro.SCREEN_HEIGHT;
+  }
+
+  /** x bat dau va do rong cua cot c (theo dong rong w). */
+  private static int colX(int c, int w) {
+    switch (c) {
+      case 0: return 0;
+      case 1: return 70;
+      case 2: return w * 44 / 100;
+      case 3: return w * 64 / 100;
+      case 4: return w * 74 / 100;
+      default: return w * 88 / 100;
+    }
+  }
+
+  private static int colW(int c, int w) {
+    return (c == 5 ? w : colX(c + 1, w)) - colX(c, w);
+  }
+
+  private static String fit(String s, int w) {
+    if (s == null) return "";
+    if (Macro.font.stringWidth(s) <= w) return s;
+    while (s.length() > 1 && Macro.font.stringWidth(s + "..") > w) s = s.substring(0, s.length() - 1);
+    return s + "..";
+  }
+
+  private void drawTableFrame() {
+    common.UiSkin.panel(this.tblX, this.tblY, this.tblW, this.tblH);
+    int titleH = Macro.FONTHEIGHT + 12;
+    common.UiSkin.titlePlate(this.tblX + 40, this.tblY + 12, this.tblW - 80, titleH, "Bảng xếp hạng bang");
+    int x = this.shtOptionPlace[3], w = this.shtOptionPlace[1];
+    for (int c = 0; c < TBL_HEAD.length; ++c) {
+      int cx = x + colX(c, w), cw = colW(c, w);
+      if (c == 1 || c == 2) common.UiSkin.text(TBL_HEAD[c], cx + 4, this.tblHeadY, common.UiSkin.TEXT_GOLD);
+      else common.UiSkin.centerText(TBL_HEAD[c], cx, this.tblHeadY, cw, Macro.FONTHEIGHT, common.UiSkin.TEXT_GOLD);
+    }
+    common.UiSkin.divider(x, this.tblHeadY + Macro.FONTHEIGHT + 4, w);
+  }
+
+  private void drawTableRows(Graphics g) {
+    String[] nm = GuildHub.names;
+    if (nm == null) return;
+    int vis = optVisible(), rh = optRowH();
+    int x = this.shtOptionPlace[3], w = this.shtOptionPlace[1];
+    int roll = this.strHandleOption.length > vis ? this.bytHandleRoll : 0;
+    for (int i = 0; i < vis; ++i) {
+      int idx = i + roll;
+      if (idx >= nm.length) break;
+      int y = optRowY(i);
+      boolean sel = i == this.bytHandleMove;
+      if (sel) {
+        common.UiSkin.button(x, y, w, rh, null, false);
+      } else {
+        g.setColor(common.UiSkin.SLOT_BAG_EDGE);
+        g.fillRoundRect(x, y, w, rh, 8, 8);
+        g.setColor((idx & 1) == 0 ? common.UiSkin.SLOT_BAG : 0x33261B);
+        g.fillRoundRect(x + 1, y + 1, w - 2, rh - 2, 7, 7);
+      }
+      int main = sel ? common.UiSkin.BTN_TEXT : common.UiSkin.TEXT;
+      int sub = sel ? 0x5A3A18 : common.UiSkin.TEXT_MUTED;
+      int ty = y + ((rh - Macro.FONTHEIGHT) >> 1);
+      // hang: top 3 huy hieu vang/bac/dong
+      int d = rh - 6, bx = x + colX(0, w) + (colW(0, w) - d) / 2, by = y + 3;
+      if (idx < 3) {
+        int[] medal = { 0xE8B53A, 0xC9CED4, 0xC27A3C };
+        g.setColor(0x3A2410);
+        g.fillArc(bx, by, d, d, 0, 360);
+        g.setColor(medal[idx]);
+        g.fillArc(bx + 2, by + 2, d - 4, d - 4, 0, 360);
+        common.UiSkin.smallCenterText(String.valueOf(idx + 1), bx, by, d, d, 0x3A2410, 0.85);
+      } else {
+        common.UiSkin.centerText(String.valueOf(idx + 1), x + colX(0, w), ty, colW(0, w), Macro.FONTHEIGHT, main);
+      }
+      common.UiSkin.text(fit(nm[idx], colW(1, w) - 8), x + colX(1, w) + 4, ty, main);
+      common.UiSkin.text(fit(GuildHub.presidents[idx], colW(2, w) - 8), x + colX(2, w) + 4, ty, sub);
+      common.UiSkin.centerText(String.valueOf(GuildHub.levels[idx]), x + colX(3, w), ty, colW(3, w), Macro.FONTHEIGHT, main);
+      common.UiSkin.centerText(GuildHub.members[idx] + "/" + GuildHub.maxes[idx], x + colX(4, w), ty, colW(4, w), Macro.FONTHEIGHT, main);
+      common.UiSkin.centerText(String.valueOf(GuildHub.onlines[idx]), x + colX(5, w), ty, colW(5, w), Macro.FONTHEIGHT, sub);
+    }
+    if (nm.length > vis) {
+      String pg = (roll + 1) + "-" + Math.min(nm.length, roll + vis) + " / " + nm.length;
+      common.UiSkin.textRight(pg, x + w, this.tblY + this.tblH - 14 - Macro.FONTHEIGHT - 4, common.UiSkin.TEXT_MUTED);
+    }
   }
 
   public void drawTwoMenuRect(Graphics g) {
+    if (this.tableMode) {
+      this.drawTableFrame();
+      return;
+    }
     short[] f = this.getFrameRect();
     common.UiSkin.panel(f[0], f[1], f[2], f[3]);
   }
@@ -2724,7 +2883,9 @@ public class HandleUI implements UIbase {
 
   public void drawDetails(Graphics g) {
     DCanvas.getInstance().clearScreen();
-    if (this.strHandleOption != null) {
+    if (this.tableMode && this.strHandleOption != null) {
+      this.drawTableRows(g);
+    } else if (this.strHandleOption != null) {
       int vis = optVisible();
       int rh = optRowH();
       int x = this.shtOptionPlace[3];
@@ -2742,8 +2903,30 @@ public class HandleUI implements UIbase {
           g.setColor(common.UiSkin.SLOT_BAG);
           g.fillRoundRect(x + 1, y + 1, w - 2, rh - 2, 7, 7);
         }
-        String s = this.strHandleOption[idx];
-        common.UiSkin.text(s, x + 10, y + ((rh - Macro.FONTHEIGHT) >> 1), sel ? common.UiSkin.BTN_TEXT : common.UiSkin.TEXT);
+        String[] p = optParts(this.strHandleOption[idx]);
+        int ty = y + ((rh - Macro.FONTHEIGHT) >> 1);
+        // huy hieu so thu tu
+        int d = rh - 8, bx = x + 8, by = y + 4;
+        g.setColor(sel ? 0x7A5222 : 0x8A6A3E);
+        g.fillArc(bx, by, d, d, 0, 360);
+        g.setColor(sel ? 0xFFF0C8 : 0x3A2B1E);
+        g.fillArc(bx + 2, by + 2, d - 4, d - 4, 0, 360);
+        common.UiSkin.smallCenterText(String.valueOf(idx + 1), bx, by, d, d, sel ? common.UiSkin.BTN_TEXT : common.UiSkin.TEXT_GOLD, 0.8);
+        int main = sel ? common.UiSkin.BTN_TEXT : common.UiSkin.TEXT;
+        int sub = sel ? 0x5A3A18 : common.UiSkin.TEXT_MUTED;
+        common.UiSkin.text(p[0], bx + d + 10, ty, main);
+        // cot phu canh phai, thang hang giua cac dong
+        int right = x + w - 12 - (sel ? 14 : 0);
+        int cols = this.optColW == null ? 0 : this.optColW.length;
+        for (int j = cols - 1; j >= 0; --j) {
+          if (j + 1 < p.length) common.UiSkin.textRight(p[j + 1], right, ty, sub);
+          right -= this.optColW[j] + OPT_COL_GAP;
+        }
+        if (sel) {
+          int ax = x + w - 14, ay = y + rh / 2;
+          g.setColor(common.UiSkin.BTN_TEXT);
+          g.fillTriangle(ax, ay - 5, ax, ay + 5, ax + 6, ay);
+        }
       }
     }
     DCanvas.getInstance().clearScreen();

@@ -1060,6 +1060,12 @@ public class NetParse implements Runnable {
     return _mo;
   }
 
+    /** Chu Trung (client khong co font) -> coi nhu ten rong. */
+  private static boolean hasCjk(String s) {
+    for (int k = 0; k < s.length(); ++k) if (s.charAt(k) >= 0x2E80) return true;
+    return false;
+  }
+
   public Hashtable readPackageData(DataInputStream dis, byte _readType, boolean _bln) throws IOException {
     DebugFrame.getInstance().logIn("readPackageData：" + _readType);
     byte _objectNum = dis.readByte();
@@ -1502,8 +1508,18 @@ public class NetParse implements Runnable {
                   _temp = new String[i];
                   for (int ti = 0; ti < i; ++ti) {
                     String tabName = dis.readUTF();
-                    _temp[ti] = tabName;
                     Hashtable hPackage = this.readPackageData(dis, _num, true);
+                    if (tabName == null || tabName.trim().length() == 0 || hasCjk(tabName)) {
+                      // server gui ten tab rong: dat theo loai mon dau tien, khong co thi "Trang N"
+                      tabName = null;
+                      if (hPackage != null && !hPackage.isEmpty()) {
+                        Object f = hPackage.get(new Integer(0));
+                        if (f == null) f = hPackage.elements().nextElement();
+                        if (f instanceof PackageObject) tabName = common.PopupDialog.partName((PackageObject) f);
+                      }
+                      if (tabName == null) tabName = "Trang " + (ti + 1);
+                    }
+                    _temp[ti] = tabName;
                     hNpcBarList.put(new Integer(ti), hPackage);
                   }
                   Param.getInstance().npcShopBarTabArray = _temp;
@@ -1511,8 +1527,11 @@ public class NetParse implements Runnable {
                 this.readMenuOptionData(dis, mo);
                 _this = GameUI.getInstance().checkNpcMenuUi(_npcId, mo.intOptionId);
                 if (_this) {
+                  model.ONpc _shopNpc = GameUI.getInstance().getNpc(_npcId);
+                  Param.getInstance().shopNpcName = _shopNpc != null ? _shopNpc.getNpcName() : null;
                   Param.getInstance().packageBoxMaxNum = _SelectNum;
                   if (hNpcBarList != null) {
+                    i = 0;   // bien dem dang giu so tab -> truoc day vong tai icon khong chay, hang hien dau "?"
                     while (true) {
                       if (i >= hNpcBarList.size()) {
                         this.clearTwoRect();

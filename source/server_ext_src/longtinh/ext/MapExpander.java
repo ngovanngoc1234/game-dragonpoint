@@ -42,7 +42,13 @@ public final class MapExpander {
         int models = 0, maps = 0, skipped = 0, already = 0, spawned = 0, modelSpawned = 0;
         ArrayList<MapModelData> list = MapModelDataDict.getInstance().getMapModelDataList();
         java.util.List<String> template = new ArrayList<String>();
+        java.util.List<String> typeLines = new ArrayList<String>();
         for (MapModelData md : list) {
+            try {
+                typeLines.add(typeLine(md));
+            } catch (Throwable e) {
+                System.out.println("[MapExpand] loi ghi loai ban do " + md.id + ": " + e);
+            }
             try {
                 int ow0 = md.width, oh0 = md.height;
                 template.add("# " + md.name + " (goc " + ow0 + "x" + oh0 + ")\n#" + md.id + "=w:" + ((ow0 + RATIO - 1) / RATIO) + ",h:" + ((oh0 + RATIO - 1) / RATIO) + "\n");
@@ -68,12 +74,40 @@ public final class MapExpander {
             }
         }
         writeConfTemplate(template);
+        writeTypes(typeLines);
         System.out.println("[MapExpand] noi " + models + " mau ban do, " + maps + " ban do dang chay; giu nguyen "
                 + already + " (du lon), bo qua " + skipped + " (" + (System.currentTimeMillis() - t0) + " ms), them 1/" + RATIO + " moi chieu; "
                 + "them " + spawned + " quai o vung moi (ban do dang chay) + " + modelSpawned + " quai vao mau (pho ban/ban sao)");
         System.out.println("[MapExpand] ra soat " + reportMaps + " luot noi: lap " + reportFilled + " o nen, mo " + reportCorridor
                 + " o loi di; con vung MOI khong toi duoc: " + reportBadNew + ", con vung cu lon bi tach: " + reportBadRegion
                 + "; khong tim duoc o nen: " + reportNoGround + ", bo o khong doc duoc: " + reportNoImage + "; them " + treesAdded + " cay (tinh ca mau va ban do dang chay)");
+    }
+
+    /** Mot dong bang loai ban do (goi TRUOC expandModel): id, ten, W, H, so npc, so quai, bornX, bornY, monsterModelIDAbout. */
+    private static String typeLine(MapModelData md) {
+        int npc = 0, mon = 0;
+        if (md.notPlayerObjectList != null) {
+            for (hero.map.detail.OtherObjectData o : md.notPlayerObjectList) {
+                if (o == null || o.modelID == null || o.modelID.length() == 0) continue;
+                char k = Character.toLowerCase(o.modelID.charAt(0));
+                if (k == 'n') npc++; else if (k == 'm') mon++;
+            }
+        }
+        final String T = "\t";
+        return md.id + T + md.name + T + md.width + T + md.height + T + npc + T + mon + T
+                + md.bornX + T + md.bornY + T + (md.monsterModelIDAbout == null ? "" : md.monsterModelIDAbout) + "\n";
+    }
+
+    private static void writeTypes(java.util.List<String> lines) {
+        try {
+            StringBuilder sb = new StringBuilder();
+            for (String l : lines) sb.append(l);
+            java.io.File f = new java.io.File("conf/mapexpand-types.tsv");
+            java.io.OutputStream os = new java.io.FileOutputStream(f);
+            try { os.write(sb.toString().getBytes("UTF-8")); } finally { os.close(); }
+        } catch (Throwable e) {
+            System.out.println("[MapExpand] khong ghi duoc mapexpand-types.tsv: " + e);
+        }
     }
 
     /**

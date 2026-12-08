@@ -17,3 +17,14 @@ client_mapmorong/
 client_mapfull_npc/
 client_mapnpc/
 backup_mapmorong_*/
+
+mobile/android/assets/
+mobile/**/build/
+mobile/.gradle/
+mobile/shots/
+_dl/
+*.bak
+mobile/*.apk
+mobile/local.properties
+mobile/android/libs/
+mobile/build/

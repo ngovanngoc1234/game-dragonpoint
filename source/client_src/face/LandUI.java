@@ -1203,7 +1203,7 @@ public class LandUI implements UIbase {
                   this.setAcrossInfo(_index);
                 }
               }
-              if (DCanvas.getInstance().IsPointerDown((Macro.SCREEN_WIDTH - 55) / 2, Macro.SCREEN_HEIGHT - 24, 55, 24) && this.bytButtonType[1] != -1 && this.hPlayerList.containsKey(new Integer(this.shtLandMove))) {
+              if ((common.UiSkin.enabled() && this.twodialog == null ? this.skin.hitMid() : DCanvas.getInstance().IsPointerDown((Macro.SCREEN_WIDTH - 55) / 2, Macro.SCREEN_HEIGHT - 24, 55, 24)) && this.bytButtonType[1] != -1 && this.hPlayerList.containsKey(new Integer(this.shtLandMove))) {
                 DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_C);
               }
               break;
@@ -2611,9 +2611,14 @@ public class LandUI implements UIbase {
 
   private void drawButton(byte[] _button) {
     DrawBase.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
-    if ((this.landState == 4 || this.landState == 9) && this.twodialog == null && (_button[0] == -1 || _button[0] <= 1) && (_button[2] == -1 || _button[2] <= 1)) {
-      if (_button[0] != -1) this.skin.drawSoftKey(true, _button[0] == 0 ? "Xác nhận" : "Trở về");
-      if (_button[2] != -1) this.skin.drawSoftKey(false, _button[2] == 0 ? "Xác nhận" : "Trở về");
+    if ((this.landState == 4 || this.landState == 9) && this.twodialog == null) {
+      // nut nam trong the dang nhap, giua, sat day the
+      this.skin.drawKeyRow(_button, this.skin.cardX + this.skin.cardW / 2, this.skin.cardY + this.skin.cardH - LoginSkin.keyH() - 12);
+      return;
+    }
+    if (common.UiSkin.enabled() && this.twodialog == null) {
+      // cac man khac (chon nhan vat, tao nhan vat...): hang nut giua, trong khung
+      this.skin.drawKeyRow(_button, Macro.SCREEN_WIDTH / 2, Macro.SCREEN_HEIGHT - LoginSkin.keyH() - 12);
       return;
     }
     if (_button[0] != -1) {

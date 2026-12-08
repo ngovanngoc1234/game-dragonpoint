@@ -29,8 +29,23 @@ public final class Hd {
     return r;
   }
 
+  private static final Map<String, BufferedImage> UI = new HashMap<>();
+
+  /** Anh giao dien (khung, vien) trong assets-hd/ui/<name>.png; null neu khong co. */
+  public static synchronized BufferedImage uiImage(String name) {
+    if (UI.containsKey(name)) return UI.get(name);
+    BufferedImage b = null;
+    try {
+      Path p = dir == null ? null : dir.resolve("ui").resolve(name + ".png");
+      if (p != null && Files.exists(p)) b = javax.imageio.ImageIO.read(p.toFile());
+    } catch (Exception e) { b = null; }
+    UI.put(name, b);
+    return b;
+  }
+
   public static void load(Path hdDir) {
     dir = hdDir;
+    Theme.load(hdDir == null ? null : hdDir.resolve("ui"));
     KNOWN.clear();
     Path idx = hdDir == null ? null : hdDir.resolve("index.tsv");
     if (idx == null || !Files.exists(idx)) return;
@@ -79,7 +94,7 @@ public final class Hd {
   public static final double MAX_WORLD_ZOOM = 2;
 
   /** Muc thu nho toi da cho map lon (nhin rong hon). */
-  public static final double MIN_WORLD_ZOOM = 0.8;
+  public static final double MIN_WORLD_ZOOM = 0.65;
 
   /**
    * He so canh: nho nhat co the (>= MIN_WORLD_ZOOM) ma map (diem logic) van phu kin khung lw x lh -> khong vien den.
@@ -95,6 +110,7 @@ public final class Hd {
   public static void setMap(int w, int h) {
     mapW = w; mapH = h;
     updateZoom();
+    System.out.println("[HD] map " + w + "x" + h + " diem, khung " + Host.logicalW() + "x" + Host.logicalH() + " -> he so canh " + Math.round(worldZoom * 100) / 100.0);
   }
 
   /**

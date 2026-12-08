@@ -35,15 +35,15 @@ public final class EventHub {
 
   static void onOption(byte state, String option, int index) {
     if (state == STATE_EVENT) {
-      if (OPT_BOSS.equals(option)) {
+      if (option.endsWith(OPT_BOSS)) {
         DCanvas.getInstance().setNetLoad(true);
         NetSend.getInstance().sendGuildExt((byte) 10, null, 0);
-      } else if (OPT_LEAVE.equals(option)) {
+      } else if (option.endsWith(OPT_LEAVE)) {
         NetSend.getInstance().sendGuildExt((byte) 12, null, 0);
-      } else if (OPT_WAR.equals(option)) {
+      } else if (option.endsWith(OPT_WAR)) {
         DCanvas.getInstance().setNetLoad(true);
         NetSend.getInstance().sendGuildExt((byte) 4, null, 0);
-      } else if (OPT_GUIDE.equals(option)) {
+      } else if (option.endsWith(OPT_GUIDE)) {
         Param.getInstance().Notic_state = true;
         DCanvas.getInstance().setNetLoad(true);
         NetSend.getInstance().sendNotice((byte) 0);

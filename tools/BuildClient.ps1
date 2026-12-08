@@ -72,6 +72,16 @@ try {
     $addHd = ($HdDir -ne 'none' -and (Test-Path $HdDir))
     $addMapFull = Test-Path -LiteralPath $MapFullDir
     $seen = @{}
+    # tai nguyen da sua (source\client_res) ghi de ban cung ten trong jar goc
+    $resFix = Join-Path $src 'client_res'
+    if (Test-Path $resFix) {
+        $resRoot = (Resolve-Path $resFix).Path
+        foreach ($f in Get-ChildItem -Recurse $resRoot -File) {
+            $rel = $f.FullName.Substring($resRoot.Length + 1).Replace('\', '/')
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zout, $f.FullName, $rel) | Out-Null
+            $seen[$rel] = $true
+        }
+    }
     foreach ($en in $zin.Entries) {
         if ($en.FullName -eq 'META-INF/MANIFEST.MF' -or $en.FullName.EndsWith('.class') -or $en.FullName.EndsWith('/')) { continue }
         # anh HD se lay lai tu HdDir -> bo ban cu trong jar goc (truoc day bi chep 2 lan, jar phinh gap doi moi lan build)

@@ -438,6 +438,10 @@ public class FormDes extends Form implements CommandListener {
         }
         this.InputAccount = new TextField("Nhập tài khoản: ", _replace_account, 11, 0);
         this.InputPassword = new TextField("Nhập mật khẩu: ", _repalce_password, 11, 0);
+        if (LandUI.getInstance().shtLandRoll == 1) {
+          // cham o Mat khau: hoi mat khau truoc (khong mo o tai khoan)
+          javax.microedition.lcdui.Display.getDisplay(game.CMidlet.getInstance()).setCurrentItem(this.InputPassword);
+        }
         this.append(this.InputAccount);
         this.append(this.InputPassword);
         break;

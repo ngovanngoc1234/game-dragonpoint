@@ -6,7 +6,7 @@ public class Display {
   public Displayable getCurrent() { return lt.hd.Host.current(); }
   public void setCurrent(Displayable d) { lt.hd.Host.setCurrent(d); }
   public void setCurrent(Alert a, Displayable d) { lt.hd.Host.setCurrent(d); }
-  public void setCurrentItem(Item i) {}
+  public void setCurrentItem(Item i) { lt.hd.Host.startItem = i; }
   public boolean isColor() { return true; }
   public int numColors() { return 1 << 24; }
   public int numAlphaLevels() { return 256; }

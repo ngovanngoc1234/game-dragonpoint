@@ -275,12 +275,21 @@ public final class Host {
   // ------------------------------------------------------------------ form (nhap chu): hop nhap cua he thong
   static volatile Displayable formShown;
 
+  /** O nhap muon hoi truoc (Display.setCurrentItem), vd cham o Mat khau thi hoi mat khau, khong hoi tai khoan. */
+  public static volatile Item startItem;
+
   static void showForm(Displayable d) {
     if (formShown == d) return;
-    List<TextField> fields = fields(d);
-    if (fields.isEmpty() || Gdx.input == null) return;
+    if (fields(d).isEmpty() || Gdx.input == null) return;
     formShown = d;
-    ask(d, fields, 0);
+    // doi game them het cac o (append lien tiep) roi moi lay danh sach o va o bat dau
+    Gdx.app.postRunnable(() -> {
+      if (current != d || formShown != d) return;
+      List<TextField> f = fields(d);
+      int i = f.indexOf(startItem);
+      startItem = null;
+      ask(d, f, Math.max(0, i));
+    });
   }
 
   static List<TextField> fields(Displayable d) {

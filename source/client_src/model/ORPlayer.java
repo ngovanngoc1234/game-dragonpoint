@@ -1082,6 +1082,14 @@ public class ORPlayer extends ORole implements IRoleDefine {
     }
   }
 
+  /** Dong ten bang chi ve cho nguoi dang chon, dong doi va chinh minh: o lang dong nguoi, ten bang cua ca chuc nguoi choi de len nhau. */
+  private boolean showGuildTag() {
+    if (this.blnTeam) return true;
+    if (ORPMe.ME != null && ORPMe.ME.intUserId == super.intUserId) return true;
+    Param p = Param.getInstance();
+    return p.bytSelectType == 2 && p.intSelectId == super.intUserId;
+  }
+
   public void drawName(Graphics g, byte _type) {
     if (super.bytDrawNameType != _type) {
       this.setDrawName(_type);
@@ -1102,12 +1110,12 @@ public class ORPlayer extends ORole implements IRoleDefine {
           _bcolor = 682377;
         }
         GameUI.getInstance().drawHP(g, super.shtJudgeX + super.shtDrawNameX - Param.getInstance().CAMERAX, super.shtJudgeY + super.shtDrawNameY - Param.getInstance().CAMERAY - _roleHpNameHeight, super.intHP, super.intHPMax, _fcolor, _bcolor);
-        if (super.strConsortia != null && !super.strConsortia.equals("")) {
+        if (super.strConsortia != null && !super.strConsortia.equals("") && this.showGuildTag()) {
 
           StringManager.drawMarginateString2(g, 0, IDefines.FACTION_NAME_COLOUR[0], "<" + super.strConsortia + "> " + super.societyName, super.shtJudgeX + super.shtDrawNameX - Param.getInstance().CAMERAX, super.shtJudgeY + super.shtDrawNameY - Param.getInstance().CAMERAY - _roleHpNameHeight - Macro.FONTHEIGHT, 33);
         }
       } else {
-        if (super.strConsortia != null && !super.strConsortia.equals("")) {
+        if (super.strConsortia != null && !super.strConsortia.equals("") && this.showGuildTag()) {
           StringManager.drawMarginateString2(g, 0, IDefines.FACTION_NAME_COLOUR[0], "<" + super.strConsortia + "> " + super.societyName, super.shtJudgeX + super.shtDrawNameX - Param.getInstance().CAMERAX, super.shtJudgeY + super.shtDrawNameY - Param.getInstance().CAMERAY - _roleHpNameHeight - Macro.FONTHEIGHT, 33);
         }
         if (!super.blnIsAttack) {

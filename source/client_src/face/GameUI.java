@@ -1594,6 +1594,15 @@ IDefines {
   }
 
   public void drawSmallMap(Graphics g) {
+    // dang tai ban do the gioi tu may chu (anh chua co): giu ban do khu vuc lam nen, khong loe ra canh game
+    boolean _waitWorld = this.bytMapState == 2 && Map.getInstance().imgWorldMap == null && Map.getInstance().imgAreaMap != null;
+    if (_waitWorld && this.sprSmallMapIcon != null) {
+      g.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+      g.setColor(0x1A120C);
+      g.fillRect(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+      Map.getInstance().imgAreaMap.drawAnimationFrame(g, 0, 0, -Param.getInstance().SMALL_MAP_CAMERAX, -Param.getInstance().SMALL_MAP_CAMERAY);
+      return;
+    }
     if ((this.bytMapState == 1 && Map.getInstance().imgAreaMap != null || this.bytMapState == 2 && Map.getInstance().imgWorldMap != null) && this.sprSmallMapIcon != null) {
       // nen toi phu ca man hinh (anh ban do co the nho hon man hinh va duoc can giua)
       g.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
@@ -1621,7 +1630,9 @@ IDefines {
           }
         }
       }
-      DCanvas.getInstance().drawSoftkey(g, this.bytsButtonType[0], this.bytsButtonType[1], this.bytsButtonType[2], this.blnIsThis);
+      if (DCanvas.getInstance().UHandle == null) {   // menu Thao Tac dang mo ve nut cua no o cung cho
+        DCanvas.getInstance().drawSoftkey(g, this.bytsButtonType[0], this.bytsButtonType[1], this.bytsButtonType[2], this.blnIsThis);
+      }
     }
   }
 

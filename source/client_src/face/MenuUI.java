@@ -10629,7 +10629,7 @@ public class MenuUI implements UIbase {
       }
     }
     g.setClip(_x, 0, this.shtWordRollShowW - 6, Macro.SCREEN_HEIGHT);
-    g.setColor(_color);
+    g.setColor(UiSkin.ink(_color));   // chu den goc -> chu sang tren nen toi
     g.drawString(_str, _x + (_pitchon == this.getOneMove() ? this.shtWordRollX: 0), _y, 20);
     DCanvas.getInstance().clearScreen();
     if (_bln && _money != null) {

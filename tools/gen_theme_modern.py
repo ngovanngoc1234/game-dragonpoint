@@ -86,7 +86,7 @@ def frame(n=120, corner_px=36):
     im.alpha_composite(gold_ring((S, S), (SS * 1, SS * 1, S - 1 - SS, S - 1 - SS), 4 * SS, r))
     # nen trong
     inner = (5 * SS, 5 * SS, S - 1 - 5 * SS, S - 1 - 5 * SS)
-    layer(im, vgrad((S, S), [(0, hexc("3A2618")), (0.5, hexc("24170F")), (1, hexc("150D08"))]), rmask((S, S), inner, r - 4 * SS))
+    layer(im, vgrad((S, S), [(0, hexc("7A5636")), (0.5, hexc("62442A")), (1, hexc("4A321E"))]), rmask((S, S), inner, r - 4 * SS))
     # chi vang mong ben trong
     o, d = over(im)
     k = 9 * SS
@@ -98,7 +98,7 @@ def frame(n=120, corner_px=36):
     im.alpha_composite(o)
     # bong sang mep tren
     hl = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    ImageDraw.Draw(hl).rectangle((6 * SS, 6 * SS, S - 6 * SS, 6 * SS + 18 * SS), fill=(255, 230, 170, 26))
+    ImageDraw.Draw(hl).rectangle((6 * SS, 6 * SS, S - 6 * SS, 6 * SS + 18 * SS), fill=(255, 230, 170, 34))
     im.alpha_composite(Image.composite(hl, Image.new("RGBA", (S, S)), rmask((S, S), inner, r - 4 * SS)))
     return finish(im, n)
 
@@ -109,7 +109,7 @@ def section(n=72):
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     r = 7 * SS
     layer(im, Image.new("RGBA", (S, S), hexc("6E4A22")), rmask((S, S), (0, 0, S - 1, S - 1), r))
-    layer(im, vgrad((S, S), [(0, hexc("0E0906", 235)), (0.25, hexc("1A110B", 225)), (1, hexc("23170E", 220))]),
+    layer(im, vgrad((S, S), [(0, hexc("2E2014", 225)), (0.25, hexc("3A2919", 215)), (1, hexc("45311E", 210))]),
           rmask((S, S), (SS, SS, S - 1 - SS, S - 1 - SS), r - SS))
     # bong trong o tren (lom)
     sh = Image.new("RGBA", (S, S), (0, 0, 0, 0))
@@ -226,8 +226,8 @@ select.img=select.png
 select.src=18
 select.corner=6
 select.fill=true
-color.bg_top=2E1E13
-color.bg_bottom=150D08
+color.bg_top=7A5636
+color.bg_bottom=4A321E
 color.button_text=3A2208
 """
 

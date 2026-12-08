@@ -1064,13 +1064,22 @@ public class ORPlayer extends ORole implements IRoleDefine {
     }
   }
 
+  private int fxSub;
+
   private void updateAllRoleSprite() {
     if (super.blnIsUpdate) {
+      boolean fxTick = ++this.fxSub >= ORole.FX_SLOW;
+      if (fxTick) {
+        this.fxSub = 0;
+      }
       QSprite sprite = null;
       Hashtable htSprite = null;
       for (int partIndex = 0; partIndex < IRoleDefine.ROLE_LAYER_TABLE[this.roleActionId].length; ++partIndex) {
         int partsId = IRoleDefine.ROLE_LAYER_TABLE[this.roleActionId][partIndex];
         if (this.getRolePartUpdate(partsId) && partsId >= 0 && partsId <= 15) {
+          if (!fxTick && (partsId == ROLE_EFFECT_SKILL_UP_LAYER || partsId == ROLE_EFFECT_SKILL_DOWN_LAYER)) {
+            continue; // hieu ung ky nang: chi sang khung moi FX_SLOW nhip
+          }
           htSprite = (Hashtable) this.s_htRoleParts.get(new Integer(partsId));
           if (htSprite != null) {
             Enumeration enumSprite = htSprite.elements();
@@ -1484,6 +1493,9 @@ public class ORPlayer extends ORole implements IRoleDefine {
     if (skillObj != null) {
       skillObj.shtAnimationFrameIndex = 0;
       skillObj.shtAnimationFrameMax = this.getSpriteFrameMax(this.transLayer(skillObj.byteLayer), this.getRoleSpriteEncode(skillObj.bytSkillPicId), 1);
+      if (skillObj.shtAnimationFrameMax > 0) {
+        skillObj.shtAnimationFrameMax = (short) (skillObj.shtAnimationFrameMax * ORole.FX_SLOW); // hieu ung chay cham thi giu lau tuong ung
+      }
     } else {
       DebugFrame.getInstance().logIn("Error! 要设置帧数的技能不存在！");
     }

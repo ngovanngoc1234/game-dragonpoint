@@ -102,9 +102,11 @@ public class Macro {
   public static final short SENDSKILLTIME = 500;
   public static String VERSION;
   public static String CLIENT_VERSION;
-  /** So phien ban APK (ban Android dat luc khoi dong); rong o ban J2ME. Chi de hien thi, khong gui server. */
-  public static String APK_VERSION = "";
-  public static String shownVersion() { return APK_VERSION != null && APK_VERSION.length() > 0 ? APK_VERSION : VERSION; }
+  /** So phien ban hien o man dang nhap: ban APK (AndroidLauncher dat "longtinh.apk"), ban J2ME thi VERSION. Chi de hien thi, khong gui server. */
+  public static String shownVersion() {
+    String v = System.getProperty("longtinh.apk");
+    return v != null && v.length() > 0 ? v : VERSION;
+  }
   public static final String IPADRESS = "10.0.0.172";
   public static int CLIVER;
   public static byte CLIENTTYPE;

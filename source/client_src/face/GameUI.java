@@ -861,6 +861,7 @@ IDefines {
         this.Menukey.drawAnimationFrame(g, 0, 0, this.luX(), this.luY());
         this.Menukey.drawAnimationFrame(g, 1, 0, this.ruX(), this.ruY());
       }
+      if (this.selOnPad()) this.drawTargetButton(g);
       return;
     }
     this.drawSkin(g);
@@ -1407,6 +1408,29 @@ IDefines {
   private int ruY() { return this.selOnPad() ? ModernHud.padTopY - this.selStep() / 2 : this.RightUpY; }
   private int luX() { return this.selOnPad() ? ModernHud.padRightX - this.selStep() * 3 / 2 - 6 : this.LeftUpX; }
   private int luY() { return this.selOnPad() ? this.ruY() : this.LeftUpY; }
+
+  private int tgX() { return this.luX() - this.selStep() - 6; }
+
+  /** Nut doi muc tieu: vong tron toi + tam ngam vang, ben trai nut xac nhan. */
+  private void drawTargetButton(Graphics g) {
+    int cx = this.tgX(), cy = this.ruY(), r = 18;
+    g.setColor(0x000000);
+    g.fillArc(cx - r + 1, cy - r + 2, r * 2, r * 2, 0, 360);
+    g.setColor(0xF2D28A);
+    g.fillArc(cx - r, cy - r, r * 2, r * 2, 0, 360);
+    g.setColor(0x3A2414);
+    g.fillArc(cx - r + 2, cy - r + 2, r * 2 - 4, r * 2 - 4, 0, 360);
+    g.setColor(0xFFD35A);
+    int c = r - 7;
+    g.drawArc(cx - c, cy - c, c * 2, c * 2, 0, 360);
+    g.drawArc(cx - c + 1, cy - c + 1, c * 2 - 2, c * 2 - 2, 0, 360);
+    g.fillRect(cx - 1, cy - r + 4, 3, 7);
+    g.fillRect(cx - 1, cy + r - 11, 3, 7);
+    g.fillRect(cx - r + 4, cy - 1, 7, 3);
+    g.fillRect(cx + r - 11, cy - 1, 7, 3);
+    g.setColor(0xFF5A3C);
+    g.fillArc(cx - 2, cy - 2, 5, 5, 0, 360);
+  }
 
   /** Ve icon + hoi chieu cua o phim tat thu slot (0 = Q ...) tai (x, y) canh s. */
   public void drawHotbarSlot(Graphics g, int slot, int x, int y, int s) {
@@ -3434,6 +3458,11 @@ IDefines {
         ORPMe.ME.doLeftKey();
         return;
       }
+    }
+    // nut doi muc tieu (dien thoai): moi lan cham chon doi tuong ke tiep gan nhan vat
+    if (this.selOnPad() && DCanvas.getInstance().IsPointerDown(this.tgX() - 20, this.ruY() - 20, 40, 40)) {
+      ORPMe.ME.cycleTarget();
+      return;
     }
     if (this.bytDrawType == 0 && ModernHud.touch(this)) {
       return;

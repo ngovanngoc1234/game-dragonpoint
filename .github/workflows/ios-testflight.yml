@@ -82,6 +82,7 @@ jobs:
           if [ -d mobile/android/assets/assets/assets-hd ]; then mv mobile/android/assets/assets/* mobile/android/assets/ && rmdir mobile/android/assets/assets; fi
           test -f mobile/android/assets/assets-hd/index.tsv || { echo "::error::android-assets.zip khong dung cau truc (can assets-hd/, fonts/, MANIFEST.MF o goc)"; exit 1; }
           du -sh mobile/android/assets
+          echo "REAL_ASSETS=true" >> "$GITHUB_ENV"
 
       - name: So build tang dan
         run: sed -i '' "s/^app.build=.*/app.build=${{ github.run_number }}/" mobile/ios/robovm.properties
@@ -104,6 +105,38 @@ jobs:
           fi
           command -v fastlane >/dev/null || brew install fastlane
           fastlane beta
+
+      - name: Chay thu tren iPhone ao (iOS 26) va chup man hinh
+        if: env.REAL_ASSETS == 'true'
+        continue-on-error: true
+        timeout-minutes: 30
+        working-directory: mobile
+        run: |
+          mkdir -p ios/build/sim
+          ./gradlew -PwithIos -PnoAndroid ios:launchIPhoneSimulator > ios/build/sim/launch.log 2>&1 &
+          GP=$!
+          # cho build xong va game mo (toi da ~20 phut)
+          for i in $(seq 1 120); do
+            sleep 10
+            if xcrun simctl spawn booted launchctl list 2>/dev/null | grep -q 'vn.longtinh.mobile'; then echo "Game da mo sau $((i*10))s"; break; fi
+            kill -0 $GP 2>/dev/null || { echo "Gradle da dung"; break; }
+          done
+          sleep 45
+          xcrun simctl io booted screenshot ios/build/sim/man-hinh-1.png || true
+          sleep 30
+          xcrun simctl io booted screenshot ios/build/sim/man-hinh-2.png || true
+          xcrun simctl spawn booted launchctl list 2>/dev/null | grep -i longtinh || echo "::warning::Game khong con chay tren iPhone ao"
+          kill $GP 2>/dev/null || true
+          tail -60 ios/build/sim/launch.log
+
+      - name: Giu anh chup iPhone ao (7 ngay)
+        if: always() && env.REAL_ASSETS == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: LongTinh-ios-simulator-${{ github.run_number }}
+          path: mobile/ios/build/sim/
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Giu file .ipa (7 ngay)
         if: always()

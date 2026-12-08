@@ -1,0 +1,49 @@
+// Ban iOS (RoboVM/MobiVM). CHI build duoc tren may Mac co Xcode; tren Windows module nay khong duoc nap
+// (xem settings.gradle). Huong dan: mobile/README.md muc iOS.
+buildscript {
+  repositories { mavenCentral() }
+  dependencies { classpath "com.mobidevelop.robovm:robovm-gradle-plugin:$robovmVersion" }
+}
+apply plugin: 'java'
+apply plugin: 'robovm'
+
+// Dia chi may chu dang nhap cho iPhone: -Pserver=IP:7000 ; bo giao dien: -Ptheme=modern
+def server = project.findProperty('server') ?: '192.168.100.10:7000'
+def theme = project.findProperty('theme') ?: 'modern'
+def genDir = layout.buildDirectory.dir('gen/ios')
+tasks.register('genIosConfig') {
+  inputs.property('server', server)
+  inputs.property('theme', theme)
+  outputs.dir genDir
+  doLast {
+    def f = genDir.get().file('lt/gdx/ios/IosConfig.java').asFile
+    f.parentFile.mkdirs()
+    f.text = "package lt.gdx.ios;\n/** Sinh tu ios/build.gradle */\nfinal class IosConfig {\n  static final String SERVER = \"${server}\";\n  static final String THEME = \"${theme}\";\n}\n"
+  }
+}
+sourceSets { main { java { srcDirs = ['src', genDir] } } }
+compileJava {
+  dependsOn 'genIosConfig'
+  options.encoding = 'UTF-8'
+  options.release = 8
+}
+ext { mainClassName = 'lt.gdx.ios.IOSLauncher' }
+
+robovm {
+  // dien khi ky ban cai len may/TestFlight (xem README): iosSignIdentity, iosProvisioningProfile, iosSkipSigning
+  archs = 'arm64'
+}
+
+dependencies {
+  implementation project(':core')
+  implementation "com.mobidevelop.robovm:robovm-rt:$robovmVersion"
+  implementation "com.mobidevelop.robovm:robovm-cocoatouch:$robovmVersion"
+  implementation "com.badlogicgames.gdx:gdx-backend-robovm-metalangle:$gdxVersion"
+  implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-ios"
+  implementation "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-ios"
+}
+
+launchIPhoneSimulator.dependsOn build
+launchIPadSimulator.dependsOn build
+launchIOSDevice.dependsOn build
+createIPA.dependsOn build

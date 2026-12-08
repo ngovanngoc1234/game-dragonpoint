@@ -544,15 +544,41 @@ public class LandUI implements UIbase {
     this.background[0].drawAnimation(DCanvas.gameG, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT >> 1);
     this.background[1].drawAnimation(DCanvas.gameG, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT >> 1);
     this.bird.drawAnimation(DCanvas.gameG, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
-    this.logo.drawAnimation(DCanvas.gameG, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT / 6);
-    if (this.landState == 1) {
-      this.anykey.drawAnimation(DCanvas.gameG, 6, Macro.SCREEN_HEIGHT - 6); // tranh cat chu sat mep man hinh
+    // logo va dong "cham de bat dau" goc rat nho tren man lon (dien thoai): phong to bang khung ti le
+    Graphics g = DCanvas.gameG;
+    int cx = g.getClipX(), cy = g.getClipY(), cw = g.getClipWidth(), ch = g.getClipHeight();
+    double k = 1.8;
+    if (base.HdWorld.boxBegin(g, 0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, k)) {
+      try {
+        this.logo.drawAnimation(g, (int) ((Macro.SCREEN_WIDTH >> 1) / k), (int) (Macro.SCREEN_HEIGHT / 5 / k));
+      } finally {
+        base.HdWorld.boxEnd(g);
+        g.setClip(cx, cy, cw, ch);
+      }
+    } else {
+      this.logo.drawAnimation(g, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT / 6);
     }
     if (this.star != null) {
       this.star.print(DCanvas.gameG);
     }
     if (this.could != null) {
       this.could.print(DCanvas.gameG);
+    }
+    // ve sau may/sao: khong bi may che
+    if (this.landState == 1 && (System.currentTimeMillis() / 600) % 3 != 0) {
+      String t = "Chạm màn hình để bắt đầu";
+      double kt = 1.5;
+      if (base.HdWorld.boxBegin(g, 0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, kt)) {
+        try {
+          StringManager.drawMarginateString2(g, 0x3A1E08, 0xFFE08A, t, (int) ((Macro.SCREEN_WIDTH >> 1) / kt),
+              (int) ((Macro.SCREEN_HEIGHT - Macro.FONTHEIGHT * kt - 18) / kt), Graphics.TOP | Graphics.HCENTER);
+        } finally {
+          base.HdWorld.boxEnd(g);
+          g.setClip(cx, cy, cw, ch);
+        }
+      } else {
+        this.anykey.drawAnimation(g, 6, Macro.SCREEN_HEIGHT - 6); // tranh cat chu sat mep man hinh
+      }
     }
   }
 
@@ -598,6 +624,10 @@ public class LandUI implements UIbase {
   }
 
   private void drawFlash() {
+    if (this.modernMainMenu()) {
+      this.drawMainMenu();   // giao dien moi: khong chay chu anh cu bay vao, hien luon luoi nut lon
+      return;
+    }
     this.drawSplash();
     int i;
     for (i = 0; i < this.default_font_left.length; ++i) {
@@ -614,7 +644,7 @@ public class LandUI implements UIbase {
     this.landUiCounter += this.SpeedG;
     this.Move_LeftMan_X += this.landUiCounter;
     this.Move_RightMan_X -= this.landUiCounter;
-    if (this.Move_LeftMan_X >= this.begin_fontLeftx && this.Move_RightMan_X <= this.begin_fontRightx) {
+    if (this.modernMainMenu() || this.Move_LeftMan_X >= this.begin_fontLeftx && this.Move_RightMan_X <= this.begin_fontRightx) {
       this.Move_LeftMan_X = this.begin_fontLeftx;
       this.Move_RightMan_X = this.begin_fontRightx;
       this.setState((byte) 2);
@@ -681,8 +711,42 @@ public class LandUI implements UIbase {
     this.begin_fontRightx = (Macro.SCREEN_WIDTH >> 1) + this.img_fontw * 4;
   }
 
+  /** Nhan 8 muc menu chinh, theo thu tu MENU_ITEM_INDEX_STATE (hang x cot). */
+  private static final String[] MAIN_MENU_LABELS = {
+    "Đăng nhập nhanh", "Đăng nhập", "Đăng ký", "Bảo mật", "Giới thiệu game", "Hỗ trợ", "Website", "Rời game"
+  };
+
+  /** Menu chinh kieu moi: luoi 4 hang x 2 cot nut lon (de bam tren dien thoai). */
+  private boolean modernMainMenu() {
+    return common.UiSkin.enabled();
+  }
+
+  /** O nut [hang][cot] cua menu chinh kieu moi: {x, y, w, h}. */
+  private int[] mainMenuCell(int row, int col) {
+    int sw = Macro.SCREEN_WIDTH, sh = Macro.SCREEN_HEIGHT;
+    int bh = Math.max(Macro.FONTHEIGHT + 18, sh / 11);
+    int gap = Math.max(8, bh / 4);
+    int bw = Math.min(300, Math.max(Macro.font.stringWidth("Giới thiệu game") + 48, sw * 3 / 10));
+    int gridW = bw * 2 + gap * 2, gridH = bh * 4 + gap * 3;
+    int x0 = (sw - gridW) >> 1;
+    int y0 = Math.max(sh * 2 / 5, sh - gridH - Macro.FONTHEIGHT - 16);
+    if (y0 + gridH > sh - Macro.FONTHEIGHT - 6) y0 = sh - Macro.FONTHEIGHT - 6 - gridH;
+    return new int[] { x0 + col * (bw + gap * 2), y0 + row * (bh + gap), bw, bh };
+  }
+
   private void drawMainMenu() {
     this.drawSplash();
+    if (this.modernMainMenu()) {
+      for (int r = 0; r < 4; ++r) {
+        for (int c = 0; c < 2; ++c) {
+          int[] b = this.mainMenuCell(r, c);
+          boolean sel = r == this.menuItemIndex_row && c == this.menuItemIndex_list;
+          common.UiSkin.menuButton(b[0], b[1], b[2], b[3], MAIN_MENU_LABELS[this.MENU_ITEM_INDEX_STATE[r][c]], sel);
+        }
+      }
+      DrawBase.drawString("Phiên bản:" + Macro.VERSION, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT, 16777215, 33);
+      return;
+    }
     int row_index;
     for (row_index = 0; row_index < this.default_font_left.length; ++row_index) {
       if (this.MENU_ITEM_INDEX_STATE[this.menuItemIndex_row][this.menuItemIndex_list] - row_index != this.left_array[row_index]) {
@@ -1077,7 +1141,23 @@ public class LandUI implements UIbase {
           }
           break;
         case 2:
-          if (DCanvas.getInstance().IsPointerDown(this.begin_fontLeftx - this.img_fontw * 2, this.begin_fonty - (this.img_fonth >> 1), this.img_fontw << 2, this.img_fonth)) {
+          if (this.modernMainMenu()) {
+            // nut lon: bam nut dang chon = vao; bam nut khac = chon no
+            for (int r = 0; r < 4; ++r) {
+              for (int c = 0; c < 2; ++c) {
+                int[] b = this.mainMenuCell(r, c);
+                if (DCanvas.getInstance().IsPointerDown(b[0], b[1], b[2], b[3])) {
+                  if (this.menuItemIndex_row == r && this.menuItemIndex_list == c) {
+                    DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
+                  } else {
+                    this.menuItemIndex_row = (byte) r;
+                    this.menuItemIndex_list = (byte) c;
+                  }
+                  this.Menuindex = 2 * this.menuItemIndex_row + this.menuItemIndex_list;
+                }
+              }
+            }
+          } else if (DCanvas.getInstance().IsPointerDown(this.begin_fontLeftx - this.img_fontw * 2, this.begin_fonty - (this.img_fonth >> 1), this.img_fontw << 2, this.img_fonth)) {
             if (this.MENU_ITEM_INDEX_STATE[this.menuItemIndex_row][this.menuItemIndex_list] == 0) {
               DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
             } else {
@@ -1848,16 +1928,16 @@ public class LandUI implements UIbase {
         _frontcolour = 8288376;
         _backcolour = 13092807;
       }
-      StringManager.drawShadowWord(g, Macro.strsServerList[i + _tempMovegun], this.gridtable.getCell(i + 1, 1).getCellX(), this.gridtable.getCell(i + 1, 1).getCellY(), _backcolour, _frontcolour, 20);
+      StringManager.drawShadowWord(g, Macro.strsServerList[i + _tempMovegun], this.gridtable.getCell(i + 1, 1).getCellX() + 8, this.gridtable.getCell(i + 1, 1).getCellY() + 3, _backcolour, _frontcolour, 20);
       if (Macro.ServerState[i + _tempMovegun] == 1 && Macro.blnServerList[i + _tempMovegun]) {
         this.ServiseStateFontColour = IDefines.SERVER_UI_SERVER_SATATE_FONT_COLOUR[0];
-        DrawBase.drawString(Macro.ServerStateFont[0], this.gridtable.getCell(i + 1, 1).getCellX() + this.gridtable.getCell(i + 1, 1).getCellW(), this.gridtable.getCell(i + 1, 1).getCellY(), this.ServiseStateFontColour, 24);
+        StringManager.drawMarginateString2(g, 0x2A1A08, this.ServiseStateFontColour, Macro.ServerStateFont[0], this.gridtable.getCell(i + 1, 1).getCellX() + this.gridtable.getCell(i + 1, 1).getCellW() - 8, this.gridtable.getCell(i + 1, 1).getCellY() + 3, 24);
       } else if (Macro.ServerState[i + _tempMovegun] == 2 && Macro.blnServerList[i + _tempMovegun]) {
         this.ServiseStateFontColour = IDefines.SERVER_UI_SERVER_SATATE_FONT_COLOUR[1];
-        DrawBase.drawString(Macro.ServerStateFont[1], this.gridtable.getCell(i + 1, 1).getCellX() + this.gridtable.getCell(i + 1, 1).getCellW(), this.gridtable.getCell(i + 1, 1).getCellY(), this.ServiseStateFontColour, 24);
+        StringManager.drawMarginateString2(g, 0x2A1A08, this.ServiseStateFontColour, Macro.ServerStateFont[1], this.gridtable.getCell(i + 1, 1).getCellX() + this.gridtable.getCell(i + 1, 1).getCellW() - 8, this.gridtable.getCell(i + 1, 1).getCellY() + 3, 24);
       } else if (Macro.ServerState[i + _tempMovegun] == 3 && Macro.blnServerList[i + _tempMovegun]) {
         this.ServiseStateFontColour = IDefines.SERVER_UI_SERVER_SATATE_FONT_COLOUR[2];
-        DrawBase.drawString(Macro.ServerStateFont[2], this.gridtable.getCell(i + 1, 1).getCellX() + this.gridtable.getCell(i + 1, 1).getCellW(), this.gridtable.getCell(i + 1, 1).getCellY(), this.ServiseStateFontColour, 24);
+        StringManager.drawMarginateString2(g, 0x2A1A08, this.ServiseStateFontColour, Macro.ServerStateFont[2], this.gridtable.getCell(i + 1, 1).getCellX() + this.gridtable.getCell(i + 1, 1).getCellW() - 8, this.gridtable.getCell(i + 1, 1).getCellY() + 3, 24);
       }
     }
     i = 12 + Macro.SCREEN_WIDTH - 24 - 8;

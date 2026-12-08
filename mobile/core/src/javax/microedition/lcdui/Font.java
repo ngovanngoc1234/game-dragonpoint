@@ -14,7 +14,14 @@ public class Font {
   public static final int FACE_SYSTEM = 0, FACE_MONOSPACE = 32, FACE_PROPORTIONAL = 64;
   public static final int FONT_STATIC_TEXT = 0, FONT_INPUT_TEXT = 1;
 
-  public static int PX_SMALL = 12, PX_MEDIUM = 14, PX_LARGE = 16;
+  /** co chu (don vi logic) cho co LON; vua/nho = -2/-4. Desktop 16; APK/iOS dat to hon (-PfontPx). -Dlt.fontpx de thu. */
+  public static int PX_LARGE = Integer.getInteger("lt.fontpx", 16), PX_MEDIUM = PX_LARGE - 2, PX_SMALL = PX_LARGE - 4;
+
+  /** Dat co chu truoc khi game tao phong (goi o launcher). */
+  public static void setLargePx(int px) {
+    PX_LARGE = px; PX_MEDIUM = px - 2; PX_SMALL = px - 4;
+    synchronized (CACHE) { CACHE.clear(); }
+  }
   /** tep phong: [0] thuong, [1] dam */
   public static FileHandle[] FILES = new FileHandle[2];
   private static final HashMap<Integer, Font> CACHE = new HashMap<>();
@@ -93,8 +100,37 @@ public class Font {
   public int charsWidth(char[] c, int o, int l) { return stringWidth(new String(c, o, l)); }
   public int substringWidth(String s, int o, int l) { return stringWidth(s.substring(o, o + l)); }
 
+  /**
+   * Dau cau toan khoang (tieng Trung con sot trong game/server: 【Thế Giới】Tên：...) khong co trong phong
+   * Be Vietnam Pro nen bi mat. Doi sang dau ASCII tuong ung, giu nguyen do dai chuoi (chi so substring khong doi).
+   */
+  public static String ascii(String s) {
+    if (s == null) return null;
+    char[] c = null;
+    for (int i = 0; i < s.length(); i++) {
+      char a = s.charAt(i), b = asciiChar(a);
+      if (b != a) { if (c == null) c = s.toCharArray(); c[i] = b; }
+    }
+    return c == null ? s : new String(c);
+  }
+
+  static char asciiChar(char a) {
+    switch (a) {
+      case '【': case '〔': case '「': case '『': return '[';  // 【 〔 「 『
+      case '】': case '〕': case '」': case '』': return ']';  // 】 〕 」 』
+      case '、': return ',';  // 、
+      case '。': return '.';  // 。
+      case '　': return ' ';
+      case '“': case '”': return '"';
+      default:
+        // FF01..FF5E: ky tu ASCII ban toan khoang (：，！？（）...)
+        return a >= '！' && a <= '～' ? (char) (a - 0xFEE0) : a;
+    }
+  }
+
   public int stringWidth(String s) {
     if (s == null || s.isEmpty()) return 0;
+    s = ascii(s);
     long sum = 0;
     synchronized (Font.class) {
       for (int i = 0; i < s.length(); i++) sum += adv(s.charAt(i));

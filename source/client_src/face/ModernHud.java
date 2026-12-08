@@ -333,10 +333,23 @@ public final class ModernHud {
     // thanh tieu de: Dang lam <So> Chua nhan  [-]
     UiSkin.glass(x, y, w - questHeadH - 2, questHeadH, 0x1A120C, 185);
     int cx = x + (w - questHeadH - 2) / 2;
-    UiSkin.text("Đang làm", x + 4, y + 3, 0xFFE08A);
-    String cn = "Chưa nhận";
-    UiSkin.text(cn, x + w - questHeadH - 6 - Macro.font.stringWidth(cn), y + 3, UiSkin.TEXT);
-    UiSkin.diamondTab(cx, y + (questHeadH >> 1), (questHeadH >> 1) + 2, "Sổ");
+    String dl = "Đang làm", cn = "Chưa nhận";
+    int hw = w - questHeadH - 2, r = (questHeadH >> 1) + 2;
+    int swL = Macro.font.stringWidth(dl), swR = Macro.font.stringWidth(cn);
+    // khung hep (man dien thoai): chu hai ben de len o "So" giua -> thu nho chu cho vua nua khung moi ben
+    int slot = Math.max(2 * r, Macro.font.stringWidth("Sổ") + 8);
+    int half = (hw - slot) / 2 - 6;
+    double k = Math.min(1.0, Math.min(half / (double) swL, half / (double) swR));
+    if (k < 1.0) {
+      k = Math.max(0.5, k);
+      int lw = (int) (swL * k) + 2, rw = (int) (swR * k) + 2;
+      UiSkin.smallCenterText(dl, x + 3, y, lw, questHeadH, 0xFFE08A, k);
+      UiSkin.smallCenterText(cn, x + hw - 3 - rw, y, rw, questHeadH, UiSkin.TEXT, k);
+    } else {
+      UiSkin.text(dl, x + 4, y + 3, 0xFFE08A);
+      UiSkin.text(cn, x + hw - 4 - swR, y + 3, UiSkin.TEXT);
+    }
+    UiSkin.diamondTab(cx, y + (questHeadH >> 1), r, "Sổ");
     addBtn(cx - questHeadH, y, questHeadH * 2, questHeadH, F_TASK);
     // nut thu gon
     int tx = x + w - questHeadH;
@@ -516,29 +529,25 @@ public final class ModernHud {
     StringBuffer b = new StringBuffer();
     int color = 0xF1E4C8;
     boolean first = true;
-    int nText = 0;
-    int last = parts.size() - 1;
     for (int j = 0; j < parts.size(); j++) {
       Object o = parts.elementAt(j);
       if (!(o instanceof ChatContent)) continue;
       ChatContent c = (ChatContent) o;
       if (c.type == 1 && c.character != null) {
-        String t = c.character.trim();
-        if (t.length() == 0) continue;
-        // tach kenh / ten / noi dung (truoc day dinh lien: "The GioiThien VuCo ai...")
         if (first) {
           color = c.fontColor;
           first = false;
-          b.append(t.startsWith("[") ? t : "[" + t + "]").append(' ');
-        } else if (nText == 1 && j < last) {
-          b.append(t).append(t.endsWith(":") ? " " : ": ");
-        } else {
-          b.append(c.character);
         }
-        ++nText;
+        b.append(c.character);
       }
     }
-    return new String[] { b.toString(), String.valueOf(color) };
+    // server ghep "【Kenh】Ten：Noi dung": them khoang trang sau dau dong kenh/ten cho de doc
+    String r = b.toString();
+    int k = r.indexOf('】');
+    if (k >= 0 && k + 1 < r.length() && r.charAt(k + 1) != ' ') r = r.substring(0, k + 1) + " " + r.substring(k + 1);
+    k = r.indexOf('：');
+    if (k >= 0 && k + 1 < r.length() && r.charAt(k + 1) != ' ') r = r.substring(0, k + 1) + " " + r.substring(k + 1);
+    return new String[] { r, String.valueOf(color) };
   }
 
   private static int parseColor(String s) {

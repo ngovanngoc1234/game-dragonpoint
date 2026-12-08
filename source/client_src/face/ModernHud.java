@@ -36,6 +36,14 @@ public final class ModernHud {
   public static final int F_RECHARGE = 103;
   public static final int F_MENU = 104;
   public static final int F_HOTBAR0 = 200;      // 200..207 = o phim tat ky nang
+  public static final int F_ATTACK = 300;       // nut danh thuong (ban dien thoai)
+  /** Ban dien thoai: cum nut danh thuong + ky nang goc phai duoi (kieu game nhap vai hanh dong). Launcher APK/iOS bat. */
+  public static volatile boolean actionPad = false;
+  /** So o ky nang quanh nut danh (lay tu thanh phim tat Q W E R ...). */
+  public static final int PAD_SKILLS = 4;
+  public static final int F_TOGGLE_TOP = 301, F_TOGGLE_BOT = 302;
+  /** Thanh phim tat an/hien (ban dien thoai): mac dinh an cho rong man. */
+  private static boolean topOpen = false, botOpen = false;
   private static int hotX, hotY, hotS = 30, hotGap = 3;
 
   private static final String[] CHAT_TABS = { "Tất cả", "Khu", "Thế giới", "Đội", "Bang", "Riêng", "Hệ thống" };
@@ -229,6 +237,20 @@ public final class ModernHud {
     int step = 2 * r + 4;
     int bx3 = mapX - 6 - r;
     int by1 = topY + r;
+    if (actionPad) {
+      // ban dien thoai: gom thanh an/hien - nut 3 gach, cham de mo hang Menu/Thu/Tin/BXH ben trai
+      toggleButton(g, bx3, by1, r, topOpen, true);
+      addBtn(bx3 - r, by1 - r, 2 * r, 2 * r, F_TOGGLE_TOP);
+      if (topOpen) {
+        String[] lb = { "Menu", "Thư", "Tin", "BXH" };
+        int[] fn = { F_MENU, F_MAIL, F_NEWS, F_RANK };
+        for (int i = 0; i < 4; i++) {
+          int x = bx3 - (4 - i) * step;
+          UiSkin.roundButton(x, by1, r, lb[i], null, i == 2);
+          addBtn(x - r, by1 - r, 2 * r, 2 * r, fn[i]);
+        }
+      }
+    } else {
     UiSkin.roundButton(bx3 - 2 * step, by1, r, "Menu", null, false);
     addBtn(bx3 - 2 * step - r, by1 - r, 2 * r, 2 * r, F_MENU);
     UiSkin.roundButton(bx3 - step, by1, r, "Thư", null, false);
@@ -237,6 +259,7 @@ public final class ModernHud {
     addBtn(bx3 - r, by1 - r, 2 * r, 2 * r, F_NEWS);
     UiSkin.roundButton(bx3, by1 + step, r, "BXH", null, false);
     addBtn(bx3 - r, by1 + step - r, 2 * r, 2 * r, F_RANK);
+    }
 
     // ---- bang nhiem vu (sat mep phai, duoi ban do) ----
     questW = Math.max(130, Math.min(Math.max(160, fh * 11), W / 4));
@@ -282,12 +305,100 @@ public final class ModernHud {
     int x3 = W - 4 - rr;
     int x2 = x3 - 2 * rr - 4;
     int x1 = x2 - 2 * rr - 4;
+    if (actionPad) {
+      // ban dien thoai: Tui/Bang/Ban gom vao thanh an/hien (nut 3 gach goc phai duoi), mo ra sang trai
+      int ty = H - bot - 4 - rr;
+      toggleButton(g, x3, ty, rr, botOpen, true);
+      addBtn(x3 - rr, ty - rr, 2 * rr, 2 * rr, F_TOGGLE_BOT);
+      if (botOpen) {
+        String[] lb = { "Túi", "Bang", "Bạn" };
+        int[] fn = { F_BAG, F_GUILD, F_FRIEND };
+        for (int i = 0; i < 3; i++) {
+          int x = x3 - (3 - i) * (2 * rr + 4);
+          UiSkin.roundButton(x, ty, rr, lb[i], null, i == 2);
+          addBtn(x - rr, ty - rr, 2 * rr, 2 * rr, fn[i]);
+        }
+      }
+      drawActionPad(g, ui, W, H, ty - rr, fh);
+    } else {
     UiSkin.roundButton(x1, baseY, rr, "Túi", "B", false);
     addBtn(x1 - rr, baseY - rr, 2 * rr, 2 * rr + fh, F_BAG);
     UiSkin.roundButton(x2, baseY, rr, "Bang", "G", false);
     addBtn(x2 - rr, baseY - rr, 2 * rr, 2 * rr + fh, F_GUILD);
     UiSkin.roundButton(x3, baseY, rr, "Bạn", "H", true);
     addBtn(x3 - rr, baseY - rr, 2 * rr, 2 * rr + fh, F_FRIEND);
+    }
+  }
+
+  /** Nut tron an/hien thanh phim tat: 3 gach (dong) hoac dau X (dang mo). */
+  private static void toggleButton(Graphics g, int cx, int cy, int r, boolean open, boolean badge) {
+    UiSkin.roundButton(cx, cy, r, "", null, badge && !open);
+    g.setColor(0xFFE9A8);
+    int w = r, t = Math.max(2, r / 6);
+    if (!open) {
+      for (int i = -1; i <= 1; i++) g.fillRect(cx - w / 2, cy + i * (t * 2 + 1) - t / 2, w, t);
+    } else {
+      for (int i = -t / 2; i <= t / 2; i++) {
+        g.drawLine(cx - w / 2 + i, cy - w / 2, cx + w / 2 + i, cy + w / 2);
+        g.drawLine(cx + w / 2 + i, cy - w / 2, cx - w / 2 + i, cy + w / 2);
+      }
+    }
+  }
+
+  // ---- cum nut chien dau (ban dien thoai) ----
+  private static final java.util.Hashtable PAD_IMG = new java.util.Hashtable();
+
+  /** Hinh tron trong suot: nen rgb do mo alpha, vien ring (do day t). */
+  private static javax.microedition.lcdui.Image padCircle(int r, int rgb, int alpha, int ring, int ringAlpha, int t) {
+    String key = r + ":" + rgb + ":" + alpha + ":" + ring + ":" + ringAlpha + ":" + t;
+    javax.microedition.lcdui.Image im = (javax.microedition.lcdui.Image) PAD_IMG.get(key);
+    if (im != null) return im;
+    int n = r * 2;
+    int[] px = new int[n * n];
+    for (int y = 0; y < n; y++) {
+      for (int x = 0; x < n; x++) {
+        double dx = x + 0.5 - r, dy = y + 0.5 - r, d = Math.sqrt(dx * dx + dy * dy);
+        double a = Math.max(0, Math.min(1, r - d));                     // khu rang cua mep ngoai
+        if (a <= 0) continue;
+        boolean edge = d > r - t;
+        int c = edge ? ring : rgb, al = (int) ((edge ? ringAlpha : alpha) * a);
+        if (!edge && d > r - t - 1.5) al = (int) (alpha * 0.6 + ringAlpha * 0.4);   // chuyen vien muot
+        px[y * n + x] = (al << 24) | (c & 0xFFFFFF);
+      }
+    }
+    im = javax.microedition.lcdui.Image.createRGBImage(px, n, n, true);
+    PAD_IMG.put(key, im);
+    return im;
+  }
+
+  /** Nut danh thuong lon goc phai + cac o ky nang xep vong cung ben trai/phia tren; tren hang Tui/Bang/Ban. */
+  private static void drawActionPad(Graphics g, GameUI ui, int W, int H, int rowTop, int fh) {
+    int A = Math.max(30, H * 13 / 100);                 // ban kinh nut danh
+    int cx = W - 14 - A, cy = rowTop - 10 - A;
+    int s = Math.max(26, A * 4 / 5);                     // canh o ky nang
+    int R = A + s / 2 + 14;                              // ban kinh vong cung
+    // nut danh thuong
+    g.drawImage(padCircle(A, 0x1A120C, 95, 0xF2D28A, 150, 2), cx - A, cy - A, Graphics.TOP | Graphics.LEFT);
+    g.drawImage(padCircle(A * 2 / 3, 0x6B1A1C, 120, 0xF2C463, 120, 2), cx - A * 2 / 3, cy - A * 2 / 3, Graphics.TOP | Graphics.LEFT);
+    javax.microedition.lcdui.Font old = g.getFont();
+    javax.microedition.lcdui.Font b = javax.microedition.lcdui.Font.getFont(old.getFace(), javax.microedition.lcdui.Font.STYLE_BOLD, old.getSize());
+    g.setFont(b);
+    String t = "Đánh";
+    int tw = b.stringWidth(t);
+    UiSkin.shadowText(t, cx - tw / 2, cy - b.getHeight() / 2, 0xFFE9A8);
+    g.setFont(old);
+    addBtn(cx - A, cy - A, 2 * A, 2 * A, F_ATTACK);
+    // o ky nang: goc 190 (trai, hoi thap) -> 80 (tren, hoi phai)
+    int n = Math.min(PAD_SKILLS, GameUI.HOTBAR_SLOTS);
+    for (int i = 0; i < n; i++) {
+      double ang = Math.toRadians(190 - i * (110.0 / Math.max(1, n - 1)));
+      int sx = cx + (int) Math.round(Math.cos(ang) * R), sy = cy - (int) Math.round(Math.sin(ang) * R);
+      int r = s / 2 + 4;
+      g.drawImage(padCircle(r, 0x1A120C, 90, 0xF2D28A, 120, 2), sx - r, sy - r, Graphics.TOP | Graphics.LEFT);
+      int is = s * 3 / 4;
+      ui.drawHotbarSlot(g, i, sx - is / 2, sy - is / 2, is);
+      addBtn(sx - r, sy - r, 2 * r, 2 * r, F_HOTBAR0 + i);
+    }
   }
 
   private static void drawTarget(Graphics g, int W, int barH) {
@@ -579,10 +690,18 @@ public final class ModernHud {
     for (int i = 0; i < btnCount; i++) {
       if (hit(c, btn[i][0], btn[i][1], btn[i][2], btn[i][3])) {
         int f = btn[i][4];
-        if (f >= F_HOTBAR0 && f < F_HOTBAR0 + GameUI.HOTBAR_SLOTS) {
+        if (f == F_TOGGLE_TOP) {
+          topOpen = !topOpen;
+        } else if (f == F_TOGGLE_BOT) {
+          botOpen = !botOpen;
+        } else if (f == F_ATTACK) {
+          // danh thuong = phim OK: chua chon muc tieu thi chon quai gan nhat, da chon thi danh
+          c.keyReleased(c.GAME_KEY_OK);
+        } else if (f >= F_HOTBAR0 && f < F_HOTBAR0 + GameUI.HOTBAR_SLOTS) {
           ui.hotbarPress(f - F_HOTBAR0);
         } else {
           ui.doFunction(f);
+          if (actionPad) topOpen = botOpen = false;   // chon xong thi thu thanh lai
         }
         return true;
       }

@@ -3,6 +3,10 @@ DANH SACH FILE - THU MUC LONG TINH (cap nhat 02/12/2026)
 Ban MOI NHAT dang dung danh dau [DUNG]. Chay DonRac.bat de gom ban cu vao thu muc _rac.
 
 CHAY / QUAN LY
+  QuanLyGame.bat        [DUNG] TRUNG TAM QUAN LY: 1 Server | 2 Phien ban & build | 3 He thong | 4 Huong dan
+  QuanLyPhienBan.bat    [DUNG] = QuanLyGame -> 2 (APK, so phien ban, may ao, keo code)
+  QuanLyHeThong.bat     [DUNG] = QuanLyGame -> 3 (database, token, sao luu, doi IP, don rac, kiem tra)
+  HuongDan.bat          [DUNG] = QuanLyGame -> 4 (giai thich tung chuc nang)
   QuanLyServer.bat      [DUNG] menu: khoi dong, dung an toan, khoi dong lai, cap nhat code, trang thai, log
   ChayServer.bat        [DUNG] chay server trong cua so hien (Ctrl+C de dung an toan) - chi dung 1 trong 2 cach
   CapNhatMaNguon.bat    [DUNG] = QuanLyServer -> 4

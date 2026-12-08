@@ -5,6 +5,22 @@ Chi can: Windows + Java (8 tro len, ke ca 17/21) + MySQL (5.7, 8.0, 8.4 hoac 9.x
 Mot cua so ChayServer.bat chay tat ca: game server, may chu dang nhap, dich vu diem, 50 bot.
 
 ------------------------------------------------------------------------
+CACH DE NHAT: QuanLyGame.bat (trung tam quan ly, co menu HUONG DAN)
+------------------------------------------------------------------------
+Mo QuanLyGame.bat -> chon 1 trong 3 chuong trinh:
+   1. Quan ly SERVER    : khoi dong / dung an toan / khoi dong lai / cap nhat code / trang thai / log,
+                          chay trong cua so rieng, kiem tra bang client gia lap, nap nhan vat Rubi, trang quan tri.
+   2. Quan ly PHIEN BAN : xem so phien ban + cac APK da build, cap nhat APK (tu tang 0.1), build voi so phien ban
+                          tu chon / giu nguyen / build sach, APK tro toi IP khac, may ao, keo code moi (git pull),
+                          tao anh HD + build client J2ME, client HD tren PC, xem truoc giao dien.
+   3. Quan ly HE THONG  : kiem tra moi truong (Java, MySQL, Android, Python, Git, IP), cai dat database,
+                          kiem tra file cau hinh bi mat, token quan tri, sao luu, doi IP client, don rac.
+   4. HUONG DAN         : giai thich tung chuc nang, cai dat lan dau, viec hang ngay, loi hay gap.
+Trong moi menu go "h" de xem huong dan ca nhom, "h" + so (vd h4) de xem huong dan mot muc.
+Mo thang tung chuong trinh: QuanLyServer.bat (menu cu 1-6), QuanLyPhienBan.bat, QuanLyHeThong.bat, HuongDan.bat.
+QuanLyGame chi goi lai cac file .bat / tools\*.ps1 ben duoi, nen cac file do van dung rieng duoc nhu truoc.
+
+------------------------------------------------------------------------
 CAC BUOC
 ------------------------------------------------------------------------
 1. Giai nen ra mot thu muc (vd D:\LongTinh_Server).

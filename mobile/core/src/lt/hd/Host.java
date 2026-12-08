@@ -279,8 +279,49 @@ public final class Host {
     if (formShown == d) return;
     List<TextField> fields = fields(d);
     if (fields.isEmpty() || Gdx.input == null) return;
+    // ma game them tung o (append) -> form bao doi nhieu lan; o duoc cham chua co thi doi lan sau
+    int focus = peekFocus();
+    if (focus >= fields.size()) return;
     formShown = d;
+    if (focus >= 0) { takeFocus(); askOnly(d, fields, focus); return; }
     ask(d, fields, 0);
+  }
+
+  /** O nhap ma game danh dau (face.FormDes.hdFocus): nguoi choi cham dung o nao thi chi hoi o do. */
+  static int peekFocus() {
+    try {
+      return Class.forName("face.FormDes").getField("hdFocus").getInt(null);
+    } catch (Throwable t) {
+      return -1;
+    }
+  }
+
+  static void takeFocus() {
+    try {
+      Class.forName("face.FormDes").getField("hdFocus").setInt(null, -1);
+    } catch (Throwable t) { }
+  }
+
+  static boolean isPassword(TextField tf) {
+    if ((tf.getConstraints() & TextField.PASSWORD) != 0) return true;
+    String l = tf.getLabel();
+    return l != null && l.toLowerCase().contains("mật khẩu");
+  }
+
+  /** Hoi rieng o i, xong thi bam OK cua form (khong hoi cac o khac). */
+  static void askOnly(Displayable d, List<TextField> f, int i) {
+    if (current != d) return;
+    TextField tf = f.get(i);
+    Gdx.app.postRunnable(() -> Gdx.input.getTextInput(new Input.TextInputListener() {
+      public void input(String s) { tf.setString(s); formShown = null; fireDefault(d); }
+      public void canceled() { formShown = null; fireBack(d); }
+    }, prompt(d, tf), tf.getString(), "", keyboard(tf)));
+  }
+
+  static Input.OnscreenKeyboardType keyboard(TextField tf) {
+    return isPassword(tf) ? Input.OnscreenKeyboardType.Password
+        : (tf.getConstraints() & 0xffff) == TextField.NUMERIC || (tf.getConstraints() & 0xffff) == TextField.PHONENUMBER
+            ? Input.OnscreenKeyboardType.NumberPad : Input.OnscreenKeyboardType.Default;
   }
 
   static List<TextField> fields(Displayable d) {
@@ -296,12 +337,10 @@ public final class Host {
     if (current != d) return;
     if (i >= f.size()) { formShown = null; fireDefault(d); return; }
     TextField tf = f.get(i);
-    boolean pass = (tf.getConstraints() & TextField.PASSWORD) != 0;
     Gdx.app.postRunnable(() -> Gdx.input.getTextInput(new Input.TextInputListener() {
       public void input(String s) { tf.setString(s); ask(d, f, i + 1); }
       public void canceled() { formShown = null; fireBack(d); }
-    }, prompt(d, tf), tf.getString(), "",
-        pass ? Input.OnscreenKeyboardType.Password : (tf.getConstraints() & 0xffff) == TextField.NUMERIC ? Input.OnscreenKeyboardType.NumberPad : Input.OnscreenKeyboardType.Default));
+    }, prompt(d, tf), tf.getString(), "", keyboard(tf)));
   }
 
   static String prompt(Displayable d, TextField tf) {

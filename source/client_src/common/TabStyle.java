@@ -137,6 +137,10 @@ public class TabStyle {
   }
 
   public void drawTabStyle(Graphics g) {
+    if (UiSkin.enabled()) {
+      this.drawTabStyleModern(g);
+      return;
+    }
     DrawBase.drawBox(this.tabTopX, this.tabTopY, this.tabTopWidth, this.tabTopHeight, new int[] {
       this.tabBorderColour,
       this.tabBackgroundColour
@@ -182,6 +186,48 @@ public class TabStyle {
       }
       if (this.tabCurrentIndex < this.getStringArrayLength - 1) {
         DCanvas.getInstance().drawSpriteFram(g, this.sprPaging[6], -1, 6, this.tabLayoutGlobl.getCell(this.tabrow, 1).getCellX() + (this.tabTopWidth - (this.TriangleWidth << 1)), this.tabLayoutGlobl.getCell(this.tabrow, 1).getCenterY());
+      }
+    }
+  }
+
+  /** Kieu UiSkin: dai tab go toi, tab dang chon do ruou vien vang (giong dong dang chon), tab khac nau toi. */
+  private void drawTabStyleModern(Graphics g) {
+    UiSkin.section(this.tabTopX, this.tabTopY, this.tabTopWidth, this.tabTopHeight);
+    this.replaceindex = this.tabCurrentIndex - this.tabindex;
+    int th = Macro.FONTHEIGHT + this.fontoff;
+    int n = Math.min(this.default_row_count, this.getStringArrayLength);
+    for (int i = 0; i < n; ++i) {
+      int w = this.cellwidtharray[i] - this.spaceWidth;
+      int x = this.tabLayoutGlobl.getCell(this.tabrow, i + 1).getCenterX() - (w >> 1);
+      int y = this.tabLayoutGlobl.getCell(this.tabrow, i + 1).getCenterY() - (th >> 1);
+      UiSkin.tab(x, y, w, th, i == this.replaceindex);
+      if (this.replaceindex == i && this.TabFocuse) {
+        UiSkin.focus(x, y, w, th);
+      }
+    }
+    for (int i = 0; i < n; ++i) {
+      int idx = i + this.index;
+      if (idx < 0 || idx >= this.getStringArrayLength) continue;
+      int w = this.cellwidtharray[i] - this.spaceWidth;
+      int x = this.tabLayoutGlobl.getCell(this.tabrow, i + 1).getCenterX() - (w >> 1);
+      int y = this.tabLayoutGlobl.getCell(this.tabrow, i + 1).getCenterY() - (th >> 1);
+      String s = this.strtabname[idx];
+      boolean sel = idx == this.tabCurrentIndex;
+      DrawBase.setClip(x + 2, y, w - 4, th);
+      int tw = Macro.font.stringWidth(s);
+      int tx = tw > w - 8 ? x + 4 : x + ((w - tw) >> 1);
+      if (sel) UiSkin.shadowText(s, tx, y + ((th - Macro.FONTHEIGHT) >> 1), UiSkin.TEXT_GOLD);
+      else UiSkin.text(s, tx, y + ((th - Macro.FONTHEIGHT) >> 1), UiSkin.TEXT_MUTED);
+      DCanvas.getInstance().clearScreen();
+    }
+    this.ShowTriangle = this.getStringArrayLength > this.default_row_count;
+    if (this.ShowTriangle) {
+      int cy = this.tabTopY + (this.tabTopHeight >> 1);
+      if (this.tabCurrentIndex > 0) {
+        UiSkin.arrow(this.tabTopX + 2, cy, this.TriangleWidth - 3, true);
+      }
+      if (this.tabCurrentIndex < this.getStringArrayLength - 1) {
+        UiSkin.arrow(this.tabTopX + this.tabTopWidth - 2, cy, this.TriangleWidth - 3, false);
       }
     }
   }

@@ -4,6 +4,7 @@ import base.DCanvas;
 import base.Macro;
 import base.PngImage;
 import common.DrawBase;
+import common.UiSkin;
 import java.util.Hashtable;
 import javax.microedition.lcdui.Font;
 import javax.microedition.lcdui.Image;
@@ -93,21 +94,21 @@ final class LoginSkin {
     int fh = Macro.FONTHEIGHT;
     // bong do + the
     img("shadow", cardW + 8, cardH + 8, 18, 0x000000, 0x000000, 0x58, null, 0, cardX - 4, cardY + 1);
-    img("card", cardW, cardH, 14, 0x2E1D11, 0x120A06, 0xEC, new int[] { 0x3A230E, 0xF2CF78, 0xA7782C, 0x1A0F06 }, 0, cardX, cardY);
+    img("card", cardW, cardH, 14, 0x2C1F14, 0x170F09, 0xEC, new int[] { 0x0A0604, 0xC8923F, 0x5C4129, 0x3B2C1F }, 0, cardX, cardY);   // cung bang mau UiSkin.screenBackground
     // dai tieu de do
-    img("head", cardW - 8, headH - 2, 11, 0xB0302A, 0x5E1310, 0xFF, new int[] { 0x3A0A08, 0xD9A24A }, 1, cardX + 4, cardY + 4);
+    img("head", cardW - 8, headH - 2, 11, 0x8E2A1E, 0x4E120C, 0xFF, new int[] { 0x0A0604, 0xC8923F }, 0, cardX + 4, cardY + 4);   // nhu UiSkin.titlePlate
     int cx = cardX + cardW / 2, ty = cardY + 4 + (headH - 2 - fh) / 2;
     Font old = DrawBase.getFont();
     Font big = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, old == null ? Font.SIZE_MEDIUM : old.getSize());
     DCanvas.gameG.setFont(big);
     String title = land ? "ĐĂNG NHẬP" : "ĐĂNG KÝ";
     DrawBase.drawString(title, cx + 1, ty + 1, 0x2A0604, 17);
-    DrawBase.drawString(title, cx, ty, 0xFFE6A0, 17);
+    DrawBase.drawString(title, cx, ty, UiSkin.TEXT_GOLD, 17);
     int tw = big.stringWidth(title);
-    diamond(cx - tw / 2 - 18, ty + fh / 2, 0xF2CF78);
-    diamond(cx + tw / 2 + 18, ty + fh / 2, 0xF2CF78);
-    DrawBase.fillRect(cx - tw / 2 - 60, ty + fh / 2, 36, 1, 0xD9A24A);
-    DrawBase.fillRect(cx + tw / 2 + 24, ty + fh / 2, 36, 1, 0xD9A24A);
+    diamond(cx - tw / 2 - 18, ty + fh / 2, UiSkin.TEXT_GOLD);
+    diamond(cx + tw / 2 + 18, ty + fh / 2, UiSkin.TEXT_GOLD);
+    DrawBase.fillRect(cx - tw / 2 - 60, ty + fh / 2, 36, 1, 0xC8923F);
+    DrawBase.fillRect(cx + tw / 2 + 24, ty + fh / 2, 36, 1, 0xC8923F);
     DCanvas.gameG.setFont(old);
 
     // o nhap
@@ -115,9 +116,9 @@ final class LoginSkin {
     for (int i = 0; i < 2; i++) {
       int[] r = rect[i];
       boolean on = roll == i;
-      DrawBase.drawString(label[i], r[0] + 2, r[1] - fh - 3, on ? 0xFFD36B : 0xC9A877, 20);
-      if (on) img("glow", r[2] + 6, r[3] + 6, 11, 0xFFB300, 0xFF8A00, 0x48, null, 0, r[0] - 3, r[1] - 3);
-      img(on ? "fieldOn" : "field", r[2], r[3], 8, 0x0B0704, 0x1E140B, 0xF2, new int[] { on ? 0xFFD36B : 0x8A6A3A, 0x050302 }, 0, r[0], r[1]);
+      DrawBase.drawString(label[i], r[0] + 2, r[1] - fh - 3, on ? UiSkin.TEXT_GOLD : UiSkin.TEXT_MUTED, 20);
+      if (on) img("glow", r[2] + 6, r[3] + 6, 11, UiSkin.FOCUS, 0xD9A441, 0x40, null, 0, r[0] - 3, r[1] - 3);
+      img(on ? "fieldOn" : "field", r[2], r[3], 8, 0x0B0704, 0x1E140B, 0xF2, new int[] { on ? UiSkin.FOCUS : UiSkin.PANEL_EDGE, 0x050302 }, 0, r[0], r[1]);
       String v = i == 0 ? account : password;
       int tx = r[0] + 10, tyy = r[1] + (r[3] - fh) / 2;
       String show = "";
@@ -125,12 +126,12 @@ final class LoginSkin {
         DrawBase.drawString(i == 0 ? "Nhập tên tài khoản" : "Nhập mật khẩu", tx, tyy, 0x6E5A43, 20);
       } else {
         show = i == 0 ? v : stars(v.length());
-        DrawBase.drawString(show, tx, tyy, 0xFFF4DC, 20);
+        DrawBase.drawString(show, tx, tyy, UiSkin.TEXT, 20);
       }
       if (on && (DCanvas.frameCount / 5 & 1) == 0) {
         Font f = DrawBase.getFont();
         int cw = show.length() == 0 || f == null ? 0 : f.stringWidth(show);
-        DrawBase.fillRect(tx + cw + 1, tyy + 1, 2, fh - 2, 0xFFD36B);
+        DrawBase.fillRect(tx + cw + 1, tyy + 1, 2, fh - 2, UiSkin.FOCUS);
       }
     }
 
@@ -139,32 +140,32 @@ final class LoginSkin {
       int[] r = rect[2];
       int cb = r[3];
       boolean on = roll == 2;
-      img(on ? "cbOn" : "cb", cb, cb, 4, 0x1A110A, 0x0C0805, 0xFF, new int[] { on ? 0xFFD36B : 0xA7782C }, 0, r[0], r[1]);
+      img(on ? "cbOn" : "cb", cb, cb, 4, 0x1A110A, 0x0C0805, 0xFF, new int[] { on ? UiSkin.FOCUS : 0xC8923F }, 0, r[0], r[1]);
       if (save) check(r[0], r[1], cb);
-      DrawBase.drawString("Lưu thông tin", r[0] + cb + 8, r[1] + (cb - fh) / 2, on ? 0xFFE6A0 : 0xC9A877, 20);
+      DrawBase.drawString("Lưu thông tin", r[0] + cb + 8, r[1] + (cb - fh) / 2, on ? UiSkin.TEXT_GOLD : UiSkin.TEXT_MUTED, 20);
 
       // nut vao game
       r = rect[3];
       on = roll == 3;
-      if (on) img("pglow", r[2] + 8, r[3] + 8, 13, 0xFFF0B0, 0xFFC040, 0x66, null, 0, r[0] - 4, r[1] - 4);
-      img(on ? "primOn" : "prim", r[2], r[3], 10, on ? 0xFFF0A8 : 0xFFDD80, on ? 0xE9921C : 0xC4721A, 0xFF, new int[] { 0x5A3006, on ? 0xFFFFFF : 0xFFF3C4 }, 1, r[0], r[1]);
+      if (on) img("pglow", r[2] + 8, r[3] + 8, 13, UiSkin.FOCUS, 0xD9A441, 0x55, null, 0, r[0] - 4, r[1] - 4);
+      img(on ? "primOn" : "prim", r[2], r[3], 10, on ? 0xFFE6A8 : UiSkin.BTN_TOP, on ? 0xD29A48 : UiSkin.BTN_BOTTOM, 0xFF, new int[] { UiSkin.BTN_EDGE, 0xFFF1C8 }, 0, r[0], r[1]);   // nhu UiSkin.button
       DCanvas.gameG.setFont(big);
       int by = r[1] + (r[3] - fh) / 2;
-      DrawBase.drawString(BTN[0], r[0] + r[2] / 2 + 1, by + 1, 0xFFF3C4, 17);
-      DrawBase.drawString(BTN[0], r[0] + r[2] / 2, by, 0x3A1800, 17);
+      DrawBase.drawString(BTN[0], r[0] + r[2] / 2 + 1, by + 1, 0xFFF1C8, 17);
+      DrawBase.drawString(BTN[0], r[0] + r[2] / 2, by, UiSkin.BTN_TEXT, 17);
       DCanvas.gameG.setFont(old);
 
       // hang nut phu
       for (int i = 0; i < 3; i++) {
         r = rect[4 + i];
         on = roll == 4 + i;
-        img(on ? "secOn" : "sec", r[2], r[3], 8, on ? 0x6E4424 : 0x4A2E18, on ? 0x3A2210 : 0x24160B, 0xF4, new int[] { on ? 0xFFD36B : 0x9A7A4A, 0x120B05 }, 0, r[0], r[1]);
-        DrawBase.drawString(BTN[1 + i], r[0] + r[2] / 2, r[1] + (r[3] - fh) / 2, on ? 0xFFFFFF : 0xF0D8A8, 17);
+        img(on ? "secOn" : "sec", r[2], r[3], 8, on ? 0x8E2A1E : 0x3A2B1E, on ? 0x4E120C : 0x261C14, 0xF4, new int[] { on ? 0xC8923F : UiSkin.PANEL_EDGE, 0x120B05 }, 0, r[0], r[1]);   // nhu UiSkin.tab
+        DrawBase.drawString(BTN[1 + i], r[0] + r[2] / 2, r[1] + (r[3] - fh) / 2, on ? UiSkin.TEXT_GOLD : UiSkin.TEXT, 17);
       }
     } else if (hint != null) {
       int y = rect[3][1] + 4;
       for (int i = 0; i < hint.length && y + fh <= cardY + cardH - 8; i++) {
-        DrawBase.drawString(hint[i], cardX + cardW / 2, y, 0xE8C88A, 17);
+        DrawBase.drawString(hint[i], cardX + cardW / 2, y, UiSkin.TEXT_MUTED, 17);
         y += fh + 2;
       }
     }
@@ -200,8 +201,12 @@ final class LoginSkin {
     for (int i = 0; i < 3; i++) {
       if (t[i] == null) continue;
       int w = keyW(t[i]);
-      img("sk", w, h, h / 2, 0x6A4224, 0x2A190C, 0xF0, new int[] { 0x1A0F06, 0xD9A24A }, 1, x, y);
-      DrawBase.drawString(t[i], x + w / 2, y + (h - Macro.FONTHEIGHT) / 2, 0xFFE6A0, 17);
+      if (UiSkin.enabled()) {
+        UiSkin.button(x, y, w, h, t[i], false);   // cung nut vang voi phim mem cac menu
+      } else {
+        img("sk", w, h, h / 2, 0x6A4224, 0x2A190C, 0xF0, new int[] { 0x1A0F06, 0xD9A24A }, 1, x, y);
+        DrawBase.drawString(t[i], x + w / 2, y + (h - Macro.FONTHEIGHT) / 2, 0xFFE6A0, 17);
+      }
       if (i == 0) base.DCanvas.softRect(true, x, y, w, h);
       else if (i == 2) base.DCanvas.softRect(false, x, y, w, h);
       else midRect = new int[] { x, y, w, h };

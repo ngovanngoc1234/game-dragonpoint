@@ -946,6 +946,53 @@ public final class UiSkin {
     text(label, cx - (tw >> 1), cy - (Macro.FONTHEIGHT >> 1), TEXT_GOLD);
   }
 
+  // ======================= tab, o phim tat, o thuong nhiem vu =======================
+
+  /** 1 tab: dang chon = dai do ruou vien vang (nhu dong dang chon), khac = go toi vien dong mo. */
+  public static void tab(int x, int y, int w, int h, boolean selected) {
+    if (w <= 0 || h <= 0) return;
+    Graphics g = g();
+    if (selected) {
+      g.setColor(0xC8923F);
+      g.fillRoundRect(x, y, w, h, 6, 6);
+      vGradientRound(x + 1, y + 1, w - 2, h - 2, 0x8E2A1E, 0x4E120C);
+      g.setColor(0xF2C463);
+      g.drawLine(x + 4, y + 1, x + w - 5, y + 1);
+    } else {
+      g.setColor(PANEL_EDGE);
+      g.fillRoundRect(x, y, w, h, 6, 6);
+      vGradientRound(x + 1, y + 1, w - 2, h - 2, 0x3A2B1E, 0x261C14);
+    }
+  }
+
+  /** Mui ten tam giac vang (cuon tab). left = chi sang trai; x = dinh nhon. */
+  public static void arrow(int x, int cy, int s, boolean left) {
+    if (s < 3) s = 3;
+    Graphics g = g();
+    g.setColor(TEXT_GOLD);
+    if (left) g.fillTriangle(x, cy, x + s, cy - s, x + s, cy + s);
+    else g.fillTriangle(x, cy, x - s, cy - s, x - s, cy + s);
+  }
+
+  /** O phim tat tren HUD: nen go mo trong suot (nhin xuyen ban do), vien dong 2 lop nhu o tui. */
+  public static void hotbarSlot(int x, int y, int s) {
+    glass(x + 1, y + 1, s - 2, s - 2, 0x1A120C, 165);
+    Graphics g = g();
+    g.setColor(0x0C0806);
+    g.drawRect(x, y, s - 1, s - 1);
+    g.setColor(SLOT_BAG_EDGE);
+    g.drawRect(x + 1, y + 1, s - 3, s - 3);
+  }
+
+  /** Nhan phim nho o goc o phim tat (nen toi + chu vang) de khong lan vao icon. */
+  public static void keyBadge(String k, int x, int y) {
+    if (k == null) return;
+    Graphics g = g();
+    int w = Macro.font.stringWidth(k) + 4, h = Macro.FONTHEIGHT;
+    glass(x, y, w, h, 0x0C0806, 170);
+    text(k, x + 2, y, 0xFFE9A8);
+  }
+
   public static boolean hit(int x, int y, int w, int h) {
     return DCanvas.getInstance().IsPointerDown(x, y, w, h);
   }

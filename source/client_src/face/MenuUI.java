@@ -3959,6 +3959,10 @@ public class MenuUI implements UIbase {
   }
 
   public void drawTaskMessage(Graphics g) {
+    if (UiSkin.enabled()) {
+      this.drawTaskMessageModern(g);
+      return;
+    }
     int fontcolour = 16711680;
     DCanvas.getInstance().drawTileTextBG(g, this.strOneTitlestr);
     DrawBase.drawBox(this.boxX, this.boxUpY, this.boxW, this.boxH, new int[] {
@@ -4049,6 +4053,80 @@ public class MenuUI implements UIbase {
       } else {
         DrawBase.drawString(this.strLook, (Macro.SCREEN_WIDTH >> 1) - (Macro.font.stringWidth(this.strLook) >> 1), Macro.SCREEN_HEIGHT - 30, 49407, 20);
       }
+    }
+    DCanvas.getInstance().clearScreen();
+  }
+
+  /** Chi tiet nhiem vu kieu UiSkin: 2 khung go toi, chu kem / vang co bong, o thuong to nhu o tui. */
+  private void drawTaskMessageModern(Graphics g) {
+    int fh = Macro.FONTHEIGHT;
+    DCanvas.getInstance().drawTileTextBG(g, this.strOneTitlestr);
+    UiSkin.section(this.boxX + 2, this.boxUpY, this.boxW - 4, this.boxH);
+    UiSkin.section(this.boxX + 2, this.boxDownY, this.boxW - 4, this.boxH - 4);
+    int _x = 16;
+    int _y = this.boxUpY;
+    g.setClip(0, fh + 25, Macro.SCREEN_WIDTH, this.bytWordMaxH * fh);
+    if (this.WordContent != null) {
+      this.WordContent.drawWord(g, _x, _y + 4, this.boxH - 8);
+    }
+    DrawBase.setClip(this.boxX, this.boxDownY + 2, this.boxW, this.boxH - 8);
+    _y = this.socrollBoxY + 4;
+    if (Param.getInstance().vInfoContent != null && !Param.getInstance().vInfoContent.isEmpty()) {
+      this.shtIOMoveY = (short) _y;
+      String tag = "Mục tiêu: ";
+      int tagW = Macro.font.stringWidth(tag);
+      for (byte i = 0; i < Param.getInstance().vInfoContent.size(); ++i) {
+        if (_y > fh + 16 && _y < Macro.SCREEN_HEIGHT - 17 - 16 && this.shtOneMenuMove == i) {
+          LayoutStyle.getInstance().drawSelectBox(12, _y, StringManager.getNewLineW(), fh);
+        }
+        if (i == 0) {
+          UiSkin.shadowText(tag, _x, _y, UiSkin.TEXT_GOLD);
+        }
+        ChatContent _cc = (ChatContent) Param.getInstance().vInfoContent.elementAt(i);
+        int c = _cc.fontColor == 0 ? UiSkin.TEXT : 0x7CE38B;   // dieu kien xong: xanh la
+        UiSkin.shadowText(_cc.character, _x + tagW, _y, c);
+        _y += fh;
+      }
+      _y += 4;
+    }
+    if (this.strOneMenuOption != null) {
+      for (short i = 0; i < this.strOneMenuOption.length; ++i) {
+        UiSkin.shadowText(this.strOneMenuOption[i], _x, _y, i == 0 ? UiSkin.TEXT_GOLD : UiSkin.TEXT);
+        _y += fh + 4;
+      }
+    }
+    if (Param.getInstance().awardMustPackage != null && this._temp1 != null) {
+      this.mustBoxY = _y;
+      if (Param.getInstance().awardMustPackage.packageY != _y) {
+        Param.getInstance().awardMustPackage.packageY = _y;
+        if (Param.getInstance().awardMustPackage.getFocal()) {
+          Param.getInstance().awardMustPackage.setPopupDialog();
+        }
+      }
+      Param.getInstance().awardMustPackage.draw(this._temp1);
+      _y += this.packageH + 4;
+    }
+    if (Param.getInstance().awardSelectPackage != null && this._temp0 != null) {
+      UiSkin.shadowText(this.strSelect, _x, _y, UiSkin.TEXT_GOLD);
+      _y += fh + 2;
+      this.selectBoxY = _y;
+      if (Param.getInstance().awardSelectPackage.packageY != _y) {
+        Param.getInstance().awardSelectPackage.packageY = _y;
+        if (Param.getInstance().awardSelectPackage.getFocal()) {
+          Param.getInstance().awardSelectPackage.setPopupDialog();
+        }
+      }
+      Param.getInstance().awardSelectPackage.draw(this._temp0);
+      _y += this.packageH;
+    }
+    this.comperH = _y - this.socrollBoxY;
+    if (this.comperH != 0 && this.packageH != 0) {
+      DCanvas.getInstance().setOptionSpoolr(g, Macro.SCREEN_WIDTH - 18, this.boxDownY, this.boxDownY + this.boxH - 8, 1, this.comperH / this.packageH + 1 - this.boxH / this.packageH + 1, (this.boxDownY - this.socrollBoxY) / this.packageH, false);
+    }
+    DrawBase.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+    if (Param.getInstance().awardMustPackage != null && Param.getInstance().awardMustPackage.getFocal() || Param.getInstance().awardSelectPackage != null && Param.getInstance().awardSelectPackage.getFocal()) {
+      String look = DCanvas.getInstance().blnIsTouch ? this.strTouchLook : this.strLook;
+      UiSkin.centerText(look, 0, Macro.SCREEN_HEIGHT - 30, Macro.SCREEN_WIDTH, fh, UiSkin.TEXT_MUTED);
     }
     DCanvas.getInstance().clearScreen();
   }
@@ -5547,6 +5625,22 @@ public class MenuUI implements UIbase {
           GameUI.getInstance().addObjectImg(iconId, "prop");
         }
       }
+    }
+
+    if (UiSkin.enabled()) {
+      // o thuong to nhu o tui do (UiSkin) thay cho o 22 diem
+      int cell = Math.max(40, Math.min(48, Macro.FONTHEIGHT * 2 + 8));   // >= 40 de icon phong 2 lan nhu o tui
+      PackageBox[] boxes = { Param.getInstance().awardMustPackage, Param.getInstance().awardSelectPackage };
+      Hashtable[] items = { this._temp1, this._temp0 };
+      for (int k = 0; k < 2; k++) {
+        if (boxes[k] == null || items[k] == null || items[k].size() == 0) continue;
+        int n = items[k].size();
+        boxes[k].packageW = n * (cell + 3);
+        boxes[k].packageH = cell + 3;
+        boxes[k].setModern(cell, n, 0);
+        boxes[k].packageX = this.boxX + 8;
+      }
+      this.packageH = cell + 3;
     }
 
     TaskObject _to = (TaskObject) Param.getInstance().vCommonList.elementAt(_index);

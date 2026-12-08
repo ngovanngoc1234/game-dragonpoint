@@ -412,25 +412,22 @@ public final class ModernHud {
       double ang = Math.toRadians(200 - i * (75.0 / Math.max(1, n - 1)));   // 200 -> 125: khong o nao ben phai tam, cho trong cho nut xac nhan/huy
       padSlot(g, ui, i, cx + (int) Math.round(Math.cos(ang) * R), cy - (int) Math.round(Math.sin(ang) * R), r, s);
     }
-    // cac o con lai (T D F): vong ngoai xen ke giua cac o vong trong (kieu to ong), phia tren-trai
+    // cac o con lai: 2 o dau nam ngang hang ben trai phim 1 / phim 2; cac o sau noi tiep vong cung sau phim 4
     int m = GameUI.HOTBAR_SLOTS - n;
-    if (m > 0) {
-      double stepDeg = 75.0 / Math.max(1, n - 1), gap = 2 * r + 6;
-      int R2 = R + r;
-      // tang dan toi khi cach o vong trong ke ben va o vong ngoai ke ben deu >= 2r + 6
-      for (; R2 < R + 4 * r; R2++) {
-        double h = Math.toRadians(stepDeg / 2);
-        double dIn = Math.sqrt((double) R * R + (double) R2 * R2 - 2.0 * R * R2 * Math.cos(h));
-        double dOut = 2 * R2 * Math.sin(Math.toRadians(stepDeg) / 2);
-        if (dIn >= gap && dOut >= gap) break;
-      }
-      for (int j = 0; j < m; j++) {
-        double ang = Math.toRadians(200 - stepDeg / 2 - j * stepDeg);
-        padSlot(g, ui, n + j, cx + (int) Math.round(Math.cos(ang) * R2), cy - (int) Math.round(Math.sin(ang) * R2), r, s);
+    double stepDeg = 75.0 / Math.max(1, n - 1);
+    for (int j = 0; j < m; j++) {
+      if (j < 2 && j < n) {
+        double ang = Math.toRadians(200 - j * stepDeg);
+        int ix = cx + (int) Math.round(Math.cos(ang) * R), iy = cy - (int) Math.round(Math.sin(ang) * R);
+        padSlot(g, ui, n + j, ix - (2 * r + 8), iy, r, s);
+      } else {
+        double ang = Math.toRadians(200 - (n + j - 2) * stepDeg);
+        int sy = cy - (int) Math.round(Math.sin(ang) * R);
+        padSlot(g, ui, n + j, cx + (int) Math.round(Math.cos(ang) * R), sy, r, s);
       }
     }
     // diem neo (toa do man hinh) cho nut xac nhan / huy dat ngay tren cum ky nang, ben phai
-    padTopY = sc(cy - A - 6);            // ngay tren nut Danh, ben phai vong ky nang (vong ngoai nam ben trai)
+    padTopY = sc(cy - A - 6);            // ngay tren nut Danh (o phim 5 o tren-trai, khong de)
     padRightX = sc(W - 4);
     padUnit = sc(Math.max(18, A * 2 / 3));
   }

@@ -1,6 +1,8 @@
 # Ham dung chung cho cau hinh chua mat khau / token (dot-source: . "$PSScriptRoot\CauHinhBiMat.ps1").
 # Cac file that (server.xml, gm.xml, share.xml, gateway.local.properties) KHONG dua len git;
 # git chi giu ban mau *.example. File nay chi dung ky tu ASCII (PowerShell 5.1 doc dung khi khong co BOM).
+# Chay truc tiep (ChayServer.bat): powershell -File tools\CauHinhBiMat.ps1 -InitAdminToken <thu_muc_server>
+param([string]$InitAdminToken = "")
 
 $script:SecretMinTokenLength = 32
 $script:SecretConfigFiles = @(
@@ -59,16 +61,17 @@ function Read-PropertiesText([string]$path) {
 }
 
 function Get-PropertyValue([string]$path, [string]$key) {
-    $m = [regex]::Match((Read-PropertiesText $path), '(?m)^' + [regex]::Escape($key) + '=([^\r\n]*)')
+    # chap nhan ca "key=value", "key = value", "key: value" (giong java.util.Properties)
+    $m = [regex]::Match((Read-PropertiesText $path), '(?m)^[ \t]*' + [regex]::Escape($key) + '[ \t]*[=:][ \t]*([^\r\n]*)')
     if ($m.Success) { return $m.Groups[1].Value.Trim() }
     return ""
 }
 
-# Ghi key=value (value da escape theo dinh dang .properties neu can). Them dong moi neu chua co.
+# Ghi key=value. Ham KHONG tu escape: nguoi goi phai doi \ thanh \\ neu can. Them dong moi neu chua co.
 function Set-PropertyValue([string]$path, [string]$key, [string]$value) {
     $text = Read-PropertiesText $path
     $nl = if ($text.Contains("`r`n")) { "`r`n" } else { "`n" }
-    $pattern = '(?m)^' + [regex]::Escape($key) + '=[^\r\n]*'
+    $pattern = '(?m)^[ \t]*' + [regex]::Escape($key) + '[ \t]*[=:][^\r\n]*'
     if ($text -match $pattern) {
         $text = [regex]::Replace($text, $pattern, { param($m) "$key=$value" })
     } else {
@@ -118,4 +121,15 @@ function Initialize-AdminToken([string]$serverRoot, [string]$requested = "") {
     $token = New-AdminToken
     Set-PropertyValue $localCfg 'topup_admin_token' $token
     return @{ Token = $token; Source = 'generated' }
+}
+
+# Goi bang -File (khong phai dot-source): tao/kiem tra token roi thoat; loi -> ma thoat 1.
+if ($InitAdminToken) {
+    try {
+        [void](Initialize-AdminToken $InitAdminToken)
+        exit 0
+    } catch {
+        Write-Host $_.Exception.Message
+        exit 1
+    }
 }

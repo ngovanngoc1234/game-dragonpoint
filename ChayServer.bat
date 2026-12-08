@@ -25,7 +25,7 @@ if defined THIEU (
   exit /b 1
 )
 rem Tao token quan tri ngau nhien trong conf\gateway.local.properties neu chua co (may chu dang nhap can >= 32 ky tu).
-powershell -NoProfile -ExecutionPolicy Bypass -Command ". '%~dp0tools\CauHinhBiMat.ps1'; [void](Initialize-AdminToken '%~dp0server')"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\CauHinhBiMat.ps1" -InitAdminToken "%~dp0server"
 if errorlevel 1 (
   echo Khong tao duoc token quan tri trong server\conf\gateway.local.properties.
   pause

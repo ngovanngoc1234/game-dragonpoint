@@ -25,5 +25,16 @@ public class AndroidLauncher extends AndroidApplication {
     javax.microedition.lcdui.Font.setLargePx(BuildConfig.FONT_PX);
     javax.microedition.rms.RecordStore.setDir(new java.io.File(getFilesDir(), "rms"));
     initialize(new LtGame(null, null, null), c);
+    // Android 13+ (targetSdk 36): phim/vuot Back khong con gui KEYCODE_BACK cho game -> bat rieng
+    if (android.os.Build.VERSION.SDK_INT >= 33) {
+      getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+          android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, lt.hd.Host::backKey);
+    }
+  }
+
+  @Override
+  @SuppressWarnings("deprecation")
+  public void onBackPressed() {
+    lt.hd.Host.backKey();   // Android cu hon 13
   }
 }

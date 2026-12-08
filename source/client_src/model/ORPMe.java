@@ -897,7 +897,10 @@ public class ORPMe extends ORPlayer {
             this.cleanMagic();
             if (so.bytSelect == 1) {
               if (so.bytUserType == 1) {
-                if (Param.getInstance().intSelectId <= 0 || Param.getInstance().bytSelectType != 2 && Param.getInstance().bytSelectType != 3 || !Param.getInstance().oSelectRole.blnIsAttack || Param.getInstance().oSelectRole.bytState == 5) {
+                if (!this.hasAttackTarget()) {
+                  this.autoTargetMonster();   // giong nut Danh: chua chon muc tieu thi tu chon quai gan nhat
+                }
+                if (!this.hasAttackTarget()) {
                   GameUI.getInstance().addFrightInformation(STRING_SELECT_TARGET);
                   break label169;
                 }
@@ -1074,6 +1077,30 @@ public class ORPMe extends ORPlayer {
     Object next = cand.elementAt((cur + 1) % cand.size());
     if (next instanceof ONpc) this.setSelectRole((ONpc) next);
     else this.setSelectRole((ORole) next);
+    this.pointFrame = true;
+  }
+
+  private boolean hasAttackTarget() {
+    Param p = Param.getInstance();
+    return p.intSelectId > 0 && (p.bytSelectType == 2 || p.bytSelectType == 3) && p.oSelectRole != null
+        && p.oSelectRole.blnIsAttack && p.oSelectRole.bytState != 5;
+  }
+
+  /** Chon quai gan nhat dang thay tren man hinh (cho ky nang danh khi chua chon muc tieu). */
+  private void autoTargetMonster() {
+    if (super.blnStall) return;
+    Param p = Param.getInstance();
+    if (p.htRoleMonster == null) return;
+    int mx = super.bytTileX & 0xFF, my = super.bytTileY & 0xFF;
+    java.util.Vector cand = new java.util.Vector();
+    java.util.Vector keys = new java.util.Vector();
+    for (Enumeration e = p.htRoleMonster.elements(); e.hasMoreElements();) {
+      ORMonster o = (ORMonster) e.nextElement();
+      if (o.bytConceal == 2 || o.bytState == 5 || !o.blnIsAttack) continue;
+      addTarget(cand, keys, o, 0, (o.bytTileX & 0xFF) - mx, (o.bytTileY & 0xFF) - my, 24);
+    }
+    if (cand.isEmpty()) return;
+    this.setSelectRole((ORole) cand.elementAt(0));
     this.pointFrame = true;
   }
 

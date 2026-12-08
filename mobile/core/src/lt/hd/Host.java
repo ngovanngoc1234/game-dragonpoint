@@ -401,10 +401,27 @@ public final class Host {
     if (wait <= 0) r.run(); else LATER.schedule(r, wait, TimeUnit.MILLISECONDS);
   }
 
+  static volatile long keyAt;
+
+  /** Phim Back cua Android: nhu phim mem phai (dong cua so / tro ve). Goi tu AndroidLauncher. */
+  public static void backKey() {
+    key(-7, true);
+    key(-7, false);
+  }
+
   static void key(int k, boolean down) {
     Displayable d = current;
     if (k == 0 || !(d instanceof Canvas)) return;
-    EVENTS.execute(() -> { if (down) ((Canvas) d).hdKeyPressed(k); else ((Canvas) d).hdKeyReleased(k); });
+    if (down) {
+      keyAt = System.currentTimeMillis();
+      EVENTS.execute(() -> ((Canvas) d).hdKeyPressed(k));
+      return;
+    }
+    // Phim Back cua Android (va phim gui tu adb) bao nhan + nha cung luc: giu "nhan" it nhat MIN_PRESS
+    // de game kip thay trong mot khung hinh (giong cham man hinh), neu khong cua so khong dong.
+    long wait = keyAt + MIN_PRESS - System.currentTimeMillis();
+    Runnable r = () -> EVENTS.execute(() -> ((Canvas) d).hdKeyReleased(k));
+    if (wait <= 0) r.run(); else LATER.schedule(r, wait, TimeUnit.MILLISECONDS);
   }
 
   public static final InputAdapter INPUT = new InputAdapter() {

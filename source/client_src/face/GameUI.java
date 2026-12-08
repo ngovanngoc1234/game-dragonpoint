@@ -1422,11 +1422,13 @@ IDefines {
     ORPMe.ME.doLeftKey();
   }
 
-  private int tgX() { return this.luX() - this.selStep() - 6; }
+  private int tgX() { return this.ruX(); }
+  /** Nut doi muc tieu nam ngay tren nut huy (cot sat mep phai), khong de len o ky nang. */
+  private int tgY() { return this.ruY() - this.selStep() - 6; }
 
-  /** Nut doi muc tieu: vong tron toi + tam ngam vang, ben trai nut xac nhan. */
+  /** Nut doi muc tieu: vong tron toi + tam ngam vang, tren nut huy. */
   private void drawTargetButton(Graphics g) {
-    int cx = this.tgX(), cy = this.ruY(), r = 18;
+    int cx = this.tgX(), cy = this.tgY(), r = 18;
     g.setColor(0x000000);
     g.fillArc(cx - r + 1, cy - r + 2, r * 2, r * 2, 0, 360);
     g.setColor(0xF2D28A);
@@ -3473,7 +3475,7 @@ IDefines {
       }
     }
     // nut doi muc tieu (dien thoai): moi lan cham chon doi tuong ke tiep gan nhan vat
-    if (this.selOnPad() && DCanvas.getInstance().IsPointerDown(this.tgX() - 20, this.ruY() - 20, 40, 40)) {
+    if (this.selOnPad() && DCanvas.getInstance().IsPointerDown(this.tgX() - 20, this.tgY() - 20, 40, 40)) {
       ORPMe.ME.cycleTarget();
       return;
     }

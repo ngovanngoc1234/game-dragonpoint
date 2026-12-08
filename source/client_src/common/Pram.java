@@ -183,10 +183,10 @@ public class Pram {
     STR_BUTTON_BINDING
   };
   public static final String[] strMenuServeInfo = new String[] {
-    "Nhà đầu tư: Luyện VIP",
+    "Game by Rubi",
     "Phục vụ khách hàng bằng sự nhiệt huyết",
-    "Group: long tinh 2 - NVL games",
-    "mail hỗ trợ: anhvipluyen@gmail.com"
+    "Fanpage: Long Tinh Truyền Thuyết",
+    "Hỗ trợ: liên hệ Rubi"
   };
   public static final String[] strMenuNum = new String[] {
     "1.",

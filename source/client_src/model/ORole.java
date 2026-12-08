@@ -473,9 +473,28 @@ public class ORole {
         String encode = this.getRoleSpriteEncode(skill.bytSkillPicId);
         QSprite sprSkill = (QSprite) this.htNextSkill.get(encode);
         if (sprSkill != null) {
-          sprSkill.drawAnimation(g, xoff, yoff);
+          drawFx(g, sprSkill, xoff, yoff);
         }
       }
+    }
+  }
+
+  /** He so phong hieu ung ky nang (ban HD/dien thoai): quai to, hieu ung goc nho va nhanh nen kho thay. */
+  public static double FX_SCALE = 1.5;
+
+  /** Ve sprite hieu ung ky nang phong FX_SCALE quanh diem neo (x, y). Ban J2ME (khong ho tro phong) ve nhu cu. */
+  public static void drawFx(Graphics g, QSprite spr, int x, int y) {
+    final int B = 640, LIFT = 36;   // phong quanh than (tren chan ~LIFT) de hieu ung khong bi day len khoi dau
+    int cy = y - LIFT;
+    if (FX_SCALE > 1.01 && base.HdWorld.boxBegin(g, x - B, cy - B, 2 * B, 2 * B, FX_SCALE)) {
+      int c = (int) Math.round(B / FX_SCALE);
+      try {
+        spr.drawAnimation(g, c, c + LIFT);
+      } finally {
+        base.HdWorld.boxEnd(g);
+      }
+    } else {
+      spr.drawAnimation(g, x, y);
     }
   }
 
@@ -1409,6 +1428,15 @@ public class ORole {
     } else {
       return layer == 2 ? 11 : -1;
     }
+  }
+
+  /**
+   * Ten phai theo ma phai server (EVocation): 1-4 phai goc, 5-20 phai chuyen chuc (Luc Si Kim Cang = 5 ...).
+   * Bang ROLE_OCCU_NAME co them "Hien Gia" o vi tri 5 (chi dung o man tao nhan vat) nen phai chuyen chuc lech 1.
+   */
+  public static String getVocName(int voc) {
+    if (voc >= 5 && voc < IRoleDefine.ROLE_OCCU_NAME.length) return IRoleDefine.ROLE_OCCU_NAME[voc];
+    return getOccName((byte) voc);
   }
 
   public static String getOccName(byte _occIndex) {

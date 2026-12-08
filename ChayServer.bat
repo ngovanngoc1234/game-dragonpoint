@@ -15,6 +15,22 @@ if not errorlevel 1 (
   pause
   exit /b 1
 )
+rem Mat khau DB / token quan tri khong co tren git: phai chay CaiDat_Database.bat de tao file cau hinh.
+set THIEU=
+for %%F in (conf\server.xml service\gm.xml service\share.xml) do if not exist "%%F" set THIEU=%%F
+if defined THIEU (
+  echo Thieu file cau hinh server\%THIEU% ^(chua mat khau DB, khong dua len git^).
+  echo Hay chay CaiDat_Database.bat ^(chon giu du lieu^) de tao lai, roi chay ChayServer.bat.
+  pause
+  exit /b 1
+)
+rem Tao token quan tri ngau nhien trong conf\gateway.local.properties neu chua co (may chu dang nhap can >= 32 ky tu).
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\CauHinhBiMat.ps1" -InitAdminToken "%~dp0server"
+if errorlevel 1 (
+  echo Khong tao duoc token quan tri trong server\conf\gateway.local.properties.
+  pause
+  exit /b 1
+)
 java -version
 echo.
 echo Dung server an toan: nhan Ctrl+C trong cua so nay ^(server se luu nhan vat truoc khi tat^).

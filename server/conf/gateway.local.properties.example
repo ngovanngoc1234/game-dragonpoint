@@ -1,0 +1,7 @@
+# Bi mat rieng cua may chu - KHONG dua len git.
+# Sao chep file nay thanh gateway.local.properties (CaiDat_Database.bat tu lam viec nay).
+# Gia tri o day ghi de len gateway.properties.
+db_password=DOI_MAT_KHAU_DB
+# Token trang quan tri / nap diem / tat server an toan: chuoi ngau nhien, it nhat 32 ky tu.
+# De trong thi QuanLyServer.bat -> Cap nhat se tu tao token ngau nhien.
+topup_admin_token=

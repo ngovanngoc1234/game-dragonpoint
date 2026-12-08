@@ -44,7 +44,7 @@
 		<resource_DB_name>xj_resource</resource_DB_name>
 		<resource_DB_url>127.0.0.1:3306</resource_DB_url>
 		<resource_DB_username>root</resource_DB_username>
-		<resource_DB_password>123456</resource_DB_password>
+		<resource_DB_password>DOI_MAT_KHAU_DB</resource_DB_password>
 	</resource_DB_config>
 	
 	<data>

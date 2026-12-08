@@ -2,7 +2,7 @@
 param(
     [ValidateSet("Menu", "Start", "Stop", "Restart", "Update", "Status", "Log")]
     [string]$Action = "Menu",
-    # Chi dinh token quan tri moi (ghi vao server\conf\gateway.properties khi cap nhat)
+    # Chi dinh token quan tri moi, it nhat 32 ky tu (ghi vao server\conf\gateway.local.properties khi cap nhat)
     [string]$AdminToken = "",
     # Cap nhat module nao: all = compat + ext + login
     [ValidateSet("all", "login", "ext", "compat")]
@@ -23,7 +23,8 @@ $serverRoot = Join-Path $root "server"
 $libRoot = Join-Path $serverRoot "lib"
 $libBackupRoot = Join-Path $serverRoot "lib_backup"
 $srcRoot = Join-Path $root "source"
-$configPath = Join-Path $serverRoot "conf\gateway.properties"
+$configPath = Join-Path $serverRoot "conf\gateway.local.properties"
+. (Join-Path $PSScriptRoot "CauHinhBiMat.ps1")
 $logDir = Join-Path $serverRoot "log"
 $consoleLog = Join-Path $logDir "console.log"
 $consolePrevLog = Join-Path $logDir "console.prev.log"
@@ -36,7 +37,6 @@ $readyPorts = @($gamePort, $loginPort, $adminPort)
 $startTimeoutSec = 180
 $stopTimeoutSec = 90
 $keepBackups = 5
-$defaultToken = "adminrubi"
 
 # Thu tu build: compat (driver MySQL) -> ext (bot, su kien, khoi dong may chu dang nhap) -> login
 $modules = [ordered]@{
@@ -110,39 +110,37 @@ function Find-RunJava {
     throw "Khong tim thay java. Hay cai Java 8 tro len va them vao PATH."
 }
 
-function Read-Config {
-    if (-not (Test-Path $configPath)) { return "" }
-    return [IO.File]::ReadAllText($configPath, [Text.Encoding]::UTF8)
-}
-
-function Get-AdminToken {
-    $m = [regex]::Match((Read-Config), '(?m)^topup_admin_token=([^\r\n]*)')
-    if ($m.Success -and $m.Groups[1].Value.Trim()) { return $m.Groups[1].Value.Trim() }
-    return $defaultToken   # giong server: de trong thi dung token mac dinh
+# Token gui kem lenh tat an toan. Server ban cu (truoc khi tach gateway.local.properties) doc token trong
+# gateway.properties hoac dung "adminrubi" khi de trong, nen thu lan luot de tat an toan lan dau sau cap nhat.
+function Get-AdminTokenCandidates {
+    $list = @()
+    foreach ($t in @((Get-PropertyValue $configPath 'topup_admin_token'),
+                     (Get-PropertyValue (Join-Path $serverRoot "conf\gateway.properties") 'topup_admin_token'),
+                     'adminrubi')) {
+        if ($t -and ($list -notcontains $t)) { $list += $t }
+    }
+    return $list
 }
 
 function Update-AdminTokenConfig {
-    if (-not (Test-Path $configPath)) { throw "Khong tim thay gateway.properties: $configPath" }
-    $text = Read-Config
-    $nl = if ($text.Contains("`r`n")) { "`r`n" } else { "`n" }
-    $hasLine = $text -match '(?m)^topup_admin_token='
-    $hasValue = $text -match '(?m)^topup_admin_token=[^\r\n]*\S'
-    $value = $null
-    if ($AdminToken.Trim()) { $value = $AdminToken.Trim() }
-    elseif (-not $hasValue) { $value = $defaultToken }
-    if ($null -eq $value) { return }
-
-    if ($hasLine) {
-        $text = [regex]::Replace($text, '(?m)^topup_admin_token=[^\r\n]*', { param($m) "topup_admin_token=$value" })
-    } else {
-        if ($text.Length -gt 0 -and -not $text.EndsWith("`n")) { $text += $nl }
-        $text += "topup_admin_token=$value$nl"
+    $result = Initialize-AdminToken $serverRoot $AdminToken
+    switch ($result.Source) {
+        'requested' { Write-Host "Da ghi token quan tri moi vao gateway.local.properties." }
+        'migrated'  { Write-Host "Da chuyen token quan tri cu sang gateway.local.properties." }
+        'generated' { Write-Host "Da tao token quan tri ngau nhien trong $configPath (dung de dang nhap trang quan tri)." -ForegroundColor Yellow }
     }
-    [IO.File]::WriteAllText($configPath, $text, (New-Object Text.UTF8Encoding($false)))
-    if ($value -eq $defaultToken) {
-        Write-Host "Token quan tri dang la mac dinh '$defaultToken'. Nen doi: QuanLyServer.ps1 -Action Update -AdminToken <token_moi>" -ForegroundColor Yellow
-    } else {
-        Write-Host "Da ghi token quan tri moi vao gateway.properties."
+}
+
+# Kiem tra cau hinh truoc khi chay: file mat khau phai co (git chi giu ban .example) va token du manh.
+function Assert-SecretConfig {
+    $missing = @(Get-MissingSecretConfigFiles $serverRoot | Where-Object { $_ -notlike '*gateway.local.properties' })
+    if ($missing.Count -gt 0) {
+        throw ("Thieu file cau hinh: " + ($missing -join ", ") + ". Hay chay CaiDat_Database.bat (chon giu du lieu) de tao lai.")
+    }
+    Update-AdminTokenConfig
+    $placeholder = @(Get-PlaceholderSecretConfigFiles $serverRoot)
+    if ($placeholder.Count -gt 0) {
+        Write-Host ("Canh bao: " + ($placeholder -join ", ") + " con mat khau mau DOI_MAT_KHAU_DB. Hay chay CaiDat_Database.bat.") -ForegroundColor Yellow
     }
 }
 
@@ -194,12 +192,19 @@ function Stop-Server {
         $errSizeBefore = 0
         if (Test-Path $errLog) { $errSizeBefore = (Get-Item $errLog).Length }
         $accepted = $false
-        try {
-            $response = Invoke-WebRequest -Uri "http://127.0.0.1:$adminPort/admin/shutdown" -Method Post `
-                -Headers @{ "X-Admin-Token" = (Get-AdminToken) } -UseBasicParsing -TimeoutSec 10
-            $accepted = ("$($response.Content)" -like "*SHUTDOWN_OK*")
-        } catch {
-            Write-Host "Khong gui duoc lenh tat an toan: $($_.Exception.Message)" -ForegroundColor Yellow
+        $lastError = $null
+        foreach ($token in (Get-AdminTokenCandidates)) {
+            try {
+                $response = Invoke-WebRequest -Uri "http://127.0.0.1:$adminPort/admin/shutdown" -Method Post `
+                    -Headers @{ "X-Admin-Token" = $token } -UseBasicParsing -TimeoutSec 10
+                $accepted = ("$($response.Content)" -like "*SHUTDOWN_OK*")
+            } catch {
+                $lastError = $_.Exception.Message
+            }
+            if ($accepted) { break }
+        }
+        if (-not $accepted -and $lastError) {
+            Write-Host "Khong gui duoc lenh tat an toan: $lastError" -ForegroundColor Yellow
         }
         if ($accepted) {
             Write-Host "Dang luu nhan vat va tat server (toi da $stopTimeoutSec giay)..."
@@ -256,6 +261,7 @@ function Start-Server {
         throw "Khong tim thay $serverRoot\xjGameServer.jar"
     }
 
+    Assert-SecretConfig
     $java = Find-RunJava
     New-Item -ItemType Directory -Force $logDir | Out-Null
     if (Test-Path $consoleLog) { Move-Item $consoleLog $consolePrevLog -Force }
@@ -412,6 +418,9 @@ function Remove-OldLibBackups {
 }
 
 function Update-Server {
+    if ($AdminToken.Trim() -and -not (Test-AdminTokenStrong $AdminToken)) {
+        throw "Token quan tri moi phai co it nhat 32 ky tu (vd chay: tools\QuanLyServer.ps1 -Action Update de tu tao)."
+    }
     $names = if ($Module -eq "all") { @($modules.Keys) } else { @($Module) }
     $jdk = Find-Jdk
     Write-Host "JDK: $($jdk.Bin)"

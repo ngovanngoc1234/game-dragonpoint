@@ -698,9 +698,9 @@ public class LandUI implements UIbase {
   /** O nut [hang][cot] cua menu chinh kieu moi: {x, y, w, h}. */
   private int[] mainMenuCell(int row, int col) {
     int sw = Macro.SCREEN_WIDTH, sh = Macro.SCREEN_HEIGHT;
-    int bh = Math.max(Macro.FONTHEIGHT + 18, sh / 11);
-    int gap = Math.max(8, bh / 4);
-    int bw = Math.min(300, Math.max(Macro.font.stringWidth("Giới thiệu game") + 48, sw * 3 / 10));
+    int bh = Macro.FONTHEIGHT + 12;
+    int gap = Math.max(6, bh / 5);
+    int bw = Math.min(240, Math.max(Macro.font.stringWidth("Giới thiệu game") + 36, sw / 4));
     int gridW = bw * 2 + gap * 2, gridH = bh * 4 + gap * 3;
     int x0 = (sw - gridW) >> 1;
     int y0 = Math.max(sh * 2 / 5, sh - gridH - Macro.FONTHEIGHT - 16);

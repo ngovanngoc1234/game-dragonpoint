@@ -384,10 +384,6 @@ public final class ModernHud {
     g.drawImage(padCircle(r, 0x1E140C, 205, 0xF2D28A, 230, 2), sx - r, sy - r, Graphics.TOP | Graphics.LEFT);
     int is = s * 3 / 4;
     ui.drawHotbarSlot(g, slot, sx - is / 2, sy - is / 2, is);
-    // nhan duoi o (kieu mau): "Ten[phim]" chu nho, vat qua mep duoi vong tron
-    String name = ui.hotbarLabel(slot);
-    String key = String.valueOf(slot + 1);
-    padLabel(g, name, key, sx, sy + r - 2, 2 * r + 16);
     addBtn(sx - r, sy - r, 2 * r, 2 * r, F_HOTBAR0 + slot);
   }
 
@@ -420,7 +416,6 @@ public final class ModernHud {
     g.setFont(b);
     UiSkin.shadowText(in, x - b.stringWidth(in) / 2, y - b.getHeight() / 2, 0xFFE9A8);
     g.setFont(old);
-    if (label != null) padLabel(g, label, "", x, y + rr - 2, 2 * rr + 24);
     addBtn(x - rr, y - rr, 2 * rr, 2 * rr, f);
   }
 
@@ -430,7 +425,7 @@ public final class ModernHud {
    */
   private static final int[][] PAD_POS = {
     {-95, 57}, {-80, 0}, {-48, -55}, {6, -78}, {72, -72},   // phim 1..5 (5 thap xuong cho xac nhan/huy duoi bang nhiem vu)
-    {-132, 2}, {-158, 62},                                  // o phu 6, 7
+    {-132, 2}, {-149, 60},                                  // o phu 6, 7
   };
 
   private static void drawActionPad(Graphics g, GameUI ui, int W, int H, int rowTop, int fh) {
@@ -443,9 +438,9 @@ public final class ModernHud {
     int lh = javax.microedition.lcdui.Font.getFont(0, 0, javax.microedition.lcdui.Font.SIZE_SMALL).getHeight();
     int safe = Math.max(14, W * 2 / 100);                 // tranh goc bo tron cua dien thoai
     int cx = W - safe - (78 * k1000 / 1000 + rd);
-    int cy = rowTop - (62 * k1000 / 1000 + r + lh);
+    int cy = rowTop - (62 * k1000 / 1000 + r + 2);   // khong con nhan chu duoi o
     // nut danh thuong: hinh tron dac + vong. Rubi: dich cheo vao goc phai duoi them chut (cac o ky nang giu nguyen)
-    cx += 9 * k1000 / 1000;
+    cx += 16 * k1000 / 1000;
     cy += 11 * k1000 / 1000;
     final int sx0 = cx, sy0 = cy;                         // ca cum dich cung nut Danh
     g.drawImage(padCircle(A, 0x24160E, 215, 0xF2D28A, 235, 3), cx - A, cy - A, Graphics.TOP | Graphics.LEFT);
@@ -458,7 +453,7 @@ public final class ModernHud {
     g.setFont(old);
     addBtn(cx - A, cy - A, 2 * A, 2 * A, F_ATTACK);
     // nut ne ben phai nut Danh
-    padSmall(g, sx0 + 66 * k1000 / 1000, sy0 - 19 * k1000 / 1000, rd, "»", "Né", F_DODGE);
+    padSmall(g, sx0 + 62 * k1000 / 1000, sy0 - 19 * k1000 / 1000, rd, "»", "Né", F_DODGE);
     // cac o ky nang
     int n = Math.min(PAD_POS.length, GameUI.HOTBAR_SLOTS);
     for (int i = 0; i < n; i++) {

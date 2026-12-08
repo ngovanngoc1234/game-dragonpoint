@@ -431,7 +431,7 @@ public final class ModernHud {
    */
   private static final int[][] PAD_POS = {
     {-95, 57}, {-80, 0}, {-48, -55}, {6, -78}, {72, -72},   // phim 1..5 (5 thap xuong cho xac nhan/huy duoi bang nhiem vu)
-    {-158, 4}, {-158, 62},                                  // o phu 6, 7
+    {-132, 2}, {-158, 62},                                  // o phu 6, 7
   };
 
   private static void drawActionPad(Graphics g, GameUI ui, int W, int H, int rowTop, int fh) {

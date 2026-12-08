@@ -412,15 +412,25 @@ public final class ModernHud {
       double ang = Math.toRadians(200 - i * (75.0 / Math.max(1, n - 1)));   // 200 -> 125: khong o nao ben phai tam, cho trong cho nut xac nhan/huy
       padSlot(g, ui, i, cx + (int) Math.round(Math.cos(ang) * R), cy - (int) Math.round(Math.sin(ang) * R), r, s);
     }
-    // cac o con lai (T D F): hang ngang ben trai o Q, cung do cao (cho trong cua thanh phim tat cu)
+    // cac o con lai (T D F): vong ngoai xen ke giua cac o vong trong (kieu to ong), phia tren-trai
     int m = GameUI.HOTBAR_SLOTS - n;
-    double a0 = Math.toRadians(200);
-    int qx = cx + (int) Math.round(Math.cos(a0) * R), qy = cy - (int) Math.round(Math.sin(a0) * R);
-    for (int j = 0; j < m; j++) {
-      padSlot(g, ui, n + j, qx - (j + 1) * (2 * r + 6), qy, r, s);
+    if (m > 0) {
+      double stepDeg = 75.0 / Math.max(1, n - 1), gap = 2 * r + 6;
+      int R2 = R + r;
+      // tang dan toi khi cach o vong trong ke ben va o vong ngoai ke ben deu >= 2r + 6
+      for (; R2 < R + 4 * r; R2++) {
+        double h = Math.toRadians(stepDeg / 2);
+        double dIn = Math.sqrt((double) R * R + (double) R2 * R2 - 2.0 * R * R2 * Math.cos(h));
+        double dOut = 2 * R2 * Math.sin(Math.toRadians(stepDeg) / 2);
+        if (dIn >= gap && dOut >= gap) break;
+      }
+      for (int j = 0; j < m; j++) {
+        double ang = Math.toRadians(200 - stepDeg / 2 - j * stepDeg);
+        padSlot(g, ui, n + j, cx + (int) Math.round(Math.cos(ang) * R2), cy - (int) Math.round(Math.sin(ang) * R2), r, s);
+      }
     }
     // diem neo (toa do man hinh) cho nut xac nhan / huy dat ngay tren cum ky nang, ben phai
-    padTopY = sc(cy - A - 6);            // ngay tren nut Danh, ben phai vong ky nang
+    padTopY = sc(cy - A - 6);            // ngay tren nut Danh, ben phai vong ky nang (vong ngoai nam ben trai)
     padRightX = sc(W - 4);
     padUnit = sc(Math.max(18, A * 2 / 3));
   }

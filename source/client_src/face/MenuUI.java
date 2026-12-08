@@ -1772,7 +1772,7 @@ public class MenuUI implements UIbase {
       case 65:
         this.drawLifeSkillPurification(g, "Chiết xuất");
       }
-      if (DCanvas.getInstance().UHandle == null) {
+      if (DCanvas.getInstance().UHandle == null && !this.waitingNpcMenu()) {
         if (DCanvas.getInstance().UDialog == null || DCanvas.getInstance().UDialog != null && this.bytDelState == 9 && this.bytButtonType != null) {
           DCanvas.getInstance().drawSoftkey(g, this.bytButtonType[0], this.bytButtonType[1], this.bytButtonType[2], this.blnIsThis);
         }
@@ -2791,6 +2791,7 @@ public class MenuUI implements UIbase {
   }
 
   public void drawNpcOneDialog(Graphics g) {
+    if (this.waitingNpcMenu()) return;
     if (UiSkin.enabled() && DCanvas.panCustom) {
       int w = Macro.SCREEN_WIDTH, h = Macro.SCREEN_HEIGHT;
       UiSkin.screenBackground(0, 0, w, h);
@@ -4173,7 +4174,21 @@ public class MenuUI implements UIbase {
     }
   }
 
+  /** thoi diem mo hoi thoai NPC (cho danh sach lua chon tu may chu) */
+  private long npcTalkAt;
+
+  /**
+   * Dang cho may chu gui danh sach lua chon cua NPC: chua ve the hoi thoai (toi da 1,5 giay)
+   * de the hien ra mot lan kem menu, khong hien the trong roi moi them menu.
+   */
+  public boolean waitingNpcMenu() {
+    return UiSkin.enabled() && this.bytMenuState == 1 && DCanvas.getInstance().blnIsShowNetLoad
+        && (this.strOneMenuOption == null || !Param.getInstance().blnIsOk)
+        && System.currentTimeMillis() - this.npcTalkAt < 1500;
+  }
+
   public void setNpcTalk(String _title, String _str) {
+    this.npcTalkAt = System.currentTimeMillis();
     this.setState((byte) 1, _title);
     if (Param.getInstance().oSelectNpc != null) {
       Macro.NPC_HEIGHT = Param.getInstance().oSelectNpc.shtImgHeight;

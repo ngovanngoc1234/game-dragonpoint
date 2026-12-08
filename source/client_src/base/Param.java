@@ -197,6 +197,8 @@ public class Param {
   public byte bytSelectType;
   public ORole oSelectRole;
   public ONpc oSelectNpc;
+  /** ten NPC dang mo cua hang (tieu de cua hang) */
+  public String shopNpcName;
   public Box bSelectBox;
   public Task bSelectTask;
   public byte bytNpcPropType;

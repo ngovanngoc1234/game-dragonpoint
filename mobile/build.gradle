@@ -1,0 +1,11 @@
+// Muc 2: client Long Tinh tren libGDX (desktop + Android). Code game lay thang tu ../source/client_src.
+plugins { id 'com.android.application' version '9.2.1' apply false }
+subprojects {
+  repositories {
+    mavenCentral()
+    google()
+  }
+  tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+  }
+}

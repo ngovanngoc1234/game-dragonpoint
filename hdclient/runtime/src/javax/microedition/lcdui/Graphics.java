@@ -268,6 +268,54 @@ public class Graphics {
     g.setTransform(keep);
   }
 
+  /**
+   * Ve khung 9 manh tu anh assets-hd/ui/<name>.png o do phan giai that: 4 goc canh 'corner' (logic),
+   * canh va giua keo gian. src = le cua anh nguon (px). Tra false neu khong co anh (client ve kieu cu).
+   */
+  public boolean frame9(String name, int x, int y, int w, int h, int corner, int src) {
+    return frame9(name, x, y, w, h, corner, src, false);
+  }
+
+  /** Nhu tren; fill = ve ca phan giua (vd dai ruy bang). */
+  public boolean frame9(String name, int x, int y, int w, int h, int corner, int src, boolean fill) {
+    return nine(Hd.uiImage(name), x, y, w, h, corner, src, fill);
+  }
+
+  /**
+   * Ve mot phan giao dien theo bo theme dang chon (lt.hd.Theme): khung, o do, nut, ruy bang...
+   * Tra false neu theme khong khai bao phan nay (client ve kieu cu).
+   */
+  public boolean part(String name, int x, int y, int w, int h) {
+    lt.hd.Theme.Part p = lt.hd.Theme.part(name);
+    if (p == null) return false;
+    int c = p.corner;
+    if (p.cornerPct > 0) c = Math.max(c, Math.min(w, h) * p.cornerPct / 100);
+    return nine(p.img, x - p.pad, y - (p.pad > 0 ? 2 : 0), w + 2 * p.pad, h + (p.pad > 0 ? 4 : 0), c, p.src, p.fill);
+  }
+
+  /** Mau trong theme (color.<key>=RRGGBB); khong co thi tra def. */
+  public int themeColor(String key, int def) {
+    return lt.hd.Theme.color(key, def);
+  }
+
+  private boolean nine(BufferedImage b, int x, int y, int w, int h, int corner, int src, boolean fill) {
+    if (b == null || w <= 0 || h <= 0) return false;
+    int c = Math.min(corner, Math.min(w, h) / 2);
+    int bw = b.getWidth(), bh = b.getHeight();
+    int[] sx = { 0, src, bw - src, bw }, sy = { 0, src, bh - src, bh };
+    int[] dx = { x, x + c, x + w - c, x + w }, dy = { y, y + c, y + h - c, y + h };
+    g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+    g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+    for (int j = 0; j < 3; j++) {
+      for (int i = 0; i < 3; i++) {
+        if (i == 1 && j == 1 && !fill) continue;   // giua de trong: client tu ve nen
+        if (dx[i + 1] <= dx[i] || dy[j + 1] <= dy[j]) continue;
+        g.drawImage(b, dx[i], dy[j], dx[i + 1], dy[j + 1], sx[i], sy[j], sx[i + 1], sy[j + 1], null);
+      }
+    }
+    return true;
+  }
+
   /** Ty le icon / canh o khi ve icon HD trong o vuong. */
   public static double ICON_FILL = 0.8;
 

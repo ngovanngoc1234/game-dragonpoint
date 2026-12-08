@@ -85,16 +85,14 @@ public class RoleViewStyle {
     this.modern = true;
     this.modernSlot = s;
     // goc do (0 = phai, 90 = tren), dung bang sin/cos nguyen x1000 de khong can Math.sin (CLDC 1.0)
-    int[] cos = { -383, -924, -924, -383, 383, 924, 924, 383 };
-    int[] sin = { 924, 383, -383, -924, 924, 383, -383, -924 };
-    for (int i = 0; i < 8; i++) {
+    // vong 10 o cach deu 36 do: mu tren dinh, giay duoi day, ao/vu khi hai ben, thu cuoi/phap bao duoi hai ben
+    //            0 mu  1 ao  2 gang 3 giay 4 vk 5 day chuyen 6 nhan 7 nhan 8 thu cuoi 9 phap bao
+    int[] cos = { 0, -951, -588, 0, 951, 588, 588, -588, -951, 951 };
+    int[] sin = { 1000, 309, 809, -1000, 309, 809, -809, -809, -309, -309 };
+    for (int i = 0; i < 10; i++) {
       this.modernX[i] = cx + cos[i] * rx / 1000 - (s >> 1);
       this.modernY[i] = cy - sin[i] * ry / 1000 - (s >> 1);
     }
-    this.modernX[8] = cx - rx - (s >> 1);
-    this.modernY[8] = cy + ry - (s >> 1) + 2;   // ngang hang day vong (truoc thap hon -> de len bang chi so)
-    this.modernX[9] = cx + rx - (s >> 1);
-    this.modernY[9] = cy + ry - (s >> 1) + 2;
     this.modernRingH = ry * 2;
     this.modernRoleX = cx;
     this.modernRoleY = cy + (ry >> 1);
@@ -193,10 +191,11 @@ public class RoleViewStyle {
       this.drawPackTable = Param.getInstance().hPackageEquip;
     }
     if (this.modern) {
-      this.drawModernSlots(g);
+      // nhan vat ve truoc, o trang bi ve de len tren: vu khi dai khong che o
       if (_ObjectRole != null) {
         this.drawRoleScaled(g, _ObjectRole);
       }
+      this.drawModernSlots(g);
     } else {
       this.drawSmallBackRect(g, this.viewTopX, this.viewTopY);
       if (_ObjectRole != null) {
@@ -224,7 +223,7 @@ public class RoleViewStyle {
   /** Ve nhan vat phong to nguyen lan (pixel-art) cho vua o vong trang bi. */
   private void drawRoleScaled(Graphics g, ORole role) {
     int k = Math.max(1, Math.min(3, (this.modernSlot * 4) / 42));
-    k = Math.min(k, Math.max(1, (this.modernRingH) / 64));
+    k = Math.min(Math.min(k, 2), Math.max(1, (this.modernRingH) / 64));   // nhan vat nho gon trong vong, khong de len o
     if (k <= 1) {
       role.draw(g, this.modernRoleX, this.modernRoleY);
       return;

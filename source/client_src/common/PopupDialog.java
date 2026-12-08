@@ -60,6 +60,17 @@ public class PopupDialog {
     this.setRichItem(po, null);
   }
 
+  /** Loai vat pham (vd "Giap Vai", "Chuy"); null neu khong xac dinh. */
+  public static String partName(model.PackageObject po) {
+    try {
+      if (po.byteEquipType >= 10) return Macro.STRING_WEAPON[po.byteEquipType % 10];
+      if (po.byteEquipPart > 0 && po.byteEquipPart <= Macro.STRING_PROP_ARMOR.length) return Macro.STRING_PROP_ARMOR[po.byteEquipPart - 1];
+      if (po.byteEquipFixed >= 0 && po.byteEquipFixed < Macro.STRING_WEAPON_PART.length) return Macro.STRING_WEAPON_PART[po.byteEquipFixed];
+    } catch (Exception e) {
+    }
+    return null;
+  }
+
   public void setRichItem(model.PackageObject po, String[] extra) {
     if (po == null || !UiSkin.enabled()) {
       this.richLines = null;
@@ -70,14 +81,7 @@ public class PopupDialog {
     v.addElement("T" + po.strName);
     int q = po.bytQuality;
     String qName = (q >= 0 && q < Macro.STRING_PROP_NAME.length) ? Macro.STRING_PROP_NAME[q] : "";
-    String part = null;
-    try {
-      if (po.byteEquipType >= 10) part = Macro.STRING_WEAPON[po.byteEquipType % 10];
-      else if (po.byteEquipPart > 0 && po.byteEquipPart <= Macro.STRING_PROP_ARMOR.length) part = Macro.STRING_PROP_ARMOR[po.byteEquipPart - 1];
-      else if (po.byteEquipFixed >= 0 && po.byteEquipFixed < Macro.STRING_WEAPON_PART.length) part = Macro.STRING_WEAPON_PART[po.byteEquipFixed];
-    } catch (Exception e) {
-      part = null;
-    }
+    String part = partName(po);
     v.addElement("Q" + qName + (part != null ? " · " + part : ""));
     if (po.bytSeal == 1) v.addElement("RĐã phong ấn (dùng Chúc Phúc Chi Quang để giải)");
     if (po.holeNum > 0 && po.holeDate != null) {
@@ -197,8 +201,44 @@ public class PopupDialog {
     }
   }
 
+  /** He so thu nho bang chi tiet vat pham (gon nhu ban web). */
+  public static final double RICH_K = 0.78;
+  /** Vi tri co dinh cho bang chi tiet (toa do man hinh), -1 = theo o vua cham. Dat lai moi khung hinh. */
+  public static int anchorX = -1, anchorY = -1;
+
   public void drawPopupDialog(Graphics g) {
     if (this.blnShow && UiSkin.enabled() && this.richLines != null) {
+      int W = Macro.SCREEN_WIDTH, H = Macro.SCREEN_HEIGHT;
+      int cx = g.getClipX(), cy = g.getClipY(), cw = g.getClipWidth(), ch = g.getClipHeight();
+      if (base.HdWorld.boxBegin(g, 0, 0, W, H, RICH_K)) {
+        // ve trong he toa do thu nho: man hinh "rong" hon 1/k, vi tri o cung doi theo
+        int px = popupPositionX, py = popupPositionY;
+        Macro.SCREEN_WIDTH = (short) (W / RICH_K);
+        Macro.SCREEN_HEIGHT = (short) (H / RICH_K);
+        popupPositionX = (short) (px / RICH_K);
+        popupPositionY = (short) (py / RICH_K);
+        try {
+          this.drawRich(g);
+        } finally {
+          popupPositionX = (short) px;
+          popupPositionY = (short) py;
+          Macro.SCREEN_WIDTH = (short) W;
+          Macro.SCREEN_HEIGHT = (short) H;
+          base.HdWorld.boxEnd(g);
+          g.setClip(cx, cy, cw, ch);
+        }
+      } else {
+        this.drawRich(g);
+      }
+      anchorX = anchorY = -1;
+      return;
+    }
+    anchorX = anchorY = -1;
+    this.drawPopupPlain(g);
+  }
+
+  private void drawRich(Graphics g) {
+    if (true) {
       javax.microedition.lcdui.Image icon = null;
       try {
         if (this.richIcon > 0) icon = face.GameUI.getInstance().getObjectImg(this.richIcon);
@@ -231,9 +271,17 @@ public class PopupDialog {
       }
       int x = popupPositionX + 6;
       if (x + w > Macro.SCREEN_WIDTH - 2) x = popupPositionX - w - 30;   // khong du cho ben phai -> dat ben trai o
-      UiSkin.tooltipRich(x, popupPositionY - 12, w, this.richLines, this.richTitleColor, icon);
+      int y = popupPositionY - 12;
+      if (anchorX >= 0) {
+        x = (int) (anchorX / RICH_K);
+        y = (int) (anchorY / RICH_K);
+      }
+      UiSkin.tooltipRich(x, y, w, this.richLines, this.richTitleColor, icon);
       return;
     }
+  }
+
+  private void drawPopupPlain(Graphics g) {
     if (this.blnShow && UiSkin.enabled() && infoContent != null) {
       String[] lines = infoContent;
       int color = blnShowColor && this.intTitleColor > 0x101010 ? this.intTitleColor : UiSkin.TEXT_GOLD;

@@ -147,11 +147,22 @@ public class BotServiceImpl extends AbsServiceAdaptor<BotConfig> {
             System.out.println("[MapExpand] loi: " + e);
         }
         try {
+            MonsterDensity.apply(config.extraMonsterPercent, config.extraMonsterMax, config.extraMonsterMaps);
+        } catch (Throwable e) {
+            System.out.println("[MonsterDensity] loi: " + e);
+        }
+        try {
             SkillBalance.flatPhys = config.skillFlatPhys;
             SkillBalance.flatMagic = config.skillFlatMagic;
             SkillBalance.extraTargets = config.skillExtraTargets;
             SkillBalance.cdScale = config.skillCdScale;
             SkillBalance.mpScale = config.skillMpScale;
+            SkillBalance.physPerLevel = config.skillPhysPerLevel;
+            SkillBalance.magicPerLevel = config.skillMagicPerLevel;
+            SkillBalance.magicAttr = config.skillMagicAttr;
+            SkillBalance.debugLeft = config.skillDebugLog;
+            SkillBalance.norm = new float[] {config.skillNormBase, config.skillNormPerCd, config.skillNormCdCap, config.skillNormAoe,
+                    config.skillNormControl, config.skillNormSlow, config.skillNormLv1};
             SkillBalance.apply(config.skillPhysBoost, config.skillPhysFloor, config.skillMagicBoost);
         } catch (Throwable e) {
             System.out.println("[SkillBalance] loi: " + e);

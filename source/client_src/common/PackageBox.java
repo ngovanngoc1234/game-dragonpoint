@@ -121,7 +121,10 @@ public class PackageBox {
         if (idx >= this.boxNum) {
           // o chua mo: chi ve them toi het hang hien tai + lockedRows hang
           if (this.lockedRows >= 0 && line < this.boxLineNum + this.lockedRows) {
-            UiSkin.lockedSlot(x, y, s);
+            // gia mo theo cong thuc nang cap tui (HandleUI): moi 8 o = 1 lan nang cap
+            int n = this.boxNum + ((idx - this.boxNum) / 8) * 8;
+            int step = (n - 16) / 8 + 1;
+            UiSkin.lockedSlot(x, y, s, n >= 16 ? step * step * 200 : 0);
           }
           continue;
         }

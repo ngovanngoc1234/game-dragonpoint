@@ -45,11 +45,12 @@ final class LoginSkin {
     } else {
       h += 4 + 3 * (fh + 2);   // dong huong dan dang ky
     }
+    h += keyH() + 10;   // hang nut Xac nhan / Tro ve nam TRONG the
     h += pad;
-    cardH = Math.min(sh - 34, h);
+    cardH = Math.min(sh - 8, h);
     cardX = (sw - cardW) / 2;
     // de lo logo phia tren: dat the sat duoi (tren hang phim mem)
-    cardY = Math.max(4, sh - 34 - cardH);
+    cardY = Math.max(4, sh - 8 - cardH);
     int x = cardX + pad, w = cardW - 2 * pad, y = cardY + headH + pad;
     for (int i = 0; i < 2; i++) {
       y += labelH;
@@ -170,12 +171,46 @@ final class LoginSkin {
   }
 
   /** Phim mem duoi man hinh ve dang vien thuoc (thay anh softkey co chu dinh lien). */
-  void drawSoftKey(boolean left, String text) {
+  /** Nhan cua anh loading/softkey.png theo chi so (giu nguyen y nghia cac phim cu). */
+  static final String[] KEY_LABEL = { "Xác nhận", "Trở về", "Tạo", "Xóa", "Rời khỏi", "Tiếp tục", "Tải", "Bắt đầu", "Đóng" };
+  int[] midRect;
+
+  static int keyH() {
+    return Math.max(24, Macro.FONTHEIGHT + 8);
+  }
+
+  private static int keyW(String t) {
     Font f = DrawBase.getFont();
-    int w = Math.max(64, (f == null ? 50 : f.stringWidth(text)) + 24), h = Math.max(24, Macro.FONTHEIGHT + 8);
-    int x = left ? 4 : Macro.SCREEN_WIDTH - 4 - w, y = Macro.SCREEN_HEIGHT - h - 3;
-    img("sk", w, h, h / 2, 0x6A4224, 0x2A190C, 0xF0, new int[] { 0x1A0F06, 0xD9A24A }, 1, x, y);
-    DrawBase.drawString(text, x + w / 2, y + (h - Macro.FONTHEIGHT) / 2, 0xFFE6A0, 17);
+    return Math.max(80, (f == null ? 50 : f.stringWidth(t)) + 28);
+  }
+
+  /** Hang nut (trai / giua / phai) dat giua theo cx, dinh hang y; dang ky vung cham cho tung nut. */
+  void drawKeyRow(byte[] b, int cx, int y) {
+    int h = keyH(), gap = 16, total = 0, n = 0;
+    String[] t = new String[3];
+    for (int i = 0; i < 3; i++) {
+      if (b[i] >= 0 && b[i] < KEY_LABEL.length) { t[i] = KEY_LABEL[b[i]]; total += keyW(t[i]); n++; }
+    }
+    if (t[0] == null) base.DCanvas.softRect(true, 0, 0, 0, 0);
+    if (t[2] == null) base.DCanvas.softRect(false, 0, 0, 0, 0);
+    if (n == 0) { midRect = null; return; }
+    total += (n - 1) * gap;
+    int x = cx - total / 2;
+    midRect = null;
+    for (int i = 0; i < 3; i++) {
+      if (t[i] == null) continue;
+      int w = keyW(t[i]);
+      img("sk", w, h, h / 2, 0x6A4224, 0x2A190C, 0xF0, new int[] { 0x1A0F06, 0xD9A24A }, 1, x, y);
+      DrawBase.drawString(t[i], x + w / 2, y + (h - Macro.FONTHEIGHT) / 2, 0xFFE6A0, 17);
+      if (i == 0) base.DCanvas.softRect(true, x, y, w, h);
+      else if (i == 2) base.DCanvas.softRect(false, x, y, w, h);
+      else midRect = new int[] { x, y, w, h };
+      x += w + gap;
+    }
+  }
+
+  boolean hitMid() {
+    return midRect != null && base.DCanvas.getInstance().IsPointerDown(midRect[0] - 4, midRect[1] - 4, midRect[2] + 8, midRect[3] + 8);
   }
 
   private static String stars(int n) {

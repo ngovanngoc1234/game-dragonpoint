@@ -6,7 +6,8 @@ Người dùng muốn:
 - Chạy game trên Android và iOS.
 - Claude lên kế hoạch và theo dự án lâu dài.
 
-## Giả định (người dùng chưa trả lời, sửa nếu sai)
+## Giả định
+- **Đã xác nhận 2026-12-08:** phát cho nhóm bạn chơi, Android cài APK, iOS qua TestFlight, không lên Google Play/App Store.
 - Bản di động dành cho một nhóm người chơi. Android cài bằng file APK. iOS cài qua TestFlight (giới hạn 10.000 người thử, mỗi bản dùng được 90 ngày) hoặc cài tay qua tài khoản nhà phát triển.
 - Không lên Google Play hay App Store. Lý do: cửa hàng đòi quyền sở hữu hình ảnh và nội dung game, và kéo theo đăng nhập, thanh toán, quy trình duyệt. Nếu sau này muốn phát hành công khai thì đó là một dự án riêng.
 - Server (Java + MySQL) và giao thức mạng giữ nguyên. Client J2ME cũ vẫn chơi song song được trong suốt quá trình chuyển.

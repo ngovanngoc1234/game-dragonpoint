@@ -1,0 +1,40 @@
+plugins { id 'java-library' }
+
+// Ma game (source/client_src) duoc chep sang build/gen voi 3 phep thay giong hdclient/build.sh
+def clientSrc = file('../../source/client_src')
+def genDir = layout.buildDirectory.dir('gen/client')
+tasks.register('prepClient', Sync) {
+  from clientSrc
+  into genDir
+  include '**/*.java'
+  filteringCharset = 'UTF-8'
+  filesMatching('means/ImageManager.java') {
+    filter { String l -> l.replace('(new String()).getClass().getResourceAsStream(strFileName)',
+      'ImageManager.class.getResourceAsStream(strFileName.startsWith("/") ? strFileName : "/" + strFileName)') }
+  }
+  filesMatching('base/HdWorld.java') {
+    filter { String l -> l.replace('/*HD-ICON*/', 'if (g.hdIcon(icon, x, y, s)) return;')
+                          .replace('/*HD-ICONF*/', 'if (g.hdIcon(icon, x, y, s, fillPct / 100.0)) return;') }
+  }
+}
+
+// Tai nguyen game (anh, du lieu) lay tu jar J2ME, bo lop .class cu
+def gameRes = layout.buildDirectory.dir('gen/res')
+tasks.register('prepRes', Sync) {
+  from(zipTree(file('../../client/LongTinh_DangNhap.jar'))) { exclude '**/*.class', 'META-INF/**', 'hd/**', 'hd15/**', 'hd2/**' }
+  into gameRes
+}
+processResources.dependsOn 'prepRes'
+
+sourceSets { main { java { srcDirs = ['src', genDir] }; resources { srcDirs = [gameRes] } } }
+compileJava {
+  dependsOn 'prepClient'
+  options.encoding = 'UTF-8'
+  options.compilerArgs += ['-nowarn', '-Xlint:none']
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+compileJava.options.release = 17
+dependencies {
+  api "com.badlogicgames.gdx:gdx:$gdxVersion"
+  api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+}

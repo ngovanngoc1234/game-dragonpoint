@@ -280,9 +280,27 @@ public class DCanvas extends Canvas implements Runnable {
     this.setPanel(on);
   }
 
+  /** Khung giua co kich thuoc rieng (vd hoi thoai NPC gon); w <= 0: tro ve khung mac dinh. Chi trong game. */
+  public static boolean panCustom;
+
+  public void setPanelSize(int w, int h) {
+    if (!(this.UGameMain instanceof GameUI)) return;
+    if (w <= 0) {
+      if (!panCustom) return;
+      panCustom = false;
+    } else {
+      if (panCustom && panW == w && panH == h && panOn) return;
+      panCustom = true;
+      panW = w;
+      panH = h;
+    }
+    if (panWanted) this.setPanel(true);
+  }
+
   public void setPanel(boolean on) {
+    if (!on) panCustom = false;
     if (!(this.UGameMain instanceof face.LandUI) || !on) {
-      if (!on || this.UGameMain instanceof GameUI) {
+      if (!on || (this.UGameMain instanceof GameUI && !panCustom)) {
         panW = PAN_W;
         panH = PAN_H;
         panMX = 60;
@@ -335,6 +353,9 @@ public class DCanvas extends Canvas implements Runnable {
 
   public void panMenuEnd(boolean did) {
     if (!did) return;
+    panSave[0] = Macro.SCREEN_WIDTH;   // menu co the vua doi kich thuoc khung (setPanelSize): giu cho panRestore
+    panSave[1] = Macro.SCREEN_HEIGHT;
+    panSave[2] = Macro.SCREEN_GAME_HEIGHT;
     Macro.SCREEN_WIDTH = panFullSave[0];
     Macro.SCREEN_HEIGHT = panFullSave[1];
     Macro.SCREEN_GAME_HEIGHT = panFullSave[2];
@@ -1414,14 +1435,22 @@ public class DCanvas extends Canvas implements Runnable {
       int h = Macro.FONTHEIGHT + 10;
       int y = Macro.SCREEN_HEIGHT - h - 5;
       int wl = 0, wr = 0;
+      boolean anch = softAnchored();
+      if (anch) y = softAnchorY;
       if (_wordL != 100) {
         wl = Math.max(84, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL]) + 30);
-        common.UiSkin.button(8, y, wl, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], this.buttonLeftFlash != 0);
+        int lx = anch ? softAnchorCX - SOFT_GAP / 2 - wl : 14;
+        common.UiSkin.button(lx, y, wl, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], this.buttonLeftFlash != 0);
+        if (anch) softL = new int[] { lx, y, wl, h };
       }
       if (_wordR != 100) {
         wr = Math.max(84, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 30);
-        common.UiSkin.button(Macro.SCREEN_WIDTH - 8 - wr, y, wr, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], this.buttonRightFlash != 0);
+        int rx = anch ? (_wordL != 100 ? softAnchorCX + SOFT_GAP / 2 : softAnchorCX - wr / 2) : Macro.SCREEN_WIDTH - 14 - wr;
+        common.UiSkin.button(rx, y, wr, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], this.buttonRightFlash != 0);
+        if (anch) softR = new int[] { rx, y, wr, h };
       }
+      if (anch && _wordL == 100) softL = null;
+      if (anch && _wordR == 100) softR = null;
       if (_wordL != 100 || _wordR != 100) {
         this.setPointerLRkey(Math.max(wl, wr) + 12, h + 10);
       }
@@ -1651,11 +1680,35 @@ public class DCanvas extends Canvas implements Runnable {
     return this.pointer_LRKeyW;
   }
 
+  // ---- nut Xac Nhan / Tro Ve dat sat duoi popup (popup goi anchorSoftkeys moi khung hinh) ----
+  public static final int SOFT_GAP = 24;
+  private static int softAnchorCX, softAnchorY;
+  private static long softAnchorFrame = -10;
+  private static int[] softL, softR;
+
+  /** Popup dat 2 nut giua theo cx, mep tren y (chi co hieu luc trong khung hinh hien tai). */
+  public static void anchorSoftkeys(int cx, int y) {
+    softAnchorCX = cx; softAnchorY = y; softAnchorFrame = frameCount;
+  }
+
+  /** Man tu ve nut mem (vd dang nhap): dang ky vung bam de cham dung cho nut. */
+  public static void softRect(boolean left, int x, int y, int w, int h) {
+    softAnchorFrame = frameCount;
+    int[] r = w > 0 ? new int[] { x, y, w, h } : null;
+    if (left) softL = r; else softR = r;
+  }
+
+  private static boolean softAnchored() {
+    return common.UiSkin.enabled() && frameCount - softAnchorFrame <= 2;
+  }
+
   public boolean PointerDwonSoftKey_Left() {
+    if (softAnchored()) return softL != null && this.IsPointerDown(softL[0] - 4, softL[1] - 4, softL[2] + 8, softL[3] + 8);
     return this.IsPointerDown(0, Macro.SCREEN_HEIGHT - this.pointer_LRKeyH, this.pointer_LRKeyW, this.pointer_LRKeyH);
   }
 
   public boolean PointerDwonSoftKey_Right() {
+    if (softAnchored()) return softR != null && this.IsPointerDown(softR[0] - 4, softR[1] - 4, softR[2] + 8, softR[3] + 8);
     return this.IsPointerDown(Macro.SCREEN_WIDTH - this.pointer_LRKeyW, Macro.SCREEN_HEIGHT - this.pointer_LRKeyH, this.pointer_LRKeyW, this.pointer_LRKeyH);
   }
 

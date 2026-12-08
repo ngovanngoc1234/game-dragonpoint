@@ -12,15 +12,15 @@ import javax.microedition.lcdui.Graphics;
 public final class UiSkin {
 
   // ---- bang mau ----
-  public static final int PANEL = 0x2A1F16;        // nen khung chinh
+  public static final int PANEL = 0x46331F;        // nen khung chinh
   public static final int PANEL_EDGE = 0x5C4129;   // vien ngoai
   public static final int PANEL_HI = 0x3B2C1F;     // vien sang ben trong
-  public static final int SECTION = 0x231A12;      // nen khu vuc con (tui do)
+  public static final int SECTION = 0x3A2A1A;      // nen khu vuc con (tui do)
   public static final int SLOT_EQUIP = 0x6B1A1C;   // o trang bi (do sam)
   public static final int SLOT_EQUIP_EDGE = 0xA33A2C;
-  public static final int SLOT_BAG = 0x3A2B1E;     // o tui
+  public static final int SLOT_BAG = 0x5A4228;     // o tui
   public static final int SLOT_BAG_EDGE = 0x5A4430;
-  public static final int SLOT_LOCK = 0x2E241A;    // o khoa
+  public static final int SLOT_LOCK = 0x4A3824;    // o khoa
   public static final int TEXT = 0xF1E4C8;         // chu kem
   public static final int TEXT_MUTED = 0xBFA98A;
   public static final int TEXT_GOLD = 0xF2C463;    // tieu de / ten
@@ -38,6 +38,9 @@ public final class UiSkin {
   private UiSkin() {}
 
   /** Bat giao dien moi khi man hinh logic du rong (man hinh ngang / emulator lon). */
+  /** Dung vien anh vang cho moi khung popup (tat = ve vien kieu cu). */
+  public static boolean Hd_FRAME = true;
+
   public static boolean enabled() {
     return Macro.SCREEN_WIDTH >= 400 && Macro.SCREEN_HEIGHT >= 230;
   }
@@ -56,9 +59,35 @@ public final class UiSkin {
     glass(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, 0x000000, alpha);
   }
 
+  /** Vien anh vang goc hoa van (assets-hd/ui/frame_gold.png, ban HD); false neu khong co anh. */
+  public static boolean goldFrame(int x, int y, int w, int h, int corner) {
+    return part(corner >= 28 ? "frame" : "panel", x, y, w, h);
+  }
+
+  /** Ve mot phan giao dien theo bo theme (assets-hd/ui/<bo>/theme.properties); false = ve kieu cu. */
+  public static boolean part(String name, int x, int y, int w, int h) {
+    return Hd_FRAME && g().part(name, x, y, w, h);
+  }
+
+  /** Mau theo theme (color.<key>), khong co thi def. */
+  public static int themeColor(String key, int def) {
+    return g().themeColor(key, def);
+  }
+
+  /** Vien o do kieu go (assets-hd/ui/slot.png) phu len o da to nen. */
+  private static void slotRim(int x, int y, int s) {
+    if (s >= 16) part("slot", x, y, s, s);
+  }
+
   /** Khung chinh bo goc. */
   public static void panel(int x, int y, int w, int h) {
     Graphics g = g();
+    if (Hd_FRAME && Math.min(w, h) >= 40) {
+      g.setColor(0x000000);
+      g.fillRect(x + 3, y + 4, w, h);                       // bong do
+      vGradient(x, y, w, h, themeColor("bg_top", 0x4E3722), themeColor("bg_bottom", 0x33241A));
+      if (goldFrame(x, y, w, h, 22)) return;
+    }
     g.setColor(0x000000);
     g.fillRoundRect(x + 2, y + 3, w, h, 14, 14);          // bong do
     g.setColor(PANEL_EDGE);
@@ -74,6 +103,7 @@ public final class UiSkin {
     Graphics g = g();
     g.setColor(SECTION);
     g.fillRoundRect(x, y, w, h, 8, 8);
+    if (Math.min(w, h) >= 24 && part("section", x, y, w, h)) return;
     g.setColor(PANEL_HI);
     g.drawRoundRect(x, y, w - 1, h - 1, 8, 8);
   }
@@ -87,6 +117,7 @@ public final class UiSkin {
     g.fillRect(x, y, s, s);
     g.setColor(SLOT_EQUIP);
     g.fillRect(x + 1, y + 1, s - 2, s - 2);
+    slotRim(x, y, s);
     if (qualityColor >= 0) {
       g.setColor(qualityColor);
       g.drawRect(x + 1, y + 1, s - 3, s - 3);
@@ -101,11 +132,20 @@ public final class UiSkin {
     g.fillRect(x, y, s, s);
     g.setColor(qualityColor >= 0 ? darken(qualityColor) : SLOT_BAG);
     g.fillRect(x + 1, y + 1, s - 2, s - 2);
+    slotRim(x, y, s);
     if (qualityColor >= 0) {
       g.setColor(qualityColor);
       g.drawRect(x + 1, y + 1, s - 3, s - 3);
     }
     if (focus) focus(x, y, s, s);
+  }
+
+  /** O khoa co gia mo (Xu) chu nho o duoi, nhu ban web. */
+  public static void lockedSlot(int x, int y, int s, int price) {
+    lockedSlot(x, y, s);
+    if (price <= 0) return;
+    String t = price + " Xu";
+    smallCenterText(t, x, y + s - (int) (Macro.FONTHEIGHT * 0.7) - 2, s, (int) (Macro.FONTHEIGHT * 0.7), 0xC9B48A, 0.62);
   }
 
   /** O tui chua mo: o khoa. */
@@ -115,6 +155,7 @@ public final class UiSkin {
     g.drawRect(x, y, s - 1, s - 1);
     g.setColor(SLOT_LOCK);
     g.fillRect(x + 1, y + 1, s - 2, s - 2);
+    slotRim(x, y, s);
     int cx = x + (s >> 1), cy = y + (s >> 1);
     g.setColor(0x8C7658);
     g.drawArc(cx - 3, cy - 6, 6, 7, 0, 180);              // quai khoa
@@ -138,14 +179,34 @@ public final class UiSkin {
     return Math.max(Macro.FONTHEIGHT + 4, Macro.font.stringWidth(label) + 18);
   }
 
+  /** He so chu tren nut (nut gon). */
+  public static final double BTN_K = 0.82;
+
+  /** Nut rong het vung cho (vd Ky nang / Thien Thu trong tui), van thap va chu nho. */
+  public static void buttonWide(int x, int y, int w, int h, String label, boolean pressed) {
+    button(x, y, w, h, label, pressed, true);
+  }
+
   public static void button(int x, int y, int w, int h, String label, boolean pressed) {
-    if (label != null) {
-      int fittedWidth = Math.min(w, buttonWidth(label));
+    button(x, y, w, h, label, pressed, false);
+  }
+
+  private static void button(int x, int y, int w, int h, String label, boolean pressed, boolean wide) {
+    // nut gon: thap hon, chu nho hon; van dat giua vung (x,y,w,h) nen vung bam cua noi goi khong doi
+    int hh = Math.min(h, (int) (Macro.FONTHEIGHT * BTN_K) + 8);
+    y += (h - hh) >> 1;
+    h = hh;
+    if (label != null && !wide) {
+      int fittedWidth = Math.min(w, (int) (Macro.font.stringWidth(label) * BTN_K) + 16);
       x += (w - fittedWidth) >> 1;
       w = fittedWidth;
     }
     if (w <= 0 || h <= 0) return;
     Graphics g = g();
+    if (part(pressed ? "button_pressed" : "button", x, y, w, h)) {
+      smallCenterText(label, x, y, w, h, themeColor("button_text", BTN_TEXT), BTN_K);
+      return;
+    }
     g.setColor(BTN_EDGE);
     g.fillRoundRect(x, y, w, h, 8, 8);
     int top = pressed ? BTN_BOTTOM : BTN_TOP;
@@ -158,7 +219,24 @@ public final class UiSkin {
     }
     g.setColor(0xFFF1C8);
     g.drawLine(x + 4, y + 1, x + w - 5, y + 1);
-    centerText(label, x, y, w, h, BTN_TEXT);
+    smallCenterText(label, x, y, w, h, BTN_TEXT, BTN_K);
+  }
+
+  /** Chu nho (he so k) dat giua vung; ban khong ho tro phong thi ve co thuong. */
+  public static void smallCenterText(String s, int x, int y, int w, int h, int color, double k) {
+    if (s == null) return;
+    Graphics g = g();
+    int cx = g.getClipX(), cy = g.getClipY(), cw = g.getClipWidth(), ch = g.getClipHeight();
+    if (!base.HdWorld.boxBegin(g, x, y, w, h, k)) {
+      centerText(s, x, y, w, h, color);
+      return;
+    }
+    try {
+      centerText(s, 0, 0, (int) (w / k), (int) (h / k), color);
+    } finally {
+      base.HdWorld.boxEnd(g);
+      g.setClip(cx, cy, cw, ch);
+    }
   }
 
   /** Nut dong (x) do. */
@@ -274,14 +352,14 @@ public final class UiSkin {
   public static int tooltipRichHeight(int w, String[] lines, javax.microedition.lcdui.Image icon) {
     if (lines == null || lines.length == 0) return 0;
     int fh = Macro.FONTHEIGHT;
-    int lh = fh + 2;
+    int lh = fh;
     int gemD = gemCell();
     int h = 10;
     for (int i = 0; i < lines.length; i++) {
       String s = lines[i];
       if (s == null || s.length() == 0) continue;
       char k = s.charAt(0);
-      if (k == '-') h += 9;
+      if (k == '-') h += 7;
       else if (k == 'G') h += gemsRows(s, w) * (gemD + 4) + 6;
       else h += lh;
     }
@@ -290,7 +368,7 @@ public final class UiSkin {
     for (int i = 0; icon != null && i < lines.length; i++) {
       if (lines[i] != null && lines[i].length() > 0 && lines[i].charAt(0) == 'G') {
         int before = 6;
-        for (int j = 0; j < i; j++) before += lines[j] != null && lines[j].length() > 0 && lines[j].charAt(0) == '-' ? 9 : lh;
+        for (int j = 0; j < i; j++) before += lines[j] != null && lines[j].length() > 0 && lines[j].charAt(0) == '-' ? 7 : lh;
         if (iconBox + 12 > before) h += iconBox + 12 - before;
         break;
       }
@@ -302,7 +380,7 @@ public final class UiSkin {
     if (lines == null || lines.length == 0) return;
     Graphics g = g();
     int fh = Macro.FONTHEIGHT;
-    int lh = fh + 2;
+    int lh = fh;
     int gemD = gemCell();
     int h = tooltipRichHeight(w, lines, icon);
     int iconBox = icon != null ? Math.max(34, icon.getWidth() * 2 + 6) : 0;
@@ -319,9 +397,7 @@ public final class UiSkin {
     g.setColor(0x3B2C1F);
     g.drawRect(x + 2, y + 2, w - 5, h - 5);
     // dai mau pham chat sau ten
-    if (lines[0] != null && lines[0].length() > 0 && lines[0].charAt(0) == 'T') {
-      glass(x + 3, y + 3, w - 6, lh * 2 + 4, titleColor == TEXT ? 0x3B2C1F : darken(darken(titleColor)), 110);
-    }
+
     if (icon != null) {
       int bx = x + w - iconBox - 8, by = y + 8;
       equipSlot(bx, by, iconBox, titleColor == TEXT ? -1 : titleColor, false);
@@ -336,9 +412,9 @@ public final class UiSkin {
       String t = s.substring(1);
       if (k == '-') {
         if (i > 0 && cy < y + iconBox + 10 && icon != null) cy = Math.max(cy, y + iconBox + 6);
-        g.setColor(0x5C4129);
-        g.drawLine(x + 6, cy + 4, x + w - 7, cy + 4);
-        cy += 9;
+        g.setColor(0x3A2B1D);   // vach mo, nhu ban web
+        g.drawLine(x + 10, cy + 3, x + w - 11, cy + 3);
+        cy += 7;
         continue;
       }
       if (k == 'G') {
@@ -510,7 +586,8 @@ public final class UiSkin {
   /** Nen toan man hinh cho menu: go toi chuyen mau, vien dong 2 lop, hoa van goc. */
   public static void screenBackground(int x, int y, int w, int h) {
     Graphics g = g();
-    vGradient(x, y, w, h, 0x2C1F14, 0x170F09);
+    vGradient(x, y, w, h, themeColor("bg_top", 0x4E3722), themeColor("bg_bottom", 0x33241A));
+    if (Hd_FRAME && goldFrame(x, y, w, h, 28)) return;
     g.setColor(0x0A0604);
     g.drawRect(x, y, w - 1, h - 1);
     g.setColor(0x7A5A34);
@@ -537,6 +614,13 @@ public final class UiSkin {
   /** Bang ten (tieu de) tren cung menu: dai do ruou, vien vang, chu vang co bong, hai hinh thoi hai ben. */
   public static void titlePlate(int x, int y, int w, int h, String title) {
     Graphics g = g();
+    if (part("banner", x, y, w, h)) {
+      if (title != null) {
+        int tw = Macro.font.stringWidth(title);
+        shadowText(title, x + ((w - tw) >> 1), y + ((h - Macro.FONTHEIGHT) >> 1), TEXT_GOLD);
+      }
+      return;
+    }
     g.setColor(0x0A0604);
     g.fillRoundRect(x + 1, y + 2, w, h, 10, 10);
     g.setColor(0xC8923F);
@@ -579,10 +663,12 @@ public final class UiSkin {
     g.fillRoundRect(x, y + 1, w, h, 10, 10);
     g.setColor(0x6A4A2E);
     g.fillRoundRect(x, y, w, h, 10, 10);
-    g.setColor(0x221810);
+    g.setColor(0x4A3826);
     g.fillRoundRect(x + 1, y + 1, w - 2, h - 2, 9, 9);
-    g.setColor(0x34261A);
-    g.drawRoundRect(x + 3, y + 3, w - 7, h - 7, 7, 7);
+    if (!(Math.min(w, h) >= 24 && part("section", x, y, w, h))) {
+      g.setColor(0x34261A);
+      g.drawRoundRect(x + 3, y + 3, w - 7, h - 7, 7, 7);
+    }
     if (titleBand) {
       vGradient(x + 4, y + 4, w - 8, Macro.FONTHEIGHT + 6, 0x5A1A12, 0x34100A);
     }
@@ -591,6 +677,7 @@ public final class UiSkin {
   /** Dong dang chon trong danh sach: dai do chuyen mau, vien vang, vach sang ben trai. */
   public static void selectRow(int x, int y, int w, int h) {
     Graphics g = g();
+    if (part("select", x, y, w, h)) return;
     g.setColor(0xC8923F);
     g.fillRoundRect(x, y, w, h, 6, 6);
     vGradientRound(x + 1, y + 1, w - 2, h - 2, 0x7E2A1C, 0x4A160E);
@@ -605,14 +692,14 @@ public final class UiSkin {
       int ty = y + Math.min(h >> 1, 18);
       g.setColor(0xC8923F);
       g.fillTriangle(x - 11, ty, x + 2, ty - 7, x + 2, ty + 7);
-      g.setColor(0x2A1E14);
+      g.setColor(0x56432E);
       g.fillTriangle(x - 8, ty, x + 3, ty - 5, x + 3, ty + 5);
     }
     g.setColor(0x0A0604);
     g.fillRoundRect(x + 2, y + 3, w, h, 14, 14);
     g.setColor(0xC8923F);
     g.fillRoundRect(x, y, w, h, 14, 14);
-    vGradientRound(x + 2, y + 2, w - 4, h - 4, 0x3A2A1C, 0x22170F);
+    vGradientRound(x + 2, y + 2, w - 4, h - 4, 0x56432E, 0x3E2E1F);
     g.setColor(0x5C4129);
     g.drawRoundRect(x + 4, y + 4, w - 9, h - 9, 10, 10);
   }

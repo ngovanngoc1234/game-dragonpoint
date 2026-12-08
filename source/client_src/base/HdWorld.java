@@ -91,7 +91,7 @@ public final class HdWorld {
     if (g != null) {
       zoomHook.graphics(g, true);
       int ox = centerOff(0), oy = centerOff(1);
-      if (ox != 0 || oy != 0) g.translate(ox, oy);   // map hep: dat giua, xung quanh nen toi
+      if (ox != 0 || oy != 0) g.translate(ox, oy);   // map hep: dat giua, xung quanh nen toi   // map hep: dat giua, xung quanh nen toi
     }
     return true;
   }

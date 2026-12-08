@@ -2830,12 +2830,12 @@ public class MenuUI implements UIbase {
       }
       if (this.strOneMenuOption.length > this.bytPackMaxH) {
         for (i = 0; i < this.bytPackMaxH; ++i) {
-          this.drawWordRoll(g, i, _tempMoney == null ? null: _tempMoney[i + this.shtOneMenuRoll], _tempicon == null ? 0 : _tempicon[i + this.shtOneMenuRoll], this.strOneMenuOption[i + this.shtOneMenuRoll], Param.getInstance().blnNpcOptionWork ? 0 : Macro.INT_PROP_COLOR[0], (short)(Macro.SCREEN_WIDTH >> 2), (short)(this.shtNDialogY + i * Macro.FONTHEIGHT), this.getOneMove() == i);
+          this.drawWordRoll(g, i, _tempMoney == null ? null: _tempMoney[i + this.shtOneMenuRoll], _tempicon == null ? 0 : _tempicon[i + this.shtOneMenuRoll], this.strOneMenuOption[i + this.shtOneMenuRoll], Param.getInstance().blnNpcOptionWork ? 0 : Macro.INT_PROP_COLOR[0], (short)(UiSkin.enabled() ? 34 : Macro.SCREEN_WIDTH >> 2), (short)(this.shtNDialogY + i * Macro.FONTHEIGHT), this.getOneMove() == i);
         }
         DCanvas.getInstance().setOptionSpoolr(g, Macro.SCREEN_WIDTH - 12, this.shtNDialogY, Macro.SCREEN_HEIGHT - 35, this.bytPackMaxH, this.strOneMenuOption.length, this.getOneMove(), false);
       } else {
         for (i = 0; i < this.strOneMenuOption.length; ++i) {
-          this.drawWordRoll(g, i, _tempMoney == null ? null: _tempMoney[i], _tempicon == null ? 0 : _tempicon[i], this.strOneMenuOption[i + this.shtOneMenuRoll], Param.getInstance().blnNpcOptionWork ? 0 : Macro.INT_PROP_COLOR[0], (short)(Macro.SCREEN_WIDTH >> 2), (short)(this.shtNDialogY + i * Macro.FONTHEIGHT), this.getOneMove() == i);
+          this.drawWordRoll(g, i, _tempMoney == null ? null: _tempMoney[i], _tempicon == null ? 0 : _tempicon[i], this.strOneMenuOption[i + this.shtOneMenuRoll], Param.getInstance().blnNpcOptionWork ? 0 : Macro.INT_PROP_COLOR[0], (short)(UiSkin.enabled() ? 34 : Macro.SCREEN_WIDTH >> 2), (short)(this.shtNDialogY + i * Macro.FONTHEIGHT), this.getOneMove() == i);
         }
       }
     }

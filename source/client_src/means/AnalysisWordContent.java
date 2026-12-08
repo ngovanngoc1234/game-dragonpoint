@@ -22,9 +22,9 @@ public class AnalysisWordContent {
     this.layout(_info, _color, _w, false);
   }
 
-  /** Nhu analysisChatContent nhung doan chu mau (#Sn...#E) luon bat dau dong moi (mo ta nhiem vu). */
+  /** Mo ta nhiem vu: doan chu mau (#Sn...#E) chay lien trong cau, khong ep xuong dong. */
   public void analysisChatContent1(String _info, final int _color, final int _w) {
-    this.layout(_info, _color, _w, true);
+    this.layout(_info, _color, _w, false);
   }
 
   // ---- chia dong: doan mau -> tu -> dong; ngat o khoang trang, tu dai hon dong moi cat theo ky tu ----
@@ -70,7 +70,10 @@ public class AnalysisWordContent {
         next = e + 2;
       }
       if (colorOnNewLine && this.lineX > 0) this.newLine();
-      this.flow(" " + info.substring(ci, stop) + " ", this.INTSCOLOR[c - 1]);
+      // chi them khoang trang hai ben khi chu ke ben chua co (tranh 2 dau cach)
+      String pre = s > 0 && info.charAt(s - 1) > ' ' ? " " : "";
+      String post = next < n && info.charAt(next) > ' ' && ",.!?:;)".indexOf(info.charAt(next)) < 0 ? " " : "";
+      this.flow(pre + info.substring(ci, stop).trim() + post, this.INTSCOLOR[c - 1]);
       i = next;
     }
     this.flush();
@@ -117,7 +120,8 @@ public class AnalysisWordContent {
       } else {
         this.put(word, ww);
       }
-      if (tail.length() > 0) this.put(tail, Macro.font.stringWidth(tail));
+      // khoang trang o dau dong thi bo (khong thut le)
+      if (tail.length() > 0 && (this.lineX > 0 || word.length() > 0)) this.put(tail, Macro.font.stringWidth(tail));
       i = te;
     }
   }

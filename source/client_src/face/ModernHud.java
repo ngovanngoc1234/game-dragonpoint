@@ -406,6 +406,9 @@ public final class ModernHud {
     // o ky nang: vong trong Q W E R (goc 190 -> 80), vong ngoai cac o con lai T D F (goc 175 -> 95)
     int n = Math.min(PAD_SKILLS, GameUI.HOTBAR_SLOTS);
     int r = s / 2 + 4;
+    // vong du rong de cac o cach nhau it nhat 6 (day cung giua 2 o canh nhau >= 2r + 6)
+    double step = Math.toRadians(75.0 / Math.max(1, n - 1));
+    R = Math.max(R, (int) Math.ceil((2 * r + 6) / (2 * Math.sin(step / 2))));
     for (int i = 0; i < n; i++) {
       double ang = Math.toRadians(200 - i * (75.0 / Math.max(1, n - 1)));   // 200 -> 125: khong o nao ben phai tam, cho trong cho nut xac nhan/huy
       padSlot(g, ui, i, cx + (int) Math.round(Math.cos(ang) * R), cy - (int) Math.round(Math.sin(ang) * R), r, s);

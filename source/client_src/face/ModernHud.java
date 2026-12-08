@@ -65,7 +65,7 @@ public final class ModernHud {
   private static int btnCount = 0;
   private static int chatX, chatY, chatW, chatH, chatTabY, chatInputY;
   private static int[] chatTabX = new int[CHAT_TABS.length + 1];
-  private static int questX, questY, questW, questHeadH;
+  private static int questX, questY, questW, questHeadH, questBottom;
   private static int toggleChatX, toggleChatY;
 
   private ModernHud() {}
@@ -260,11 +260,11 @@ public final class ModernHud {
       // cung nut do mo them hang thu hai ngay duoi: Tui / Bang / Ban (truoc o goc phai duoi, vuong tay)
       int by2 = by1 + step;
       if (topOpen) {
-        String[] lb = { "Túi", "Bang", "Bạn" };
-        int[] fn = { F_BAG, F_GUILD, F_FRIEND };
-        for (int i = 0; i < 3; i++) {
-          int x = bx3 - (3 - i) * step;
-          UiSkin.roundButton(x, by2, r, lb[i], null, i == 2);
+        String[] lb = { "K.năng", "Túi", "Bang", "Bạn" };
+        int[] fn = { F_SKILL, F_BAG, F_GUILD, F_FRIEND };
+        for (int i = 0; i < 4; i++) {
+          int x = bx3 - (4 - i) * step;
+          UiSkin.roundButton(x, by2, r, lb[i], null, i == 3);
           addBtn(x - r, by2 - r, 2 * r, 2 * r, fn[i]);
         }
       }
@@ -461,21 +461,22 @@ public final class ModernHud {
     for (int i = 0; i < n; i++) {
       padSlot(g, ui, i, cx + PAD_POS[i][0] * k1000 / 1000, cy + PAD_POS[i][1] * k1000 / 1000, r, s);
     }
-    // hang tren (kieu [Y][R][T] cua mau): xac nhan/huy sat phai hang (do phan ve muc tieu ve), tien ich ben trai
+    // nhom nut nho (muc tieu / xac nhan / huy - phan ve rieng) dat o goc phai, sat mep, ngay tren cum:
+    // duoi bang nhiem vu neu du cho, khong thi canh trai bang nhiem vu. Khong de gi giua man choi.
     int unit = Math.max(18, A * 2 / 3);
-    int rowY = cy - 104 * k1000 / 1000;                   // tam hang, tren phim 3, ben trai phim 4
-    int rowRight = cx + (4 - 22 - 10) * k1000 / 1000 - 6; // mep phai hang = ben trai phim 4
-    padTopY = sc(rowY + unit / 2);
-    padRightX = sc(rowRight);
-    padUnit = sc(unit);
-    int ru = Math.max(14, unit / 2);
-    int ux = rowRight - 2 * unit - 16 - ru;
-    String[][] U = { {"T", "Túi"}, {"K", "Kỹ năng"}, {"M", "Bản đồ"} };
-    int[] UF = { F_BAG, F_SKILL, F_MAP };
-    for (int i = 0; i < U.length; i++) {
-      padSmall(g, ux, rowY, ru, U[i][0], U[i][1], UF[i]);
-      ux -= 2 * ru + 22;
+    int clusterTop = cy - A;
+    for (int i = 0; i < n; i++) clusterTop = Math.min(clusterTop, cy + PAD_POS[i][1] * k1000 / 1000 - r);
+    int right, bottom;
+    if (questBottom + 6 + unit <= clusterTop - 6) {
+      right = W - safe;
+      bottom = clusterTop - 6;
+    } else {
+      right = questX - 6;
+      bottom = questY + unit;
     }
+    padTopY = sc(bottom);
+    padRightX = sc(right);
+    padUnit = sc(unit);
   }
 
   private static java.util.Timer DODGE_TIMER;
@@ -530,6 +531,7 @@ public final class ModernHud {
   private static void drawQuest(Graphics g, int fh) {
     int x = questX, y = questY, w = questW;
     questHeadH = fh + 6;
+    questBottom = y + questHeadH;
     // thanh tieu de: Dang lam <So> Chua nhan  [-]
     UiSkin.glass(x, y, w - questHeadH - 2, questHeadH, 0x1A120C, 185);
     int cx = x + (w - questHeadH - 2) / 2;
@@ -567,6 +569,7 @@ public final class ModernHud {
     int lh = two ? 2 * fh + 3 : fh + 2;
     int h = Math.max(1, n) * lh + 6;
     UiSkin.glass(x, y + questHeadH + 1, w, h, 0x000000, 130);
+    questBottom = y + questHeadH + 1 + h;
     if (n == 0) {
       UiSkin.shadowText(clip("Chưa nhận nhiệm vụ nào", w - 10), x + 6, y + questHeadH + 4, UiSkin.TEXT_MUTED);
       return;

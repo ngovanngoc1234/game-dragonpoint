@@ -145,6 +145,8 @@ public final class UiSkin {
     lockedSlot(x, y, s);
     if (price <= 0) return;
     String t = price + " Xu";
+    // chu nho van tran o o hep (vd man hinh dien thoai): bo chu "Xu", chi de so
+    if (Macro.font.stringWidth(t) * 0.62 > s - 6) t = String.valueOf(price);
     smallCenterText(t, x, y + s - (int) (Macro.FONTHEIGHT * 0.7) - 2, s, (int) (Macro.FONTHEIGHT * 0.7), 0xC9B48A, 0.62);
   }
 

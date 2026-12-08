@@ -90,12 +90,19 @@ public final class Hd {
   }
 
   /** Kich thuoc logic: toi thieu 1000x560, giu ti le man hinh. */
+  /**
+   * Kich thuoc logic toi thieu (don vi game). Desktop 1000x560. Dien thoai man nho dat nho hon (vd 820x420)
+   * de chu va nut to hon; -Dlt.minw / -Dlt.minh de thu tren desktop.
+   */
+  public static volatile int minW = Integer.getInteger("lt.minw", 1000), minH = Integer.getInteger("lt.minh", 560);
+
   public static int[] chooseLogical(int winW, int winH) {
-    if (winW <= 0 || winH <= 0) return new int[] { 1000, 560 };
-    int lw = 1000, lh = (int) (1000f * winH / winW);
-    if (lh < 560) {
-      lh = 560;
-      lw = (int) (560f * winW / winH);
+    int mw = minW, mh = minH;
+    if (winW <= 0 || winH <= 0) return new int[] { mw, mh };
+    int lw = mw, lh = (int) ((float) mw * winH / winW);
+    if (lh < mh) {
+      lh = mh;
+      lw = (int) ((float) mh * winW / winH);
     }
     return new int[] { lw, lh };
   }

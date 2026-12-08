@@ -16,6 +16,8 @@ public class AndroidLauncher extends AndroidApplication {
     c.useCompass = false;
     LtGame.server = BuildConfig.SERVER;
     lt.hd.Theme.defaultName = BuildConfig.THEME;
+    lt.hd.Hd.minW = BuildConfig.UI_W;
+    lt.hd.Hd.minH = BuildConfig.UI_H;
     javax.microedition.rms.RecordStore.setDir(new java.io.File(getFilesDir(), "rms"));
     initialize(new LtGame(null, null, null), c);
   }

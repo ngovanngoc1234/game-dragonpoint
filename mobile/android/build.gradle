@@ -4,6 +4,9 @@ plugins { id 'com.android.application' }
 def server = project.findProperty('server') ?: '192.168.100.10:7000'
 // Bo giao dien (thu muc hdclient/assets-hd/ui/<ten>): -Ptheme=default de dung lai bo cu
 def theme = project.findProperty('theme') ?: 'pixel'
+// Khung logic toi thieu tren dien thoai (desktop 1000x560): nho hon = chu, nut to hon. -PuiW=1000 -PuiH=560 de nhu desktop
+def uiW = project.findProperty('uiW') ?: '900'
+def uiH = project.findProperty('uiH') ?: '420'
 
 // Khoa ky APK co dinh: tao mot lan (xem mobile/README.md), ghi vao mobile/keystore.properties (KHONG dua len git):
 //   storeFile=C:/Users/Admin/longtinh-release.jks  storePassword=...  keyAlias=longtinh  keyPassword=...
@@ -24,6 +27,8 @@ android {
     versionName((project.findProperty('versionName') ?: '0.1') as String)
     buildConfigField 'String', 'SERVER', "\"${server}\""
     buildConfigField 'String', 'THEME', "\"${theme}\""
+    buildConfigField 'int', 'UI_W', "${uiW}"
+    buildConfigField 'int', 'UI_H', "${uiH}"
   }
   buildFeatures { buildConfig true }
   compileOptions {

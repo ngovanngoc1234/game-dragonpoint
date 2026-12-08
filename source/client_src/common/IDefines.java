@@ -53,6 +53,7 @@ public interface IDefines {
   int TEAM_UI_SOFTKEY_HEIGHT = 30;
   int GLOBAL_UI_MAIN_TAB_POS_X = 4;
   int GLOBAL_UI_MAIN_TAB_POS_Y = 38;
+  // chi la gia tri luc khoi dong; menu dung (Macro.SCREEN_WIDTH - 8) vi man hinh logic doi khi mo khung giua
   int GLOBAL_UI_MAIN_TAB_WIDTH = Macro.SCREEN_WIDTH - 8;
   int GLOBAL_UI_MAIN_TAB_HEIGHT = 32;
   // (trung lap, da bo) int GLOBAL_UI_MAIN_BACKCOLOUR_YELLOW = 13866046;

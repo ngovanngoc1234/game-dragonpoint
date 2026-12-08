@@ -1,27 +1,35 @@
 package javax.microedition.rms;
 
 import java.io.*;
-import java.nio.file.*;
 import java.util.*;
 
-/** RecordStore luu file: %APPDATA%/LongTinhHD/rms/<ten>.rms */
+/**
+ * RecordStore luu file: %APPDATA%/LongTinhHD/rms/<ten>.rms (desktop), thu muc rieng cua ung dung (Android/iOS).
+ * Chi dung java.io.File: iOS (RoboVM) khong co day du java.nio.file.
+ */
 public class RecordStore {
-  static Path DIR = Paths.get(System.getProperty("lt.rms", System.getenv().getOrDefault("APPDATA", System.getProperty("user.home")) + "/LongTinhHD/rms"));
+  static File DIR = new File(System.getProperty("lt.rms", defaultRoot() + "/LongTinhHD/rms"));
   private static final Map<String, RecordStore> OPEN = new HashMap<>();
   final String name;
   final TreeMap<Integer, byte[]> recs = new TreeMap<>();
   int next = 1, opens;
 
-  public static void setDir(Path p) { DIR = p; synchronized (OPEN) { OPEN.clear(); } }
+  private static String defaultRoot() {
+    String a = null;
+    try { a = System.getenv("APPDATA"); } catch (Throwable e) { }
+    return a != null ? a : System.getProperty("user.home", ".");
+  }
+
+  public static void setDir(File d) { DIR = d; synchronized (OPEN) { OPEN.clear(); } }
 
   private RecordStore(String n) { name = n; }
 
-  private Path file() { return DIR.resolve(name.replaceAll("[^A-Za-z0-9_.-]", "_") + ".rms"); }
+  private File file() { return new File(DIR, name.replaceAll("[^A-Za-z0-9_.-]", "_") + ".rms"); }
 
   private void load() throws IOException {
-    Path f = file();
-    if (!Files.exists(f)) return;
-    try (DataInputStream in = new DataInputStream(new BufferedInputStream(Files.newInputStream(f)))) {
+    File f = file();
+    if (!f.exists()) return;
+    try (DataInputStream in = new DataInputStream(new BufferedInputStream(new FileInputStream(f)))) {
       next = in.readInt();
       int n = in.readInt();
       for (int i = 0; i < n; i++) { int id = in.readInt(); byte[] b = new byte[in.readInt()]; in.readFully(b); recs.put(id, b); }
@@ -30,21 +38,22 @@ public class RecordStore {
 
   private void save() throws RecordStoreException {
     try {
-      Files.createDirectories(DIR);
-      Path tmp = file().resolveSibling(file().getFileName() + ".tmp");
-      try (DataOutputStream o = new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(tmp)))) {
+      if (!DIR.isDirectory() && !DIR.mkdirs()) throw new IOException("khong tao duoc " + DIR);
+      File f = file(), tmp = new File(DIR, f.getName() + ".tmp");
+      try (DataOutputStream o = new DataOutputStream(new BufferedOutputStream(new FileOutputStream(tmp)))) {
         o.writeInt(next); o.writeInt(recs.size());
         for (Map.Entry<Integer, byte[]> e : recs.entrySet()) { o.writeInt(e.getKey()); o.writeInt(e.getValue().length); o.write(e.getValue()); }
       }
-      Files.move(tmp, file(), StandardCopyOption.REPLACE_EXISTING);
+      if (!tmp.renameTo(f)) { f.delete(); if (!tmp.renameTo(f)) throw new IOException("khong ghi duoc " + f); }
     } catch (IOException e) { throw new RecordStoreException(e.toString()); }
   }
 
   public static void deleteRecordStore(String n) throws RecordStoreException, RecordStoreNotFoundException {
     synchronized (OPEN) {
       OPEN.remove(n);
-      try { if (!Files.deleteIfExists(new RecordStore(n).file())) throw new RecordStoreNotFoundException(n); }
-      catch (IOException e) { throw new RecordStoreException(e.toString()); }
+      File f = new RecordStore(n).file();
+      if (!f.exists()) throw new RecordStoreNotFoundException(n);
+      if (!f.delete()) throw new RecordStoreException("khong xoa duoc " + f);
     }
   }
 
@@ -53,7 +62,7 @@ public class RecordStore {
       RecordStore r = OPEN.get(n);
       if (r == null) {
         r = new RecordStore(n);
-        boolean exists = Files.exists(r.file());
+        boolean exists = r.file().exists();
         if (!exists && !c) throw new RecordStoreNotFoundException(n);
         try { r.load(); } catch (IOException e) { throw new RecordStoreException(e.toString()); }
         if (!exists) r.save();
@@ -74,11 +83,11 @@ public class RecordStore {
   private void chk() throws RecordStoreNotOpenException { if (opens <= 0) throw new RecordStoreNotOpenException(name); }
 
   public static String[] listRecordStores() {
-    try (DirectoryStream<Path> ds = Files.newDirectoryStream(DIR, "*.rms")) {
-      List<String> l = new ArrayList<>();
-      for (Path p : ds) { String s = p.getFileName().toString(); l.add(s.substring(0, s.length() - 4)); }
-      return l.isEmpty() ? null : l.toArray(new String[0]);
-    } catch (IOException e) { return null; }
+    String[] fs = DIR.list();
+    if (fs == null) return null;
+    List<String> l = new ArrayList<>();
+    for (String s : fs) if (s.endsWith(".rms")) l.add(s.substring(0, s.length() - 4));
+    return l.isEmpty() ? null : l.toArray(new String[0]);
   }
 
   public String getName() throws RecordStoreNotOpenException { chk(); return name; }
@@ -125,7 +134,7 @@ public class RecordStore {
     chk();
     List<Integer> ids = new ArrayList<>();
     for (Map.Entry<Integer, byte[]> e : recs.entrySet()) if (f == null || f.matches(e.getValue())) ids.add(e.getKey());
-    if (c != null) ids.sort((a, b) -> { int r = c.compare(recs.get(a), recs.get(b)); return r == RecordComparator.PRECEDES ? -1 : r == RecordComparator.FOLLOWS ? 1 : 0; });
+    if (c != null) Collections.sort(ids, (a, b) -> { int r = c.compare(recs.get(a), recs.get(b)); return r == RecordComparator.PRECEDES ? -1 : r == RecordComparator.FOLLOWS ? 1 : 0; });
     final RecordStore rs = this;
     return new RecordEnumeration() {
       int pos = 0;

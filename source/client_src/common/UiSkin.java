@@ -224,6 +224,48 @@ public final class UiSkin {
     smallCenterText(label, x, y, w, h, BTN_TEXT, BTN_K);
   }
 
+  /**
+   * Nut menu lon (man dang nhap...): nut dang chon = vang sang, nut khac = nen toi trong vien vang.
+   * Chu dam co chu thuong (khong thu nho) cho de doc tren dien thoai.
+   */
+  public static void menuButton(int x, int y, int w, int h, String label, boolean selected) {
+    bigButton(x, y, w, h, label, selected, false);
+  }
+
+  /** Nut vang lon chu dam (Xac Nhan / Tro Ve...): pressed = dang bam. */
+  public static void goldButton(int x, int y, int w, int h, String label, boolean pressed) {
+    bigButton(x, y, w, h, label, true, pressed);
+  }
+
+  private static void bigButton(int x, int y, int w, int h, String label, boolean selected, boolean pressed) {
+    Graphics g = g();
+    javax.microedition.lcdui.Font old = g.getFont();
+    javax.microedition.lcdui.Font bold = javax.microedition.lcdui.Font.getFont(old.getFace(), javax.microedition.lcdui.Font.STYLE_BOLD, old.getSize());
+    g.setColor(0x000000);
+    g.fillRoundRect(x + 2, y + 3, w, h, 12, 12);            // bong do
+    boolean drawn = selected ? part(pressed ? "button_pressed" : "button", x, y, w, h) : part("section", x, y, w, h);
+    if (!drawn) {
+      g.setColor(selected ? 0xF2C463 : 0x6A4A2E);
+      g.fillRoundRect(x, y, w, h, 12, 12);
+      g.setColor(selected ? 0xC8923F : 0x2A1C12);
+      g.fillRoundRect(x + 2, y + 2, w - 4, h - 4, 10, 10);
+    }
+    if (label == null) return;
+    g.setFont(bold);
+    int tw = bold.stringWidth(label), th = bold.getHeight();
+    int tx = x + ((w - tw) >> 1), ty = y + ((h - th) >> 1);
+    if (selected) {
+      g.setColor(themeColor("button_text", BTN_TEXT));
+      g.drawString(label, tx, ty, Graphics.TOP | Graphics.LEFT);
+    } else {
+      g.setColor(0x000000);
+      g.drawString(label, tx + 1, ty + 1, Graphics.TOP | Graphics.LEFT);
+      g.setColor(TEXT);
+      g.drawString(label, tx, ty, Graphics.TOP | Graphics.LEFT);
+    }
+    g.setFont(old);
+  }
+
   /** Chu nho (he so k) dat giua vung; ban khong ho tro phong thi ve co thuong. */
   public static void smallCenterText(String s, int x, int y, int w, int h, int color, double k) {
     if (s == null) return;

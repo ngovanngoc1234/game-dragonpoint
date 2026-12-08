@@ -24,7 +24,10 @@ public final class Theme {
     public Texture texture() {
       if (tex == null && pix != null) {
         tex = new Texture(pix);
-        tex.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        // filter=nearest: bo anh diem anh (pixel art) phong dai giu canh net; mac dinh loc muot
+        Texture.TextureFilter f = "nearest".equalsIgnoreCase(P.getProperty("filter", "").trim())
+            ? Texture.TextureFilter.Nearest : Texture.TextureFilter.Linear;
+        tex.setFilter(f, f);
       }
       return tex;
     }
@@ -33,13 +36,15 @@ public final class Theme {
   private static final Properties P = new Properties();
   private static final Map<String, Part> PARTS = new HashMap<>();
   private static FileHandle dir;
+  /** bo mac dinh khi khong co -Dlt.theme (APK/iOS dat "pixel", desktop giu "default") */
+  public static volatile String defaultName = "default";
 
   static synchronized void load(FileHandle uiDir) {
     P.clear();
     PARTS.clear();
     dir = null;
     if (uiDir == null) return;
-    FileHandle d = uiDir.child(System.getProperty("lt.theme", "default"));
+    FileHandle d = uiDir.child(System.getProperty("lt.theme", defaultName));
     FileHandle f = d.child("theme.properties");
     if (!f.exists()) return;
     try (Reader r = f.reader("UTF-8")) {

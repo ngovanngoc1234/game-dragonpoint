@@ -10,10 +10,6 @@ import com.badlogic.gdx.graphics.glutils.FrameBuffer;
 import com.badlogic.gdx.utils.BufferUtils;
 import com.badlogic.gdx.utils.ScreenUtils;
 import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
@@ -40,6 +36,8 @@ public final class Host {
   static final Object PAINT = new Object();
   static volatile long lastPaint;
   static volatile boolean shown;
+  /** ung dung dang chay ngam (Android/iOS): khong ve, vi luong GL dung lai va hang doi lenh ve se phinh mai */
+  static volatile boolean paused;
   static final ExecutorService SERIAL = Executors.newSingleThreadExecutor(r -> daemon(r, "callSerially"));
   static final ExecutorService EVENTS = Executors.newSingleThreadExecutor(r -> daemon(r, "events"));
   static final ScheduledExecutorService LATER = Executors.newSingleThreadScheduledExecutor(r -> daemon(r, "later"));
@@ -110,6 +108,7 @@ public final class Host {
   }
 
   static void paintNow(Canvas c) {
+    if (paused) return;            // giu 'dirty' de ve lai ngay khi quay lai
     synchronized (PAINT) {
       // giu toi da 2 khung chua ve xong tren GPU
       long t0 = System.currentTimeMillis();
@@ -197,6 +196,17 @@ public final class Host {
     shotDone = new CountDownLatch(1);
     shotReq = path;
     try { shotDone.await(5, TimeUnit.SECONDS); } catch (InterruptedException e) { }
+  }
+
+  /** Luong GL: ung dung bi an (chuyen app, tat man hinh). Game van chay (giu ket noi), chi dung ve. */
+  public static void pause() {
+    paused = true;            // khung dang ve do (neu co) van nam trong hang doi, se ve xong khi quay lai
+  }
+
+  /** Luong GL: ung dung hien lai: ve lai ca khung. */
+  public static void resume() {
+    paused = false;
+    dirty = true;
   }
 
   /** Luong GL: cua so doi co. */
@@ -368,14 +378,18 @@ public final class Host {
 
   // ------------------------------------------------------------------ dieu khien kiem thu qua tep (-Dlt.ctl)
   static void startCtl(String file) {
-    Path p = Paths.get(file);
+    final java.io.File p = new java.io.File(file);
     Thread t = new Thread(() -> {
       while (true) {
         try {
           Thread.sleep(150);
-          if (!Files.exists(p)) continue;
-          List<String> lines = Files.readAllLines(p, StandardCharsets.UTF_8);
-          Files.delete(p);
+          if (!p.exists()) continue;
+          List<String> lines = new ArrayList<>();
+          try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(new java.io.FileInputStream(p), "UTF-8"))) {
+            String l;
+            while ((l = r.readLine()) != null) lines.add(l);
+          }
+          p.delete();
           for (String l : lines) ctl(l.trim());
         } catch (Throwable e) {
           System.out.println("[CTL] loi: " + e);
@@ -392,7 +406,7 @@ public final class Host {
     String arg = a.length > 1 ? a[1] : "";
     Displayable d = current;
     switch (a[0]) {
-      case "shot": shot(Paths.get(arg).toAbsolutePath().toString()); break;
+      case "shot": shot(new java.io.File(arg).getAbsolutePath()); break;
       case "wait": Thread.sleep(Long.parseLong(arg)); break;
       case "key": { int k = Integer.parseInt(arg); key(k, true); Thread.sleep(60); key(k, false); break; }
       case "tap": {

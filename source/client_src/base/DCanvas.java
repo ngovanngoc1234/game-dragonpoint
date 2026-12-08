@@ -1432,21 +1432,21 @@ public class DCanvas extends Canvas implements Runnable {
   public void drawSoftkey(Graphics g, byte _wordtype, byte _wordL, byte _wordR, boolean _type) {
     if (_type && common.UiSkin.enabled()) {
       // nut Xac Nhan / Tro Ve kieu moi: nut vang to, de bam
-      int h = Macro.FONTHEIGHT + 10;
+      int h = Macro.FONTHEIGHT + 14;
       int y = Macro.SCREEN_HEIGHT - h - 5;
       int wl = 0, wr = 0;
       boolean anch = softAnchored();
       if (anch) y = softAnchorY;
       if (_wordL != 100) {
-        wl = Math.max(84, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL]) + 30);
+        wl = Math.max(110, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL]) + 40);
         int lx = anch ? softAnchorCX - SOFT_GAP / 2 - wl : 14;
-        common.UiSkin.button(lx, y, wl, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], this.buttonLeftFlash != 0);
+        common.UiSkin.goldButton(lx, y, wl, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], this.buttonLeftFlash != 0);
         if (anch) softL = new int[] { lx, y, wl, h };
       }
       if (_wordR != 100) {
-        wr = Math.max(84, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 30);
+        wr = Math.max(110, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 40);
         int rx = anch ? (_wordL != 100 ? softAnchorCX + SOFT_GAP / 2 : softAnchorCX - wr / 2) : Macro.SCREEN_WIDTH - 14 - wr;
-        common.UiSkin.button(rx, y, wr, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], this.buttonRightFlash != 0);
+        common.UiSkin.goldButton(rx, y, wr, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], this.buttonRightFlash != 0);
         if (anch) softR = new int[] { rx, y, wr, h };
       }
       if (anch && _wordL == 100) softL = null;

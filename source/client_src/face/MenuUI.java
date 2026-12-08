@@ -752,7 +752,7 @@ public class MenuUI implements UIbase {
       } else {
         this.strsTitle = IDefines.MASTER_UI_RELATION;
       }
-      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (short) 32, this.strsTitle, (byte) this.intRelation);
+      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) (Macro.SCREEN_WIDTH - 8), (short) 32, this.strsTitle, (byte) this.intRelation);
       this.tabStyleInstance.TabFocuse = true;
       this.setGrrdTableFrom();
       this.bytWordMaxH = (byte)((Macro.SCREEN_HEIGHT - this.tabStyleInstance.GettabBottomY - 31 - Macro.FONTHEIGHT) / Macro.FONTHEIGHT);
@@ -767,7 +767,7 @@ public class MenuUI implements UIbase {
         "Hệ",
         "Lạ"
       };
-      this.tabStyleInstance.initTabStyle((short) 8, (short) 38, (short)(IDefines.GLOBAL_UI_MAIN_TAB_WIDTH - 8), (short) 32, this.strsTitle, this.bytMailSubtabIndex);
+      this.tabStyleInstance.initTabStyle((short) 8, (short) 38, (short)((Macro.SCREEN_WIDTH - 8) - 8), (short) 32, this.strsTitle, this.bytMailSubtabIndex);
       break;
     case - 44 : this.setWordMove();
       if (Param.getInstance().vCommonList != null && !Param.getInstance().vCommonList.isEmpty()) {
@@ -777,7 +777,7 @@ public class MenuUI implements UIbase {
       Param.getInstance().bytNpcDataType = 3;
       break;
     case - 43 : if (Param.getInstance().npcShopBarPackage == null) {
-        Param.getInstance().npcShopBarPackage = new PackageBox(4, 50, IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (Macro.SCREEN_HEIGHT >> 1) - Param.getInstance().npcShopBarTabStyle.GettabBottomY - 24, 16, true);
+        Param.getInstance().npcShopBarPackage = new PackageBox(4, 50, (Macro.SCREEN_WIDTH - 8), (Macro.SCREEN_HEIGHT >> 1) - Param.getInstance().npcShopBarTabStyle.GettabBottomY - 24, 16, true);
         shopModern(Param.getInstance().npcShopBarPackage);
         Param.getInstance().npcShopBarPackage.setBoxIndex(Param.getInstance().IndexNpcShopBarTabStyle, true);
         Param.popupDialogInstance.setShow(true);
@@ -789,7 +789,7 @@ public class MenuUI implements UIbase {
         this.tabStyleInstance.resetTabStyle((byte) Param.getInstance().npcBarSelectIndex);
         this.setNpcStorageButton((byte) 10);
         if (Param.getInstance().personalPackage == null) {
-          Param.getInstance().personalPackage = new PackageBox(4, this.tabStyleInstance.GettabBottomY, IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, Macro.SCREEN_HEIGHT - 38 - this.tabStyleInstance.GettabBottomY - 6, 16, !Param.getInstance().npcShopBarPackage.getFocal());
+          Param.getInstance().personalPackage = new PackageBox(4, this.tabStyleInstance.GettabBottomY, (Macro.SCREEN_WIDTH - 8), Macro.SCREEN_HEIGHT - 38 - this.tabStyleInstance.GettabBottomY - 6, 16, !Param.getInstance().npcShopBarPackage.getFocal());
           shopModern(Param.getInstance().personalPackage);
         }
       }
@@ -799,7 +799,7 @@ public class MenuUI implements UIbase {
     case - 39 : if (Param.getInstance().npcShopBarPackage == null) {
         Param.getInstance().npcShopBarTabStyle.initTabStyle((short) 12, (short) 38, (short)(Macro.SCREEN_WIDTH - 24), (short) 32, Param.getInstance().npcShopBarTabArray, (byte) 0);
         Param.getInstance().npcShopBarTabStyle.TabFocuse = false;
-        Param.getInstance().npcShopBarPackage = new PackageBox(4, Param.getInstance().npcShopBarTabStyle.GettabBottomY, IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (Macro.SCREEN_HEIGHT >> 1) - Param.getInstance().npcShopBarTabStyle.GettabBottomY, 16, true);
+        Param.getInstance().npcShopBarPackage = new PackageBox(4, Param.getInstance().npcShopBarTabStyle.GettabBottomY, (Macro.SCREEN_WIDTH - 8), (Macro.SCREEN_HEIGHT >> 1) - Param.getInstance().npcShopBarTabStyle.GettabBottomY, 16, true);
         shopModern(Param.getInstance().npcShopBarPackage);
         Param.getInstance().npcShopBarPackage.setBoxIndex(Param.getInstance().IndexNpcShopBarTabStyle, true);
         Param.popupDialogInstance.setShow(true);
@@ -809,7 +809,7 @@ public class MenuUI implements UIbase {
       this.tabStyleInstance.TabFocuse = false;
       this.tabStyleInstance.resetTabStyle((byte) Param.getInstance().npcBarSelectIndex);
       if (Param.getInstance().personalPackage == null) {
-        Param.getInstance().personalPackage = new PackageBox(4, (Macro.SCREEN_HEIGHT >> 1) + 32, IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, Macro.SCREEN_HEIGHT - 38 - this.tabStyleInstance.GettabBottomY, 16, !Param.getInstance().npcShopBarPackage.getFocal());
+        Param.getInstance().personalPackage = new PackageBox(4, (Macro.SCREEN_HEIGHT >> 1) + 32, (Macro.SCREEN_WIDTH - 8), Macro.SCREEN_HEIGHT - 38 - this.tabStyleInstance.GettabBottomY, 16, !Param.getInstance().npcShopBarPackage.getFocal());
         shopModern(Param.getInstance().personalPackage);
       } else {
         Param.getInstance().personalPackage.setFocal(!Param.getInstance().npcShopBarPackage.getFocal());
@@ -849,7 +849,7 @@ public class MenuUI implements UIbase {
       };
       if (_menustate == -32) {
         this.bytChatRelation = 1;
-        this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (short) 32, this.strsTitle, (byte) this.bytChatRelation);
+        this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) (Macro.SCREEN_WIDTH - 8), (short) 32, this.strsTitle, (byte) this.bytChatRelation);
         DCanvas.getInstance().setNetLoad(true);
         this.setGrrdTableFrom();
         this.bytWordMaxH = (byte)((Macro.SCREEN_HEIGHT - this.tabStyleInstance.GettabBottomY - 31 - Macro.FONTHEIGHT) / Macro.FONTHEIGHT);
@@ -857,7 +857,7 @@ public class MenuUI implements UIbase {
       }
       if (_menustate == -33) {
         this.bytChatRelation = 2;
-        this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (short) 32, this.strsTitle, (byte) this.bytChatRelation);
+        this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) (Macro.SCREEN_WIDTH - 8), (short) 32, this.strsTitle, (byte) this.bytChatRelation);
         this.setGrrdTableFrom();
         this.bytWordMaxH = (byte)((Macro.SCREEN_HEIGHT - this.tabStyleInstance.GettabBottomY - 31 - Macro.FONTHEIGHT) / Macro.FONTHEIGHT);
         DCanvas.getInstance().setNetLoad(true);
@@ -872,7 +872,7 @@ public class MenuUI implements UIbase {
       this.bytChatRelation = 0;
       this.bytTitleMove = 0;
       this.strsTitle = IDefines.FRIEND_UI_TITLE;
-      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (short) 32, this.strsTitle, (byte) this.bytChatRelation);
+      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) (Macro.SCREEN_WIDTH - 8), (short) 32, this.strsTitle, (byte) this.bytChatRelation);
       this.tabStyleInstance.TabFocuse = true;
       this.setGrrdTableFrom();
       this.bytWordMaxH = (byte)((Macro.SCREEN_HEIGHT - this.tabStyleInstance.GettabBottomY - 31 - Macro.FONTHEIGHT) / Macro.FONTHEIGHT);
@@ -944,7 +944,7 @@ public class MenuUI implements UIbase {
       this.setButton(1, 0, 2);
       break;
     case - 11 : this.strsTitle = Param.MALL_TAB_LIST;
-      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (short) 32, this.strsTitle, (byte) 0);
+      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) (Macro.SCREEN_WIDTH - 8), (short) 32, this.strsTitle, (byte) 0);
       this.tabStyleInstance.TabFocuse = true;
       this.setGrrdTableFrom();
       int boxW = this.fromTable.getCell(2, 1).getCellW() - 12 - 16;
@@ -1053,7 +1053,7 @@ public class MenuUI implements UIbase {
       this.mailPackageBoxW = 192;
       this.strsTitle = this.strOneMenuOption;
       if (this.bytMailSubtabIndex == 0) {
-        this.tabStyleInstance.initTabStyle((short) 8, (short) 38, (short)(IDefines.GLOBAL_UI_MAIN_TAB_WIDTH - 8), (short) 32, this.strsTitle, this.bytMailSubtabIndex);
+        this.tabStyleInstance.initTabStyle((short) 8, (short) 38, (short)((Macro.SCREEN_WIDTH - 8) - 8), (short) 32, this.strsTitle, this.bytMailSubtabIndex);
       }
       this.tabStyleInstance.TabFocuse = true;
       this.bytMailMove = 0;
@@ -1065,7 +1065,7 @@ public class MenuUI implements UIbase {
     case 35:
       this.strsTitle = IDefines.TEAM_UI_TITLE_NAME;
       this.setRoleList(_menustate, Param.getInstance().vTeam);
-      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (short) 32, this.strsTitle, this.bytChatTeam);
+      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) (Macro.SCREEN_WIDTH - 8), (short) 32, this.strsTitle, this.bytChatTeam);
       this.tabStyleInstance.TabFocuse = true;
       this.setGrrdTableFrom();
       this.bytWordMaxH = (byte)((Macro.SCREEN_HEIGHT - this.tabStyleInstance.GettabBottomY - 31 - Macro.FONTHEIGHT) / Macro.FONTHEIGHT);
@@ -1073,7 +1073,7 @@ public class MenuUI implements UIbase {
     case 42:
       this.clearMove();
       this.bytTitleMove = Param.getInstance().bytChatNoteType;
-      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (short) 32, IDefines.CHAT_TITLE_NAME, this.bytTitleMove);
+      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) (Macro.SCREEN_WIDTH - 8), (short) 32, IDefines.CHAT_TITLE_NAME, this.bytTitleMove);
       this.tabStyleInstance.TabFocuse = true;
       this.setGrrdTableFrom();
       this.setButton(1, 4, 2);
@@ -1105,7 +1105,7 @@ public class MenuUI implements UIbase {
       if (this.bytTitleMove <= 1) {
         this.initTransVocationSkillList(this.bytTitleMove);
       }
-      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (short) 32, this.strsTitle, this.bytTitleMove, Macro.SCREEN_WIDTH, (short) IDefines.MENU_UI_SKILL_FIGHT_TAB_FRAME_HEIGHT);
+      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) (Macro.SCREEN_WIDTH - 8), (short) 32, this.strsTitle, this.bytTitleMove, Macro.SCREEN_WIDTH, (short) IDefines.MENU_UI_SKILL_FIGHT_TAB_FRAME_HEIGHT);
       if (this.bytTitleMove == 2) {
         this.initSkillBookList();
       }
@@ -1122,7 +1122,7 @@ public class MenuUI implements UIbase {
       this.strsTitle = IDefines.TASK_UI_TITLE_NAME;
       this.setTitlePlace((byte) this.strsTitle.length);
       this.setTaskType();
-      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (short) 32, this.strsTitle, this.bytTitleMove);
+      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) (Macro.SCREEN_WIDTH - 8), (short) 32, this.strsTitle, this.bytTitleMove);
       this.tabStyleInstance.TabFocuse = true;
       this.setGrrdTableFrom();
       this.bytWordMaxH = (byte)((Macro.SCREEN_HEIGHT - this.tabStyleInstance.GettabBottomY - 31 - Macro.FONTHEIGHT) / Macro.FONTHEIGHT);
@@ -1136,7 +1136,7 @@ public class MenuUI implements UIbase {
         "Kỹ năng 1",
         "Kỹ năng 2"
       };
-      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (short) 32, this.strsTitle, byteSkill);
+      this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) (Macro.SCREEN_WIDTH - 8), (short) 32, this.strsTitle, byteSkill);
       this.tabStyleInstance.TabFocuse = true;
       this.setGrrdTableFrom();
       this.bytWordMaxH = (byte)((Macro.SCREEN_HEIGHT - this.tabStyleInstance.GettabBottomY - 31 - Macro.FONTHEIGHT) / Macro.FONTHEIGHT);
@@ -2481,10 +2481,10 @@ public class MenuUI implements UIbase {
     if (this.packModern) {
       this.layoutPackModern();
     } else {
-    this.tabStyleInstance.initTabStyle((short) 8, this.GT_PACK_TABLE.getCell(3, 1).getCellY(), (short)(IDefines.GLOBAL_UI_MAIN_TAB_WIDTH - 8), (short) 32, this.strTabTitlestr, this.bytTagMove);
+    this.tabStyleInstance.initTabStyle((short) 8, this.GT_PACK_TABLE.getCell(3, 1).getCellY(), (short)((Macro.SCREEN_WIDTH - 8) - 8), (short) 32, this.strTabTitlestr, this.bytTagMove);
     this.rView = new RoleViewStyle((short)((Macro.SCREEN_WIDTH >> 1) - 115 + 12), (short)(this.GT_PACK_TABLE.getCell(2, 1).getCellY() + 12), !this.blnTabPet, true, true, false);
     this.rView.setAbilityFixed((Macro.SCREEN_WIDTH >> 1) + 12, (short)(this.GT_PACK_TABLE.getCell(2, 1).getCellY() + 8), 1);
-    Param.getInstance().personalPackage = new PackageBox(4, this.GT_PACK_TABLE.getCell(4, 1).getCellY() + 6, IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (short)(Macro.SCREEN_HEIGHT - 38 - this.tabStyleInstance.GettabBottomY - 12), Param.getInstance().packageBoxMaxNum, false);
+    Param.getInstance().personalPackage = new PackageBox(4, this.GT_PACK_TABLE.getCell(4, 1).getCellY() + 6, (Macro.SCREEN_WIDTH - 8), (short)(Macro.SCREEN_HEIGHT - 38 - this.tabStyleInstance.GettabBottomY - 12), Param.getInstance().packageBoxMaxNum, false);
     }
     if (Param.getInstance().EquipIndex != -1) {
       Param.getInstance().personalPackage.setBoxIndex(Param.getInstance().EquipIndex, true);
@@ -2719,9 +2719,9 @@ public class MenuUI implements UIbase {
     if (this.bytMenuState == 1 && this.strOneMenuOption != null) {
       int fh = Macro.FONTHEIGHT;
       int top = 2 * (Macro.npcRectY + Macro.npcRectH + 14);   // bong bong thoai nam tron nua tren
-      int opt = 2 * (this.strOneMenuOption.length * fh + 47 + 10);
+      int opt = 2 * (this.strOneMenuOption.length * fh + fh + 32 + 20);
       if (this.strOneDescribeChar == null) {
-        top = fh + Macro.NPC_HEIGHT + this.strOneMenuOption.length * fh + 47 + 10;
+        top = fh + Macro.NPC_HEIGHT + this.strOneMenuOption.length * fh + fh + 32 + 20;
         opt = 0;
       }
       npcPanel(NPC_PAN_W, Math.max(300, Math.min(NPC_PAN_MAXH, Math.max(top, opt))));
@@ -2735,7 +2735,7 @@ public class MenuUI implements UIbase {
       } else {
         this.shtNDialogY = (short)(Macro.FONTHEIGHT + Macro.NPC_HEIGHT + (this.strOneDescribeChar.length + 1) * Macro.FONTHEIGHT);
       }
-      this.bytPackMaxH = (byte)((Macro.SCREEN_HEIGHT - this.shtNDialogY - 40 - 8) / Macro.FONTHEIGHT);
+      this.bytPackMaxH = (byte)((Macro.SCREEN_HEIGHT - this.shtNDialogY - (UiSkin.enabled() ? Macro.FONTHEIGHT + 32 : 40) - 8) / Macro.FONTHEIGHT);
     } else {
       if (this.strOneDescribeChar == null) {
         this.shtNDialogY = (short)(Macro.FONTHEIGHT + Macro.NPC_HEIGHT);
@@ -2753,7 +2753,7 @@ public class MenuUI implements UIbase {
     Param.getInstance().personalPackage.draw(Param.getInstance().hPackage);
     short _shtMailContentY = (short)(this.mailPackageBoxY + Param.getInstance().personalPackage.getLineNum() * 22 + 8);
     short _shtMailContentH = (short)(Macro.SCREEN_HEIGHT - _shtMailContentY - 35);
-    LayoutStyle.getInstance().drawBeforeBackGround(4, _shtMailContentY, IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, _shtMailContentH, new int[] {
+    LayoutStyle.getInstance().drawBeforeBackGround(4, _shtMailContentY, (Macro.SCREEN_WIDTH - 8), _shtMailContentH, new int[] {
       IDefines.UI_THEME_GOLD,
       IDefines.UI_THEME_PANEL_DARK,
       IDefines.UI_THEME_PANEL
@@ -2797,7 +2797,7 @@ public class MenuUI implements UIbase {
       String t = this.strOneTitlestr == null ? "" : this.strOneTitlestr;
       int pw = Macro.font.stringWidth(t) + 60;
       UiSkin.titlePlate((w - pw) >> 1, 6, pw, Macro.FONTHEIGHT + 10, t);
-      DCanvas.anchorSoftkeys(w >> 1, h - 36);
+      DCanvas.anchorSoftkeys(w >> 1, h - Macro.FONTHEIGHT - 26);
     } else {
       DCanvas.getInstance().drawTitleFullsee(g, this.strOneTitlestr, 16762434, this.strOneMenuOption == null ? 0 : this.strOneMenuOption.length, this.getOneMove(), this.bytWordMaxH);
     }
@@ -2812,7 +2812,7 @@ public class MenuUI implements UIbase {
     }
     if (this.strOneMenuOption != null && Param.getInstance().blnIsOk) {
       if (UiSkin.enabled()) {
-        UiSkin.contentFrame(8, this.shtNDialogY - 6, StringManager.getNewLineW() + 8, Macro.SCREEN_HEIGHT - this.shtNDialogY - 37 + 10, false);
+        UiSkin.contentFrame(8, this.shtNDialogY - 6, StringManager.getNewLineW() + 8, Macro.SCREEN_HEIGHT - this.shtNDialogY - Macro.FONTHEIGHT - 32 + 6, false);
       } else {
       DrawBase.drawBox(12, this.shtNDialogY, StringManager.getNewLineW(), Macro.SCREEN_HEIGHT - this.shtNDialogY - 37, new int[] {
         IDefines.UI_THEME_BACKGROUND,
@@ -3728,7 +3728,7 @@ public class MenuUI implements UIbase {
 
   private void drawServeInfo(Graphics g) {
     this.drawFullTiTle(g, this.strOneTitlestr, this.shtMenuMoveLength, this.getOneMove(), this.bytWordMaxH);
-    LayoutStyle.getInstance().drawBeforeBackGround(4, 38, IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, Macro.SCREEN_HEIGHT - 38 - 30, new int[] {
+    LayoutStyle.getInstance().drawBeforeBackGround(4, 38, (Macro.SCREEN_WIDTH - 8), Macro.SCREEN_HEIGHT - 38 - 30, new int[] {
      IDefines.UI_THEME_GOLD,
      IDefines.UI_THEME_PANEL_DARK,
      IDefines.UI_THEME_PANEL
@@ -3743,7 +3743,7 @@ public class MenuUI implements UIbase {
   private void drawSetting(Graphics g) {
     DCanvas.getInstance().drawmenuBack(g, this.shtMenuMoveLength, 17, this.getOneMove(), this.bytWordMaxH);
     LayoutStyle.getInstance().drawEarBox(g, "Thiết lập", 16762434, IDefines.GLOBAL_UI_MAIN_TITLEBOX_X, 0, IDefines.GLOBAL_UI_MAIN_TITLEBOX_WIDTH, 30);
-    LayoutStyle.getInstance().drawBeforeBackGround(2, 36, IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, Macro.SCREEN_HEIGHT - 38 - 30 - 2, new int[] {
+    LayoutStyle.getInstance().drawBeforeBackGround(2, 36, (Macro.SCREEN_WIDTH - 8), Macro.SCREEN_HEIGHT - 38 - 30 - 2, new int[] {
      IDefines.UI_THEME_GOLD,
      IDefines.UI_THEME_PANEL_DARK,
      IDefines.UI_THEME_PANEL
@@ -3959,7 +3959,8 @@ public class MenuUI implements UIbase {
   }
 
   public void drawTaskMessage(Graphics g) {
-    int fontcolour = 16711680;
+    // do tuoi tren nen nau rat kho doc -> vang nhat, vien den
+    int fontcolour = 0xFFD866;
     DCanvas.getInstance().drawTileTextBG(g, this.strOneTitlestr);
     DrawBase.drawBox(this.boxX, this.boxUpY, this.boxW, this.boxH, new int[] {
       IDefines.UI_THEME_BACKGROUND,
@@ -3990,7 +3991,7 @@ public class MenuUI implements UIbase {
           LayoutStyle.getInstance().drawSelectBox(12, _y, StringManager.getNewLineW(), Macro.FONTHEIGHT);
         }
         if (i == 0) {
-          StringManager.drawMarginateString2(g, 0, 16711680, tag, _x, _y, 20);
+          StringManager.drawMarginateString2(g, 0, fontcolour, tag, _x, _y, 20);
           //g.setColor(16711680);
           // g.drawString(tag, _x, _y, 20);
         }
@@ -4005,7 +4006,7 @@ public class MenuUI implements UIbase {
     if (this.strOneMenuOption != null) {
       for (short i = 0; i < this.strOneMenuOption.length; ++i) {
         if (i == 0) {
-          StringManager.drawMarginateString2(g, 0, 16711680, this.strOneMenuOption[i], 14, _y, 20);
+          StringManager.drawMarginateString2(g, 0, fontcolour, this.strOneMenuOption[i], 14, _y, 20);
           _y += Macro.FONTHEIGHT + 2;
         } else {
           g.drawString(this.strOneMenuOption[i], 14, _y, 20);
@@ -4026,7 +4027,7 @@ public class MenuUI implements UIbase {
       _y += this.packageH;
     }
     if (Param.getInstance().awardSelectPackage != null && this._temp0 != null) {
-      DrawBase.drawString(this.strSelect, _x, _y, fontcolour, 20);
+      StringManager.drawMarginateString2(g, 0, fontcolour, this.strSelect, _x, _y, 20);
       _y += Macro.FONTHEIGHT;
       this.selectBoxY = _y;
       if (Param.getInstance().awardSelectPackage.packageY != _y) {
@@ -5883,7 +5884,7 @@ public class MenuUI implements UIbase {
         this.sendMailGood(this.tabStyleInstance.getTabCurrentIndex());
       }
       Param.getInstance().personalPackage.getTouch();
-      if (DCanvas.getInstance().IsPointerDown(4, 38, IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, 32)) {
+      if (DCanvas.getInstance().IsPointerDown(4, 38, (Macro.SCREEN_WIDTH - 8), 32)) {
         this.tabStyleInstance.TabFocuse = true;
         Param.getInstance().personalPackage.setFocal(false);
         this.bytMailMove = 0;
@@ -9460,7 +9461,7 @@ public class MenuUI implements UIbase {
     this.bytTitleMove = 0;
     this.strsTitle = IDefines.PROPERTY_UI_TITLE_NAME;
     this.setTitlePlace((byte) this.strsTitle.length);
-    this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, (short) 32, this.strsTitle, this.bytTitleMove);
+    this.tabStyleInstance.initTabStyle((short) 4, (short) 38, (short) (Macro.SCREEN_WIDTH - 8), (short) 32, this.strsTitle, this.bytTitleMove);
     this.tabStyleInstance.TabFocuse = true;
     this.setGrrdTableFrom();
     this.Font_Show_Width = this.fromTable.getCell(2, 1).getCellW() - 24;
@@ -10629,7 +10630,7 @@ public class MenuUI implements UIbase {
       }
     }
     g.setClip(_x, 0, this.shtWordRollShowW - 6, Macro.SCREEN_HEIGHT);
-    g.setColor(_color);
+    g.setColor(UiSkin.ink(_color));   // chu den goc -> chu sang tren nen toi
     g.drawString(_str, _x + (_pitchon == this.getOneMove() ? this.shtWordRollX: 0), _y, 20);
     DCanvas.getInstance().clearScreen();
     if (_bln && _money != null) {
@@ -11028,7 +11029,7 @@ public class MenuUI implements UIbase {
 
   private void drawMoveKey(Graphics g) {
     this.drawFullTiTle(g, this.strOneTitlestr, this.shtMenuMoveLength, this.getOneMove(), this.bytWordMaxH);
-    LayoutStyle.getInstance().drawBeforeBackGround(4, 38, IDefines.GLOBAL_UI_MAIN_TAB_WIDTH, Macro.SCREEN_HEIGHT - 38 - 30, new int[] {
+    LayoutStyle.getInstance().drawBeforeBackGround(4, 38, (Macro.SCREEN_WIDTH - 8), Macro.SCREEN_HEIGHT - 38 - 30, new int[] {
       IDefines.UI_THEME_GOLD,
       IDefines.UI_THEME_PANEL_DARK,
       IDefines.UI_THEME_PANEL

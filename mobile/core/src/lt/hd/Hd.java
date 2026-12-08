@@ -46,6 +46,29 @@ public final class Hd {
     System.out.println("[HD] kho anh: " + KNOWN.size() + " anh, he so toi da x" + maxFactor);
   }
 
+  /** sha anh da nen lai luc build (ban do JPEG) -> sha anh goc, de van tim thay ban HD */
+  private static final Map<String, String> ALIAS = new HashMap<>();
+  static {
+    try (java.io.InputStream in = Hd.class.getResourceAsStream("/lt-sha-alias.tsv")) {
+      if (in != null) {
+        BufferedReader r = new BufferedReader(new java.io.InputStreamReader(in, "UTF-8"));
+        String l;
+        while ((l = r.readLine()) != null) {
+          int t = l.indexOf('\t');
+          if (t > 0) ALIAS.put(l.substring(0, t), l.substring(t + 1).trim());
+        }
+      }
+    } catch (Exception e) {
+      System.err.println("[HD] khong doc duoc lt-sha-alias.tsv: " + e);
+    }
+  }
+
+  /** sha dung de tra kho anh HD (theo anh goc). */
+  public static String key(String sha) {
+    String o = sha == null ? null : ALIAS.get(sha);
+    return o != null ? o : sha;
+  }
+
   public static boolean has(String sha) {
     return sha != null && KNOWN.contains(sha);
   }
@@ -67,12 +90,19 @@ public final class Hd {
   }
 
   /** Kich thuoc logic: toi thieu 1000x560, giu ti le man hinh. */
+  /**
+   * Kich thuoc logic toi thieu (don vi game). Desktop 1000x560. Dien thoai man nho dat nho hon (vd 820x420)
+   * de chu va nut to hon; -Dlt.minw / -Dlt.minh de thu tren desktop.
+   */
+  public static volatile int minW = Integer.getInteger("lt.minw", 1000), minH = Integer.getInteger("lt.minh", 560);
+
   public static int[] chooseLogical(int winW, int winH) {
-    if (winW <= 0 || winH <= 0) return new int[] { 1000, 560 };
-    int lw = 1000, lh = (int) (1000f * winH / winW);
-    if (lh < 560) {
-      lh = 560;
-      lw = (int) (560f * winW / winH);
+    int mw = minW, mh = minH;
+    if (winW <= 0 || winH <= 0) return new int[] { mw, mh };
+    int lw = mw, lh = (int) ((float) mw * winH / winW);
+    if (lh < mh) {
+      lh = mh;
+      lw = (int) ((float) mh * winW / winH);
     }
     return new int[] { lw, lh };
   }
@@ -87,7 +117,10 @@ public final class Hd {
   public static double fitZoom(int lw, int lh, int mw, int mh) {
     if (mw <= 0 || mh <= 0 || lw <= 0 || lh <= 0) return 1;
     double cover = Math.max((double) lw / mw, (double) lh / mh);
-    return Math.max(MIN_WORLD_ZOOM, Math.min(MAX_WORLD_ZOOM, cover));
+    // khung logic nho hon desktop (dien thoai, minH < 560) -> giao dien to hon; canh map thu nho theo cung ti le
+    // de van thay rong nhu desktop (van phu kin man, khong vien den)
+    double min = MIN_WORLD_ZOOM * Math.min(1.0, minH / 560.0);
+    return Math.max(min, Math.min(MAX_WORLD_ZOOM, cover));
   }
 
   public static void setMap(int w, int h) {
@@ -97,6 +130,7 @@ public final class Hd {
 
   static void updateZoom() {
     worldZoom = ZOOM > 0 ? ZOOM : fitZoom(Host.logicalW(), Host.logicalH(), mapW, mapH);
+    System.out.println("[HD] zoom " + worldZoom + " logic " + Host.logicalW() + "x" + Host.logicalH() + " map " + mapW + "x" + mapH);
   }
 
   /** Gan base.HdWorld.zoomHook (interface base.HdWorld$Zoom cua client) bang Proxy. */
@@ -128,8 +162,8 @@ public final class Hd {
   });
   private static final Map<String, Texture> TEX = new HashMap<>();
   private static final Map<String, Pixmap> READY = new ConcurrentHashMap<>();
-  private static final Set<String> PENDING = ConcurrentHashMap.newKeySet();
-  private static final Set<String> MISSING = ConcurrentHashMap.newKeySet();
+  private static final Set<String> PENDING = java.util.Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
+  private static final Set<String> MISSING = java.util.Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
   /** goi lai khi mot anh HD giai ma xong (ve lai man hinh) */
   public static volatile Runnable onLoaded;
 

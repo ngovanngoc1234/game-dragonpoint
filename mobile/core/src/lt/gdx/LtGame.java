@@ -65,6 +65,16 @@ public class LtGame extends ApplicationAdapter {
   }
 
   @Override
+  public void pause() {
+    Host.pause();
+  }
+
+  @Override
+  public void resume() {
+    Host.resume();
+  }
+
+  @Override
   public void render() {
     Host.drain();
     Host.present();

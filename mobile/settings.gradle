@@ -3,3 +3,5 @@ pluginManagement {
 }
 rootProject.name = 'longtinh-mobile'
 include 'core', 'desktop', 'android'
+// iOS chi build tren Mac (can Xcode); tren Windows bo qua de khong tai plugin RoboVM
+if (System.getProperty('os.name').toLowerCase().contains('mac') || providers.gradleProperty('withIos').isPresent()) include 'ios'

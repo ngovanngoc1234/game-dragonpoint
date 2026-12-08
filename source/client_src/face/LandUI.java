@@ -745,7 +745,7 @@ public class LandUI implements UIbase {
           common.UiSkin.menuButton(b[0], b[1], b[2], b[3], MAIN_MENU_LABELS[this.MENU_ITEM_INDEX_STATE[r][c]], sel);
         }
       }
-      DrawBase.drawString("Phiên bản:" + Macro.VERSION, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT, 16777215, 33);
+      DrawBase.drawString("Phiên bản: " + Macro.shownVersion(), Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT, 16777215, 33);
       return;
     }
     int row_index;
@@ -768,7 +768,7 @@ public class LandUI implements UIbase {
     }
     this.arrows[0].drawAnimation(DCanvas.gameG, this.begin_fontLeftx - this.img_fontw * 3 - 4 + List_index, this.begin_fonty + row_index);
     this.arrows[1].drawAnimation(DCanvas.gameG, this.begin_fontLeftx + List_index, this.begin_fonty + 2 + row_index);
-    DrawBase.drawString("Phiên bản:" + Macro.VERSION, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT - 4, 16777215, 33);
+    DrawBase.drawString("Phiên bản: " + Macro.shownVersion(), Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT - 4, 16777215, 33);
   }
 
   /** Nen dang nhap (may, chim, nhan vat goc phai) da chay mot khung trong lan logic nay chua. */

@@ -2072,8 +2072,8 @@ public class LandUI implements UIbase {
     DCanvas.getInstance().drawTileTextBG(g, "Tạo Nhân Vật");
     DrawBase.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT - 38);
     DrawBase.drawBox(this.gridtable.getCell(1, 1).getCellX(), this.gridtable.getCell(1, 1).getCellY(), this.gridtable.getCell(1, 1).getCellW(), this.gridtable.getCell(1, 1).getCellH() * 8 + 4, new int[] {
-        IDefines.UI_THEME_PANEL_DARK,
-        IDefines.UI_THEME_GOLD
+        IDefines.UI_THEME_GOLD,
+        IDefines.UI_THEME_PANEL_DARK
       },
       true);
     int i;
@@ -2117,16 +2117,16 @@ public class LandUI implements UIbase {
       }
     }
     DrawBase.drawBox(this.role_framex, this.role_framey, this.role_framew, this.role_frameh, new int[] {
-        IDefines.UI_THEME_PANEL_DARK,
-        IDefines.UI_THEME_GOLD
+        IDefines.UI_THEME_GOLD,
+        IDefines.UI_THEME_PANEL_DARK
       },
       true);
     if (orplayerCreat != null) {
       orplayerCreat.draw(g, this.role_framex + (this.role_framew >> 1), this.role_framey + (this.role_frameh >> 1) + (this.role_frameh >> 2));
     }
     DrawBase.drawBox(this.role_framex - 1, this._textY, this._tectW, this._textH, new int[] {
-        IDefines.UI_THEME_PANEL_DARK,
-        IDefines.UI_THEME_GOLD
+        IDefines.UI_THEME_GOLD,
+        IDefines.UI_THEME_PANEL_DARK
       },
       true);
     StringManager.drawWordMove(g, this.strLandString, this.role_framex + 2, this._textY, this._textH - 8, 16762434, 20);

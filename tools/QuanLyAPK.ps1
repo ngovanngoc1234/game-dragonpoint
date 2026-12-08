@@ -144,7 +144,15 @@ function Launch-Game([string]$dev = "") {
     $installed = (& $Adb -s $dev shell pm path $Package 2>$null) -join ""
     if ($installed -notmatch 'package:') { Fail "Game chua duoc cai tren $dev. Chon 'Cap nhat APK' hoac 'Cai lai APK' truoc." }
     & $Adb -s $dev shell am force-stop $Package 2>$null | Out-Null
+    & $Adb -s $dev shell logcat -c -b crash 2>$null | Out-Null
     & $Adb -s $dev shell monkey -p $Package -c android.intent.category.LAUNCHER 1 2>$null | Out-Null
+    # cho 10 giay xem game co bi vang ngay khi mo khong (ban build loi van "cai xong" binh thuong)
+    Start-Sleep 10
+    $pid2 = ((& $Adb -s $dev shell pidof $Package 2>$null) -join "").Trim()
+    if (-not $pid2) {
+        $crash = & $Adb -s $dev shell logcat -d -b crash 2>$null | Select-String -Pattern 'Exception|Error' | Select-Object -First 3
+        Fail ("Game bi vang ngay khi mo tren $dev. " + (($crash | ForEach-Object { $_.Line.Trim() }) -join " | "))
+    }
     Say "Da mo game tren $dev." Green
 }
 

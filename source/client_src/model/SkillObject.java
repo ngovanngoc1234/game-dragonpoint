@@ -47,6 +47,8 @@ public class SkillObject {
 	public long byteDelay = 0L;
 	public short shtAnimationFrameIndex = 0;
 	public short shtAnimationFrameMax = 0;
+	/** dem khung de phat hieu ung cham lai (ORole.FX_SLOW) */
+	public int fxSub = 0;
 	public byte byteActive = 0;
 	public short shtMagicTime;
 	public short shtMagicTimeMax;

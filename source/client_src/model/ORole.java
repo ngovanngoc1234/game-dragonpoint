@@ -480,7 +480,9 @@ public class ORole {
   }
 
   /** He so phong hieu ung ky nang (ban HD/dien thoai): quai to, hieu ung goc nho va nhanh nen kho thay. */
-  public static double FX_SCALE = 1.5;
+  public static double FX_SCALE = 2.0;
+  /** Hieu ung ky nang chay cham FX_SLOW lan (2 = moi khung hinh giu 2 nhip) de nhin ro hon. 1 = toc do goc. */
+  public static int FX_SLOW = 2;
 
   /** Ve sprite hieu ung ky nang phong FX_SCALE quanh diem neo (x, y). Ban J2ME (khong ho tro phong) ve nhu cu. */
   public static void drawFx(Graphics g, QSprite spr, int x, int y) {
@@ -522,7 +524,10 @@ public class ORole {
             String encodeId = this.getRoleSpriteEncode(skill.bytSkillPicId);
             QSprite sprSkill = (QSprite) this.htNextSkill.get(encodeId);
             if (sprSkill != null) {
-              sprSkill.update();
+              if (++skill.fxSub >= FX_SLOW) {
+                skill.fxSub = 0;
+                sprSkill.update();
+              }
               if (this.checkSpriteDone(encodeId)) {
                 DebugFrame.getInstance().logIn("怪物被打技能完成:" + encode);
                 this.setSpriteDone(encodeId);

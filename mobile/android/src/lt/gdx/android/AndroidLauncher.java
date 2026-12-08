@@ -15,6 +15,7 @@ public class AndroidLauncher extends AndroidApplication {
     c.useAccelerometer = false;
     c.useCompass = false;
     LtGame.server = BuildConfig.SERVER;
+    base.Macro.APK_VERSION = BuildConfig.VERSION_NAME;  // hien "Phien ban: 1.1" o man dang nhap
     lt.hd.Theme.defaultName = BuildConfig.THEME;
     lt.hd.Joystick.enabled = true;   // phim di chuyen ao
     face.ModernHud.actionPad = true;  // nut danh + ky nang goc phai, thanh phim tat an/hien

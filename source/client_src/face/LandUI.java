@@ -71,7 +71,7 @@ public class LandUI implements UIbase {
   private final String STRING_WORD_STAR = "Phím * xóa";
   private final String STRING_WORD_SERVER_CLOSE = "Sever này hiện đang đóng";
   private final String LAND_UI_HELP_STR = "Hướng dẫn thao tác:[Phím trái] [Phím giữa] Đồng ý, công kích, nhặt vật phẩm, khóa NPC hoặc những chức năng khác [Phím phải] Bảng, hủy & trở lại [Phím điều hướng] điều khiển hướng di chuyển của nhân vật; [1-8] tương ứng các phím tắt kỹ năng, [9] đổi phím tắt; [0] chức năng chat; [#] thay đổi toàn bộ mục tiêu; [*] đổi mục tiêu bạn;năng chat; [#] thay đổi toàn bộ mục tiêu; [*] đổi mục tiêu bạn";
-  private final String LAND_UI_ABOUT_STR = "Nhà phát hành: Nguyễn Văn Luyện\nFanpage: Long Tinh Truyền Thuyết\nGroup: Long tinh 2 - NVL games";
+  private final String LAND_UI_ABOUT_STR = "Game by Rubi\nFanpage: Long Tinh Truyền Thuyết";
   private final String STRING_CUE_LONGSHAN = "Truyền Nhân Rồng cũng là hậu duệ của Long Tộc vừa lương thiện nhưng cũng có phần hiếu thắng, thời thượng cổ họ từng liên thủ với Thần Tộc đánh bại Ma Tộc, sau đó nhờ trí tuệ vượt trội đã sinh sống phát triển trên Thần Long Đại Lục, trở thành chủ nhân của nơi này.";
   private final String STRING_CUE_HEMUDU = "Hậu duệ của Ma Tộc, từ khi sinh ra đã khắc cốt ghi tâm mối thù hận giữa Nhân Tộc và Ma Tộc. Họ có khả năng thích nghi hoàn cảnh cực tốt, năng lực sinh tồn mãnh liệt và luôn tâm niệm ý chí phục";
   private String OCCUPATION;
@@ -544,15 +544,41 @@ public class LandUI implements UIbase {
     this.background[0].drawAnimation(DCanvas.gameG, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT >> 1);
     this.background[1].drawAnimation(DCanvas.gameG, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT >> 1);
     this.bird.drawAnimation(DCanvas.gameG, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
-    this.logo.drawAnimation(DCanvas.gameG, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT / 6);
-    if (this.landState == 1) {
-      this.anykey.drawAnimation(DCanvas.gameG, 0, Macro.SCREEN_HEIGHT);
+    // logo va dong "cham de bat dau" goc rat nho tren man lon (dien thoai): phong to bang khung ti le
+    Graphics g = DCanvas.gameG;
+    int cx = g.getClipX(), cy = g.getClipY(), cw = g.getClipWidth(), ch = g.getClipHeight();
+    double k = 1.8;
+    if (base.HdWorld.boxBegin(g, 0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, k)) {
+      try {
+        this.logo.drawAnimation(g, (int) ((Macro.SCREEN_WIDTH >> 1) / k), (int) (Macro.SCREEN_HEIGHT / 5 / k));
+      } finally {
+        base.HdWorld.boxEnd(g);
+        g.setClip(cx, cy, cw, ch);
+      }
+    } else {
+      this.logo.drawAnimation(g, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT / 6);
     }
     if (this.star != null) {
       this.star.print(DCanvas.gameG);
     }
     if (this.could != null) {
       this.could.print(DCanvas.gameG);
+    }
+    // ve sau may/sao: khong bi may che
+    if (this.landState == 1 && (System.currentTimeMillis() / 600) % 3 != 0) {
+      String t = "Chạm màn hình để bắt đầu";
+      double kt = 1.5;
+      if (base.HdWorld.boxBegin(g, 0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, kt)) {
+        try {
+          StringManager.drawMarginateString2(g, 0x3A1E08, 0xFFE08A, t, (int) ((Macro.SCREEN_WIDTH >> 1) / kt),
+              (int) ((Macro.SCREEN_HEIGHT - Macro.FONTHEIGHT * kt - 18) / kt), Graphics.TOP | Graphics.HCENTER);
+        } finally {
+          base.HdWorld.boxEnd(g);
+          g.setClip(cx, cy, cw, ch);
+        }
+      } else {
+        this.anykey.drawAnimation(g, 6, Macro.SCREEN_HEIGHT - 6); // tranh cat chu sat mep man hinh
+      }
     }
   }
 
@@ -564,6 +590,7 @@ public class LandUI implements UIbase {
     if (this.anykey != null) {
       this.anykey.update();
     }
+    this.backTicked = true;
     if (this.background != null) {
       this.background[0].update();
       this.background[1].update();
@@ -598,6 +625,10 @@ public class LandUI implements UIbase {
   }
 
   private void drawFlash() {
+    if (this.modernMainMenu()) {
+      this.drawMainMenu();   // giao dien moi: khong chay chu anh cu bay vao, hien luon luoi nut lon
+      return;
+    }
     this.drawSplash();
     int i;
     for (i = 0; i < this.default_font_left.length; ++i) {
@@ -614,7 +645,7 @@ public class LandUI implements UIbase {
     this.landUiCounter += this.SpeedG;
     this.Move_LeftMan_X += this.landUiCounter;
     this.Move_RightMan_X -= this.landUiCounter;
-    if (this.Move_LeftMan_X >= this.begin_fontLeftx && this.Move_RightMan_X <= this.begin_fontRightx) {
+    if (this.modernMainMenu() || this.Move_LeftMan_X >= this.begin_fontLeftx && this.Move_RightMan_X <= this.begin_fontRightx) {
       this.Move_LeftMan_X = this.begin_fontLeftx;
       this.Move_RightMan_X = this.begin_fontRightx;
       this.setState((byte) 2);
@@ -681,8 +712,42 @@ public class LandUI implements UIbase {
     this.begin_fontRightx = (Macro.SCREEN_WIDTH >> 1) + this.img_fontw * 4;
   }
 
+  /** Nhan 8 muc menu chinh, theo thu tu MENU_ITEM_INDEX_STATE (hang x cot). */
+  private static final String[] MAIN_MENU_LABELS = {
+    "Đăng nhập nhanh", "Đăng nhập", "Đăng ký", "Bảo mật", "Giới thiệu game", "Hỗ trợ", "Website", "Rời game"
+  };
+
+  /** Menu chinh kieu moi: luoi 4 hang x 2 cot nut lon (de bam tren dien thoai). */
+  private boolean modernMainMenu() {
+    return common.UiSkin.enabled();
+  }
+
+  /** O nut [hang][cot] cua menu chinh kieu moi: {x, y, w, h}. */
+  private int[] mainMenuCell(int row, int col) {
+    int sw = Macro.SCREEN_WIDTH, sh = Macro.SCREEN_HEIGHT;
+    int bh = Macro.FONTHEIGHT + 12;
+    int gap = Math.max(6, bh / 5);
+    int bw = Math.min(240, Math.max(Macro.font.stringWidth("Giới thiệu game") + 36, sw / 4));
+    int gridW = bw * 2 + gap * 2, gridH = bh * 4 + gap * 3;
+    int x0 = (sw - gridW) >> 1;
+    int y0 = Math.max(sh * 2 / 5, sh - gridH - Macro.FONTHEIGHT - 16);
+    if (y0 + gridH > sh - Macro.FONTHEIGHT - 6) y0 = sh - Macro.FONTHEIGHT - 6 - gridH;
+    return new int[] { x0 + col * (bw + gap * 2), y0 + row * (bh + gap), bw, bh };
+  }
+
   private void drawMainMenu() {
     this.drawSplash();
+    if (this.modernMainMenu()) {
+      for (int r = 0; r < 4; ++r) {
+        for (int c = 0; c < 2; ++c) {
+          int[] b = this.mainMenuCell(r, c);
+          boolean sel = r == this.menuItemIndex_row && c == this.menuItemIndex_list;
+          common.UiSkin.menuButton(b[0], b[1], b[2], b[3], MAIN_MENU_LABELS[this.MENU_ITEM_INDEX_STATE[r][c]], sel);
+        }
+      }
+      DrawBase.drawString("Phiên bản: " + Macro.shownVersion(), Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT, 16777215, 33);
+      return;
+    }
     int row_index;
     for (row_index = 0; row_index < this.default_font_left.length; ++row_index) {
       if (this.MENU_ITEM_INDEX_STATE[this.menuItemIndex_row][this.menuItemIndex_list] - row_index != this.left_array[row_index]) {
@@ -703,10 +768,27 @@ public class LandUI implements UIbase {
     }
     this.arrows[0].drawAnimation(DCanvas.gameG, this.begin_fontLeftx - this.img_fontw * 3 - 4 + List_index, this.begin_fonty + row_index);
     this.arrows[1].drawAnimation(DCanvas.gameG, this.begin_fontLeftx + List_index, this.begin_fonty + 2 + row_index);
-    DrawBase.drawString("Phiên bản:" + Macro.VERSION, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT, 16777215, 33);
+    DrawBase.drawString("Phiên bản: " + Macro.shownVersion(), Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT - 4, 16777215, 33);
+  }
+
+  /** Nen dang nhap (may, chim, nhan vat goc phai) da chay mot khung trong lan logic nay chua. */
+  private boolean backTicked;
+
+  /** Chay mot khung cho cac hinh dong cua nen dang nhap - goi o moi man co ve nen (chon server, nhan vat...). */
+  private void tickLoginBack() {
+    if (this.backTicked) return;
+    this.backTicked = true;
+    if (this.background != null) {
+      this.background[0].update();
+      this.background[1].update();
+    }
+    if (this.bird != null) {
+      this.bird.update();
+    }
   }
 
   private void updateMainFlash() {
+    this.backTicked = true;
     if (this.background != null) {
       this.background[0].update();
       this.background[1].update();
@@ -957,6 +1039,18 @@ public class LandUI implements UIbase {
         this.setState((byte) 10);
       }
       this.updateTouch();
+      this.backTicked = false;
+      try {
+        this.logicState(_time);
+      } finally {
+        // man chon server / nhan vat / dang ky...: nen van ve phia sau nen hinh dong cung phai chay
+        if (this.landState != 0) this.tickLoginBack();
+      }
+    }
+  }
+
+  private void logicState(int _time) {
+    {
       switch (this.landState) {
       case 0:
         this.updateLogo();
@@ -1060,6 +1154,10 @@ public class LandUI implements UIbase {
     byte _index;
     if (DCanvas.getInstance().blnIsTouch && DCanvas.getInstance().blnPointerPressed) {
       if (DCanvas.getInstance().PointerDwonSoftKey_Left()) {
+        // cham nut la thao tac moi: o man tao nhan vat, sau hop nhap ten canvasState con false nen lan cham dau bi nuot
+        if (this.landState == 11 && this.twodialog == null) {
+          DCanvas.getInstance().setCanvasState(true);
+        }
         DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
       } else if (DCanvas.getInstance().PointerDwonSoftKey_Right()) {
         DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_RIGHT);
@@ -1073,7 +1171,23 @@ public class LandUI implements UIbase {
           }
           break;
         case 2:
-          if (DCanvas.getInstance().IsPointerDown(this.begin_fontLeftx - this.img_fontw * 2, this.begin_fonty - (this.img_fonth >> 1), this.img_fontw << 2, this.img_fonth)) {
+          if (this.modernMainMenu()) {
+            // nut lon: bam nut dang chon = vao; bam nut khac = chon no
+            for (int r = 0; r < 4; ++r) {
+              for (int c = 0; c < 2; ++c) {
+                int[] b = this.mainMenuCell(r, c);
+                if (DCanvas.getInstance().IsPointerDown(b[0], b[1], b[2], b[3])) {
+                  if (this.menuItemIndex_row == r && this.menuItemIndex_list == c) {
+                    DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
+                  } else {
+                    this.menuItemIndex_row = (byte) r;
+                    this.menuItemIndex_list = (byte) c;
+                  }
+                  this.Menuindex = 2 * this.menuItemIndex_row + this.menuItemIndex_list;
+                }
+              }
+            }
+          } else if (DCanvas.getInstance().IsPointerDown(this.begin_fontLeftx - this.img_fontw * 2, this.begin_fonty - (this.img_fonth >> 1), this.img_fontw << 2, this.img_fonth)) {
             if (this.MENU_ITEM_INDEX_STATE[this.menuItemIndex_row][this.menuItemIndex_list] == 0) {
               DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
             } else {
@@ -1674,6 +1788,7 @@ public class LandUI implements UIbase {
         case 0:
         case 1:
           DCanvas.getInstance().setCanvasState(false);
+          FormDes.hdFocus = this.shtLandRoll;   // chi mo o vua cham (tai khoan hoac mat khau)
           FormDes.getInstance().setLandState(IDefines.STR_LAND_GAME, (byte) 0);
           return;
         case 2:
@@ -1844,16 +1959,16 @@ public class LandUI implements UIbase {
         _frontcolour = 8288376;
         _backcolour = 13092807;
       }
-      StringManager.drawShadowWord(g, Macro.strsServerList[i + _tempMovegun], this.gridtable.getCell(i + 1, 1).getCellX(), this.gridtable.getCell(i + 1, 1).getCellY(), _backcolour, _frontcolour, 20);
+      StringManager.drawShadowWord(g, Macro.strsServerList[i + _tempMovegun], this.gridtable.getCell(i + 1, 1).getCellX() + 8, this.gridtable.getCell(i + 1, 1).getCellY() + 3, _backcolour, _frontcolour, 20);
       if (Macro.ServerState[i + _tempMovegun] == 1 && Macro.blnServerList[i + _tempMovegun]) {
         this.ServiseStateFontColour = IDefines.SERVER_UI_SERVER_SATATE_FONT_COLOUR[0];
-        DrawBase.drawString(Macro.ServerStateFont[0], this.gridtable.getCell(i + 1, 1).getCellX() + this.gridtable.getCell(i + 1, 1).getCellW(), this.gridtable.getCell(i + 1, 1).getCellY(), this.ServiseStateFontColour, 24);
+        StringManager.drawMarginateString2(g, 0x2A1A08, this.ServiseStateFontColour, Macro.ServerStateFont[0], this.gridtable.getCell(i + 1, 1).getCellX() + this.gridtable.getCell(i + 1, 1).getCellW() - 8, this.gridtable.getCell(i + 1, 1).getCellY() + 3, 24);
       } else if (Macro.ServerState[i + _tempMovegun] == 2 && Macro.blnServerList[i + _tempMovegun]) {
         this.ServiseStateFontColour = IDefines.SERVER_UI_SERVER_SATATE_FONT_COLOUR[1];
-        DrawBase.drawString(Macro.ServerStateFont[1], this.gridtable.getCell(i + 1, 1).getCellX() + this.gridtable.getCell(i + 1, 1).getCellW(), this.gridtable.getCell(i + 1, 1).getCellY(), this.ServiseStateFontColour, 24);
+        StringManager.drawMarginateString2(g, 0x2A1A08, this.ServiseStateFontColour, Macro.ServerStateFont[1], this.gridtable.getCell(i + 1, 1).getCellX() + this.gridtable.getCell(i + 1, 1).getCellW() - 8, this.gridtable.getCell(i + 1, 1).getCellY() + 3, 24);
       } else if (Macro.ServerState[i + _tempMovegun] == 3 && Macro.blnServerList[i + _tempMovegun]) {
         this.ServiseStateFontColour = IDefines.SERVER_UI_SERVER_SATATE_FONT_COLOUR[2];
-        DrawBase.drawString(Macro.ServerStateFont[2], this.gridtable.getCell(i + 1, 1).getCellX() + this.gridtable.getCell(i + 1, 1).getCellW(), this.gridtable.getCell(i + 1, 1).getCellY(), this.ServiseStateFontColour, 24);
+        StringManager.drawMarginateString2(g, 0x2A1A08, this.ServiseStateFontColour, Macro.ServerStateFont[2], this.gridtable.getCell(i + 1, 1).getCellX() + this.gridtable.getCell(i + 1, 1).getCellW() - 8, this.gridtable.getCell(i + 1, 1).getCellY() + 3, 24);
       }
     }
     i = 12 + Macro.SCREEN_WIDTH - 24 - 8;
@@ -1942,7 +2057,7 @@ public class LandUI implements UIbase {
     this.STRING_CUE_TIANYING = "Môn Phái " + this.OCCUPATION + " : vượt qua mọi áp đặt cho sinh mệnh con người, những " + this.OCCUPATION + " của Long Tinh đã ngộ ra được sức mạnh của ma pháp. Dựa trên sự hiểu biết của mình, " + this.OCCUPATION + " đã biến quyền năng của ma pháp để tăng cường sức mạnh và thay đổi sinh mệnh. Thậm chí, các " + this.OCCUPATION + " còn có khả năng cải tử hoàn đồng đến kinh ngạc, Chính vì vậy, khi một " + this.OCCUPATION + " lâm trận, các đối thủ hãy dè chừng bởi chỉ trong thoáng chốc, họ đã biến điều không thể thành có thể.\nVũ khí của " + this.OCCUPATION + " : Trượng và Chùy(Ma)";
     this.STRING_CUE_HIENGIA = "Môn Phái " + this.OCCUPATION + " : Đây là môn phái mới xuất hiện tại Long Tinh. " + this.OCCUPATION + " đã ngộ ra được sức mạnh của ma pháp. Dựa trên sự hiểu biết của mình, " + this.OCCUPATION + " đã biến quyền năng của ma pháp để tăng cường sức mạnh và thay đổi sinh mệnh. Thậm chí, các " + this.OCCUPATION + " còn có khả năng thiên biến vạn hóa về tốc độ và sát thương, Chính vì vậy, một khi " + this.OCCUPATION + " lâm trận, các đối thủ hãy dè chừng bởi chỉ trong thoáng chốc, họ đã biến điều không thể thành có thể.\nVũ khí của " + this.OCCUPATION + " : Quạt";
     if (this.bytReelMove == 0) {
-      this.strLandString = StringManager.wenZi("Nhấn phím 0 để sửa hoặc đặt tên", this._tectW - 6);
+      this.strLandString = StringManager.wenZi("Chạm vào ô Tên (hoặc phím 0) để đặt tên nhân vật", this._tectW - 6);
     } else if (this.bytReelMove == 1) {
       if (this.bytCountryIndex == 0) {
         this.strLandString = StringManager.wenZi(STRING_CUE_LONGSHAN, this._tectW - 3);
@@ -2072,8 +2187,8 @@ public class LandUI implements UIbase {
     DCanvas.getInstance().drawTileTextBG(g, "Tạo Nhân Vật");
     DrawBase.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT - 38);
     DrawBase.drawBox(this.gridtable.getCell(1, 1).getCellX(), this.gridtable.getCell(1, 1).getCellY(), this.gridtable.getCell(1, 1).getCellW(), this.gridtable.getCell(1, 1).getCellH() * 8 + 4, new int[] {
-        IDefines.UI_THEME_PANEL_DARK,
-        IDefines.UI_THEME_GOLD
+        IDefines.UI_THEME_GOLD,
+        IDefines.UI_THEME_PANEL_DARK
       },
       true);
     int i;
@@ -2089,7 +2204,8 @@ public class LandUI implements UIbase {
           this.triangle[0].drawAnimationFrame(g, 2, 0, this.gridtable.getCell(i, 1).getCellX() + this.gridtable.getCell(i, 1).getCellW() - this.triangle_widht - 2, this.gridtable.getCell(i, 1).getCellY() + (this.triangle_height >> 1));
         }
       } else if (i % 2 == 1) {
-        this.char_script.drawAnimationFrame(g, this.char_index[i], 0, this.gridtable.getCell(i, 1).getCellX() + 2, this.gridtable.getCell(i, 1).getCellY() + 1);
+        // nhan chu that thay cho anh chu cu (anh "Giới t ính" bi vo dau/khoang cach)
+        DrawBase.drawString(i == 1 ? "Tên" : i == 3 ? "Tộc" : i == 5 ? "Giới tính" : "Phái", this.gridtable.getCell(i, 1).getCellX() + 4, this.gridtable.getCell(i, 1).getCellY() + 1, IDefines.UI_THEME_GOLD, 20);
       }
       if (i == 2) {
         DrawBase.DrawString(this.strName, this.gridtable.getCell(i, 1).getCellX(), this.gridtable.getCell(i, 1).getCellY(), this.gridtable.getCell(i, 1).getCenterX(), this.gridtable.getCell(i, 1).getCenterY(), this.gridtable.getCell(i, 1).getCellW(), this.gridtable.getCell(i, 1).getCellH(), (short) 0, TEXT_COLOR);
@@ -2117,16 +2233,16 @@ public class LandUI implements UIbase {
       }
     }
     DrawBase.drawBox(this.role_framex, this.role_framey, this.role_framew, this.role_frameh, new int[] {
-        IDefines.UI_THEME_PANEL_DARK,
-        IDefines.UI_THEME_GOLD
+        IDefines.UI_THEME_GOLD,
+        IDefines.UI_THEME_PANEL_DARK
       },
       true);
     if (orplayerCreat != null) {
       orplayerCreat.draw(g, this.role_framex + (this.role_framew >> 1), this.role_framey + (this.role_frameh >> 1) + (this.role_frameh >> 2));
     }
     DrawBase.drawBox(this.role_framex - 1, this._textY, this._tectW, this._textH, new int[] {
-        IDefines.UI_THEME_PANEL_DARK,
-        IDefines.UI_THEME_GOLD
+        IDefines.UI_THEME_GOLD,
+        IDefines.UI_THEME_PANEL_DARK
       },
       true);
     StringManager.drawWordMove(g, this.strLandString, this.role_framex + 2, this._textY, this._textH - 8, 16762434, 20);
@@ -2460,7 +2576,7 @@ public class LandUI implements UIbase {
       g.setColor(IDefines.UI_THEME_TEXT);
       String name = _orplayer.strNickName;
       short level = _orplayer.shtLevel;
-      String Occupation = ORole.getOccName(_orplayer.bytOccupation);
+      String Occupation = ORole.getVocName(_orplayer.bytOccupation);
       String country = _orplayer.bytCountry == 1 ? "Truyền Nhân Rồng" : "Ác Ma";
       String[] info = new String[] {
         FormDes.STRING_INPUT_NAME,

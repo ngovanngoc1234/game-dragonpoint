@@ -129,7 +129,9 @@ public class HandleUI implements UIbase {
     }
     this.drawTwoMenuRect(g);
     this.drawDetails(g);
-    if (this.tableMode) {
+    if (GameUI.getInstance() != null && GameUI.getInstance().bytDrawType == 1) {
+      // menu Thao Tac tren ban do: giu 2 nut o hai goc man nhu khi xem ban do (khong nhay vao giua)
+    } else if (this.tableMode) {
       DCanvas.anchorSoftkeys(this.tblX + this.tblW / 2, this.tblY + this.tblH - 14 - (Macro.FONTHEIGHT + 10));
     } else if (this.shtOptionPlace != null && this.shtOptionPlace.length >= 4) {
       short[] f = this.getFrameRect();
@@ -784,7 +786,7 @@ public class HandleUI implements UIbase {
         sb.append("\n");
         MenuUI.getInstance().getClass();
         sb.append(MenuUI.STRING_SAY_JOB);
-        sb.append(ORole.getOccName(((TeamObject) Param.getInstance().vCommonList.elementAt(MenuUI.getInstance().getOneMove())).bytOcc));
+        sb.append(ORole.getVocName(((TeamObject) Param.getInstance().vCommonList.elementAt(MenuUI.getInstance().getOneMove())).bytOcc));
         sb.append("\n");
         MenuUI.getInstance().getClass();
         sb.append(MenuUI.STRING_SAY_LV);

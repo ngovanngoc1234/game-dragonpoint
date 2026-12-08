@@ -25,6 +25,8 @@ import network.NetSend;
 public class FormDes extends Form implements CommandListener {
 
   public static FormDes fd;
+  /** Ban di dong/HD: o nhap nguoi choi vua cham tren man hinh (0 tai khoan, 1 mat khau), -1 = hoi lan luot. Lop nen doc roi tra ve -1. */
+  public static int hdFocus = -1;
   private final String STRING_TITLE_INPUT_NAME = "Nhập Tên Nhân Vật:";
   private final String STRING_TITLE_INPUT_CARD = "Nhập Thông Tin Thẻ Nạp:";
   private final String STRING_TITLE_MAIL = "Viết Thư";
@@ -61,7 +63,7 @@ public class FormDes extends Form implements CommandListener {
   };
   private final String STRING_TALK_CHANNEL_CONSORTIA = "Bang Hội: Chỉ những người trong bang mới có thể đọc.";
   private final String STRING_TALK_CHANNEL_TROOP = "Tổ Đội: Chỉ những người có ở trong tổ đội mới có thể đọc.";
-  private final String STRING_CUE_NAME_SMALL = "Tên nhân vật phải dài hơn 2 kí tự!";
+  private final String STRING_CUE_NAME_SMALL = "Tên nhân vật phải có từ 2 ký tự trở lên!";
   private final String STRING_CUE_NAME_ONESELF = "Tên nhân vật không thể là bản thân!";
   private final String STRING_CUE_NAME_NULL = "Tên nhân vật không thể để trống!";
   private final String STRING_CUE_CONTENT = "Nội dung không thể để trống!";
@@ -1001,6 +1003,8 @@ public class FormDes extends Form implements CommandListener {
             } else if (Macro.bytGameType == 1 && this.nameField.getString().equals(ORPMe.ME.strNickName)) {
               this.nameField.setString("");
               this.addTicker(STRING_CUE_NAME_ONESELF);
+            } else if (_size > 6) {
+              this.addTicker("Tên nhân vật tối đa 6 ký tự");
             } else if (_size <= 6) {
               _namestr = this.nameField.getString().trim();
               LandUI.getInstance().strName = _namestr;
@@ -1009,7 +1013,7 @@ public class FormDes extends Form implements CommandListener {
               LandUI.getInstance().updataInfo();
             }
           } else {
-            this.addTicker("Biệt danh không chứ khoảng trắng");
+            this.addTicker("Tên không được chứa khoảng trắng");
           }
         }
         break;
@@ -1057,6 +1061,8 @@ public class FormDes extends Form implements CommandListener {
             } else if (Macro.bytGameType == 1 && this.nameField.getString().equals(ORPMe.ME.strNickName)) {
               this.nameField.setString("");
               this.addTicker(STRING_CUE_NAME_ONESELF);
+            } else if (_size > 6) {
+              this.addTicker("Tên nhân vật tối đa 6 ký tự");
             } else if (_size <= 6) {
               _namestr = this.nameField.getString().trim();
               if (DCanvas.getInstance().UMenu != null) {
@@ -1079,7 +1085,7 @@ public class FormDes extends Form implements CommandListener {
               this.backScreen();
             }
           } else {
-            this.addTicker("Biệt danh không chứ khoảng trắng");
+            this.addTicker("Tên không được chứa khoảng trắng");
           }
         }
         break;

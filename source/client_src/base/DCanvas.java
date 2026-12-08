@@ -309,6 +309,7 @@ public class DCanvas extends Canvas implements Runnable {
     }
     panWanted = on;
     int fw = fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fh = fullH > 0 ? fullH : Macro.SCREEN_HEIGHT;
+    // the popup gon giua man: khong qua 76% be ngang va 86% be cao man (dien thoai ngang thap), chu van to
     if (on && (fw >= panW + panMX || fh >= panH + panMY)) {
       int pw = Math.min(fw, panW), ph = Math.min(fh, panH);
       panOX = (fw - pw) / 2;
@@ -399,6 +400,13 @@ public class DCanvas extends Canvas implements Runnable {
     return dcanvas;
   }
 
+  /** Danh thuc vong lap khi co cham/phim luc dang mo cua so (bot do tre toi 100ms moi nhip). */
+  private static final Object INPUT_WAKE = new Object();
+
+  private static void wakeLoop() {
+    synchronized (INPUT_WAKE) { INPUT_WAKE.notifyAll(); }
+  }
+
   protected void pointerPressed(int x, int y) {
     x = panX(ScreenScaler.toLogicalX(x));
     y = panY(ScreenScaler.toLogicalY(y));
@@ -408,6 +416,7 @@ public class DCanvas extends Canvas implements Runnable {
     this.PressedY = y;
     this.HoldX = x;
     this.HoldY = y;
+    wakeLoop();   // sau khi ghi xong toa do
   }
 
   protected void pointerReleased(int x, int y) {
@@ -419,6 +428,7 @@ public class DCanvas extends Canvas implements Runnable {
     this.ReleasedY = y;
     this.HoldX = -1;
     this.HoldY = -1;
+    wakeLoop();
   }
 
   protected void pointerDragged(int x, int y) {
@@ -555,6 +565,7 @@ public class DCanvas extends Canvas implements Runnable {
       this.keyHoldState |= Code;
       this.htTimeKeyHoldStart.put(new Integer(Code), new Long(System.currentTimeMillis()));
     }
+    wakeLoop();
   }
 
   public void keyReleased(int keyCode) {
@@ -700,6 +711,12 @@ public class DCanvas extends Canvas implements Runnable {
     return this.curKeyReleaseState;
   }
 
+  /** Dang o man choi thuong (khong menu / hop thoai / popup): ban di dong hien phim di chuyen ao. */
+  public boolean joystickWanted() {
+    return this.UGameMain instanceof GameUI && this.UMenu == null && this.USystemMenu == null && this.ULoading == null
+        && this.UHandle == null && this.UDialog == null && !this.blnIsFullScreen && !panOn && isCanvas;
+  }
+
   public boolean getCanvasState() {
     return isCanvas;
   }
@@ -748,6 +765,12 @@ public class DCanvas extends Canvas implements Runnable {
         byte _st = GameControl.getInstance().bytGamePaint[i];
         if (panOn && !_tr && _st != 1 && _st != 2) {
           _tr = true;
+          if (this.UGameMain instanceof GameUI && common.UiSkin.enabled()
+              && !(this.UMenu != null && face.MenuUI.getInstance() != null && face.MenuUI.getInstance().waitingNpcMenu())) {
+            // nen mo toi phia sau the popup (kieu game di dong): canh game van thay nhung khong lan voi popup
+            gameG.setClip(0, 0, fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fullH > 0 ? fullH : Macro.SCREEN_HEIGHT);
+            common.UiSkin.glass(0, 0, fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fullH > 0 ? fullH : Macro.SCREEN_HEIGHT, 0x000000, 100);
+          }
           gameG.translate(panOX, panOY);
           trX = panOX;
           trY = panOY;
@@ -1156,7 +1179,12 @@ public class DCanvas extends Canvas implements Runnable {
           Prof.add(Prof.FRAME, this.timePerFrame);
           Prof.frameDone();
           if (this.costTime < 100L) {
-            Thread.sleep(100L - this.costTime);
+            if (this.UMenu != null || this.UHandle != null || this.USystemMenu != null) {
+              // dang mo cua so/popup: cham la xu ly ngay, khong doi het nhip 100ms
+              synchronized (INPUT_WAKE) { INPUT_WAKE.wait(100L - this.costTime); }
+            } else {
+              Thread.sleep(100L - this.costTime);
+            }
           }
           continue;
         }
@@ -1432,27 +1460,41 @@ public class DCanvas extends Canvas implements Runnable {
   public void drawSoftkey(Graphics g, byte _wordtype, byte _wordL, byte _wordR, boolean _type) {
     if (_type && common.UiSkin.enabled()) {
       // nut Xac Nhan / Tro Ve kieu moi: nut vang to, de bam
-      int h = Macro.FONTHEIGHT + 10;
-      int y = Macro.SCREEN_HEIGHT - h - 5;
+      int h = Macro.FONTHEIGHT + 8;
+      // Nut o 2 goc duoi: lui vao trong (tranh goc bo tron cua dien thoai) va nhich len khoi thanh vuot cua Android
+      int edge = Math.max(SOFT_EDGE_MIN, Macro.SCREEN_WIDTH / 30);
+      int y = Macro.SCREEN_HEIGHT - h - SOFT_LIFT;
       int wl = 0, wr = 0;
-      boolean anch = softAnchored();
-      if (anch) y = softAnchorY;
+      // Chi dat nut giua man theo popup trong dung khung hinh popup goi anchorSoftkeys. Truoc day con giu
+      // them 2 khung hinh (~0.25 giay) sau khi popup dong: 2 nut cua cua so chinh hien o giua roi moi nhay ve goc.
+      boolean anch = common.UiSkin.enabled() && frameCount == softAnchorFrame;
+      if (anch) {
+        y = softAnchorY;
+      } else {
+        softAnchorFrame = -10;   // popup da dong: vung cham cua nut tro lai goc ngay
+        softL = softR = null;
+      }
       if (_wordL != 100) {
-        wl = Math.max(84, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL]) + 30);
-        int lx = anch ? softAnchorCX - SOFT_GAP / 2 - wl : 14;
-        common.UiSkin.button(lx, y, wl, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], this.buttonLeftFlash != 0);
+        wl = Math.max(92, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL]) + 28);
+        int lx = anch ? softAnchorCX - SOFT_GAP / 2 - wl : edge;
+        common.UiSkin.goldButton(lx, y, wl, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], this.buttonLeftFlash != 0);
         if (anch) softL = new int[] { lx, y, wl, h };
       }
       if (_wordR != 100) {
-        wr = Math.max(84, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 30);
-        int rx = anch ? (_wordL != 100 ? softAnchorCX + SOFT_GAP / 2 : softAnchorCX - wr / 2) : Macro.SCREEN_WIDTH - 14 - wr;
-        common.UiSkin.button(rx, y, wr, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], this.buttonRightFlash != 0);
+        wr = Math.max(92, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 28);
+        int rx = anch ? (_wordL != 100 ? softAnchorCX + SOFT_GAP / 2 : softAnchorCX - wr / 2) : Macro.SCREEN_WIDTH - edge - wr;
+        common.UiSkin.goldButton(rx, y, wr, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], this.buttonRightFlash != 0);
         if (anch) softR = new int[] { rx, y, wr, h };
       }
       if (anch && _wordL == 100) softL = null;
       if (anch && _wordR == 100) softR = null;
       if (_wordL != 100 || _wordR != 100) {
+        // GIU NGUYEN pointer_LRKeyW/H: hop thoai nho (PointerDwonSoftKey_Left1/Right1) dung chung 2 so nay,
+        // noi rong ra thi vung Xac Nhan phu len nut Tro Ve cua hop thoai (da gay bam nham nang cap ky nang).
         this.setPointerLRkey(Math.max(wl, wr) + 12, h + 10);
+        // vung cham rieng cho 2 nut goc: tinh tu goc man, phu khoang le + nut + mot chut phia tren
+        softCornerW = edge + Math.max(wl, wr) + 20;
+        softCornerH = h + SOFT_LIFT + 16;
       }
       return;
     }
@@ -1681,8 +1723,11 @@ public class DCanvas extends Canvas implements Runnable {
   }
 
   // ---- nut Xac Nhan / Tro Ve dat sat duoi popup (popup goi anchorSoftkeys moi khung hinh) ----
-  public static final int SOFT_GAP = 24;
+  public static final int SOFT_GAP = 60;   // khoang cach 2 nut giua popup (24 cu: dinh sat nhau)
   private static int softAnchorCX, softAnchorY;
+  /** Le toi thieu tu mep trai/phai va khoang nhich len tu day man cho 2 nut goc duoi (don vi toa do logic). */
+  private static final int SOFT_EDGE_MIN = 30, SOFT_LIFT = 14;
+  private static int softCornerW, softCornerH;
   private static long softAnchorFrame = -10;
   private static int[] softL, softR;
 
@@ -1704,11 +1749,13 @@ public class DCanvas extends Canvas implements Runnable {
 
   public boolean PointerDwonSoftKey_Left() {
     if (softAnchored()) return softL != null && this.IsPointerDown(softL[0] - 4, softL[1] - 4, softL[2] + 8, softL[3] + 8);
+    if (softCornerW > 0 && common.UiSkin.enabled()) return this.IsPointerDown(0, Macro.SCREEN_HEIGHT - softCornerH, softCornerW, softCornerH);
     return this.IsPointerDown(0, Macro.SCREEN_HEIGHT - this.pointer_LRKeyH, this.pointer_LRKeyW, this.pointer_LRKeyH);
   }
 
   public boolean PointerDwonSoftKey_Right() {
     if (softAnchored()) return softR != null && this.IsPointerDown(softR[0] - 4, softR[1] - 4, softR[2] + 8, softR[3] + 8);
+    if (softCornerW > 0 && common.UiSkin.enabled()) return this.IsPointerDown(Macro.SCREEN_WIDTH - softCornerW, Macro.SCREEN_HEIGHT - softCornerH, softCornerW, softCornerH);
     return this.IsPointerDown(Macro.SCREEN_WIDTH - this.pointer_LRKeyW, Macro.SCREEN_HEIGHT - this.pointer_LRKeyH, this.pointer_LRKeyW, this.pointer_LRKeyH);
   }
 

@@ -82,7 +82,7 @@ public class Connector {
     public String getHeaderFieldKey(int n) throws IOException { flush(); return c.getHeaderFieldKey(n); }
     public String getType() { try { flush(); } catch (IOException e) { } return c.getContentType(); }
     public String getEncoding() { try { flush(); } catch (IOException e) { } return c.getContentEncoding(); }
-    public long getLength() { try { flush(); } catch (IOException e) { } return c.getContentLengthLong(); }
+    public long getLength() { try { flush(); } catch (IOException e) { } return c.getContentLength(); }
     public InputStream openInputStream() throws IOException {
       flush();
       int code = c.getResponseCode();

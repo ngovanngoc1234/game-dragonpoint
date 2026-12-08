@@ -15,7 +15,26 @@ public class AndroidLauncher extends AndroidApplication {
     c.useAccelerometer = false;
     c.useCompass = false;
     LtGame.server = BuildConfig.SERVER;
-    javax.microedition.rms.RecordStore.setDir(getFilesDir().toPath().resolve("rms"));
+    // so phien ban APK cho man dang nhap. Khong cham base.Macro o day: khoi tao Macro can Gdx.files (chua co) -> vang game
+    System.setProperty("longtinh.apk", BuildConfig.VERSION_NAME);
+    lt.hd.Theme.defaultName = BuildConfig.THEME;
+    lt.hd.Joystick.enabled = true;   // phim di chuyen ao
+    face.ModernHud.actionPad = true;  // nut danh + ky nang goc phai, thanh phim tat an/hien
+    lt.hd.Hd.minW = BuildConfig.UI_W;
+    lt.hd.Hd.minH = BuildConfig.UI_H;
+    javax.microedition.lcdui.Font.setLargePx(BuildConfig.FONT_PX);
+    javax.microedition.rms.RecordStore.setDir(new java.io.File(getFilesDir(), "rms"));
     initialize(new LtGame(null, null, null), c);
+    // Android 13+ (targetSdk 36): phim/vuot Back khong con gui KEYCODE_BACK cho game -> bat rieng
+    if (android.os.Build.VERSION.SDK_INT >= 33) {
+      getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+          android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, lt.hd.Host::backKey);
+    }
+  }
+
+  @Override
+  @SuppressWarnings("deprecation")
+  public void onBackPressed() {
+    lt.hd.Host.backKey();   // Android cu hon 13
   }
 }

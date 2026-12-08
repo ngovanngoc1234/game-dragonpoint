@@ -376,6 +376,9 @@ public class StringManager {
           String _str0 = _tempstr.substring(0, _place);
           _vector.addElement(_str0);
           if (_place + 3 > _tempstr.length()) {
+            // ma ngan o cuoi chuoi (vd "#E"): giu phan con lai tu dau "#", khong them lai doan truoc no
+            // (truoc day ca doan truoc "#" bi noi 2 lan -> mo ta nhiem vu lap chu)
+            _tempstr = _tempstr.substring(_place);
             break;
           }
           String _str1 = _tempstr.substring(_place, _place + 3);

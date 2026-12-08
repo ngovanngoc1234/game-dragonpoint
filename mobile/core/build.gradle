@@ -21,19 +21,68 @@ tasks.register('prepClient', Sync) {
 // Tai nguyen game (anh, du lieu) lay tu jar J2ME, bo lop .class cu
 def gameRes = layout.buildDirectory.dir('gen/res')
 tasks.register('prepRes', Sync) {
-  from(zipTree(file('../../client/LongTinh_DangNhap.jar'))) { exclude '**/*.class', 'META-INF/**', 'hd/**', 'hd15/**', 'hd2/**' }
+  // source/client_res: tai nguyen da sua (ghi de ban trong jar), dat truoc nen thang khi trung ten
+  duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+  from(file('../../source/client_res'))
+  from(zipTree(file('../../client/LongTinh_DangNhap.jar'))) { exclude '**/*.class', 'META-INF/**', 'hd/**', 'hd15/**', 'hd2/**', 'mapfull/**' }
   into gameRes
 }
-processResources.dependsOn 'prepRes'
 
-sourceSets { main { java { srcDirs = ['src', genDir] }; resources { srcDirs = [gameRes] } } }
+// Anh nen ban do (mapfull/*.png, anh duc, ~2/3 dung luong APK): nen lai JPEG chat luong 0.88 nhung GIU ten .png
+// (Pixmap nhan dang anh theo noi dung, code game khong doi). Nho hon ~7 lan. Tat: -PmapJpeg=false
+def mapsRes = layout.buildDirectory.dir('gen/maps')
+def mapQuality = (project.findProperty('mapJpegQuality') ?: '0.88') as float
+def mapJpeg = (project.findProperty('mapJpeg') ?: 'true') != 'false'
+tasks.register('prepMaps') {
+  def jar = file('../../client/LongTinh_DangNhap.jar')
+  inputs.file jar
+  inputs.property 'q', mapQuality
+  inputs.property 'on', mapJpeg
+  outputs.dir mapsRes
+  doLast {
+    def out = mapsRes.get().asFile
+    project.delete(out)
+    project.copy { from(zipTree(jar)) { include 'mapfull/**' }; into out }
+    def dir = new File(out, 'mapfull')
+    if (!mapJpeg || !dir.isDirectory()) return
+    int n = 0; long before = 0, after = 0
+    def alias = new StringBuilder()
+    dir.eachFileMatch(~/.*\.png/) { f ->
+      def img = javax.imageio.ImageIO.read(f)
+      if (img == null || img.colorModel.hasAlpha()) return
+      def rgb = new java.awt.image.BufferedImage(img.width, img.height, java.awt.image.BufferedImage.TYPE_INT_RGB)
+      def g = rgb.createGraphics(); g.drawImage(img, 0, 0, null); g.dispose()
+      def w = javax.imageio.ImageIO.getImageWritersByFormatName('jpeg').next()
+      def p = w.defaultWriteParam
+      p.compressionMode = javax.imageio.ImageWriteParam.MODE_EXPLICIT
+      p.compressionQuality = mapQuality
+      def bo = new ByteArrayOutputStream()
+      def ios = javax.imageio.ImageIO.createImageOutputStream(bo)
+      w.output = ios; w.write(null, new javax.imageio.IIOImage(rgb, null, null), p); ios.close(); w.dispose()
+      before += f.length()
+      if (bo.size() < f.length()) {
+        // anh HD (assets-hd) tra theo sha1 cua anh goc: ghi lai sha moi -> sha goc
+        def sha = { byte[] d -> java.security.MessageDigest.getInstance('SHA-1').digest(d).encodeHex().toString() }
+        alias << sha(bo.toByteArray()) + '\t' + sha(f.bytes) + '\n'
+        f.bytes = bo.toByteArray()
+      }
+      after += f.length(); n++
+    }
+    new File(out, 'lt-sha-alias.tsv').text = alias.toString()
+    println "[prepMaps] ${n} anh ban do: ${(before >> 20)} MB -> ${(after >> 20)} MB"
+  }
+}
+processResources.dependsOn 'prepRes', 'prepMaps'
+
+sourceSets { main { java { srcDirs = ['src', genDir] }; resources { srcDirs = [gameRes, mapsRes] } } }
 compileJava {
   dependsOn 'prepClient'
   options.encoding = 'UTF-8'
   options.compilerArgs += ['-nowarn', '-Xlint:none']
 }
 java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
-compileJava.options.release = 17
+// Java 8: ban iOS (RoboVM/MobiVM) chi doc duoc bytecode va API muc Java 8
+compileJava.options.release = 8
 dependencies {
   api "com.badlogicgames.gdx:gdx:$gdxVersion"
   api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"

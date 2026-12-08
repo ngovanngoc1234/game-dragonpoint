@@ -10,10 +10,6 @@ import com.badlogic.gdx.graphics.glutils.FrameBuffer;
 import com.badlogic.gdx.utils.BufferUtils;
 import com.badlogic.gdx.utils.ScreenUtils;
 import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
@@ -40,6 +36,8 @@ public final class Host {
   static final Object PAINT = new Object();
   static volatile long lastPaint;
   static volatile boolean shown;
+  /** ung dung dang chay ngam (Android/iOS): khong ve, vi luong GL dung lai va hang doi lenh ve se phinh mai */
+  static volatile boolean paused;
   static final ExecutorService SERIAL = Executors.newSingleThreadExecutor(r -> daemon(r, "callSerially"));
   static final ExecutorService EVENTS = Executors.newSingleThreadExecutor(r -> daemon(r, "events"));
   static final ScheduledExecutorService LATER = Executors.newSingleThreadScheduledExecutor(r -> daemon(r, "later"));
@@ -110,6 +108,7 @@ public final class Host {
   }
 
   static void paintNow(Canvas c) {
+    if (paused) return;            // giu 'dirty' de ve lai ngay khi quay lai
     synchronized (PAINT) {
       // giu toi da 2 khung chua ve xong tren GPU
       long t0 = System.currentTimeMillis();
@@ -137,8 +136,19 @@ public final class Host {
         t.printStackTrace();
       }
       post(Host::swap);
+      // do toc do ve (bat bang -Dlt.fps=true)
+      if (FPS_LOG) {
+        long now = System.currentTimeMillis();
+        fpsN++; fpsMs += now - lastPaint; if (now - lastPaint > fpsMax) fpsMax = now - lastPaint;
+        if (now - fpsT0 >= 2000) {
+          System.out.println("[HD] fps " + (fpsN * 1000 / Math.max(1, now - fpsT0)) + " ve tb " + (fpsMs / Math.max(1, fpsN)) + "ms max " + fpsMax + "ms");
+          fpsT0 = now; fpsN = 0; fpsMs = 0; fpsMax = 0;
+        }
+      }
     }
   }
+  static final boolean FPS_LOG = Boolean.getBoolean("lt.fps");
+  static long fpsT0, fpsMs, fpsMax; static int fpsN;
 
   /** Luong GL: khung vua ve xong thanh 'front'. */
   static void swap() {
@@ -171,6 +181,8 @@ public final class Host {
     Gr.batch.draw(front.getColorBufferTexture(), 0, 0, front.getWidth(), front.getHeight(), 0, 0, front.getWidth(), front.getHeight(), false, FLIP);
     Gr.batch.end();
     Gr.batch.enableBlending();
+    Joystick.update();
+    Joystick.draw(Gr.batch, w, h);
     String p = shotReq;
     if (p != null) {
       shotReq = null;
@@ -197,6 +209,17 @@ public final class Host {
     shotDone = new CountDownLatch(1);
     shotReq = path;
     try { shotDone.await(5, TimeUnit.SECONDS); } catch (InterruptedException e) { }
+  }
+
+  /** Luong GL: ung dung bi an (chuyen app, tat man hinh). Game van chay (giu ket noi), chi dung ve. */
+  public static void pause() {
+    paused = true;            // khung dang ve do (neu co) van nam trong hang doi, se ve xong khi quay lai
+  }
+
+  /** Luong GL: ung dung hien lai: ve lai ca khung. */
+  public static void resume() {
+    paused = false;
+    dirty = true;
   }
 
   /** Luong GL: cua so doi co. */
@@ -269,8 +292,49 @@ public final class Host {
     if (formShown == d) return;
     List<TextField> fields = fields(d);
     if (fields.isEmpty() || Gdx.input == null) return;
+    // ma game them tung o (append) -> form bao doi nhieu lan; o duoc cham chua co thi doi lan sau
+    int focus = peekFocus();
+    if (focus >= fields.size()) return;
     formShown = d;
+    if (focus >= 0) { takeFocus(); askOnly(d, fields, focus); return; }
     ask(d, fields, 0);
+  }
+
+  /** O nhap ma game danh dau (face.FormDes.hdFocus): nguoi choi cham dung o nao thi chi hoi o do. */
+  static int peekFocus() {
+    try {
+      return Class.forName("face.FormDes").getField("hdFocus").getInt(null);
+    } catch (Throwable t) {
+      return -1;
+    }
+  }
+
+  static void takeFocus() {
+    try {
+      Class.forName("face.FormDes").getField("hdFocus").setInt(null, -1);
+    } catch (Throwable t) { }
+  }
+
+  static boolean isPassword(TextField tf) {
+    if ((tf.getConstraints() & TextField.PASSWORD) != 0) return true;
+    String l = tf.getLabel();
+    return l != null && l.toLowerCase().contains("mật khẩu");
+  }
+
+  /** Hoi rieng o i, xong thi bam OK cua form (khong hoi cac o khac). */
+  static void askOnly(Displayable d, List<TextField> f, int i) {
+    if (current != d) return;
+    TextField tf = f.get(i);
+    Gdx.app.postRunnable(() -> Gdx.input.getTextInput(new Input.TextInputListener() {
+      public void input(String s) { tf.setString(s); formShown = null; fireDefault(d); }
+      public void canceled() { formShown = null; fireBack(d); }
+    }, prompt(d, tf), tf.getString(), "", keyboard(tf)));
+  }
+
+  static Input.OnscreenKeyboardType keyboard(TextField tf) {
+    return isPassword(tf) ? Input.OnscreenKeyboardType.Password
+        : (tf.getConstraints() & 0xffff) == TextField.NUMERIC || (tf.getConstraints() & 0xffff) == TextField.PHONENUMBER
+            ? Input.OnscreenKeyboardType.NumberPad : Input.OnscreenKeyboardType.Default;
   }
 
   static List<TextField> fields(Displayable d) {
@@ -286,12 +350,10 @@ public final class Host {
     if (current != d) return;
     if (i >= f.size()) { formShown = null; fireDefault(d); return; }
     TextField tf = f.get(i);
-    boolean pass = (tf.getConstraints() & TextField.PASSWORD) != 0;
     Gdx.app.postRunnable(() -> Gdx.input.getTextInput(new Input.TextInputListener() {
       public void input(String s) { tf.setString(s); ask(d, f, i + 1); }
       public void canceled() { formShown = null; fireBack(d); }
-    }, prompt(d, tf), tf.getString(), "",
-        pass ? Input.OnscreenKeyboardType.Password : (tf.getConstraints() & 0xffff) == TextField.NUMERIC ? Input.OnscreenKeyboardType.NumberPad : Input.OnscreenKeyboardType.Default));
+    }, prompt(d, tf), tf.getString(), "", keyboard(tf)));
   }
 
   static String prompt(Displayable d, TextField tf) {
@@ -339,10 +401,27 @@ public final class Host {
     if (wait <= 0) r.run(); else LATER.schedule(r, wait, TimeUnit.MILLISECONDS);
   }
 
+  static volatile long keyAt;
+
+  /** Phim Back cua Android: nhu phim mem phai (dong cua so / tro ve). Goi tu AndroidLauncher. */
+  public static void backKey() {
+    key(-7, true);
+    key(-7, false);
+  }
+
   static void key(int k, boolean down) {
     Displayable d = current;
     if (k == 0 || !(d instanceof Canvas)) return;
-    EVENTS.execute(() -> { if (down) ((Canvas) d).hdKeyPressed(k); else ((Canvas) d).hdKeyReleased(k); });
+    if (down) {
+      keyAt = System.currentTimeMillis();
+      EVENTS.execute(() -> ((Canvas) d).hdKeyPressed(k));
+      return;
+    }
+    // Phim Back cua Android (va phim gui tu adb) bao nhan + nha cung luc: giu "nhan" it nhat MIN_PRESS
+    // de game kip thay trong mot khung hinh (giong cham man hinh), neu khong cua so khong dong.
+    long wait = keyAt + MIN_PRESS - System.currentTimeMillis();
+    Runnable r = () -> EVENTS.execute(() -> ((Canvas) d).hdKeyReleased(k));
+    if (wait <= 0) r.run(); else LATER.schedule(r, wait, TimeUnit.MILLISECONDS);
   }
 
   public static final InputAdapter INPUT = new InputAdapter() {
@@ -357,25 +436,44 @@ public final class Host {
       key(Keys.from(k, shift), false);
       return true;
     }
-    @Override public boolean touchDown(int x, int y, int p, int b) { if (p == 0) pointerDown(lx(x), ly(y)); return true; }
-    @Override public boolean touchUp(int x, int y, int p, int b) { if (p == 0) pointerUp(lx(x), ly(y)); return true; }
+    // ngon tay giu phim di chuyen ao khong gui cho game; ngon tay con lai (ngon dau tien cham ngoai joystick) la con tro cua game
+    int gameP = -1;
+    @Override public boolean touchDown(int x, int y, int p, int b) {
+      if (Joystick.down(x, y, p, Gdx.graphics.getWidth(), Gdx.graphics.getHeight())) return true;
+      if (gameP != -1 && gameP != p) return true;
+      gameP = p;
+      pointerDown(lx(x), ly(y));
+      return true;
+    }
+    @Override public boolean touchUp(int x, int y, int p, int b) {
+      if (Joystick.up(p)) return true;
+      if (p != gameP) return true;
+      gameP = -1;
+      pointerUp(lx(x), ly(y));
+      return true;
+    }
     @Override public boolean touchDragged(int x, int y, int p) {
+      if (Joystick.drag(x, y, p, Gdx.graphics.getWidth(), Gdx.graphics.getHeight())) return true;
       Displayable d = current;
-      if (p == 0 && d instanceof Canvas) { int X = lx(x), Y = ly(y); EVENTS.execute(() -> ((Canvas) d).hdPointerDragged(X, Y)); }
+      if (p == gameP && d instanceof Canvas) { int X = lx(x), Y = ly(y); EVENTS.execute(() -> ((Canvas) d).hdPointerDragged(X, Y)); }
       return true;
     }
   };
 
   // ------------------------------------------------------------------ dieu khien kiem thu qua tep (-Dlt.ctl)
   static void startCtl(String file) {
-    Path p = Paths.get(file);
+    final java.io.File p = new java.io.File(file);
     Thread t = new Thread(() -> {
       while (true) {
         try {
           Thread.sleep(150);
-          if (!Files.exists(p)) continue;
-          List<String> lines = Files.readAllLines(p, StandardCharsets.UTF_8);
-          Files.delete(p);
+          if (!p.exists()) continue;
+          List<String> lines = new ArrayList<>();
+          try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(new java.io.FileInputStream(p), "UTF-8"))) {
+            String l;
+            while ((l = r.readLine()) != null) lines.add(l);
+          }
+          p.delete();
           for (String l : lines) ctl(l.trim());
         } catch (Throwable e) {
           System.out.println("[CTL] loi: " + e);
@@ -392,8 +490,11 @@ public final class Host {
     String arg = a.length > 1 ? a[1] : "";
     Displayable d = current;
     switch (a[0]) {
-      case "shot": shot(Paths.get(arg).toAbsolutePath().toString()); break;
+      case "shot": shot(new java.io.File(arg).getAbsolutePath()); break;
       case "wait": Thread.sleep(Long.parseLong(arg)); break;
+      case "touch": { String[] q = arg.split(" "); INPUT.touchDown(Integer.parseInt(q[0]), Integer.parseInt(q[1]), 0, 0); break; }
+      case "drag": { String[] q = arg.split(" "); INPUT.touchDragged(Integer.parseInt(q[0]), Integer.parseInt(q[1]), 0); break; }
+      case "release": { String[] q = arg.split(" "); INPUT.touchUp(Integer.parseInt(q[0]), Integer.parseInt(q[1]), 0, 0); break; }
       case "key": { int k = Integer.parseInt(arg); key(k, true); Thread.sleep(60); key(k, false); break; }
       case "tap": {
         String[] xy = arg.split(" ");

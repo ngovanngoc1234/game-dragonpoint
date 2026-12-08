@@ -1,0 +1,141 @@
+# Build ban iOS (RoboVM) tren may Mac cua GitHub va tai len TestFlight.
+# Chay tay: tab Actions > "iOS TestFlight" > Run workflow.
+# Can (mot lan):
+#  - Secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (noi dung file AuthKey_XXXX.p8 ma hoa base64), tuy chon LT_SERVER (IP:7000)
+#  - Nhanh claude/ios-assets (khong lien quan lich su code) chua 2 tep chia nho <50 MB + SHA256SUMS:
+#      android-assets.zip      = noi dung mobile/android/assets (tao bang python tools/pack_android_assets.py)
+#      LongTinh_DangNhap.jar   = client/LongTinh_DangNhap.jar
+#  - Ung dung vn.longtinh.mobile da tao tren App Store Connect
+# Huong dan day du: mobile/README.md muc iOS / TestFlight.
+name: iOS TestFlight
+
+on:
+  # day len nhanh nay cung tu build (khi da co secrets) - dung truoc khi quy trinh vao main
+  push:
+    branches: ['claude/project-thread-azqrmy', 'claude/project-thread-widiof']
+    paths: ['.github/workflows/ios-testflight.yml', 'mobile/**', 'source/client_src/**']
+  workflow_dispatch:
+    inputs:
+      server:
+        description: 'Dia chi may chu cho iPhone (IP:7000). De trong = dung secret LT_SERVER'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    runs-on: macos-26
+    timeout-minutes: 120
+    env:
+      HAS_KEY: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_KEY_P8 != '' }}
+    steps:
+      - name: Kiem tra secrets
+        if: env.HAS_KEY != 'true'
+        run: echo "::warning::Chua co secrets ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_P8 -> chi build thu (khong ky, khong tai len). Xem mobile/README.md"
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Chon Xcode 26 moi nhat
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          echo "Dung $X"
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
+
+      - name: Tai anh HD va jar game (nhanh claude/ios-assets)
+        run: |
+          set -e
+          git clone -q --depth 1 --branch claude/ios-assets "https://github.com/$GITHUB_REPOSITORY.git" /tmp/ios-assets
+          cd /tmp/ios-assets
+          cat android-assets.zip.part* > android-assets.zip
+          cat LongTinh_DangNhap.jar.part* > LongTinh_DangNhap.jar
+          shasum -a 256 -c SHA256SUMS
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p client mobile/android/assets
+          mv /tmp/ios-assets/LongTinh_DangNhap.jar client/
+          unzip -q -o /tmp/ios-assets/android-assets.zip -d mobile/android/assets
+          if [ -d mobile/android/assets/assets/assets-hd ]; then mv mobile/android/assets/assets/* mobile/android/assets/ && rmdir mobile/android/assets/assets; fi
+          test -f mobile/android/assets/assets-hd/index.tsv || { echo "::error::android-assets.zip khong dung cau truc (can assets-hd/, fonts/, MANIFEST.MF o goc)"; exit 1; }
+          du -sh mobile/android/assets client/LongTinh_DangNhap.jar
+          echo "REAL_ASSETS=true" >> "$GITHUB_ENV"
+
+      - name: So build tang dan
+        run: sed -i '' "s/^app.build=.*/app.build=${{ github.run_number }}/" mobile/ios/robovm.properties
+
+      - name: Build, ky va tai len TestFlight
+        working-directory: mobile/ios
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          LT_SERVER: ${{ inputs.server != '' && inputs.server || secrets.LT_SERVER }}
+          FASTLANE_SKIP_UPDATE_CHECK: '1'
+          FASTLANE_HIDE_CHANGELOG: '1'
+        run: |
+          chmod +x ../gradlew
+          if [ "$HAS_KEY" != "true" ]; then
+            # build thu: bien dich + lien ket RoboVM cho iPhone that, khong ky
+            cd .. && ./gradlew -PwithIos -PnoAndroid -PiosSkipSigning=true ios:robovmInstall --stacktrace
+            exit 0
+          fi
+          command -v fastlane >/dev/null || brew install fastlane
+          fastlane beta
+
+      - name: Chay thu tren iPhone ao (iOS 26) va chup man hinh
+        if: env.REAL_ASSETS == 'true'
+        continue-on-error: true
+        timeout-minutes: 30
+        working-directory: mobile
+        run: |
+          mkdir -p ios/build/sim
+          ./gradlew -PwithIos -PnoAndroid ios:launchIPhoneSimulator > ios/build/sim/launch.log 2>&1 &
+          GP=$!
+          # cho build xong va game mo (toi da ~20 phut)
+          for i in $(seq 1 120); do
+            sleep 10
+            if xcrun simctl spawn booted launchctl list 2>/dev/null | grep -q 'vn.longtinh.mobile'; then echo "Game da mo sau $((i*10))s"; break; fi
+            kill -0 $GP 2>/dev/null || { echo "Gradle da dung"; break; }
+          done
+          sleep 45
+          xcrun simctl io booted screenshot ios/build/sim/man-hinh-1.png || true
+          sleep 30
+          xcrun simctl io booted screenshot ios/build/sim/man-hinh-2.png || true
+          xcrun simctl spawn booted launchctl list 2>/dev/null | grep -i longtinh || echo "::warning::Game khong con chay tren iPhone ao"
+          kill $GP 2>/dev/null || true
+          tail -60 ios/build/sim/launch.log
+          # anh nho in vao log (de xem khi khong tai duoc artifact)
+          for f in ios/build/sim/man-hinh-*.png; do
+            [ -f "$f" ] || continue
+            sips -s format jpeg -s formatOptions 60 -Z 900 "$f" --out "${f%.png}.jpg" >/dev/null
+            echo "BEGIN-B64 $(basename "${f%.png}.jpg")"; base64 -i "${f%.png}.jpg" | fold -w 4000; echo "END-B64"
+          done
+
+      - name: Giu anh chup iPhone ao (7 ngay)
+        if: always() && env.REAL_ASSETS == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: LongTinh-ios-simulator-${{ github.run_number }}
+          path: mobile/ios/build/sim/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Giu file .ipa (7 ngay)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LongTinh-ios-${{ github.run_number }}
+          path: mobile/ios/build/LongTinh.ipa
+          retention-days: 7
+          if-no-files-found: ignore

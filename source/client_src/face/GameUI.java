@@ -839,9 +839,10 @@ IDefines {
   }
 
   private void drawMainUi(Graphics g) {
-    if (DCanvas.getInstance().blnIsTouch && ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && this.blnIsThis || this.bytDrawType == 1 && this.blnIsThis)) {
-      this.Menukey.drawAnimationFrame(g, 0, 0, this.LeftUpX, this.LeftUpY);
-      this.Menukey.drawAnimationFrame(g, 1, 0, this.RightUpX, this.RightUpY);
+    boolean _selKeys = DCanvas.getInstance().blnIsTouch && ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && this.blnIsThis || this.bytDrawType == 1 && this.blnIsThis);
+    if (_selKeys && !ModernHud.on()) {
+      this.Menukey.drawAnimationFrame(g, 0, 0, this.luX(), this.luY());
+      this.Menukey.drawAnimationFrame(g, 1, 0, this.ruX(), this.ruY());
     }
     if (ModernHud.on()) {
       // Giao dien man hinh chinh kieu moi: thanh ky nang Q W E R T | D F S, chan dung/chat/ban do nho moi
@@ -855,6 +856,12 @@ IDefines {
         this.drawFrightInformation(g);
       }
       ModernHud.draw(g, this);
+      // nut xac nhan / huy khi chon doi tuong: ve sau HUD de khung chat khong che mat
+      if (_selKeys) {
+        this.Menukey.drawAnimationFrame(g, 0, 0, this.luX(), this.luY());
+        this.Menukey.drawAnimationFrame(g, 1, 0, this.ruX(), this.ruY());
+      }
+      if (this.selOnPad()) this.drawTargetButton(g);
       return;
     }
     this.drawSkin(g);
@@ -1389,6 +1396,79 @@ IDefines {
     this.doMoveKey(keyIndex);
   }
 
+  /**
+   * Tam nut xac nhan (v) / huy (x) khi chon doi tuong. Ban dien thoai co cum ky nang: hai nut canh nhau
+   * ngay tren cum ky nang ben phai; khong thi o vi tri cu (hai goc).
+   */
+  private boolean selOnPad() {
+    return this.bytDrawType == 0 && ModernHud.on() && ModernHud.padTopY >= 0;
+  }
+  private int selStep() { return Math.max(38, ModernHud.padUnit); }
+  private int ruX() { return this.selOnPad() ? ModernHud.padRightX - this.selStep() / 2 : this.RightUpX; }
+  private int ruY() { return this.selOnPad() ? ModernHud.padTopY - this.selStep() / 2 : this.RightUpY; }
+  private int luX() { return this.selOnPad() ? ModernHud.padRightX - this.selStep() * 3 / 2 - 6 : this.LeftUpX; }
+  private int luY() { return this.selOnPad() ? this.ruY() : this.LeftUpY; }
+
+  /**
+   * Nut xac nhan (v): voi NPC / ruong / vat pham nhiem vu thi xac nhan nhu cu; voi quai va nguoi choi
+   * khong danh nua (danh chi bang nut Danh) ma chuyen sang muc tieu ke tiep.
+   */
+  private void selConfirm() {
+    byte t = Param.getInstance().bytSelectType;
+    if (ModernHud.actionPad && (t == 2 || t == 3) && !ORPMe.ME.blnStall) {
+      ORPMe.ME.cycleTarget();
+      return;
+    }
+    ORPMe.ME.doLeftKey();
+  }
+
+  private int tgX() { return this.luX() - this.selStep() - 6; }
+  /** Nut doi muc tieu cung hang voi xac nhan/huy, ben trai (hang nam tren ca cum ky nang). */
+  private int tgY() { return this.ruY(); }
+
+  /** Nut doi muc tieu: vong tron toi + tam ngam vang, ben trai nut xac nhan. */
+  private void drawTargetButton(Graphics g) {
+    int cx = this.tgX(), cy = this.tgY(), r = 18;
+    g.setColor(0x000000);
+    g.fillArc(cx - r + 1, cy - r + 2, r * 2, r * 2, 0, 360);
+    g.setColor(0xF2D28A);
+    g.fillArc(cx - r, cy - r, r * 2, r * 2, 0, 360);
+    g.setColor(0x3A2414);
+    g.fillArc(cx - r + 2, cy - r + 2, r * 2 - 4, r * 2 - 4, 0, 360);
+    g.setColor(0xFFD35A);
+    int c = r - 7;
+    g.drawArc(cx - c, cy - c, c * 2, c * 2, 0, 360);
+    g.drawArc(cx - c + 1, cy - c + 1, c * 2 - 2, c * 2 - 2, 0, 360);
+    g.fillRect(cx - 1, cy - r + 4, 3, 7);
+    g.fillRect(cx - 1, cy + r - 11, 3, 7);
+    g.fillRect(cx - r + 4, cy - 1, 7, 3);
+    g.fillRect(cx + r - 11, cy - 1, 7, 3);
+    g.setColor(0xFF5A3C);
+    g.fillArc(cx - 2, cy - 2, 5, 5, 0, 360);
+  }
+
+  /** Ve icon + hoi chieu cua o phim tat thu slot (0 = Q ...) tai (x, y) canh s. */
+  public void drawHotbarSlot(Graphics g, int slot, int x, int y, int s) {
+    this.drawShortcutSlot(g, x, y, s, this.hotbarShortcutIndex(slot));
+  }
+
+  /** Ten ngan cua o phim tat (ten ky nang), "" neu khong co. Dung cho nhan duoi o ky nang ban dien thoai. */
+  public String hotbarLabel(int slot) {
+    try {
+      int idx = this.hotbarShortcutIndex(slot);
+      Param p = Param.getInstance();
+      if (idx < 0 || p.intShortcutKeys == null || idx >= p.intShortcutKeys.length
+          || p.intShortcutKeys[idx] == null || p.intShortcutKeys[idx].length <= 4) return "";
+      if (p.intShortcutKeys[idx][4] == 2) {
+        SkillObject so = this.hotbarSkill(idx);
+        if (so == null) so = (SkillObject) p.vSkillList.elementAt(p.intShortcutKeys[idx][3]);
+        return so != null && so.strName != null ? so.strName : "";
+      }
+    } catch (Exception e) {
+    }
+    return "";
+  }
+
   public void drawModernHotbar(Graphics g, int x, int y, int s, int gap) {
     boolean big = s >= 34;
     for (int i = 0; i < HOTBAR_SLOTS; i++) {
@@ -1588,6 +1668,15 @@ IDefines {
   }
 
   public void drawSmallMap(Graphics g) {
+    // dang tai ban do the gioi tu may chu (anh chua co): giu ban do khu vuc lam nen, khong loe ra canh game
+    boolean _waitWorld = this.bytMapState == 2 && Map.getInstance().imgWorldMap == null && Map.getInstance().imgAreaMap != null;
+    if (_waitWorld && this.sprSmallMapIcon != null) {
+      g.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+      g.setColor(0x1A120C);
+      g.fillRect(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+      Map.getInstance().imgAreaMap.drawAnimationFrame(g, 0, 0, -Param.getInstance().SMALL_MAP_CAMERAX, -Param.getInstance().SMALL_MAP_CAMERAY);
+      return;
+    }
     if ((this.bytMapState == 1 && Map.getInstance().imgAreaMap != null || this.bytMapState == 2 && Map.getInstance().imgWorldMap != null) && this.sprSmallMapIcon != null) {
       // nen toi phu ca man hinh (anh ban do co the nho hon man hinh va duoc can giua)
       g.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
@@ -1615,7 +1704,9 @@ IDefines {
           }
         }
       }
-      DCanvas.getInstance().drawSoftkey(g, this.bytsButtonType[0], this.bytsButtonType[1], this.bytsButtonType[2], this.blnIsThis);
+      if (DCanvas.getInstance().UHandle == null) {   // menu Thao Tac dang mo ve nut cua no o cung cho
+        DCanvas.getInstance().drawSoftkey(g, this.bytsButtonType[0], this.bytsButtonType[1], this.bytsButtonType[2], this.blnIsThis);
+      }
     }
   }
 
@@ -3389,17 +3480,33 @@ IDefines {
 
   public void pointerLogic() {
     byte _bufftype;
+    // nut chon/huy muc tieu (✓ ✗) ve de len khung chat cua HUD moi: xet truoc HUD de cham trung nut
+    if (this.bytDrawType == 0 && (Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall)) {
+      if (getInstance().bytsButtonType[2] == 2 && DCanvas.getInstance().IsPointerDown(this.ruX() - 16, this.ruY() - 16, 32, 32)) {
+        ORPMe.ME.doRightKey();
+        return;
+      }
+      if (DCanvas.getInstance().IsPointerDown(this.luX() - 16, this.luY() - 16, 32, 32)) {
+        this.selConfirm();
+        return;
+      }
+    }
+    // nut doi muc tieu (dien thoai): moi lan cham chon doi tuong ke tiep gan nhan vat
+    if (this.selOnPad() && DCanvas.getInstance().IsPointerDown(this.tgX() - 20, this.tgY() - 20, 40, 40)) {
+      ORPMe.ME.cycleTarget();
+      return;
+    }
     if (this.bytDrawType == 0 && ModernHud.touch(this)) {
       return;
     }
     switch (this.bytDrawType) {
     case 0:
-      if ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && DCanvas.getInstance().IsPointerDown(this.RightUpX - 16, this.RightUpY - 16, 32, 32)) {
+      if ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && DCanvas.getInstance().IsPointerDown(this.ruX() - 16, this.ruY() - 16, 32, 32)) {
         if (getInstance().bytsButtonType[2] == 2) {
           ORPMe.ME.doRightKey();
         }
-      } else if ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && DCanvas.getInstance().IsPointerDown(this.LeftUpX - 16, this.LeftUpY - 16, 32, 32)) {
-        ORPMe.ME.doLeftKey();
+      } else if ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && DCanvas.getInstance().IsPointerDown(this.luX() - 16, this.luY() - 16, 32, 32)) {
+        this.selConfirm();
       } else if (DCanvas.getInstance().IsPointerDown(this.LeftDownX - 16, this.LeftDownY - 16, 32, 32)) {
         DCanvas.getInstance().buttonRightFlash = 1;
         DCanvas.getInstance().buttonRightFlash = 0;

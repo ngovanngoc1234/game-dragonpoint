@@ -473,9 +473,30 @@ public class ORole {
         String encode = this.getRoleSpriteEncode(skill.bytSkillPicId);
         QSprite sprSkill = (QSprite) this.htNextSkill.get(encode);
         if (sprSkill != null) {
-          sprSkill.drawAnimation(g, xoff, yoff);
+          drawFx(g, sprSkill, xoff, yoff);
         }
       }
+    }
+  }
+
+  /** He so phong hieu ung ky nang (ban HD/dien thoai): quai to, hieu ung goc nho va nhanh nen kho thay. */
+  public static double FX_SCALE = 2.0;
+  /** Hieu ung ky nang chay cham FX_SLOW lan (2 = moi khung hinh giu 2 nhip) de nhin ro hon. 1 = toc do goc. */
+  public static int FX_SLOW = 2;
+
+  /** Ve sprite hieu ung ky nang phong FX_SCALE quanh diem neo (x, y). Ban J2ME (khong ho tro phong) ve nhu cu. */
+  public static void drawFx(Graphics g, QSprite spr, int x, int y) {
+    final int B = 640, LIFT = 36;   // phong quanh than (tren chan ~LIFT) de hieu ung khong bi day len khoi dau
+    int cy = y - LIFT;
+    if (FX_SCALE > 1.01 && base.HdWorld.boxBegin(g, x - B, cy - B, 2 * B, 2 * B, FX_SCALE)) {
+      int c = (int) Math.round(B / FX_SCALE);
+      try {
+        spr.drawAnimation(g, c, c + LIFT);
+      } finally {
+        base.HdWorld.boxEnd(g);
+      }
+    } else {
+      spr.drawAnimation(g, x, y);
     }
   }
 
@@ -503,7 +524,10 @@ public class ORole {
             String encodeId = this.getRoleSpriteEncode(skill.bytSkillPicId);
             QSprite sprSkill = (QSprite) this.htNextSkill.get(encodeId);
             if (sprSkill != null) {
-              sprSkill.update();
+              if (++skill.fxSub >= FX_SLOW) {
+                skill.fxSub = 0;
+                sprSkill.update();
+              }
               if (this.checkSpriteDone(encodeId)) {
                 DebugFrame.getInstance().logIn("怪物被打技能完成:" + encode);
                 this.setSpriteDone(encodeId);
@@ -1409,6 +1433,15 @@ public class ORole {
     } else {
       return layer == 2 ? 11 : -1;
     }
+  }
+
+  /**
+   * Ten phai theo ma phai server (EVocation): 1-4 phai goc, 5-20 phai chuyen chuc (Luc Si Kim Cang = 5 ...).
+   * Bang ROLE_OCCU_NAME co them "Hien Gia" o vi tri 5 (chi dung o man tao nhan vat) nen phai chuyen chuc lech 1.
+   */
+  public static String getVocName(int voc) {
+    if (voc >= 5 && voc < IRoleDefine.ROLE_OCCU_NAME.length) return IRoleDefine.ROLE_OCCU_NAME[voc];
+    return getOccName((byte) voc);
   }
 
   public static String getOccName(byte _occIndex) {

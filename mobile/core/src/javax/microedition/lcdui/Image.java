@@ -64,7 +64,7 @@ public class Image {
       throw new IllegalArgumentException("anh loi");
     }
     Image im = new Image(rgba(raw));
-    String sha = Hd.sha1(d, o, l);
+    String sha = Hd.key(Hd.sha1(d, o, l));
     if (Hd.has(sha)) im.sha = sha;
     return im;
   }

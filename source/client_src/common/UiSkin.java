@@ -145,6 +145,8 @@ public final class UiSkin {
     lockedSlot(x, y, s);
     if (price <= 0) return;
     String t = price + " Xu";
+    // chu nho van tran o o hep (vd man hinh dien thoai): bo chu "Xu", chi de so
+    if (Macro.font.stringWidth(t) * 0.62 > s - 6) t = String.valueOf(price);
     smallCenterText(t, x, y + s - (int) (Macro.FONTHEIGHT * 0.7) - 2, s, (int) (Macro.FONTHEIGHT * 0.7), 0xC9B48A, 0.62);
   }
 
@@ -220,6 +222,48 @@ public final class UiSkin {
     g.setColor(0xFFF1C8);
     g.drawLine(x + 4, y + 1, x + w - 5, y + 1);
     smallCenterText(label, x, y, w, h, BTN_TEXT, BTN_K);
+  }
+
+  /**
+   * Nut menu lon (man dang nhap...): nut dang chon = vang sang, nut khac = nen toi trong vien vang.
+   * Chu dam co chu thuong (khong thu nho) cho de doc tren dien thoai.
+   */
+  public static void menuButton(int x, int y, int w, int h, String label, boolean selected) {
+    bigButton(x, y, w, h, label, selected, false);
+  }
+
+  /** Nut vang lon chu dam (Xac Nhan / Tro Ve...): pressed = dang bam. */
+  public static void goldButton(int x, int y, int w, int h, String label, boolean pressed) {
+    bigButton(x, y, w, h, label, true, pressed);
+  }
+
+  private static void bigButton(int x, int y, int w, int h, String label, boolean selected, boolean pressed) {
+    Graphics g = g();
+    javax.microedition.lcdui.Font old = g.getFont();
+    javax.microedition.lcdui.Font bold = javax.microedition.lcdui.Font.getFont(old.getFace(), javax.microedition.lcdui.Font.STYLE_BOLD, old.getSize());
+    g.setColor(0x000000);
+    g.fillRoundRect(x + 2, y + 3, w, h, 12, 12);            // bong do
+    boolean drawn = selected ? part(pressed ? "button_pressed" : "button", x, y, w, h) : part("section", x, y, w, h);
+    if (!drawn) {
+      g.setColor(selected ? 0xF2C463 : 0x6A4A2E);
+      g.fillRoundRect(x, y, w, h, 12, 12);
+      g.setColor(selected ? 0xC8923F : 0x2A1C12);
+      g.fillRoundRect(x + 2, y + 2, w - 4, h - 4, 10, 10);
+    }
+    if (label == null) return;
+    g.setFont(bold);
+    int tw = bold.stringWidth(label), th = bold.getHeight();
+    int tx = x + ((w - tw) >> 1), ty = y + ((h - th) >> 1);
+    if (selected) {
+      g.setColor(themeColor("button_text", BTN_TEXT));
+      g.drawString(label, tx, ty, Graphics.TOP | Graphics.LEFT);
+    } else {
+      g.setColor(0x000000);
+      g.drawString(label, tx + 1, ty + 1, Graphics.TOP | Graphics.LEFT);
+      g.setColor(TEXT);
+      g.drawString(label, tx, ty, Graphics.TOP | Graphics.LEFT);
+    }
+    g.setFont(old);
   }
 
   /** Chu nho (he so k) dat giua vung; ban khong ho tro phong thi ve co thuong. */
@@ -848,9 +892,20 @@ public final class UiSkin {
     if (label != null) {
       shadowText(label, x + 3, y + ((h - Macro.FONTHEIGHT) >> 1), 0xFFFFFF);
     }
+    // so lon khong de len chu HP/MP: rut gon (197K), van chat thi chi hien gia tri hien tai
+    int room = w - h - 2 - (label != null ? Macro.font.stringWidth(label) + 8 : 3);
     String num = value + " / " + max;
+    if (Macro.font.stringWidth(num) > room) num = shortNum(value) + "/" + shortNum(max);
+    if (Macro.font.stringWidth(num) > room) num = shortNum(value);
     int tw = Macro.font.stringWidth(num);
     shadowText(num, x + w - h - 2 - tw, y + ((h - Macro.FONTHEIGHT) >> 1), 0xFFFFFF);
+  }
+
+  /** 43884 -> 43.8K, 1250000 -> 1.2M (so nho giu nguyen). */
+  public static String shortNum(int v) {
+    if (v < 10000) return String.valueOf(v);
+    if (v < 1000000) return (v / 1000) + (v < 100000 ? "." + (v / 100) % 10 : "") + "K";
+    return (v / 1000000) + "." + (v / 100000) % 10 + "M";
   }
 
   /** Chu co bong den cho de doc tren nen game. */

@@ -1,0 +1,56 @@
+// Ban iOS (RoboVM/MobiVM). CHI build duoc tren may Mac co Xcode; tren Windows module nay khong duoc nap
+// (xem settings.gradle). Huong dan: mobile/README.md muc iOS.
+buildscript {
+  repositories { mavenCentral() }
+  dependencies { classpath "com.mobidevelop.robovm:robovm-gradle-plugin:$robovmVersion" }
+}
+apply plugin: 'java'
+apply plugin: 'robovm'
+
+// Dia chi may chu dang nhap cho iPhone: -Pserver=IP:7000 ; bo giao dien: -Ptheme=modern
+def server = project.findProperty('server') ?: '192.168.100.10:7000'
+def theme = project.findProperty('theme') ?: 'modern'
+def genDir = layout.buildDirectory.dir('gen/ios')
+tasks.register('genIosConfig') {
+  inputs.property('server', server)
+  inputs.property('theme', theme)
+  outputs.dir genDir
+  doLast {
+    def f = genDir.get().file('lt/gdx/ios/IosConfig.java').asFile
+    f.parentFile.mkdirs()
+    f.text = "package lt.gdx.ios;\n/** Sinh tu ios/build.gradle */\nfinal class IosConfig {\n  static final String SERVER = \"${server}\";\n  static final String THEME = \"${theme}\";\n}\n"
+  }
+}
+sourceSets { main { java { srcDirs = ['src', genDir] } } }
+compileJava {
+  dependsOn 'genIosConfig'
+  options.encoding = 'UTF-8'
+  options.release = 8
+}
+ext { mainClassName = 'lt.gdx.ios.IOSLauncher' }
+
+robovm {
+  // Ky ban cai len may/TestFlight: -PiosSignIdentity="Apple Distribution" -PiosProvisioningProfile=<UUID hoac ten>
+  // (quy trinh GitHub Actions ios-testflight.yml tu tao chung chi + profile bang khoa App Store Connect API)
+  if (project.hasProperty('iosSignIdentity')) iosSignIdentity = project.property('iosSignIdentity')
+  if (project.hasProperty('iosProvisioningProfile')) iosProvisioningProfile = project.property('iosProvisioningProfile')
+  if (project.findProperty('iosSkipSigning') == 'true') iosSkipSigning = true
+  archs = 'arm64'
+}
+
+dependencies {
+  implementation project(':core')
+  implementation "com.mobidevelop.robovm:robovm-rt:$robovmVersion"
+  implementation "com.mobidevelop.robovm:robovm-cocoatouch:$robovmVersion"
+  // iOS dung libGDX moi hon (iosGdxVersion, hop voi MobiVM 3.x / Xcode 26); Android/desktop giu gdxVersion
+  implementation "com.badlogicgames.gdx:gdx:$iosGdxVersion"
+  implementation "com.badlogicgames.gdx:gdx-freetype:$iosGdxVersion"
+  implementation "com.badlogicgames.gdx:gdx-backend-robovm-metalangle:$iosGdxVersion"
+  implementation "com.badlogicgames.gdx:gdx-platform:$iosGdxVersion:natives-ios"
+  implementation "com.badlogicgames.gdx:gdx-freetype-platform:$iosGdxVersion:natives-ios"
+}
+
+launchIPhoneSimulator.dependsOn build
+launchIPadSimulator.dependsOn build
+launchIOSDevice.dependsOn build
+createIPA.dependsOn build

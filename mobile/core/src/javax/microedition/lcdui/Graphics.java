@@ -65,6 +65,21 @@ public class Graphics {
     });
   }
 
+  /**
+   * Nhu emit nhung khong dat vung cat GL: dung cho hinh da tu cat theo vung cat (region t==0).
+   * Diem anh phu boi hinh da cat trung voi vung cat lam tron, nen bo scissor khong doi ket qua,
+   * nhung cac o lien tiep cua mot tam ghep (ban do, nhan vat) gop duoc thanh mot lan ve thay vi
+   * flush moi o (ban do the gioi hang nghin o -> do may).
+   */
+  private void emitFree(Draw d) {
+    final Object t = target;
+    if (cW() <= 0 || cH() <= 0) return;
+    Host.post(() -> {
+      Gr.use(t, 0, 0, -1, -1);
+      d.draw();
+    });
+  }
+
   private interface Draw { void draw(); }
 
   public void boxScale(int x, int y, int w, int h, double k) {
@@ -251,12 +266,15 @@ public class Graphics {
   }
 
   // ------------------------------------------------------------------ chu
-  public void drawString(String s, int x, int y, int a) {
-    if (s == null || s.isEmpty()) return;
+  public void drawString(String s0, int x, int y, int a) {
+    if (s0 == null || s0.isEmpty()) return;
+    final String s = Font.ascii(s0);  // dau cau toan khoang -> ASCII (phong khong co)
     Font f = font;
     int w = f.stringWidth(s);
     // canh map phong to: chu (ten NPC, quai...) chi to them toi da TEXT_ZOOM_MAX lan, giu nguyen diem neo
     double tb = base > base0 * TEXT_ZOOM_MAX ? base0 * TEXT_ZOOM_MAX : base;
+    // chu trong canh map (ten NPC/quai/nguoi choi) nho hon chu giao dien de khong de len nhau
+    if (zoomSave != null && boxStack.isEmpty() && tb > base0 * WORLD_TEXT) tb = base0 * WORLD_TEXT;
     float adx = X(x), ady = Y(y);
     float wd = (float) (w * tb);
     float dx0 = (a & HCENTER) != 0 ? adx - wd / 2 : (a & RIGHT) != 0 ? adx - wd : adx;
@@ -307,6 +325,20 @@ public class Graphics {
 
   /** Ve vung (xs,ys,w,h) cua anh, bien doi t, vao o (xd,yd) kich thuoc (dw,dh) logic. */
   private void region(Image i, double xs, double ys, double w, double h, int t, double xd, double yd, double dw, double dh) {
+    if (t == 0) {
+      // ve ca anh ghep kem setClip (cach J2ME cat mot o tu tam ghep): chi ve phan nam trong vung cat, nhu ve mot vung con.
+      // Nho vay buoc lui nua diem anh ben duoi giu cho loc tuyen tinh khong lay mau o ben canh trong tam ghep
+      // (vet ke mo giua cac o khi he so man hinh khac 1).
+      double gx = xd + tx, gy = yd + ty;
+      double L = Math.max(gx, ax), R = Math.min(gx + dw, ax + aw), T = Math.max(gy, ay), B = Math.min(gy + dh, ay + ah);
+      if (R <= L || B <= T) return;
+      if (L > gx || R < gx + dw || T > gy || B < gy + dh) {
+        double kx = w / dw, ky = h / dh;
+        xs += (L - gx) * kx; ys += (T - gy) * ky;
+        w = (R - L) * kx; h = (B - T) * ky;
+        xd = L - tx; yd = T - ty; dw = R - L; dh = B - T;
+      }
+    }
     double[] m = Gfx.trans(t, w, h);
     double sx = dw / (Gfx.swaps(t) ? h : w), sy = dh / (Gfx.swaps(t) ? w : h);
     double[][] sc = { { 0, 0 }, { w, 0 }, { w, h }, { 0, h } };
@@ -323,22 +355,27 @@ public class Graphics {
     }
     final int wf = want();
     final float fxs = (float) xs, fys = (float) ys, fw = (float) w, fh = (float) h;
-    emit(() -> {
+    Draw dr = () -> {
       Image.Src s = i.source(wf);
       Texture tx0 = s.t;
       float tw = tx0.getWidth(), th = tx0.getHeight();
       if (DBG_NEAREST && s.flipV) tx0.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
       float u0 = (s.ox + fxs) * s.f / tw, u1 = (s.ox + fxs + fw) * s.f / tw;
       float v0 = (s.oy + fys) * s.f / th, v1 = (s.oy + fys + fh) * s.f / th;
-      // lui nua diem anh vao trong: loc tuyen tinh khong lay mau o vung ke ben (vet ke giua cac o gach)
-      float in = 0.5f;
+      // ve mot phan cua texture (o trong tam ghep): lui nua diem anh vao trong de loc tuyen tinh khong lay mau o ben canh.
+      // ve ca texture (thuong kem setClip de cat o): KHONG lui, neu khong anh bi gian lech toi nua diem anh
+      // va canh cac o cat ra lo vet ke (man dang nhap: title.png 710x415 ve tung o bang clip).
+      boolean sub = u0 > 1e-4f || v0 > 1e-4f || u1 < 1 - 1e-4f || v1 < 1 - 1e-4f;
+      float in = sub ? 0.5f : 0f;
       float iu = Math.min(in / tw, (u1 - u0) / 2), iv = Math.min(in / th, (v1 - v0) / 2);
       u0 += iu; u1 -= iu; v0 += iv; v1 -= iv;
       if (s.flipV) { v0 = 1 - v0; v1 = 1 - v1; }
       float wc = Gr.color(0xFFFFFF, 1f);
       Gr.tex(tx0, dp[0], dp[1], u0, v0, dp[2], dp[3], u1, v0, dp[4], dp[5], u1, v1, dp[6], dp[7], u0, v1, wc);
-    });
+    };
+    if (t == 0 && FREE_CLIP) emitFree(dr); else emit(dr);
   }
+  static final boolean FREE_CLIP = !"false".equals(System.getProperty("lt.freeclip"));
 
   public static double ICON_FILL = 0.8;
   static final int TRACE_X = Integer.getInteger("lt.tracex", -1);
@@ -346,6 +383,8 @@ public class Graphics {
   static final boolean DBG_NEAREST = Boolean.getBoolean("lt.nearest");
   /** chu trong canh map phong to khong to hon base0 * TEXT_ZOOM_MAX */
   public static double TEXT_ZOOM_MAX = 1.1;
+  /** co chu trong canh map so voi chu giao dien (APK chu giao dien 18px -> ten trong map ~14px) */
+  public static double WORLD_TEXT = Double.parseDouble(System.getProperty("lt.worldtext", "0.78"));
 
   public boolean hdIcon(Image i, int x, int y, int s) { return hdIcon(i, x, y, s, ICON_FILL); }
 

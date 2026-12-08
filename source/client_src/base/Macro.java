@@ -102,6 +102,11 @@ public class Macro {
   public static final short SENDSKILLTIME = 500;
   public static String VERSION;
   public static String CLIENT_VERSION;
+  /** So phien ban hien o man dang nhap: ban APK (AndroidLauncher dat "longtinh.apk"), ban J2ME thi VERSION. Chi de hien thi, khong gui server. */
+  public static String shownVersion() {
+    String v = System.getProperty("longtinh.apk");
+    return v != null && v.length() > 0 ? v : VERSION;
+  }
   public static final String IPADRESS = "10.0.0.172";
   public static int CLIVER;
   public static byte CLIENTTYPE;
@@ -692,7 +697,7 @@ public class Macro {
   public static boolean applyFont(int logW, int logH) {
     int size = fontPref;
     if (size < 0) {
-      if (logW >= 700 && logH >= 440) size = Font.SIZE_LARGE;
+      if (logW >= 700 && logH >= 400) size = Font.SIZE_LARGE;   // 400: dien thoai (khung logic 900x420) van chu lon
       else if (logW >= 460 && logH >= 300) size = Font.SIZE_MEDIUM;
       else size = Font.SIZE_SMALL;
     }

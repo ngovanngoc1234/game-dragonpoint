@@ -701,6 +701,12 @@ public class DCanvas extends Canvas implements Runnable {
     return this.curKeyReleaseState;
   }
 
+  /** Dang o man choi thuong (khong menu / hop thoai / popup): ban di dong hien phim di chuyen ao. */
+  public boolean joystickWanted() {
+    return this.UGameMain instanceof GameUI && this.UMenu == null && this.USystemMenu == null && this.ULoading == null
+        && this.UHandle == null && this.UDialog == null && !this.blnIsFullScreen && !panOn && isCanvas;
+  }
+
   public boolean getCanvasState() {
     return isCanvas;
   }

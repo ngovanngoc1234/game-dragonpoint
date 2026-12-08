@@ -335,6 +335,9 @@ public final class UiSkin {
     Graphics g = g();
     int cx = g.getClipX(), cy = g.getClipY(), cw = g.getClipWidth(), ch = g.getClipHeight();
     if (!base.HdWorld.boxBegin(g, x, y, w, h, k)) {
+      // khong thu nho duoc chu (J2ME): bo phan sau dau cach neu tran o (vd "200 Xu" -> "200")
+      int sp = s.lastIndexOf(' ');
+      if (sp > 0 && Macro.font.stringWidth(s) > w - 2) s = s.substring(0, sp);
       centerText(s, x, y, w, h, color);
       return;
     }

@@ -42,6 +42,11 @@ public final class ModernHud {
   /** So o ky nang quanh nut danh (lay tu thanh phim tat Q W E R ...). */
   public static final int PAD_SKILLS = 4;
   public static final int F_TOGGLE_TOP = 301, F_TOGGLE_BOT = 302;
+  /**
+   * Neo cho nut xac nhan (v) / huy (x) tren dien thoai (toa do man hinh, cap nhat moi khung): dat 2 nut canh nhau,
+   * mep phai = padRightX, mep duoi = padTopY, duong kinh goi y = padUnit. padTopY < 0: chua co cum ky nang.
+   */
+  public static int padTopY = -1, padRightX, padUnit;
   /** Thanh phim tat an/hien (ban dien thoai): mac dinh an cho rong man. */
   private static boolean topOpen = false, botOpen = false;
   private static int hotX, hotY, hotS = 30, hotGap = 3;
@@ -377,6 +382,10 @@ public final class ModernHud {
     int cx = W - 14 - A, cy = rowTop - 10 - A;
     int s = Math.max(26, A * 4 / 5);                     // canh o ky nang
     int R = A + s / 2 + 14;                              // ban kinh vong cung
+    // diem neo (toa do man hinh) cho nut xac nhan / huy dat ngay tren cum ky nang, ben phai
+    padTopY = sc(cy - R - s / 2 - 8);
+    padRightX = sc(W - 8);
+    padUnit = sc(Math.max(18, A * 2 / 3));
     // nut danh thuong
     g.drawImage(padCircle(A, 0x1A120C, 95, 0xF2D28A, 150, 2), cx - A, cy - A, Graphics.TOP | Graphics.LEFT);
     g.drawImage(padCircle(A * 2 / 3, 0x6B1A1C, 120, 0xF2C463, 120, 2), cx - A * 2 / 3, cy - A * 2 / 3, Graphics.TOP | Graphics.LEFT);

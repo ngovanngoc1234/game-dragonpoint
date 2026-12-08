@@ -42,6 +42,7 @@ public final class ModernHud {
   /** So o ky nang quanh nut danh (lay tu thanh phim tat Q W E R ...). */
   public static final int PAD_SKILLS = 5;
   public static final int F_TOGGLE_TOP = 301, F_TOGGLE_BOT = 302;
+  public static final int F_DODGE = 303;        // nut ne: lui nhanh nguoc huong dang nhin
   /**
    * Neo cho nut xac nhan (v) / huy (x) tren dien thoai (toa do man hinh, cap nhat moi khung): dat 2 nut canh nhau,
    * mep phai = padRightX, mep duoi = padTopY, duong kinh goi y = padUnit. padTopY < 0: chua co cum ky nang.
@@ -380,65 +381,113 @@ public final class ModernHud {
 
   /** Mot o ky nang tron: nen mo, icon + hoi chieu tu thanh phim tat, nhan phim nho. */
   private static void padSlot(Graphics g, GameUI ui, int slot, int sx, int sy, int r, int s) {
-    g.drawImage(padCircle(r, 0x1A120C, 90, 0xF2D28A, 120, 2), sx - r, sy - r, Graphics.TOP | Graphics.LEFT);
+    g.drawImage(padCircle(r, 0x1E140C, 205, 0xF2D28A, 230, 2), sx - r, sy - r, Graphics.TOP | Graphics.LEFT);
     int is = s * 3 / 4;
     ui.drawHotbarSlot(g, slot, sx - is / 2, sy - is / 2, is);
+    // nhan duoi o (kieu mau): "Ten[phim]" chu nho, vat qua mep duoi vong tron
+    String name = ui.hotbarLabel(slot);
+    String key = String.valueOf(slot + 1);
+    padLabel(g, name, key, sx, sy + r - 2, 2 * r + 16);
     addBtn(sx - r, sy - r, 2 * r, 2 * r, F_HOTBAR0 + slot);
   }
 
-  /** Nut danh thuong lon goc phai + cac o ky nang xep vong cung ben trai/phia tren; tren hang Tui/Bang/Ban. */
+  /** Nhan chu nho can giua tai (cx, y): ten (cat bot cho vua maxW) + [phim]. */
+  private static void padLabel(Graphics g, String name, String key, int cx, int y, int maxW) {
+    javax.microedition.lcdui.Font old = g.getFont();
+    javax.microedition.lcdui.Font f = javax.microedition.lcdui.Font.getFont(old.getFace(), javax.microedition.lcdui.Font.STYLE_PLAIN, javax.microedition.lcdui.Font.SIZE_SMALL);
+    g.setFont(f);
+    String k = key.length() > 0 ? "[" + key + "]" : "";
+    String t = name == null ? "" : name;
+    while (t.length() > 1 && f.stringWidth(t + k) > maxW) t = t.substring(0, t.length() - 1);
+    String all = t + k;
+    if (all.length() > 0) {
+      int w = f.stringWidth(all);
+      int x = cx - w / 2;
+      g.setColor(0x000000);
+      g.drawString(all, x + 1, y + 1, Graphics.TOP | Graphics.LEFT);
+      g.drawString(all, x - 1, y + 1, Graphics.TOP | Graphics.LEFT);
+      g.setColor(0xFFF2D0);
+      g.drawString(all, x, y, Graphics.TOP | Graphics.LEFT);
+    }
+    g.setFont(old);
+  }
+
+  /** Nut tron nho co chu ben trong (nut ne, icon tien ich hang tren). */
+  private static void padSmall(Graphics g, int x, int y, int rr, String in, String label, int f) {
+    g.drawImage(padCircle(rr, 0x1E140C, 205, 0xF2D28A, 230, 2), x - rr, y - rr, Graphics.TOP | Graphics.LEFT);
+    javax.microedition.lcdui.Font old = g.getFont();
+    javax.microedition.lcdui.Font b = javax.microedition.lcdui.Font.getFont(old.getFace(), javax.microedition.lcdui.Font.STYLE_BOLD, javax.microedition.lcdui.Font.SIZE_MEDIUM);
+    g.setFont(b);
+    UiSkin.shadowText(in, x - b.stringWidth(in) / 2, y - b.getHeight() / 2, 0xFFE9A8);
+    g.setFont(old);
+    if (label != null) padLabel(g, label, "", x, y + rr - 2, 2 * rr + 24);
+    addBtn(x - rr, y - rr, 2 * rr, 2 * rr, f);
+  }
+
+  /**
+   * Vi tri theo anh mau (don vi = px cua anh mau cao 316, goc = tam nut Danh):
+   * phim 1..5 xoan oc tu duoi-trai len tren-phai, 2 o phu ben trai ngoai cung.
+   */
+  private static final int[][] PAD_POS = {
+    {-95, 57}, {-80, 0}, {-48, -55}, {4, -88}, {66, -96},   // phim 1..5
+    {-160, 4}, {-152, 62},                                  // o phu 6, 7
+  };
+
   private static void drawActionPad(Graphics g, GameUI ui, int W, int H, int rowTop, int fh) {
-    // Bo cuc theo mau Rubi gui: nut Danh lon, phim 1..5 noi vong cung tu duoi-trai len tren-phai,
-    // 2 o con lai xen ke o vong ngoai ben trai; hang icon nho (xac nhan/huy...) nam tren cum.
-    int A = Math.max(28, H * 12 / 100);                 // ban kinh nut danh
-    int s = Math.max(24, A * 7 / 10);                    // canh icon ky nang
-    int r = s / 2 + 4;                                   // ban kinh o ky nang
-    int n = Math.min(PAD_SKILLS, GameUI.HOTBAR_SLOTS);   // so o vong trong
-    double a0 = 235, a1 = 80;                            // goc o dau (duoi-trai) -> o cuoi (tren-phai)
-    double stepDeg = (a0 - a1) / Math.max(1, n - 1);
-    int R = A + r + 8;
-    R = Math.max(R, (int) Math.ceil((2 * r + 8) / (2 * Math.sin(Math.toRadians(stepDeg) / 2))));
-    // dat tam sao cho o duoi cung cham day va o phai nhat khong ra ngoai man
-    int cx = W - 6 - Math.max(A, (int) Math.round(Math.cos(Math.toRadians(a1)) * R) + r);
-    int cy = rowTop - 4 - Math.max(A, (int) Math.round(-Math.sin(Math.toRadians(a0)) * R) + r);
-    // nut danh thuong
-    g.drawImage(padCircle(A, 0x1A120C, 95, 0xF2D28A, 150, 2), cx - A, cy - A, Graphics.TOP | Graphics.LEFT);
-    g.drawImage(padCircle(A * 2 / 3, 0x6B1A1C, 120, 0xF2C463, 120, 2), cx - A * 2 / 3, cy - A * 2 / 3, Graphics.TOP | Graphics.LEFT);
+    // ti le: anh mau cao 316 px; dung ~0.68 chieu cao man cho ca cum
+    int k1000 = H * 760 / 316;                            // he so x1000 (ca cum ~0.76 chieu cao man)
+    int A = 40 * k1000 / 1000;                            // ban kinh nut danh
+    int r = Math.max(18, 22 * k1000 / 1000);              // ban kinh o ky nang
+    int s = r * 2 * 3 / 4;                                // canh icon trong o
+    int rd = Math.max(16, 20 * k1000 / 1000);             // nut ne
+    int lh = javax.microedition.lcdui.Font.getFont(0, 0, javax.microedition.lcdui.Font.SIZE_SMALL).getHeight();
+    int safe = Math.max(14, W * 2 / 100);                 // tranh goc bo tron cua dien thoai
+    int cx = W - safe - (78 * k1000 / 1000 + rd);
+    int cy = rowTop - (62 * k1000 / 1000 + r + lh);
+    // nut danh thuong: hinh tron dac + vong
+    g.drawImage(padCircle(A, 0x24160E, 215, 0xF2D28A, 235, 3), cx - A, cy - A, Graphics.TOP | Graphics.LEFT);
+    g.drawImage(padCircle(A * 3 / 4, 0x7A2A1C, 235, 0xF2C463, 200, 2), cx - A * 3 / 4, cy - A * 3 / 4, Graphics.TOP | Graphics.LEFT);
     javax.microedition.lcdui.Font old = g.getFont();
     javax.microedition.lcdui.Font b = javax.microedition.lcdui.Font.getFont(old.getFace(), javax.microedition.lcdui.Font.STYLE_BOLD, old.getSize());
     g.setFont(b);
     String t = "Đánh";
-    int tw = b.stringWidth(t);
-    UiSkin.shadowText(t, cx - tw / 2, cy - b.getHeight() / 2, 0xFFE9A8);
+    UiSkin.shadowText(t, cx - b.stringWidth(t) / 2, cy - b.getHeight() / 2, 0xFFE9A8);
     g.setFont(old);
     addBtn(cx - A, cy - A, 2 * A, 2 * A, F_ATTACK);
-    int top = cy - A;
+    // nut ne ben phai nut Danh
+    padSmall(g, cx + 75 * k1000 / 1000, cy - 18 * k1000 / 1000, rd, "»", "Né", F_DODGE);
+    // cac o ky nang
+    int n = Math.min(PAD_POS.length, GameUI.HOTBAR_SLOTS);
     for (int i = 0; i < n; i++) {
-      double ang = Math.toRadians(a0 - i * stepDeg);
-      int sy = cy - (int) Math.round(Math.sin(ang) * R);
-      padSlot(g, ui, i, cx + (int) Math.round(Math.cos(ang) * R), sy, r, s);
-      top = Math.min(top, sy - r);
+      padSlot(g, ui, i, cx + PAD_POS[i][0] * k1000 / 1000, cy + PAD_POS[i][1] * k1000 / 1000, r, s);
     }
-    // vong ngoai: cac o con lai xen giua phim 1-2, 2-3... (kieu to ong) ben trai
-    int m = GameUI.HOTBAR_SLOTS - n;
-    if (m > 0) {
-      int gap = 2 * r + 8, R2 = R + r;
-      for (; R2 < R + 4 * r; R2++) {
-        double dIn = Math.sqrt((double) R * R + (double) R2 * R2 - 2.0 * R * R2 * Math.cos(Math.toRadians(stepDeg / 2)));
-        double dOut = 2 * R2 * Math.sin(Math.toRadians(stepDeg) / 2);
-        if (dIn >= gap && dOut >= gap) break;
-      }
-      for (int j = 0; j < m; j++) {
-        double ang = Math.toRadians(a0 - stepDeg / 2 - j * stepDeg);
-        int sy = cy - (int) Math.round(Math.sin(ang) * R2);
-        padSlot(g, ui, n + j, cx + (int) Math.round(Math.cos(ang) * R2), sy, r, s);
-        top = Math.min(top, sy - r);
-      }
+    // hang tren (kieu [Y][R][T] cua mau): xac nhan/huy sat phai hang (do phan ve muc tieu ve), tien ich ben trai
+    int unit = Math.max(18, A * 2 / 3);
+    int rowY = cy - 104 * k1000 / 1000;                   // tam hang, tren phim 3, ben trai phim 4
+    int rowRight = cx + (4 - 22 - 10) * k1000 / 1000 - 6; // mep phai hang = ben trai phim 4
+    padTopY = sc(rowY + unit / 2);
+    padRightX = sc(rowRight);
+    padUnit = sc(unit);
+    int ru = Math.max(14, unit / 2);
+    int ux = rowRight - 2 * unit - 16 - ru;
+    String[][] U = { {"T", "Túi"}, {"K", "Kỹ năng"}, {"M", "Bản đồ"} };
+    int[] UF = { F_BAG, F_SKILL, F_MAP };
+    for (int i = 0; i < U.length; i++) {
+      padSmall(g, ux, rowY, ru, U[i][0], U[i][1], UF[i]);
+      ux -= 2 * ru + 22;
     }
-    // diem neo (toa do man hinh): hang icon nho xac nhan/huy nam ngay tren cum, sat phai
-    padTopY = sc(top - 6);
-    padRightX = sc(W - 4);
-    padUnit = sc(Math.max(18, A * 2 / 3));
+  }
+
+  private static java.util.Timer DODGE_TIMER;
+
+  private static void dodge(final DCanvas c) {
+    int d = model.ORPMe.ME != null ? model.ORPMe.ME.bytDirection : 2;
+    final int k = d == 1 ? c.GAME_KEY_DOWN : d == 2 ? c.GAME_KEY_UP : d == 3 ? c.GAME_KEY_RIGHT : c.GAME_KEY_LEFT;
+    c.keyPressed(k);
+    if (DODGE_TIMER == null) DODGE_TIMER = new java.util.Timer();
+    DODGE_TIMER.schedule(new java.util.TimerTask() {
+      public void run() { c.keyReleased(k); }
+    }, 400);
   }
 
   private static void drawTarget(Graphics g, int W, int barH) {
@@ -756,6 +805,8 @@ public final class ModernHud {
         } else if (f == F_ATTACK) {
           // danh thuong = phim OK: chua chon muc tieu thi chon quai gan nhat, da chon thi danh
           c.keyReleased(c.GAME_KEY_OK);
+        } else if (f == F_DODGE) {
+          dodge(c);
         } else if (f >= F_HOTBAR0 && f < F_HOTBAR0 + GameUI.HOTBAR_SLOTS) {
           ui.hotbarPress(f - F_HOTBAR0);
         } else {

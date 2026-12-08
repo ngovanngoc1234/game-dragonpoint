@@ -1461,7 +1461,9 @@ public class DCanvas extends Canvas implements Runnable {
     if (_type && common.UiSkin.enabled()) {
       // nut Xac Nhan / Tro Ve kieu moi: nut vang to, de bam
       int h = Macro.FONTHEIGHT + 8;
-      int y = Macro.SCREEN_HEIGHT - h - 5;
+      // Nut o 2 goc duoi: lui vao trong (tranh goc bo tron cua dien thoai) va nhich len khoi thanh vuot cua Android
+      int edge = Math.max(SOFT_EDGE_MIN, Macro.SCREEN_WIDTH / 30);
+      int y = Macro.SCREEN_HEIGHT - h - SOFT_LIFT;
       int wl = 0, wr = 0;
       // Chi dat nut giua man theo popup trong dung khung hinh popup goi anchorSoftkeys. Truoc day con giu
       // them 2 khung hinh (~0.25 giay) sau khi popup dong: 2 nut cua cua so chinh hien o giua roi moi nhay ve goc.
@@ -1474,20 +1476,25 @@ public class DCanvas extends Canvas implements Runnable {
       }
       if (_wordL != 100) {
         wl = Math.max(92, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL]) + 28);
-        int lx = anch ? softAnchorCX - SOFT_GAP / 2 - wl : 14;
+        int lx = anch ? softAnchorCX - SOFT_GAP / 2 - wl : edge;
         common.UiSkin.goldButton(lx, y, wl, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], this.buttonLeftFlash != 0);
         if (anch) softL = new int[] { lx, y, wl, h };
       }
       if (_wordR != 100) {
         wr = Math.max(92, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 28);
-        int rx = anch ? (_wordL != 100 ? softAnchorCX + SOFT_GAP / 2 : softAnchorCX - wr / 2) : Macro.SCREEN_WIDTH - 14 - wr;
+        int rx = anch ? (_wordL != 100 ? softAnchorCX + SOFT_GAP / 2 : softAnchorCX - wr / 2) : Macro.SCREEN_WIDTH - edge - wr;
         common.UiSkin.goldButton(rx, y, wr, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], this.buttonRightFlash != 0);
         if (anch) softR = new int[] { rx, y, wr, h };
       }
       if (anch && _wordL == 100) softL = null;
       if (anch && _wordR == 100) softR = null;
       if (_wordL != 100 || _wordR != 100) {
+        // GIU NGUYEN pointer_LRKeyW/H: hop thoai nho (PointerDwonSoftKey_Left1/Right1) dung chung 2 so nay,
+        // noi rong ra thi vung Xac Nhan phu len nut Tro Ve cua hop thoai (da gay bam nham nang cap ky nang).
         this.setPointerLRkey(Math.max(wl, wr) + 12, h + 10);
+        // vung cham rieng cho 2 nut goc: tinh tu goc man, phu khoang le + nut + mot chut phia tren
+        softCornerW = edge + Math.max(wl, wr) + 20;
+        softCornerH = h + SOFT_LIFT + 16;
       }
       return;
     }
@@ -1718,6 +1725,9 @@ public class DCanvas extends Canvas implements Runnable {
   // ---- nut Xac Nhan / Tro Ve dat sat duoi popup (popup goi anchorSoftkeys moi khung hinh) ----
   public static final int SOFT_GAP = 24;
   private static int softAnchorCX, softAnchorY;
+  /** Le toi thieu tu mep trai/phai va khoang nhich len tu day man cho 2 nut goc duoi (don vi toa do logic). */
+  private static final int SOFT_EDGE_MIN = 30, SOFT_LIFT = 14;
+  private static int softCornerW, softCornerH;
   private static long softAnchorFrame = -10;
   private static int[] softL, softR;
 
@@ -1739,11 +1749,13 @@ public class DCanvas extends Canvas implements Runnable {
 
   public boolean PointerDwonSoftKey_Left() {
     if (softAnchored()) return softL != null && this.IsPointerDown(softL[0] - 4, softL[1] - 4, softL[2] + 8, softL[3] + 8);
+    if (softCornerW > 0 && common.UiSkin.enabled()) return this.IsPointerDown(0, Macro.SCREEN_HEIGHT - softCornerH, softCornerW, softCornerH);
     return this.IsPointerDown(0, Macro.SCREEN_HEIGHT - this.pointer_LRKeyH, this.pointer_LRKeyW, this.pointer_LRKeyH);
   }
 
   public boolean PointerDwonSoftKey_Right() {
     if (softAnchored()) return softR != null && this.IsPointerDown(softR[0] - 4, softR[1] - 4, softR[2] + 8, softR[3] + 8);
+    if (softCornerW > 0 && common.UiSkin.enabled()) return this.IsPointerDown(Macro.SCREEN_WIDTH - softCornerW, Macro.SCREEN_HEIGHT - softCornerH, softCornerW, softCornerH);
     return this.IsPointerDown(Macro.SCREEN_WIDTH - this.pointer_LRKeyW, Macro.SCREEN_HEIGHT - this.pointer_LRKeyH, this.pointer_LRKeyW, this.pointer_LRKeyH);
   }
 

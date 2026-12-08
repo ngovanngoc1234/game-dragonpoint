@@ -250,7 +250,7 @@ public final class ModernHud {
       addBtn(bx3 - r, by1 - r, 2 * r, 2 * r, F_TOGGLE_TOP);
       if (topOpen) {
         String[] lb = { "Menu", "Thư", "Tin", "BXH" };
-        int[] fn = { F_MENU, F_MAIL, F_NEWS, F_RANK };
+        int[] fn = { F_MENU, F_MAIL, F_CHAT_LOG, F_RANK };   // "Tin" = tin nhan (server khong gui ban tin nen F_NEWS chi hien Menu Chinh)
         for (int i = 0; i < 4; i++) {
           int x = bx3 - (4 - i) * step;
           UiSkin.roundButton(x, by1, r, lb[i], null, i == 2);
@@ -274,7 +274,7 @@ public final class ModernHud {
     UiSkin.roundButton(bx3 - step, by1, r, "Thư", null, false);
     addBtn(bx3 - step - r, by1 - r, 2 * r, 2 * r, F_MAIL);
     UiSkin.roundButton(bx3, by1, r, "Tin", null, true);
-    addBtn(bx3 - r, by1 - r, 2 * r, 2 * r, F_NEWS);
+    addBtn(bx3 - r, by1 - r, 2 * r, 2 * r, F_CHAT_LOG);
     UiSkin.roundButton(bx3, by1 + step, r, "BXH", null, false);
     addBtn(bx3 - r, by1 + step - r, 2 * r, 2 * r, F_RANK);
     }

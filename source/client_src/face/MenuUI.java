@@ -1854,13 +1854,21 @@ public class MenuUI implements UIbase {
     int _framey = 46;
     int _framew = _backwidth - 12;
     int _frameh = _backHeight - 8 >> 1;
+    SkillObject _so = (SkillObject) (this.bytTitleMove == 0 ? Param.getInstance().vSkillOccupationBefore : Param.getInstance().vSkillOccupationLater).elementAt(getInstance().getOneMove());
+    if (UiSkin.enabled()) {
+      // nen toi cung tong voi cua so, chu sang mau kem, chu nam gon trong khung (truoc: nen xanh sang + chu vang, bi cat o mep)
+      int fh = _frameh - 14;   // chua cho 2 nut duoi (da nhich len khoi mep man)
+      drawInfoPanel("Cấp hiện tại", StringManager.displaceNpcTalk(_so.strInfo), _framex, _framey, _framew, fh);
+      drawInfoPanel("Cấp tiếp theo", StringManager.displaceNpcTalk(_so.strNextInfo), _framex, _framey + fh + 6, _framew, fh);
+      return;
+    }
     DrawBase.drawBox(_framex, _framey, _framew, _frameh, new int[] {
       269101,
       IDefines.UI_THEME_GOLD,
       5549025
     },
     true);
-    String[] str = StringManager.wenZi(this.bytTitleMove == 0 ? StringManager.displaceNpcTalk(((SkillObject) Param.getInstance().vSkillOccupationBefore.elementAt(getInstance().getOneMove())).strInfo) : StringManager.displaceNpcTalk(((SkillObject) Param.getInstance().vSkillOccupationLater.elementAt(getInstance().getOneMove())).strInfo), _framew);
+    String[] str = StringManager.wenZi(StringManager.displaceNpcTalk(_so.strInfo), _framew);
     DrawBase.drawString("Cấp hiện tại", Macro.SCREEN_WIDTH >> 1, _framey, 16762434, 17);
     StringManager.draWordMove(g, str, _framex, _framey + Macro.FONTHEIGHT, _frameh - (Macro.FONTHEIGHT >> 1) + 2 - Macro.FONTHEIGHT, 16762434, 20);
     DrawBase.drawBox(_framex, _framey + _frameh + 4, _framew, _frameh, new int[] {
@@ -1869,9 +1877,39 @@ public class MenuUI implements UIbase {
       5549025
     },
     true);
-    str = StringManager.wenZi(this.bytTitleMove == 0 ? StringManager.displaceNpcTalk(((SkillObject) Param.getInstance().vSkillOccupationBefore.elementAt(getInstance().getOneMove())).strNextInfo) : StringManager.displaceNpcTalk(((SkillObject) Param.getInstance().vSkillOccupationLater.elementAt(getInstance().getOneMove())).strNextInfo), _framew);
+    str = StringManager.wenZi(StringManager.displaceNpcTalk(_so.strNextInfo), _framew);
     DrawBase.drawString("Cấp tiếp theo", Macro.SCREEN_WIDTH >> 1, _framey + _frameh + 4, 16762434, 17);
     StringManager.draWordMove(g, str, _framex, _framey + _frameh + 4 + Macro.FONTHEIGHT, _frameh - (Macro.FONTHEIGHT >> 1) + 2 - Macro.FONTHEIGHT, 16762434, 20);
+  }
+
+  private static final int INFO_PAD = 10, INFO_PAUSE = 25, INFO_SPEED = 2;
+
+  /** Khung thong tin ky nang: nen nau toi, dai tieu de, chu kem; qua dai thi dung o dau, cuon tu tu, dung o cuoi. */
+  private static void drawInfoPanel(String title, String text, int x, int y, int w, int h) {
+    DrawBase.drawBox(x, y, w, h, new int[] { 0x120C08, IDefines.UI_THEME_GOLD, 0x241A12 }, true);
+    int th = Macro.FONTHEIGHT + 6;
+    DrawBase.fillRect(x + 3, y + 3, w - 6, th, 0x3A2A1A);
+    DrawBase.fillRect(x + 3, y + 3 + th, w - 6, 1, IDefines.UI_THEME_GOLD);
+    DrawBase.drawString(title, x + (w >> 1), y + 6, 16762434, 17);
+    int tx = x + INFO_PAD, ty = y + 3 + th + 6;
+    int vh = y + h - INFO_PAD + 2 - ty;
+    String[] lines = StringManager.wenZi(text, w - INFO_PAD * 2);
+    if (lines == null || vh <= 0) return;
+    int total = lines.length * Macro.FONTHEIGHT;
+    int over = total - vh;
+    int off = 0;
+    if (over > 0) {
+      int span = (over + INFO_SPEED - 1) / INFO_SPEED;
+      int t = (int) (DCanvas.frameCountMove % (long) (span + INFO_PAUSE * 2));
+      off = Math.min(over, Math.max(0, (t - INFO_PAUSE) * INFO_SPEED));
+    }
+    DrawBase.setClip(x + 3, ty, w - 6, vh);
+    for (int i = 0; i < lines.length; ++i) {
+      int ly = ty - off + i * Macro.FONTHEIGHT;
+      if (ly + Macro.FONTHEIGHT < ty || ly > ty + vh) continue;
+      DrawBase.drawString(lines[i], tx, ly, 0xF3E7C9, 20);
+    }
+    DrawBase.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
   }
 
   public void iniSkillOccList() {

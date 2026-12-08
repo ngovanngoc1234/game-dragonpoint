@@ -122,8 +122,7 @@ public class ChargeService implements HttpHandler {
             send(ex, 405, "text/plain; charset=utf-8", "1#Chi nhan POST");
             return;
         }
-        String adminToken = gw.c("topup_admin_token", "adminrubi").trim();
-        if (adminToken.isEmpty()) adminToken = "adminrubi";
+        String adminToken = gw.adminToken();
         if (!tokenMatches(ex.getRequestHeaders().getFirst("X-Admin-Token"), adminToken)) {
             send(ex, 403, "text/plain; charset=utf-8", "1#Token quan tri khong dung");
             return;
@@ -160,10 +159,7 @@ public class ChargeService implements HttpHandler {
             return;
         }
 
-        String adminToken = gw.c("topup_admin_token", "adminrubi").trim();
-        if (adminToken.isEmpty()) {
-            adminToken = "adminrubi";
-        }
+        String adminToken = gw.adminToken();
 
         String method = ex.getRequestMethod();
         if ("GET".equalsIgnoreCase(method)) {

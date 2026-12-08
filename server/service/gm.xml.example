@@ -42,6 +42,6 @@
 		<gm_db_url>127.0.0.1:3306</gm_db_url>
 		<gm_db_name>xj_account</gm_db_name> 
 		<gm_name>root</gm_name>
-		<gm_password>123456</gm_password>
+		<gm_password>DOI_MAT_KHAU_DB</gm_password>
   	</config>
 </include>

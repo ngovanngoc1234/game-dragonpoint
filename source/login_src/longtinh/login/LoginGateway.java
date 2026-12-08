@@ -10,6 +10,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -53,11 +54,24 @@ public class LoginGateway implements HttpHandler {
         LoginGateway g = new LoginGateway();
         String file = args.length > 0 ? args[0] : "gateway.properties";
         try {
-            InputStream in = new FileInputStream(file);
-            g.cfg.load(new InputStreamReader(in, "UTF-8"));
-            in.close();
+            loadInto(g.cfg, new File(file));
         } catch (Exception e) {
             System.out.println("Khong doc duoc " + file + ", dung cau hinh mac dinh");
+        }
+        // Mat khau DB va token quan tri nam trong file rieng KHONG dua len git (gateway.local.properties
+        // canh gateway.properties); gia tri trong file nay ghi de len gateway.properties.
+        File local = localConfigFile(file);
+        if (local.isFile()) {
+            loadInto(g.cfg, local);
+        } else {
+            System.out.println("[LoginGateway] chua co " + local.getPath()
+                    + " (chay CaiDat_Database.bat de tao, hoac sao chep tu gateway.local.properties.example)");
+        }
+        String tokenProblem = adminTokenProblem(g.cfg.getProperty(ADMIN_TOKEN_KEY));
+        if (tokenProblem != null) {
+            throw new IllegalStateException("May chu dang nhap KHONG khoi dong: " + tokenProblem
+                    + " Dat " + ADMIN_TOKEN_KEY + " (it nhat " + MIN_ADMIN_TOKEN_LENGTH + " ky tu ngau nhien) trong "
+                    + local.getPath() + " hoac chay: QuanLyServer.bat -> Cap nhat (tu tao token moi).");
         }
         Class.forName("com.mysql.jdbc.Driver");
         int port = Integer.parseInt(g.cfg.getProperty("http_port", "7000"));
@@ -70,6 +84,41 @@ public class LoginGateway implements HttpHandler {
     }
 
     String c(String k, String d) { return cfg.getProperty(k, d); }
+
+    static final String ADMIN_TOKEN_KEY = "topup_admin_token";
+    static final int MIN_ADMIN_TOKEN_LENGTH = 32;
+
+    /** Token quan tri sau khi da kiem tra luc khoi dong (main tu choi chay neu token rong hoac ngan). */
+    String adminToken() { return c(ADMIN_TOKEN_KEY, "").trim(); }
+
+    /** null neu token dung duoc; nguoc lai la ly do (tieng Viet khong dau). */
+    static String adminTokenProblem(String token) {
+        String t = token == null ? "" : token.trim();
+        if (t.isEmpty()) return "chua dat " + ADMIN_TOKEN_KEY + ".";
+        if (t.length() < MIN_ADMIN_TOKEN_LENGTH) {
+            return ADMIN_TOKEN_KEY + " chi co " + t.length() + " ky tu, can it nhat " + MIN_ADMIN_TOKEN_LENGTH + ".";
+        }
+        return null;
+    }
+
+    /** gateway.properties -> gateway.local.properties (cung thu muc). */
+    static File localConfigFile(String file) {
+        File f = new File(file);
+        String name = f.getName();
+        int dot = name.lastIndexOf('.');
+        String localName = (dot > 0 ? name.substring(0, dot) : name) + ".local" + (dot > 0 ? name.substring(dot) : "");
+        File parent = f.getParentFile();
+        return parent == null ? new File(localName) : new File(parent, localName);
+    }
+
+    private static void loadInto(Properties target, File f) throws java.io.IOException {
+        InputStream in = new FileInputStream(f);
+        try {
+            target.load(new InputStreamReader(in, "UTF-8"));
+        } finally {
+            in.close();
+        }
+    }
 
     // ------------------------------------------------------------------ HTTP
 
@@ -395,12 +444,12 @@ public class LoginGateway implements HttpHandler {
 
     Connection acc() throws Exception {
         return DriverManager.getConnection("jdbc:mysql://" + c("db_host", "127.0.0.1:3306") + "/" + c("account_db", "xj_account")
-                + "?useUnicode=true&characterEncoding=utf-8", c("db_user", "root"), c("db_password", "Luyen@nguyen"));
+                + "?useUnicode=true&characterEncoding=utf-8", c("db_user", "root"), c("db_password", ""));
     }
 
     Connection game() throws Exception {
         return DriverManager.getConnection("jdbc:mysql://" + c("db_host", "127.0.0.1:3306") + "/" + c("game_db", "xj_gameserver_9")
-                + "?useUnicode=true&characterEncoding=utf-8", c("db_user", "root"), c("db_password", "Luyen@nguyen"));
+                + "?useUnicode=true&characterEncoding=utf-8", c("db_user", "root"), c("db_password", ""));
     }
 
     Integer accountIdOf(String user) throws Exception {

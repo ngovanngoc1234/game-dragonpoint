@@ -1,6 +1,6 @@
 # Long Tinh - cai dat database va cau hinh ket noi MySQL
 # Chay bang: CaiDat_Database.bat (hoac: powershell -ExecutionPolicy Bypass -File tools\CaiDat.ps1)
-# Chay tu dong khong hoi: tools\CaiDat.ps1 -DbHost 127.0.0.1 -DbPort 3306 -DbUser root -DbPass 123456 -Mode keep|reset -NoPause
+# Chay tu dong khong hoi: tools\CaiDat.ps1 -DbHost 127.0.0.1 -DbPort 3306 -DbUser root -DbPass <mat_khau> -Mode keep|reset -NoPause
 param([string]$DbHost, [string]$DbPort, [string]$DbUser, [string]$DbPass, [string]$Mode, [switch]$NoPause)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -112,6 +112,9 @@ try {
 }
 
 # ---------------------------------------------------------------- ghi cau hinh
+# File cau hinh chua mat khau khong co tren git: tao tu ban mau *.example neu chua co.
+. (Join-Path $PSScriptRoot 'CauHinhBiMat.ps1')
+foreach ($f in (Initialize-SecretConfigFiles $server)) { Say "Tao $f tu ban mau .example" }
 function XmlEsc([string]$s) { return [Security.SecurityElement]::Escape($s) }
 function Patch([string]$file, [scriptblock]$fn) {
     $p = Join-Path $server $file
@@ -147,13 +150,14 @@ Patch 'service\gm.xml' {
     $t = [regex]::Replace($t, '<gm_password>[^<]*</gm_password>', { param($m) "<gm_password>$xp</gm_password>" })
     return $t
 }
-Patch 'conf\gateway.properties' {
-    param($t)
-    $pe = $pass.Replace('\', '\\')
-    $t = [regex]::Replace($t, '(?m)^db_host=.*$', { param($m) "db_host=$hp" })
-    $t = [regex]::Replace($t, '(?m)^db_user=.*$', { param($m) "db_user=$user" })
-    $t = [regex]::Replace($t, '(?m)^db_password=.*$', { param($m) "db_password=$pe" })
-    return $t
+# Mat khau + token chi ghi vao gateway.local.properties (khong dua len git); file nay ghi de gateway.properties.
+$localCfg = Join-Path $server 'conf\gateway.local.properties'
+Set-PropertyValue $localCfg 'db_host' $hp
+Set-PropertyValue $localCfg 'db_user' $user.Replace('\', '\\')
+Set-PropertyValue $localCfg 'db_password' $pass.Replace('\', '\\')
+$tok = Initialize-AdminToken $server
+if ($tok.Source -eq 'generated') {
+    Say 'Da tao token quan tri ngau nhien trong server\conf\gateway.local.properties (dung de dang nhap trang quan tri).' Yellow
 }
 Say "Da ghi dia chi $hp va mat khau vao cau hinh server." Green
 Say 'Buoc tiep theo: chay ChayServer.bat' Cyan

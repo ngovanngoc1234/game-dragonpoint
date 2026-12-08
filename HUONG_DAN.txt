@@ -56,7 +56,7 @@ CAC BUOC
 
 6. Mo client\LongTinh.jar (hoac LongTinh.jad) bang KEmulator / MicroEmulator / J2ME Loader.
    Dang nhap:  rubi / rubi123   (hoac go tai khoan moi bat ky, may chu tu tao tai khoan)
-   LongTinh.jar da gop cac ban thu truoc (LoginFix, ReadableUI, UIThemePreview - cat trong client\cu):
+   LongTinh.jar da gop cac ban thu truoc (LoginFix, ReadableUI, UIThemePreview - da go khoi repo 08/12/2026):
    dang nhap tai khoan 3-11 ky tu, giao dien tong mau go/vang dong/chu kem nhu longtinh.net,
    thanh HP/MP muc tieu mau xanh la/xanh duong.
    PHONG TO NET (khong vo anh): khi cua so emulator lon, client tu phong to x2/x3/x4/x6 bang thuat toan

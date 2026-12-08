@@ -8,7 +8,7 @@ Noi dung chinh:
 - server\                      game server + may chu dang nhap + 50 bot (chay ChayServer.bat)
 - client\LongTinh.jar          client co do hoa HD (anh HD trong jar, 24MB)
 - client\backup\LongTinh_TruocHD_20261202.jar   client KHONG HD (giao dien moi, nhe, 1.5MB)
-- client\cu\                   cac ban client cu hon
+- client\cu\                   ban client goc 01/12 (TaoAnhHD.bat dung lam nguon anh)
 - source\                      ma nguon client/server mo rong
 - client_hd\                   anh HD x3 (tao bang TaoAnhHD.bat)
 - db\                          script tao database

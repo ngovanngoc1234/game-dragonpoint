@@ -28,3 +28,10 @@ mobile/*.apk
 mobile/local.properties
 mobile/android/libs/
 mobile/build/
+# Anh HD x2 / x1.5 tu sinh lai tu client_hd moi lan build (tools/BuildClient.ps1)
+client_hd2/
+client_hd15/
+# Ban sao luu database / cau hinh chi giu tren may (SaoLuuDuLieu.bat, trang quan tri)
+backups/
+# Ban trung voi anh_map
+client_mapfull/

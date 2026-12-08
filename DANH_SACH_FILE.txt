@@ -7,7 +7,7 @@ CHAY / QUAN LY
   ChayServer.bat        [DUNG] chay server trong cua so hien (Ctrl+C de dung an toan) - chi dung 1 trong 2 cach
   CapNhatMaNguon.bat    [DUNG] = QuanLyServer -> 4
   CaiDat_Database.bat   [DUNG] tao database lan dau / ghi cau hinh MySQL
-  SaoLuuDuLieu.bat      [DUNG] dump database vao thu muc backups
+  SaoLuuDuLieu.bat      [DUNG] dump database vao thu muc backups (chi nam tren may, khong dua len git)
   KiemTra_Server.bat    [DUNG] client gia lap kiem tra dang nhap
   DoiIP_Client.bat      [DUNG] tao client tro toi IP khac (choi qua LAN / dien thoai)
   TaoAnhHD.bat          [DUNG] tao anh HD roi build client
@@ -20,12 +20,19 @@ CLIENT (client\)
   backup\LongTinh_TruocHD_20261202.jar   ban nhe 1.5MB khong anh HD (giu de choi tren may yeu)
   backup\source_client_20261202.zip      ma nguon client truoc khi lam HD
   cu\LongTinh_20261201.jar               ban goc - TaoAnhHD.bat dung lam nguon anh, KHONG xoa
-  cu\LongTinh_ReadableUI / UIThemePreview  ban thu nghiem cu, giu de doi chieu
+  (ReadableUI / UIThemePreview / LoginFix da go khoi git 08/12/2026, con trong ban bundle sao luu)
   -> vao _rac: LongTinh_PhimTat, LongTinh_moi, LongTinh_test.jad, LongTinh_truoc_hd2,
                LongTinh_truoc_sua_tim, LongTinh_LoginFix (deu la ban build cu hon LongTinh.jar)
 
 ANH HD
-  client_hd\    [DUNG] anh HD x3 (nguon)     client_hd2\, client_hd15\  [DUNG] tu tao khi build client
+  client_hd\    [DUNG] anh HD x3 (nguon, luu bang Git LFS)
+  client_hd2\, client_hd15\  tu tao lai moi lan build client (BuildClient.ps1), KHONG dua len git
+
+ANH MAP (luu bang Git LFS)
+  anh_map\                  anh map do MapPainters ve ra (ten tieng Viet)
+  client_mapfull_source\    anh map goc
+  client_mapfull_aligned\   [DUNG] anh map da canh luoi, BuildClient.ps1 dong vao jar
+  (client_mapfull\ cu trung 100% voi anh_map nen da bo)
 
 SERVER (server\)
   xjGameServer.jar      [DUNG] game server (da Viet hoa)

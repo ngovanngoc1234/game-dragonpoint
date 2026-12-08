@@ -841,8 +841,8 @@ IDefines {
   private void drawMainUi(Graphics g) {
     boolean _selKeys = DCanvas.getInstance().blnIsTouch && ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && this.blnIsThis || this.bytDrawType == 1 && this.blnIsThis);
     if (_selKeys && !ModernHud.on()) {
-      this.Menukey.drawAnimationFrame(g, 0, 0, this.LeftUpX, this.LeftUpY);
-      this.Menukey.drawAnimationFrame(g, 1, 0, this.RightUpX, this.RightUpY);
+      this.Menukey.drawAnimationFrame(g, 0, 0, this.luX(), this.luY());
+      this.Menukey.drawAnimationFrame(g, 1, 0, this.ruX(), this.ruY());
     }
     if (ModernHud.on()) {
       // Giao dien man hinh chinh kieu moi: thanh ky nang Q W E R T | D F S, chan dung/chat/ban do nho moi
@@ -858,8 +858,8 @@ IDefines {
       ModernHud.draw(g, this);
       // nut xac nhan / huy khi chon doi tuong: ve sau HUD de khung chat khong che mat
       if (_selKeys) {
-        this.Menukey.drawAnimationFrame(g, 0, 0, this.LeftUpX, this.LeftUpY);
-        this.Menukey.drawAnimationFrame(g, 1, 0, this.RightUpX, this.RightUpY);
+        this.Menukey.drawAnimationFrame(g, 0, 0, this.luX(), this.luY());
+        this.Menukey.drawAnimationFrame(g, 1, 0, this.ruX(), this.ruY());
       }
       return;
     }
@@ -1394,6 +1394,19 @@ IDefines {
     this.doKey(keyIndex);
     this.doMoveKey(keyIndex);
   }
+
+  /**
+   * Tam nut xac nhan (v) / huy (x) khi chon doi tuong. Ban dien thoai co cum ky nang: hai nut canh nhau
+   * ngay tren cum ky nang ben phai; khong thi o vi tri cu (hai goc).
+   */
+  private boolean selOnPad() {
+    return this.bytDrawType == 0 && ModernHud.on() && ModernHud.padTopY >= 0;
+  }
+  private int selStep() { return Math.max(38, ModernHud.padUnit); }
+  private int ruX() { return this.selOnPad() ? ModernHud.padRightX - this.selStep() / 2 : this.RightUpX; }
+  private int ruY() { return this.selOnPad() ? ModernHud.padTopY - this.selStep() / 2 : this.RightUpY; }
+  private int luX() { return this.selOnPad() ? ModernHud.padRightX - this.selStep() * 3 / 2 - 6 : this.LeftUpX; }
+  private int luY() { return this.selOnPad() ? this.ruY() : this.LeftUpY; }
 
   /** Ve icon + hoi chieu cua o phim tat thu slot (0 = Q ...) tai (x, y) canh s. */
   public void drawHotbarSlot(Graphics g, int slot, int x, int y, int s) {
@@ -3413,11 +3426,11 @@ IDefines {
     byte _bufftype;
     // nut chon/huy muc tieu (✓ ✗) ve de len khung chat cua HUD moi: xet truoc HUD de cham trung nut
     if (this.bytDrawType == 0 && (Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall)) {
-      if (getInstance().bytsButtonType[2] == 2 && DCanvas.getInstance().IsPointerDown(this.RightUpX - 16, this.RightUpY - 16, 32, 32)) {
+      if (getInstance().bytsButtonType[2] == 2 && DCanvas.getInstance().IsPointerDown(this.ruX() - 16, this.ruY() - 16, 32, 32)) {
         ORPMe.ME.doRightKey();
         return;
       }
-      if (DCanvas.getInstance().IsPointerDown(this.LeftUpX - 16, this.LeftUpY - 16, 32, 32)) {
+      if (DCanvas.getInstance().IsPointerDown(this.luX() - 16, this.luY() - 16, 32, 32)) {
         ORPMe.ME.doLeftKey();
         return;
       }
@@ -3427,11 +3440,11 @@ IDefines {
     }
     switch (this.bytDrawType) {
     case 0:
-      if ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && DCanvas.getInstance().IsPointerDown(this.RightUpX - 16, this.RightUpY - 16, 32, 32)) {
+      if ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && DCanvas.getInstance().IsPointerDown(this.ruX() - 16, this.ruY() - 16, 32, 32)) {
         if (getInstance().bytsButtonType[2] == 2) {
           ORPMe.ME.doRightKey();
         }
-      } else if ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && DCanvas.getInstance().IsPointerDown(this.LeftUpX - 16, this.LeftUpY - 16, 32, 32)) {
+      } else if ((Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall) && DCanvas.getInstance().IsPointerDown(this.luX() - 16, this.luY() - 16, 32, 32)) {
         ORPMe.ME.doLeftKey();
       } else if (DCanvas.getInstance().IsPointerDown(this.LeftDownX - 16, this.LeftDownY - 16, 32, 32)) {
         DCanvas.getInstance().buttonRightFlash = 1;

@@ -116,6 +116,7 @@ public final class ModernHud {
   // ======================================================================== ve
   // Bo cuc gon theo mau longtinh.net: cac khoi sat mep, thanh mong, nut tron nho, khong con thanh kinh nghiem day.
   public static void draw(Graphics g, GameUI ui) {
+    padTopY = -1;   // cum ky nang dat lai moi khung (drawActionPad gan lai khi co ve)
     int W0 = Macro.SCREEN_WIDTH, H0 = Macro.SCREEN_HEIGHT;
     int cx0 = g.getClipX(), cy0 = g.getClipY(), cw0 = g.getClipWidth(), ch0 = g.getClipHeight();
     if (base.HdWorld.boxBegin(g, 0, 0, W0, H0, HUD_SCALE)) {

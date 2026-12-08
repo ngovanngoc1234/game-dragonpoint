@@ -21,6 +21,9 @@ tasks.register('prepClient', Sync) {
 // Tai nguyen game (anh, du lieu) lay tu jar J2ME, bo lop .class cu
 def gameRes = layout.buildDirectory.dir('gen/res')
 tasks.register('prepRes', Sync) {
+  // source/client_res: tai nguyen da sua (ghi de ban trong jar), dat truoc nen thang khi trung ten
+  duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+  from(file('../../source/client_res'))
   from(zipTree(file('../../client/LongTinh_DangNhap.jar'))) { exclude '**/*.class', 'META-INF/**', 'hd/**', 'hd15/**', 'hd2/**' }
   into gameRes
 }

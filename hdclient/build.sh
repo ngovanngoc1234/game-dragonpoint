@@ -18,6 +18,8 @@ grep -q "g.hdIcon(icon" build/src/base/HdWorld.java || echo "CANH BAO: khong tim
 # Icon trong dong/o nho voi ti le lap day rieng (HdWorld.drawIconFill).
 sed -i 's|/\*HD-ICONF\*/|if (g.hdIcon(icon, x, y, s, fillPct / 100.0)) return;|' build/src/base/HdWorld.java
 grep -q "fillPct / 100.0)) return" build/src/base/HdWorld.java || echo "CANH BAO: khong tim thay dau /*HD-ICONF*/ trong HdWorld.java (icon dong se ve kieu cu)"
+# Tai nguyen da sua (source/client_res) dat vao build/client: dung truoc jar game tren classpath nen duoc uu tien.
+[ -d "$CLIENT_SRC/../client_res" ] && cp -r "$CLIENT_SRC/../client_res"/. build/client/
 find "$(cd build/src && pwd -W 2>/dev/null || pwd)" -name "*.java" > build/cl.args
 "$JP/javac" --release 17 -nowarn -Xlint:none -encoding UTF-8 -cp build/runtime -d build/client @build/cl.args 2>&1 | grep -E "error|^[^ ].*\.java:[0-9]+: error" || true
 echo "xong: build/runtime + build/client"

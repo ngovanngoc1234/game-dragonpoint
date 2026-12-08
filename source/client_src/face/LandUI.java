@@ -546,7 +546,7 @@ public class LandUI implements UIbase {
     this.bird.drawAnimation(DCanvas.gameG, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
     this.logo.drawAnimation(DCanvas.gameG, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT / 6);
     if (this.landState == 1) {
-      this.anykey.drawAnimation(DCanvas.gameG, 0, Macro.SCREEN_HEIGHT);
+      this.anykey.drawAnimation(DCanvas.gameG, 6, Macro.SCREEN_HEIGHT - 6); // tranh cat chu sat mep man hinh
     }
     if (this.star != null) {
       this.star.print(DCanvas.gameG);
@@ -703,7 +703,7 @@ public class LandUI implements UIbase {
     }
     this.arrows[0].drawAnimation(DCanvas.gameG, this.begin_fontLeftx - this.img_fontw * 3 - 4 + List_index, this.begin_fonty + row_index);
     this.arrows[1].drawAnimation(DCanvas.gameG, this.begin_fontLeftx + List_index, this.begin_fonty + 2 + row_index);
-    DrawBase.drawString("Phiên bản:" + Macro.VERSION, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT, 16777215, 33);
+    DrawBase.drawString("Phiên bản:" + Macro.VERSION, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT - 4, 16777215, 33);
   }
 
   private void updateMainFlash() {
@@ -1060,6 +1060,10 @@ public class LandUI implements UIbase {
     byte _index;
     if (DCanvas.getInstance().blnIsTouch && DCanvas.getInstance().blnPointerPressed) {
       if (DCanvas.getInstance().PointerDwonSoftKey_Left()) {
+        // cham nut la thao tac moi: o man tao nhan vat, sau hop nhap ten canvasState con false nen lan cham dau bi nuot
+        if (this.landState == 11 && this.twodialog == null) {
+          DCanvas.getInstance().setCanvasState(true);
+        }
         DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
       } else if (DCanvas.getInstance().PointerDwonSoftKey_Right()) {
         DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_RIGHT);
@@ -1942,7 +1946,7 @@ public class LandUI implements UIbase {
     this.STRING_CUE_TIANYING = "Môn Phái " + this.OCCUPATION + " : vượt qua mọi áp đặt cho sinh mệnh con người, những " + this.OCCUPATION + " của Long Tinh đã ngộ ra được sức mạnh của ma pháp. Dựa trên sự hiểu biết của mình, " + this.OCCUPATION + " đã biến quyền năng của ma pháp để tăng cường sức mạnh và thay đổi sinh mệnh. Thậm chí, các " + this.OCCUPATION + " còn có khả năng cải tử hoàn đồng đến kinh ngạc, Chính vì vậy, khi một " + this.OCCUPATION + " lâm trận, các đối thủ hãy dè chừng bởi chỉ trong thoáng chốc, họ đã biến điều không thể thành có thể.\nVũ khí của " + this.OCCUPATION + " : Trượng và Chùy(Ma)";
     this.STRING_CUE_HIENGIA = "Môn Phái " + this.OCCUPATION + " : Đây là môn phái mới xuất hiện tại Long Tinh. " + this.OCCUPATION + " đã ngộ ra được sức mạnh của ma pháp. Dựa trên sự hiểu biết của mình, " + this.OCCUPATION + " đã biến quyền năng của ma pháp để tăng cường sức mạnh và thay đổi sinh mệnh. Thậm chí, các " + this.OCCUPATION + " còn có khả năng thiên biến vạn hóa về tốc độ và sát thương, Chính vì vậy, một khi " + this.OCCUPATION + " lâm trận, các đối thủ hãy dè chừng bởi chỉ trong thoáng chốc, họ đã biến điều không thể thành có thể.\nVũ khí của " + this.OCCUPATION + " : Quạt";
     if (this.bytReelMove == 0) {
-      this.strLandString = StringManager.wenZi("Nhấn phím 0 để sửa hoặc đặt tên", this._tectW - 6);
+      this.strLandString = StringManager.wenZi("Chạm vào ô Tên (hoặc phím 0) để đặt tên nhân vật", this._tectW - 6);
     } else if (this.bytReelMove == 1) {
       if (this.bytCountryIndex == 0) {
         this.strLandString = StringManager.wenZi(STRING_CUE_LONGSHAN, this._tectW - 3);
@@ -2072,8 +2076,8 @@ public class LandUI implements UIbase {
     DCanvas.getInstance().drawTileTextBG(g, "Tạo Nhân Vật");
     DrawBase.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT - 38);
     DrawBase.drawBox(this.gridtable.getCell(1, 1).getCellX(), this.gridtable.getCell(1, 1).getCellY(), this.gridtable.getCell(1, 1).getCellW(), this.gridtable.getCell(1, 1).getCellH() * 8 + 4, new int[] {
-        IDefines.UI_THEME_PANEL_DARK,
-        IDefines.UI_THEME_GOLD
+        IDefines.UI_THEME_GOLD,
+        IDefines.UI_THEME_PANEL_DARK
       },
       true);
     int i;
@@ -2089,7 +2093,8 @@ public class LandUI implements UIbase {
           this.triangle[0].drawAnimationFrame(g, 2, 0, this.gridtable.getCell(i, 1).getCellX() + this.gridtable.getCell(i, 1).getCellW() - this.triangle_widht - 2, this.gridtable.getCell(i, 1).getCellY() + (this.triangle_height >> 1));
         }
       } else if (i % 2 == 1) {
-        this.char_script.drawAnimationFrame(g, this.char_index[i], 0, this.gridtable.getCell(i, 1).getCellX() + 2, this.gridtable.getCell(i, 1).getCellY() + 1);
+        // nhan chu that thay cho anh chu cu (anh "Giới t ính" bi vo dau/khoang cach)
+        DrawBase.drawString(i == 1 ? "Tên" : i == 3 ? "Tộc" : i == 5 ? "Giới tính" : "Phái", this.gridtable.getCell(i, 1).getCellX() + 4, this.gridtable.getCell(i, 1).getCellY() + 1, IDefines.UI_THEME_GOLD, 20);
       }
       if (i == 2) {
         DrawBase.DrawString(this.strName, this.gridtable.getCell(i, 1).getCellX(), this.gridtable.getCell(i, 1).getCellY(), this.gridtable.getCell(i, 1).getCenterX(), this.gridtable.getCell(i, 1).getCenterY(), this.gridtable.getCell(i, 1).getCellW(), this.gridtable.getCell(i, 1).getCellH(), (short) 0, TEXT_COLOR);
@@ -2117,16 +2122,16 @@ public class LandUI implements UIbase {
       }
     }
     DrawBase.drawBox(this.role_framex, this.role_framey, this.role_framew, this.role_frameh, new int[] {
-        IDefines.UI_THEME_PANEL_DARK,
-        IDefines.UI_THEME_GOLD
+        IDefines.UI_THEME_GOLD,
+        IDefines.UI_THEME_PANEL_DARK
       },
       true);
     if (orplayerCreat != null) {
       orplayerCreat.draw(g, this.role_framex + (this.role_framew >> 1), this.role_framey + (this.role_frameh >> 1) + (this.role_frameh >> 2));
     }
     DrawBase.drawBox(this.role_framex - 1, this._textY, this._tectW, this._textH, new int[] {
-        IDefines.UI_THEME_PANEL_DARK,
-        IDefines.UI_THEME_GOLD
+        IDefines.UI_THEME_GOLD,
+        IDefines.UI_THEME_PANEL_DARK
       },
       true);
     StringManager.drawWordMove(g, this.strLandString, this.role_framex + 2, this._textY, this._textH - 8, 16762434, 20);

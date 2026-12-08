@@ -3389,6 +3389,17 @@ IDefines {
 
   public void pointerLogic() {
     byte _bufftype;
+    // nut chon/huy muc tieu (✓ ✗) ve de len khung chat cua HUD moi: xet truoc HUD de cham trung nut
+    if (this.bytDrawType == 0 && (Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall)) {
+      if (getInstance().bytsButtonType[2] == 2 && DCanvas.getInstance().IsPointerDown(this.RightUpX - 16, this.RightUpY - 16, 32, 32)) {
+        ORPMe.ME.doRightKey();
+        return;
+      }
+      if (DCanvas.getInstance().IsPointerDown(this.LeftUpX - 16, this.LeftUpY - 16, 32, 32)) {
+        ORPMe.ME.doLeftKey();
+        return;
+      }
+    }
     if (this.bytDrawType == 0 && ModernHud.touch(this)) {
       return;
     }

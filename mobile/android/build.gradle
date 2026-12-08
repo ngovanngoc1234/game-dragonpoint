@@ -2,6 +2,15 @@ plugins { id 'com.android.application' }
 
 // Dia chi may chu dang nhap cho dien thoai: -Pserver=IP:7000 (mac dinh IP LAN cua may nay)
 def server = project.findProperty('server') ?: '192.168.100.10:7000'
+// Bo giao dien (thu muc hdclient/assets-hd/ui/<ten>): -Ptheme=default de dung lai bo cu
+def theme = project.findProperty('theme') ?: 'pixel'
+
+// Khoa ky APK co dinh: tao mot lan (xem mobile/README.md), ghi vao mobile/keystore.properties (KHONG dua len git):
+//   storeFile=C:/Users/Admin/longtinh-release.jks  storePassword=...  keyAlias=longtinh  keyPassword=...
+// Cung mot khoa thi ban moi cai de len ban cu, giu du lieu. Khong co tep nay thi ban release ky bang khoa debug cua may.
+def ksFile = rootProject.file('keystore.properties')
+def ks = new Properties()
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
 
 android {
   namespace 'lt.gdx.android'
@@ -10,9 +19,11 @@ android {
     applicationId 'vn.longtinh.mobile'
     minSdk 26
     targetSdk 36
-    versionCode 1
-    versionName '0.1'
+    // tang moi lan phat ban moi: gradlew assembleRelease -PversionCode=2 -PversionName=0.2
+    versionCode((project.findProperty('versionCode') ?: '1') as int)
+    versionName((project.findProperty('versionName') ?: '0.1') as String)
     buildConfigField 'String', 'SERVER', "\"${server}\""
+    buildConfigField 'String', 'THEME', "\"${theme}\""
   }
   buildFeatures { buildConfig true }
   compileOptions {
@@ -30,7 +41,22 @@ android {
   }
   androidResources { noCompress += ['png', 'ttf'] }
   packaging { resources { excludes += ['META-INF/*'] } }
-  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+  signingConfigs {
+    if (ks.getProperty('storeFile')) {
+      release {
+        storeFile file(ks.getProperty('storeFile'))
+        storePassword ks.getProperty('storePassword')
+        keyAlias ks.getProperty('keyAlias')
+        keyPassword ks.getProperty('keyPassword')
+      }
+    }
+  }
+  buildTypes {
+    release {
+      minifyEnabled false
+      signingConfig ks.getProperty('storeFile') ? signingConfigs.release : signingConfigs.debug
+    }
+  }
 }
 
 configurations { natives }

@@ -28,3 +28,8 @@ mobile/*.apk
 mobile/local.properties
 mobile/android/libs/
 mobile/build/
+mobile/keystore.properties
+*.jks
+*.keystore
+mobile/ios/build/
+mobile/ios/robovm-build/

@@ -128,8 +128,8 @@ public final class Hd {
   });
   private static final Map<String, Texture> TEX = new HashMap<>();
   private static final Map<String, Pixmap> READY = new ConcurrentHashMap<>();
-  private static final Set<String> PENDING = ConcurrentHashMap.newKeySet();
-  private static final Set<String> MISSING = ConcurrentHashMap.newKeySet();
+  private static final Set<String> PENDING = java.util.Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
+  private static final Set<String> MISSING = java.util.Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
   /** goi lai khi mot anh HD giai ma xong (ve lai man hinh) */
   public static volatile Runnable onLoaded;
 

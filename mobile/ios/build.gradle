@@ -7,9 +7,9 @@ buildscript {
 apply plugin: 'java'
 apply plugin: 'robovm'
 
-// Dia chi may chu dang nhap cho iPhone: -Pserver=IP:7000 ; bo giao dien: -Ptheme=pixel
+// Dia chi may chu dang nhap cho iPhone: -Pserver=IP:7000 ; bo giao dien: -Ptheme=modern
 def server = project.findProperty('server') ?: '192.168.100.10:7000'
-def theme = project.findProperty('theme') ?: 'pixel'
+def theme = project.findProperty('theme') ?: 'modern'
 def genDir = layout.buildDirectory.dir('gen/ios')
 tasks.register('genIosConfig') {
   inputs.property('server', server)

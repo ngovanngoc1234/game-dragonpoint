@@ -14,7 +14,14 @@ public class Font {
   public static final int FACE_SYSTEM = 0, FACE_MONOSPACE = 32, FACE_PROPORTIONAL = 64;
   public static final int FONT_STATIC_TEXT = 0, FONT_INPUT_TEXT = 1;
 
-  public static int PX_SMALL = 12, PX_MEDIUM = 14, PX_LARGE = 16;
+  /** co chu (don vi logic) cho co LON; vua/nho = -2/-4. Desktop 16; APK/iOS dat to hon (-PfontPx). -Dlt.fontpx de thu. */
+  public static int PX_LARGE = Integer.getInteger("lt.fontpx", 16), PX_MEDIUM = PX_LARGE - 2, PX_SMALL = PX_LARGE - 4;
+
+  /** Dat co chu truoc khi game tao phong (goi o launcher). */
+  public static void setLargePx(int px) {
+    PX_LARGE = px; PX_MEDIUM = px - 2; PX_SMALL = px - 4;
+    synchronized (CACHE) { CACHE.clear(); }
+  }
   /** tep phong: [0] thuong, [1] dam */
   public static FileHandle[] FILES = new FileHandle[2];
   private static final HashMap<Integer, Font> CACHE = new HashMap<>();

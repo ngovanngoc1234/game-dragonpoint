@@ -692,7 +692,7 @@ public class Macro {
   public static boolean applyFont(int logW, int logH) {
     int size = fontPref;
     if (size < 0) {
-      if (logW >= 700 && logH >= 440) size = Font.SIZE_LARGE;
+      if (logW >= 700 && logH >= 400) size = Font.SIZE_LARGE;   // 400: dien thoai (khung logic 900x420) van chu lon
       else if (logW >= 460 && logH >= 300) size = Font.SIZE_MEDIUM;
       else size = Font.SIZE_SMALL;
     }

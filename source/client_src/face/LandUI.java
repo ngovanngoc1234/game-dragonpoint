@@ -681,8 +681,42 @@ public class LandUI implements UIbase {
     this.begin_fontRightx = (Macro.SCREEN_WIDTH >> 1) + this.img_fontw * 4;
   }
 
+  /** Nhan 8 muc menu chinh, theo thu tu MENU_ITEM_INDEX_STATE (hang x cot). */
+  private static final String[] MAIN_MENU_LABELS = {
+    "Đăng nhập nhanh", "Đăng nhập", "Đăng ký", "Bảo mật", "Giới thiệu game", "Hỗ trợ", "Website", "Rời game"
+  };
+
+  /** Menu chinh kieu moi: luoi 4 hang x 2 cot nut lon (de bam tren dien thoai). */
+  private boolean modernMainMenu() {
+    return common.UiSkin.enabled();
+  }
+
+  /** O nut [hang][cot] cua menu chinh kieu moi: {x, y, w, h}. */
+  private int[] mainMenuCell(int row, int col) {
+    int sw = Macro.SCREEN_WIDTH, sh = Macro.SCREEN_HEIGHT;
+    int bh = Math.max(Macro.FONTHEIGHT + 18, sh / 11);
+    int gap = Math.max(8, bh / 4);
+    int bw = Math.min(300, Math.max(Macro.font.stringWidth("Giới thiệu game") + 48, sw * 3 / 10));
+    int gridW = bw * 2 + gap * 2, gridH = bh * 4 + gap * 3;
+    int x0 = (sw - gridW) >> 1;
+    int y0 = Math.max(sh * 2 / 5, sh - gridH - Macro.FONTHEIGHT - 16);
+    if (y0 + gridH > sh - Macro.FONTHEIGHT - 6) y0 = sh - Macro.FONTHEIGHT - 6 - gridH;
+    return new int[] { x0 + col * (bw + gap * 2), y0 + row * (bh + gap), bw, bh };
+  }
+
   private void drawMainMenu() {
     this.drawSplash();
+    if (this.modernMainMenu()) {
+      for (int r = 0; r < 4; ++r) {
+        for (int c = 0; c < 2; ++c) {
+          int[] b = this.mainMenuCell(r, c);
+          boolean sel = r == this.menuItemIndex_row && c == this.menuItemIndex_list;
+          common.UiSkin.menuButton(b[0], b[1], b[2], b[3], MAIN_MENU_LABELS[this.MENU_ITEM_INDEX_STATE[r][c]], sel);
+        }
+      }
+      DrawBase.drawString("Phiên bản:" + Macro.VERSION, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT, 16777215, 33);
+      return;
+    }
     int row_index;
     for (row_index = 0; row_index < this.default_font_left.length; ++row_index) {
       if (this.MENU_ITEM_INDEX_STATE[this.menuItemIndex_row][this.menuItemIndex_list] - row_index != this.left_array[row_index]) {
@@ -1073,7 +1107,23 @@ public class LandUI implements UIbase {
           }
           break;
         case 2:
-          if (DCanvas.getInstance().IsPointerDown(this.begin_fontLeftx - this.img_fontw * 2, this.begin_fonty - (this.img_fonth >> 1), this.img_fontw << 2, this.img_fonth)) {
+          if (this.modernMainMenu()) {
+            // nut lon: bam nut dang chon = vao; bam nut khac = chon no
+            for (int r = 0; r < 4; ++r) {
+              for (int c = 0; c < 2; ++c) {
+                int[] b = this.mainMenuCell(r, c);
+                if (DCanvas.getInstance().IsPointerDown(b[0], b[1], b[2], b[3])) {
+                  if (this.menuItemIndex_row == r && this.menuItemIndex_list == c) {
+                    DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
+                  } else {
+                    this.menuItemIndex_row = (byte) r;
+                    this.menuItemIndex_list = (byte) c;
+                  }
+                  this.Menuindex = 2 * this.menuItemIndex_row + this.menuItemIndex_list;
+                }
+              }
+            }
+          } else if (DCanvas.getInstance().IsPointerDown(this.begin_fontLeftx - this.img_fontw * 2, this.begin_fonty - (this.img_fonth >> 1), this.img_fontw << 2, this.img_fonth)) {
             if (this.MENU_ITEM_INDEX_STATE[this.menuItemIndex_row][this.menuItemIndex_list] == 0) {
               DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
             } else {

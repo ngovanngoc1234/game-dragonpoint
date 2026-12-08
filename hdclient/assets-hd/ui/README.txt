@@ -17,4 +17,5 @@ Doi anh/theme xong chi can mo lai game, khong can build.
 
 Anh trong default/ lay tu Kenney (CC0): Fantasy UI Borders, UI Pack Adventure.
 
-Bo pixel/: Kenney UI Pack - Pixel Adventure (CC0, 2024), bo mac dinh cua ban APK/iOS.
+Bo pixel/: Kenney UI Pack - Pixel Adventure (CC0, 2024).
+Bo modern/: son mai den + vien vang, ve bang tools/gen_theme_modern.py (anh net, mat do 3x). Bo mac dinh cua ban APK/iOS.

@@ -2719,9 +2719,9 @@ public class MenuUI implements UIbase {
     if (this.bytMenuState == 1 && this.strOneMenuOption != null) {
       int fh = Macro.FONTHEIGHT;
       int top = 2 * (Macro.npcRectY + Macro.npcRectH + 14);   // bong bong thoai nam tron nua tren
-      int opt = 2 * (this.strOneMenuOption.length * fh + 47 + 10);
+      int opt = 2 * (this.strOneMenuOption.length * fh + fh + 32 + 20);
       if (this.strOneDescribeChar == null) {
-        top = fh + Macro.NPC_HEIGHT + this.strOneMenuOption.length * fh + 47 + 10;
+        top = fh + Macro.NPC_HEIGHT + this.strOneMenuOption.length * fh + fh + 32 + 20;
         opt = 0;
       }
       npcPanel(NPC_PAN_W, Math.max(300, Math.min(NPC_PAN_MAXH, Math.max(top, opt))));
@@ -2735,7 +2735,7 @@ public class MenuUI implements UIbase {
       } else {
         this.shtNDialogY = (short)(Macro.FONTHEIGHT + Macro.NPC_HEIGHT + (this.strOneDescribeChar.length + 1) * Macro.FONTHEIGHT);
       }
-      this.bytPackMaxH = (byte)((Macro.SCREEN_HEIGHT - this.shtNDialogY - 40 - 8) / Macro.FONTHEIGHT);
+      this.bytPackMaxH = (byte)((Macro.SCREEN_HEIGHT - this.shtNDialogY - (UiSkin.enabled() ? Macro.FONTHEIGHT + 32 : 40) - 8) / Macro.FONTHEIGHT);
     } else {
       if (this.strOneDescribeChar == null) {
         this.shtNDialogY = (short)(Macro.FONTHEIGHT + Macro.NPC_HEIGHT);
@@ -2797,7 +2797,7 @@ public class MenuUI implements UIbase {
       String t = this.strOneTitlestr == null ? "" : this.strOneTitlestr;
       int pw = Macro.font.stringWidth(t) + 60;
       UiSkin.titlePlate((w - pw) >> 1, 6, pw, Macro.FONTHEIGHT + 10, t);
-      DCanvas.anchorSoftkeys(w >> 1, h - 36);
+      DCanvas.anchorSoftkeys(w >> 1, h - Macro.FONTHEIGHT - 26);
     } else {
       DCanvas.getInstance().drawTitleFullsee(g, this.strOneTitlestr, 16762434, this.strOneMenuOption == null ? 0 : this.strOneMenuOption.length, this.getOneMove(), this.bytWordMaxH);
     }
@@ -2812,7 +2812,7 @@ public class MenuUI implements UIbase {
     }
     if (this.strOneMenuOption != null && Param.getInstance().blnIsOk) {
       if (UiSkin.enabled()) {
-        UiSkin.contentFrame(8, this.shtNDialogY - 6, StringManager.getNewLineW() + 8, Macro.SCREEN_HEIGHT - this.shtNDialogY - 37 + 10, false);
+        UiSkin.contentFrame(8, this.shtNDialogY - 6, StringManager.getNewLineW() + 8, Macro.SCREEN_HEIGHT - this.shtNDialogY - Macro.FONTHEIGHT - 32 + 6, false);
       } else {
       DrawBase.drawBox(12, this.shtNDialogY, StringManager.getNewLineW(), Macro.SCREEN_HEIGHT - this.shtNDialogY - 37, new int[] {
         IDefines.UI_THEME_BACKGROUND,

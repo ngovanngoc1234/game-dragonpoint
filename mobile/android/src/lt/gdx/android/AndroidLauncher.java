@@ -18,6 +18,7 @@ public class AndroidLauncher extends AndroidApplication {
     lt.hd.Theme.defaultName = BuildConfig.THEME;
     lt.hd.Hd.minW = BuildConfig.UI_W;
     lt.hd.Hd.minH = BuildConfig.UI_H;
+    javax.microedition.lcdui.Font.setLargePx(BuildConfig.FONT_PX);
     javax.microedition.rms.RecordStore.setDir(new java.io.File(getFilesDir(), "rms"));
     initialize(new LtGame(null, null, null), c);
   }

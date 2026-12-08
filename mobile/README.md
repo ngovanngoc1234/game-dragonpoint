@@ -19,7 +19,7 @@ gradlew assembleDebug -Pserver=IP_MAY_CHU:7000
 Ra `android/build/outputs/apk/debug/android-debug.apk`.
 
 Tham so them:
-- `-Ptheme=pixel` (mac dinh) / `-Ptheme=default`: bo giao dien trong `hdclient/assets-hd/ui/`.
+- `-Ptheme=modern` (mac dinh) / `-Ptheme=pixel` / `-Ptheme=default`: bo giao dien trong `hdclient/assets-hd/ui/`.
 - `-PversionCode=2 -PversionName=0.2`: tang moi lan phat ban moi, de dien thoai cai de len ban cu.
 
 ### Ky APK bang khoa co dinh (nen lam truoc khi gui cho ban be)
@@ -56,9 +56,10 @@ Ghi chu ky thuat:
 
 ## 4. Desktop (thu nhanh)
 ```
-gradlew desktop:run -Pjvm="-Dlt.theme=pixel"
+gradlew desktop:run -Pjvm="-Dlt.theme=modern -Dlt.fontpx=18 -Dlt.minw=900 -Dlt.minh=420"
 ```
 
 ## Bo giao dien
-`hdclient/assets-hd/ui/pixel/`: Kenney UI Pack - Pixel Adventure (CC0, 2024), mac dinh cho APK/iOS.
+`hdclient/assets-hd/ui/modern/`: bo mac dinh cho APK/iOS (tao bang `python tools/gen_theme_modern.py`). `pixel/`: Kenney UI Pack - Pixel Adventure (CC0, 2024).
+- `-PfontPx=18` (mac dinh): co chu lon tren dien thoai (desktop 16).
 `filter=nearest` trong theme.properties de anh diem anh phong to van net.

@@ -682,8 +682,12 @@ public class ORPlayer extends ORole implements IRoleDefine {
           Enumeration enumSprite = htSprite.elements();
           while (enumSprite.hasMoreElements()) {
             sprite = (QSprite) enumSprite.nextElement();
-            if (sprite != null && sprite != null && sprite.getAnimation() != -1) {
-              sprite.drawAnimation(g, xoff, yoff);
+            if (sprite != null && sprite.getAnimation() != -1) {
+              if (partsId == ROLE_EFFECT_SKILL_UP_LAYER || partsId == ROLE_EFFECT_SKILL_DOWN_LAYER) {
+                ORole.drawFx(g, sprite, xoff, yoff);   // hieu ung ky nang nguoi choi: phong cho ro
+              } else {
+                sprite.drawAnimation(g, xoff, yoff);
+              }
             }
           }
         }

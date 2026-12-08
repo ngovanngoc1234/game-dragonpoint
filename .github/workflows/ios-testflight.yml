@@ -115,6 +115,12 @@ jobs:
           xcrun simctl spawn booted launchctl list 2>/dev/null | grep -i longtinh || echo "::warning::Game khong con chay tren iPhone ao"
           kill $GP 2>/dev/null || true
           tail -60 ios/build/sim/launch.log
+          # anh nho in vao log (de xem khi khong tai duoc artifact)
+          for f in ios/build/sim/man-hinh-*.png; do
+            [ -f "$f" ] || continue
+            sips -s format jpeg -s formatOptions 60 -Z 900 "$f" --out "${f%.png}.jpg" >/dev/null
+            echo "BEGIN-B64 $(basename "${f%.png}.jpg")"; base64 -i "${f%.png}.jpg" | fold -w 4000; echo "END-B64"
+          done
 
       - name: Giu anh chup iPhone ao (7 ngay)
         if: always() && env.REAL_ASSETS == 'true'

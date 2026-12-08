@@ -3,6 +3,14 @@
 Code game J2ME (`source/client_src`) chay nguyen tren lop nen libGDX (`core/`).
 Cac nen: `desktop/` (thu nhanh tren Windows), `android/` (APK), `ios/` (iPhone/iPad, chi build tren Mac).
 
+## 0. Cach nhanh (Windows): CapNhatAPK.bat va MayAo.bat (o thu muc goc repo)
+
+- `CapNhatAPK.bat`: build APK tu code hien tai, chep vao `mobile/apk/LongTinh.apk` (giu 5 ban co ngay gio),
+  cai len may ao/dien thoai dang ket noi (chua co thi hoi bat may ao) va mo game.
+  Tham so: `-Clean` build sach, `-Pack` dong goi lai anh HD, `-Pull` keo code moi tu GitHub, `-Server IP:7000`.
+- `MayAo.bat`: menu bat/tat may ao Android, cai lai APK, mo game, cap nhat APK.
+- Logic nam trong `tools/QuanLyAPK.ps1` (tu tim Android SDK, Java cua Android Studio).
+
 ## 1. Chuan bi anh (mot lan, va moi khi anh HD doi)
 
 ```

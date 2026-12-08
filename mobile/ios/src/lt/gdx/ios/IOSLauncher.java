@@ -22,7 +22,7 @@ public class IOSLauncher extends IOSApplication.Delegate {
     lt.hd.Theme.defaultName = IosConfig.THEME;
     lt.hd.Hd.minW = 900;
     lt.hd.Hd.minH = 420;
-    javax.microedition.lcdui.Font.setLargePx(18);
+    javax.microedition.lcdui.Font.setLargePx(16);
     // du lieu luu (tai khoan, cai dat): thu muc Documents rieng cua ung dung
     javax.microedition.rms.RecordStore.setDir(new File(System.getenv("HOME"), "Documents/rms"));
     return new IOSApplication(new LtGame(null, null, null), c);

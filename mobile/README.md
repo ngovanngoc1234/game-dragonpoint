@@ -64,10 +64,10 @@ Ghi chu ky thuat:
 
 ## 4. Desktop (thu nhanh)
 ```
-gradlew desktop:run -Pjvm="-Dlt.theme=modern -Dlt.fontpx=18 -Dlt.minw=900 -Dlt.minh=420"
+gradlew desktop:run -Pjvm="-Dlt.theme=modern -Dlt.fontpx=16 -Dlt.minw=900 -Dlt.minh=420"
 ```
 
 ## Bo giao dien
 `hdclient/assets-hd/ui/modern/`: bo mac dinh cho APK/iOS (tao bang `python tools/gen_theme_modern.py`). `pixel/`: Kenney UI Pack - Pixel Adventure (CC0, 2024).
-- `-PfontPx=18` (mac dinh): co chu lon tren dien thoai (desktop 16).
+- `-PfontPx=16` (mac dinh, nhu desktop); `-PfontPx=18` cho chu to hon.
 `filter=nearest` trong theme.properties de anh diem anh phong to van net.

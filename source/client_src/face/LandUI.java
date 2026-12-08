@@ -590,6 +590,7 @@ public class LandUI implements UIbase {
     if (this.anykey != null) {
       this.anykey.update();
     }
+    this.backTicked = true;
     if (this.background != null) {
       this.background[0].update();
       this.background[1].update();
@@ -770,7 +771,24 @@ public class LandUI implements UIbase {
     DrawBase.drawString("Phiên bản:" + Macro.VERSION, Macro.SCREEN_WIDTH >> 1, Macro.SCREEN_HEIGHT - 4, 16777215, 33);
   }
 
+  /** Nen dang nhap (may, chim, nhan vat goc phai) da chay mot khung trong lan logic nay chua. */
+  private boolean backTicked;
+
+  /** Chay mot khung cho cac hinh dong cua nen dang nhap - goi o moi man co ve nen (chon server, nhan vat...). */
+  private void tickLoginBack() {
+    if (this.backTicked) return;
+    this.backTicked = true;
+    if (this.background != null) {
+      this.background[0].update();
+      this.background[1].update();
+    }
+    if (this.bird != null) {
+      this.bird.update();
+    }
+  }
+
   private void updateMainFlash() {
+    this.backTicked = true;
     if (this.background != null) {
       this.background[0].update();
       this.background[1].update();
@@ -1021,6 +1039,18 @@ public class LandUI implements UIbase {
         this.setState((byte) 10);
       }
       this.updateTouch();
+      this.backTicked = false;
+      try {
+        this.logicState(_time);
+      } finally {
+        // man chon server / nhan vat / dang ky...: nen van ve phia sau nen hinh dong cung phai chay
+        if (this.landState != 0) this.tickLoginBack();
+      }
+    }
+  }
+
+  private void logicState(int _time) {
+    {
       switch (this.landState) {
       case 0:
         this.updateLogo();

@@ -558,8 +558,11 @@ public class NetParse3 {
                         DebugFrame.getInstance().logIn("更新快捷键 消耗品ID：" + _playerId);
                         _imgId = dis.readShort();
                         DebugFrame.getInstance().logIn("更新快捷键消耗品数量：" + _imgId);
-                        if (Param.getInstance().intShortcutKeys[_subtype + (_state - 1) * 8][0] == _playerId) {
-                            Param.getInstance().intShortcutKeys[_subtype + (_state - 1) * 8][5] = _imgId;
+                        int[][] _sk = Param.getInstance().intShortcutKeys;
+                        int _ski = _subtype + (_state - 1) * 8;
+                        // goi tin co the toi truoc khi phim tat duoc khoi tao (luc moi vao game)
+                        if (_sk != null && _ski >= 0 && _ski < _sk.length && _sk[_ski][0] == _playerId) {
+                            _sk[_ski][5] = _imgId;
                         }
                     }
                     return _PackID;
@@ -1164,7 +1167,8 @@ public class NetParse3 {
                     for (_type = 0; _type < _attackerType; ++_type) {
                         _id = dis.readInt();
                         _subtype = dis.readByte();
-                        ONpc _on = GameUI.getInstance().getNpc(_id);
+                        // GameUI chua tao xong khi goi tin dau vao game toi: bo qua dau NPC thay vi nem NPE
+                        ONpc _on = GameUI.getInstance() == null ? null : GameUI.getInstance().getNpc(_id);
                         DebugFrame.getInstance().logIn("各自NPC _npcId" + _id + "_type = " + _subtype);
                         if (_on != null) {
                             _on.setNpcTaskSign(_subtype);

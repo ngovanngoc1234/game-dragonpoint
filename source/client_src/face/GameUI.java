@@ -4404,9 +4404,9 @@ IDefines {
     StringBuffer sb = new StringBuffer(Integer.toString(n));
     for (int i = 0; i < sb.length(); ++i) {
       int c = sb.charAt(i) - 48;
-      try {
-        DrawBase.drawRegion(Param.getInstance().imgMoneyNum, _x + i * 7, _y, c * 5, 0, 5, 8, 0, 20);
-      } catch(Exception var9) {}
+      // anh so chi co 0-9: bo qua dau '-' thay vi nem va nuot ngoai le
+      if (c < 0 || c > 9 || Param.getInstance().imgMoneyNum == null) continue;
+      DrawBase.drawRegion(Param.getInstance().imgMoneyNum, _x + i * 7, _y, c * 5, 0, 5, 8, 0, 20);
     }
   }
 
@@ -4426,7 +4426,8 @@ IDefines {
     }
     for (int i = 0; i < sb.length(); ++i) {
       int c = sb.charAt(i) - 48;
-      try {
+      if (c < 0 || c > 9) continue;
+      {
         if (type) {
           if (Param.getInstance().imgPlusNum != null) {
             DrawBase.drawRegion(Param.getInstance().imgPlusNum, _x + (i + 1) * 7, _y, c * 5, 0, 5, 8, 0, 20);
@@ -4434,7 +4435,7 @@ IDefines {
         } else if (Param.getInstance().imgMinusNum != null) {
           DrawBase.drawRegion(Param.getInstance().imgMinusNum, _x + (i + 1) * 7, _y, c * 5, 0, 5, 8, 0, 20);
         }
-      } catch(Exception var10) {}
+      }
     }
   }
 

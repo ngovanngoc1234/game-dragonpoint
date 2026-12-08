@@ -20,6 +20,7 @@ public class IOSLauncher extends IOSApplication.Delegate {
     c.preventScreenDimming = true;
     LtGame.server = IosConfig.SERVER;
     lt.hd.Theme.defaultName = IosConfig.THEME;
+    lt.hd.Joystick.enabled = true;   // phim di chuyen ao
     lt.hd.Hd.minW = 900;
     lt.hd.Hd.minH = 420;
     javax.microedition.lcdui.Font.setLargePx(16);

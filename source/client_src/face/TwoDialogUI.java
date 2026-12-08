@@ -1170,9 +1170,7 @@ public class TwoDialogUI {
       int idx = keyIndex + page * 13;
       g.setColor(0x0C0806);
       g.fillRect(sx - 1, this.skY - 1, this.skS + 2, this.skS + 2);
-      common.UiSkin.glass(sx + 1, this.skY + 1, this.skS - 2, this.skS - 2, 0x24323C, 200);
-      g.setColor(0x6E7C86);
-      g.drawRect(sx, this.skY, this.skS - 1, this.skS - 1);
+      common.UiSkin.hotbarSlot(sx, this.skY, this.skS);
       GameUI.getInstance().drawShortcutSlot(g, sx, this.skY, this.skS, idx);
       GameUI.drawKeyLabel(g, keyIndex, sx + 1, this.skY + 1);
       if (i == this.bytMove) {

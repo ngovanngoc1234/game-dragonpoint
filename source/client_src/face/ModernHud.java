@@ -298,9 +298,11 @@ public final class ModernHud {
     hotX = (W - hw) >> 1;
     if (hotX < midL) hotX = midL;
     if (hotX + hw > midR) hotX = Math.max(midL, midR - hw);
-    ui.drawModernHotbar(g, hotX, hotY, s, gap);
-    for (int i = 0; i < GameUI.HOTBAR_SLOTS; i++) {
-      addBtn(ui.hotbarSlotX(hotX, i, s, gap), hotY, s, s, F_HOTBAR0 + i);
+    if (!actionPad) {   // dien thoai: moi o ky nang da nam o cum ben phai, bo thanh phim tat duoi
+      ui.drawModernHotbar(g, hotX, hotY, s, gap);
+      for (int i = 0; i < GameUI.HOTBAR_SLOTS; i++) {
+        addBtn(ui.hotbarSlotX(hotX, i, s, gap), hotY, s, s, F_HOTBAR0 + i);
+      }
     }
 
     // ---- khung chat (goc trai duoi) ----
@@ -377,16 +379,20 @@ public final class ModernHud {
     return im;
   }
 
+  /** Mot o ky nang tron: nen mo, icon + hoi chieu tu thanh phim tat, nhan phim nho. */
+  private static void padSlot(Graphics g, GameUI ui, int slot, int sx, int sy, int r, int s) {
+    g.drawImage(padCircle(r, 0x1A120C, 90, 0xF2D28A, 120, 2), sx - r, sy - r, Graphics.TOP | Graphics.LEFT);
+    int is = s * 3 / 4;
+    ui.drawHotbarSlot(g, slot, sx - is / 2, sy - is / 2, is);
+    addBtn(sx - r, sy - r, 2 * r, 2 * r, F_HOTBAR0 + slot);
+  }
+
   /** Nut danh thuong lon goc phai + cac o ky nang xep vong cung ben trai/phia tren; tren hang Tui/Bang/Ban. */
   private static void drawActionPad(Graphics g, GameUI ui, int W, int H, int rowTop, int fh) {
     int A = Math.max(30, H * 13 / 100);                 // ban kinh nut danh
     int cx = W - 14 - A, cy = rowTop - 10 - A;
     int s = Math.max(26, A * 4 / 5);                     // canh o ky nang
     int R = A + s / 2 + 14;                              // ban kinh vong cung
-    // diem neo (toa do man hinh) cho nut xac nhan / huy dat ngay tren cum ky nang, ben phai
-    padTopY = sc(cy - R - s / 2 - 8);
-    padRightX = sc(W - 8);
-    padUnit = sc(Math.max(18, A * 2 / 3));
     // nut danh thuong
     g.drawImage(padCircle(A, 0x1A120C, 95, 0xF2D28A, 150, 2), cx - A, cy - A, Graphics.TOP | Graphics.LEFT);
     g.drawImage(padCircle(A * 2 / 3, 0x6B1A1C, 120, 0xF2C463, 120, 2), cx - A * 2 / 3, cy - A * 2 / 3, Graphics.TOP | Graphics.LEFT);
@@ -398,17 +404,24 @@ public final class ModernHud {
     UiSkin.shadowText(t, cx - tw / 2, cy - b.getHeight() / 2, 0xFFE9A8);
     g.setFont(old);
     addBtn(cx - A, cy - A, 2 * A, 2 * A, F_ATTACK);
-    // o ky nang: goc 190 (trai, hoi thap) -> 80 (tren, hoi phai)
+    // o ky nang: vong trong Q W E R (goc 190 -> 80), vong ngoai cac o con lai T D F (goc 175 -> 95)
     int n = Math.min(PAD_SKILLS, GameUI.HOTBAR_SLOTS);
+    int r = s / 2 + 4;
     for (int i = 0; i < n; i++) {
       double ang = Math.toRadians(190 - i * (110.0 / Math.max(1, n - 1)));
-      int sx = cx + (int) Math.round(Math.cos(ang) * R), sy = cy - (int) Math.round(Math.sin(ang) * R);
-      int r = s / 2 + 4;
-      g.drawImage(padCircle(r, 0x1A120C, 90, 0xF2D28A, 120, 2), sx - r, sy - r, Graphics.TOP | Graphics.LEFT);
-      int is = s * 3 / 4;
-      ui.drawHotbarSlot(g, i, sx - is / 2, sy - is / 2, is);
-      addBtn(sx - r, sy - r, 2 * r, 2 * r, F_HOTBAR0 + i);
+      padSlot(g, ui, i, cx + (int) Math.round(Math.cos(ang) * R), cy - (int) Math.round(Math.sin(ang) * R), r, s);
     }
+    // cac o con lai (T D F): hang ngang ben trai o Q, cung do cao (cho trong cua thanh phim tat cu)
+    int m = GameUI.HOTBAR_SLOTS - n;
+    double a0 = Math.toRadians(190);
+    int qx = cx + (int) Math.round(Math.cos(a0) * R), qy = cy - (int) Math.round(Math.sin(a0) * R);
+    for (int j = 0; j < m; j++) {
+      padSlot(g, ui, n + j, qx - (j + 1) * (2 * r + 6), qy, r, s);
+    }
+    // diem neo (toa do man hinh) cho nut xac nhan / huy dat ngay tren cum ky nang, ben phai
+    padTopY = sc(cy - R - r - 8);
+    padRightX = sc(W - 8);
+    padUnit = sc(Math.max(18, A * 2 / 3));
   }
 
   private static void drawTarget(Graphics g, int W, int barH) {

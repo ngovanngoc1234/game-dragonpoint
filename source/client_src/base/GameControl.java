@@ -469,6 +469,7 @@ public class GameControl {
             DCanvas.getInstance().ULoading.clean();
             DCanvas.getInstance().ULoading = null;
             DCanvas.getInstance().setFullScreen(false);
+            DCanvas.fadeInAt = System.currentTimeMillis();   // canh game hien dan tu toi, khong giat
           }
           ResPoolFactory.getInstance().ClearPool(2);
           break;

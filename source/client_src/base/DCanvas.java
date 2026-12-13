@@ -252,6 +252,9 @@ public class DCanvas extends Canvas implements Runnable {
   // ---- Menu dang khung giua man hinh (giong tui do): menu ve trong khung PAN_W x PAN_H dat giua, canh game mo phia sau ----
   public static int fullW, fullH, panOX, panOY;
   public static boolean panOn, panWanted, relayoutLater;
+  /** luc bat dau hien dan canh game sau man cho (0 = khong) */
+  public static long fadeInAt;
+  static final int FADE_IN_MS = 450;
   public static int trX, trY;   // do lech dang ap cho Graphics lop menu
   private static final int PAN_W = 780, PAN_H = 500;   // khung popup gon, can doi voi man 1000x562
 
@@ -861,6 +864,15 @@ public class DCanvas extends Canvas implements Runnable {
         gameG.translate(-panOX, -panOY);
         trX = trY = 0;
         gameG.setClip(0, 0, fullW, fullH);
+      }
+      if (fadeInAt > 0) {
+        long _fa = System.currentTimeMillis() - fadeInAt;
+        if (_fa >= FADE_IN_MS || !common.UiSkin.enabled()) {
+          fadeInAt = 0;
+        } else {
+          gameG.setClip(0, 0, fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fullH > 0 ? fullH : Macro.SCREEN_HEIGHT);
+          common.UiSkin.glass(0, 0, fullW > 0 ? fullW : Macro.SCREEN_WIDTH, fullH > 0 ? fullH : Macro.SCREEN_HEIGHT, 0x10142A, (int) (255 - 255 * _fa / FADE_IN_MS));
+        }
       }
     } catch(Exception var3) {
       var3.printStackTrace();
@@ -1480,7 +1492,7 @@ public class DCanvas extends Canvas implements Runnable {
       if (_wordL != 100) {
         String lt = softLabelFrame == frameCount && softLabelL != null ? softLabelL : Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL];
         wl = Math.max(rHidden ? 150 : 92, Macro.font.stringWidth(lt) + 28);
-        int lx = anch ? softAnchorCX - SOFT_GAP / 2 - wl : rHidden ? (Macro.SCREEN_WIDTH - wl) / 2 : edge;
+        int lx = anch ? (_wordR == 100 ? softAnchorCX - wl / 2 : softAnchorCX - SOFT_GAP / 2 - wl) : rHidden ? (Macro.SCREEN_WIDTH - wl) / 2 : edge;
         common.UiSkin.goldButton(lx, y, wl, h, lt, this.buttonLeftFlash != 0);
         if (anch) softL = new int[] { lx, y, wl, h };
         else if (rHidden) centerL = new int[] { lx, y, wl, h };
@@ -1493,9 +1505,10 @@ public class DCanvas extends Canvas implements Runnable {
         common.UiSkin.closeButton(closeX[0], closeX[1], closeX[2]);
         common.UiSkin.softClose = false;
       } else if (_wordR != 100 && !(_wordR == 2 && !anch)) {
-        wr = Math.max(92, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 28);
+        String rt = softLabelRFrame == frameCount && softLabelRText != null ? softLabelRText : Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR];
+        wr = Math.max(92, Macro.font.stringWidth(rt) + 28);
         int rx = anch ? (_wordL != 100 ? softAnchorCX + SOFT_GAP / 2 : softAnchorCX - wr / 2) : Macro.SCREEN_WIDTH - edge - wr;
-        common.UiSkin.goldButton(rx, y, wr, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], this.buttonRightFlash != 0);
+        common.UiSkin.goldButton(rx, y, wr, h, rt, this.buttonRightFlash != 0);
         if (anch) softR = new int[] { rx, y, wr, h };
       }
       if (anch && _wordL == 100) softL = null;
@@ -1552,6 +1565,13 @@ public class DCanvas extends Canvas implements Runnable {
 
   public void drawSoftkey2(Graphics g, byte _wordtype, byte _wordL, byte _wordR, boolean _type, int x, int y, int w) {
     //CANGOTERROR
+    if (_type && common.UiSkin.enabled()) {
+      // hop xac nhan kieu moi: 2 nut vang to o giua day hop (thay 2 chu nho vien do kieu phim cung)
+      if (_wordR == 2) softLabelR(Pram.STR_BUTTON_CANCEL);
+      anchorSoftkeys(x + w / 2, y - 8);
+      this.drawSoftkey(g, _wordtype, _wordL, _wordR, true);
+      return;
+    }
     if (_type) {
       this._bottonY = y - 2;
       this.setPointerLRkey(w / 2, Macro.FONTHEIGHT + 4);
@@ -1759,6 +1779,10 @@ public class DCanvas extends Canvas implements Runnable {
     softRect(false, x - 10, y - 8, s + 20, s + 16);
     hideSoftFrame = frameCount;
   }
+  private static String softLabelRText;
+  private static long softLabelRFrame = -10;
+  /** nhan rieng cho nut phai trong khung hinh nay (vd "Hủy Bỏ" cho hop xac nhan) */
+  public static void softLabelR(String t) { softLabelRText = t; softLabelRFrame = frameCount; }
   public static void labelLeft(String t) { softLabelL = t; softLabelFrame = frameCount; }
 
   /** Popup dat 2 nut giua theo cx, mep tren y (chi co hieu luc trong khung hinh hien tai). */
@@ -1801,10 +1825,12 @@ public class DCanvas extends Canvas implements Runnable {
   }
 
   public boolean PointerDwonSoftKey_Left1() {
+    if (softAnchored()) return softL != null && this.IsPointerDown(softL[0] - 10, softL[1] - 6, softL[2] + 20, softL[3] + 16);
     return this.IsPointerDown(this._bottonX_L, this._bottonY, this.pointer_LRKeyW, this.pointer_LRKeyH);
   }
 
   public boolean PointerDwonSoftKey_Right1() {
+    if (softAnchored()) return softR != null && this.IsPointerDown(softR[0] - 10, softR[1] - 6, softR[2] + 20, softR[3] + 16);
     return this.IsPointerDown(Macro.SCREEN_WIDTH - this.pointer_LRKeyW - this._bottonX_L, this._bottonY, this.pointer_LRKeyW, this.pointer_LRKeyH);
   }
 

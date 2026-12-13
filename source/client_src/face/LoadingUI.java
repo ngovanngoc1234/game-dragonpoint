@@ -51,7 +51,7 @@ public class LoadingUI implements UIbase {
         this.eggInstance.setAnimation(this.eggAnimation);
         if (Param.getInstance().Tip_Content != null) {
             String _tip = Param.getInstance().Tip_Content[Common.getRandom(0, Param.getInstance().Tip_Num)];
-            this.showWidth = (short) (Macro.SCREEN_WIDTH - 40);
+            this.showWidth = (short) (common.UiSkin.enabled() ? Math.min(Macro.SCREEN_WIDTH - 80, 700) : Macro.SCREEN_WIDTH - 40);
             this.strTip = StringManager.wenZi(_tip, this.showWidth);
             this.setWordMove();
         }
@@ -67,11 +67,65 @@ public class LoadingUI implements UIbase {
         return lu;
     }
 
+    private long openAt = System.currentTimeMillis();
+
     public void paint(Graphics g) {
+        if (common.UiSkin.enabled()) {
+            this.paintModern(g);
+            return;
+        }
         DrawBase.fillRect(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, 13866046);
         DrawBase.drawRect(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, 8612165);
         this.drawLoading(g);
         this.drawLoadegg(g);
+    }
+
+    /** Man cho vao game kieu moi: nen toi phu kin man, logo, thanh tien do bo tron, loi khuyen; mo dan tu den. */
+    private void paintModern(Graphics g) {
+        int fw = DCanvas.fullW > 0 ? DCanvas.fullW : Macro.SCREEN_WIDTH;
+        int fh = DCanvas.fullH > 0 ? DCanvas.fullH : Macro.SCREEN_HEIGHT;
+        int ox = -DCanvas.trX, oy = -DCanvas.trY;
+        g.setClip(ox, oy, fw, fh);
+        // nen gradient toi (xanh dem -> tim) phu ca vien man
+        int steps = 24;
+        for (int i = 0; i < steps; ++i) {
+            int r = 0x10 + (0x2A - 0x10) * i / steps, gg = 0x14 + (0x12 - 0x14) * i / steps, b = 0x26 + (0x30 - 0x26) * i / steps;
+            DrawBase.fillRect(ox, oy + fh * i / steps, fw, fh / steps + 2, (r << 16) | (gg << 8) | b);
+        }
+        int W = fw, H = fh;   // bo cuc theo ca khung man that, khong nhay khi kich thuoc logic doi
+        int lw = Math.min(W * 2 / 5, 400), lh = lw * 571 / 1200;
+        int ly = Math.max(4, H / 3 - lh / 2 - 10);
+        if (!common.UiSkin.part("logo", ox + ((W - lw) >> 1), oy + ly, lw, lh)) {
+            this.drawLoading(g);
+        }
+        // thanh tien do
+        int bw = Math.min(W * 3 / 5, 560), bh = 14, bx = ox + ((W - bw) >> 1), by = oy + ly + lh + 30;
+        int pct = Math.max(0, Math.min(100, this.intSpeed));
+        common.UiSkin.glass(bx, by, bw, bh, 0x000000, 150);
+        DrawBase.drawRoundRect(bx - 1, by - 1, bw + 1, bh + 1, bh, bh, 0x8A6A3A);
+        int fwid = (bw - 4) * pct / 100;
+        if (fwid > 0) {
+            DrawBase.fillRoundRect(bx + 2, by + 2, fwid, bh - 4, bh - 4, bh - 4, 0xE0A93A);
+            DrawBase.fillRect(bx + 4, by + 3, Math.max(0, fwid - 4), 2, 0xFFE08A);
+        }
+        long t = System.currentTimeMillis();
+        String dots = ((t / 400) % 4 == 0) ? "" : ((t / 400) % 4 == 1) ? "." : ((t / 400) % 4 == 2) ? ".." : "...";
+        common.UiSkin.centerText("Đang vào thế giới" + dots + "  " + pct + "%", ox, by + bh + 8, W, Macro.FONTHEIGHT, common.UiSkin.TEXT_GOLD);
+        this.drawTipModern(ox, W, by + bh + 14 + Macro.FONTHEIGHT);
+        // mo dan tu den trong 300ms dau (noi tiep man chon nhan vat, khong giat)
+        long a = t - this.openAt;
+        if (a < 300) {
+            common.UiSkin.glass(ox, oy, fw, fh, 0x000000, (int) (255 - 255 * a / 300));
+        }
+        g.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+    }
+
+    private void drawTipModern(int x, int W, int y) {
+        if (this.strTip == null) return;
+        int n = Math.min(2, this.strTip.length);
+        for (int i = 0; i < n; ++i) {
+            common.UiSkin.centerText(this.strTip[i], x, y + i * Macro.FONTHEIGHT, W, Macro.FONTHEIGHT, common.UiSkin.TEXT_MUTED);
+        }
     }
 
     private void drawLoading(Graphics g) {

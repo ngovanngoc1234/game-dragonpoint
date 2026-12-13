@@ -49,29 +49,30 @@ public final class PlayerPower {
      * LUC CHIEN (kieu cac game MMO: tong co trong so cua moi chi so that, gom ca do dang mac).
      * ShareServiceImpl.calPlayerPower cua may chu duoc va (source/tools/PatchSharePower.java) de goi ham nay,
      * nen cot player.power_value va Bang Xep Hang "Luc Chien" dung cung con so.
-     *   cap x 100 + chuyen sinh x 20 000
-     *   HP x 2 + MP x 1
-     *   cong vat ly trung binh x 30 + cong phep x 30 + phong ngu x 20
+     * Trong so nghieng ve chi so do trang bi mang lai (cong, thu, bao kich) hon la cap/HP,
+     * de nhan vat do tot cach xa nhan vat/bot do thuong:
+     *   cap x 50 + chuyen sinh x 20 000
+     *   HP x 1 + MP x 0.5
+     *   cong vat ly trung binh x 50 + cong phep x 50 + phong ngu x 30
      *   (suc + nhanh + the luc + tri + tinh than) x 10 + may man x 20
-     *   (bao kich vat ly % + bao kich phep %) x 500 + (chinh xac vat ly % + chinh xac phep %) x 150 + ne tranh % x 500
+     *   (bao kich vat ly % + bao kich phep %) x 800 + (chinh xac vat ly % + chinh xac phep %) x 150 + ne tranh % x 800
      *   tong 5 khang phep x 5
-     *   Tat ca nhan them SCALE (10) de so nam o muc vai trieu (theo yeu cau Rubi)
-     * Nhan vat cap 100 do tot: khoang vai trieu; cap 1: vai chuc nghin.
+     * Tat ca nhan them SCALE (10). Nhan vat cap 100 do tot: khoang vai trieu; cap 1: vai chuc nghin.
      */
     public static int calc(HeroPlayer p) {
         ObjectProperty a = p.getActualProperty();
         double v = 0;
-        v += p.getLevel() * 100.0;
+        v += p.getLevel() * 50.0;
         try { v += p.getReincarnated() * 20000.0; } catch (Throwable ignore) {}
-        v += a.getHpMax() * 2.0 + a.getMpMax() * 1.0;
-        v += (a.getMinPhysicsAttack() + a.getMaxPhysicsAttack()) / 2.0 * 30.0;
-        v += magicAttack(a) * 30.0;
-        v += a.getDefense() * 20.0;
+        v += a.getHpMax() * 1.0 + a.getMpMax() * 0.5;
+        v += (a.getMinPhysicsAttack() + a.getMaxPhysicsAttack()) / 2.0 * 50.0;
+        v += magicAttack(a) * 50.0;
+        v += a.getDefense() * 30.0;
         v += (a.getStrength() + a.getAgility() + a.getStamina() + a.getInte() + a.getSpirit()) * 10.0;
         v += a.getLucky() * 20.0;
-        v += (pct(a.getPhysicsDeathblowOdds()) + pct(a.getMagicDeathblowOdds())) * 500.0;
+        v += (pct(a.getPhysicsDeathblowOdds()) + pct(a.getMagicDeathblowOdds())) * 800.0;
         v += (pct(a.getPhysicsHitOdds()) + pct(a.getMagicHitOdds())) * 150.0;
-        v += pct(a.getPhysicsDuckOdds()) * 500.0;
+        v += pct(a.getPhysicsDuckOdds()) * 800.0;
         int res = 0;
         EMagic[] five = {EMagic.UMBRA, EMagic.SANCTITY, EMagic.FIRE, EMagic.WATER, EMagic.SOIL};
         for (int i = 0; i < five.length; i++) res += a.getMagicFastnessList().getEMagicFastnessValue(five[i]);

@@ -1596,7 +1596,7 @@ public class ORPMe extends ORPlayer {
         this.shtImmobilityTime = this.shtImmobilityTimeMax;
 
         // Tran Thu chien dau (an thit truong thanh, shtType 2) danh cung chu; server tu tinh sat thuong va thoi gian hoi
-        if (this.isPetDoAttack() && super.playerFollowPet.shtType == 2) {
+        if (PET_ATTACK && this.isPetDoAttack() && super.playerFollowPet.shtType == 2) {
           super.playerFollowPet.pushTask((byte) 2, d);
           NetSend.getInstance().sendPetAttack(super.playerFollowPet.intUserId, Param.getInstance().oSelectRole.bytType, Param.getInstance().oSelectRole.intUserId);
         }
@@ -1641,6 +1641,9 @@ public class ORPMe extends ORPlayer {
     }
     return null;
   }
+
+  /** Tran Thu danh cung chu: dang tat (Rubi tu phat trien them) */
+  static final boolean PET_ATTACK = false;
 
   public boolean isPetDoAttack() {
     return super.playerFollowPet != null;

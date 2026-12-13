@@ -913,12 +913,9 @@ public class SystemMenuUI implements UIbase {
       this.setState((byte) - 5);
       break;
     case 1:
-      // Tran Thu: mo danh sach thu cung (truoc day bi tat, chuyen sang Tui do)
-      GameUI.getInstance().setNextMenu((byte) 33, "Sủng vật");   // MenuUI so sanh dung chuoi nay de bat tab thu cung
-      Param.getInstance().packageBoxMaxNum = Param.getInstance().bytPetBag;
-      MenuUI.getInstance().setPetList();
-      DCanvas.getInstance().setNetLoad(true);
-      NetSend.getInstance().sendPetHandle((byte) 10, 0);
+      // Tran Thu tam tat (Rubi tu phat trien them). Bat lai: xem commit 96147c3 / 699c8cd
+      //LuyenNguyen//DCanvas.getInstance().addInformation("Tạm chưa mở");
+      this.setState((byte) 33);
       break;
     case 2:
       this.setState((byte) - 6);

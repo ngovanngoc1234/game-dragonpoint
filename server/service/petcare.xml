@@ -10,7 +10,7 @@
 	</service>
 	<para>
 		<!-- true = bat; false = tat -->
-		<enabled>true</enabled>
+		<enabled>false</enabled>
 		<!-- nhip tinh (ms) -->
 		<tickMs>3000</tickMs>
 		<!-- % chi so cong cho chu moi cap thu; truong thanh x1.5; an thit: cong x2, an co: mau + phong thu x2 -->

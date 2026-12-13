@@ -913,8 +913,12 @@ public class SystemMenuUI implements UIbase {
       this.setState((byte) - 5);
       break;
     case 1:
-      //LuyenNguyen//DCanvas.getInstance().addInformation("Tạm chưa mở");
-      this.setState((byte) 33);
+      // Tran Thu: mo danh sach thu cung (truoc day bi tat, chuyen sang Tui do)
+      GameUI.getInstance().setNextMenu((byte) 33, Pram.INGAME_MAINMENU_PET);
+      Param.getInstance().packageBoxMaxNum = Param.getInstance().bytPetBag;
+      MenuUI.getInstance().setPetList();
+      DCanvas.getInstance().setNetLoad(true);
+      NetSend.getInstance().sendPetHandle((byte) 10, 0);
       break;
     case 2:
       this.setState((byte) - 6);

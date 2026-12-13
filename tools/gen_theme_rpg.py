@@ -81,7 +81,10 @@ def main():
     # dong dang chon: o lom be, nen be trong mo
     save(recolor(clean9(load(src, "panelInset_beige"), 6, 40, 40), BEIGE_FILL, (211, 191, 143, 70)), "select.png")
     # thanh HP / MP
-    save(hbar(src, "Back"), "bar_back.png")
+    # nen thanh Kenney gan nhu trong suot (alpha 26): lam dam len de chu tren nen ban do van doc duoc
+    back = hbar(src, "Back")
+    back.putalpha(back.getchannel("A").point(lambda a: min(255, a * 7)))
+    save(back, "bar_back.png")
     save(hbar(src, "Red"), "bar_hp.png")
     save(hbar(src, "Blue"), "bar_mp.png")
     print("da tao", OUT)

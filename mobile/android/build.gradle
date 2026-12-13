@@ -3,7 +3,7 @@ plugins { id 'com.android.application' }
 // Dia chi may chu dang nhap cho dien thoai: -Pserver=IP:7000 (mac dinh IP LAN cua may nay)
 def server = project.findProperty('server') ?: '192.168.100.10:7000'
 // Bo giao dien (thu muc hdclient/assets-hd/ui/<ten>): -Ptheme=pixel / -Ptheme=default de dung lai bo cu
-def theme = project.findProperty('theme') ?: 'rpg'
+def theme = project.findProperty('theme') ?: 'modern'
 // Khung logic toi thieu tren dien thoai (desktop 1000x560): nho hon = chu, nut to hon. -PuiW=1000 -PuiH=560 de nhu desktop
 def uiW = project.findProperty('uiW') ?: '900'
 def uiH = project.findProperty('uiH') ?: '420'

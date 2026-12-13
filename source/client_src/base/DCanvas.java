@@ -1748,13 +1748,13 @@ public class DCanvas extends Canvas implements Runnable {
   }
 
   public boolean PointerDwonSoftKey_Left() {
-    if (softAnchored()) return softL != null && this.IsPointerDown(softL[0] - 4, softL[1] - 4, softL[2] + 8, softL[3] + 8);
+    if (softAnchored()) return softL != null && this.IsPointerDown(softL[0] - 10, softL[1] - 6, softL[2] + 20, softL[3] + 16);
     if (softCornerW > 0 && common.UiSkin.enabled()) return this.IsPointerDown(0, Macro.SCREEN_HEIGHT - softCornerH, softCornerW, softCornerH);
     return this.IsPointerDown(0, Macro.SCREEN_HEIGHT - this.pointer_LRKeyH, this.pointer_LRKeyW, this.pointer_LRKeyH);
   }
 
   public boolean PointerDwonSoftKey_Right() {
-    if (softAnchored()) return softR != null && this.IsPointerDown(softR[0] - 4, softR[1] - 4, softR[2] + 8, softR[3] + 8);
+    if (softAnchored()) return softR != null && this.IsPointerDown(softR[0] - 10, softR[1] - 6, softR[2] + 20, softR[3] + 16);
     if (softCornerW > 0 && common.UiSkin.enabled()) return this.IsPointerDown(Macro.SCREEN_WIDTH - softCornerW, Macro.SCREEN_HEIGHT - softCornerH, softCornerW, softCornerH);
     return this.IsPointerDown(Macro.SCREEN_WIDTH - this.pointer_LRKeyW, Macro.SCREEN_HEIGHT - this.pointer_LRKeyH, this.pointer_LRKeyW, this.pointer_LRKeyH);
   }

@@ -938,6 +938,7 @@ public final class UiSkin {
 
   /** Vien vien tron chua so tien: [icon so +]. Tra ve chieu rong. */
   public static void pill(int x, int y, int w, int h) {
+    if (part("pill", x, y, w, h)) return;
     Graphics g = g();
     g.setColor(0x1A120C);
     g.fillRoundRect(x, y, w, h, h, h);

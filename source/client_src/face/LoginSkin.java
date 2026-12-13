@@ -203,8 +203,13 @@ final class LoginSkin {
     for (int i = 0; i < 3; i++) {
       if (t[i] == null) continue;
       int w = kw;
-      img("sk", w, h, h / 2, 0x6A4224, 0x2A190C, 0xF0, new int[] { 0x1A0F06, 0xD9A24A }, 1, x, y);
-      DrawBase.drawString(t[i], x + w / 2, y + (h - Macro.FONTHEIGHT) / 2, 0xFFE6A0, 17);
+      // bo theme co anh "softkey" (vd bo rpg): nut anh + chu toi; khong co thi ve vien thuoc cu
+      if (common.UiSkin.part("softkey", x, y, w, h)) {
+        DrawBase.drawString(t[i], x + w / 2, y + (h - Macro.FONTHEIGHT) / 2, common.UiSkin.themeColor("button_text", 0x3A2410), 17);
+      } else {
+        img("sk", w, h, h / 2, 0x6A4224, 0x2A190C, 0xF0, new int[] { 0x1A0F06, 0xD9A24A }, 1, x, y);
+        DrawBase.drawString(t[i], x + w / 2, y + (h - Macro.FONTHEIGHT) / 2, 0xFFE6A0, 17);
+      }
       if (i == 0) base.DCanvas.softRect(true, x, y, w, h);
       else if (i == 2) base.DCanvas.softRect(false, x, y, w, h);
       else midRect = new int[] { x, y, w, h };
@@ -213,7 +218,7 @@ final class LoginSkin {
   }
 
   boolean hitMid() {
-    return midRect != null && base.DCanvas.getInstance().IsPointerDown(midRect[0] - 4, midRect[1] - 4, midRect[2] + 8, midRect[3] + 8);
+    return midRect != null && base.DCanvas.getInstance().IsPointerDown(midRect[0] - 10, midRect[1] - 6, midRect[2] + 20, midRect[3] + 16);
   }
 
   private static String stars(int n) {

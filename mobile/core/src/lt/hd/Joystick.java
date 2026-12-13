@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 
 /**
- * Phim di chuyen ao (joystick) cho ban dien thoai: chi hien khi cham vao nua trai man (hien ngay duoi ngon cai, nha tay la an), keo ngon tay de di 4 huong
+ * Phim di chuyen ao (joystick) cho ban dien thoai: chi hien khi cham vao o ben trai giua HP/MP va khung chat (hien ngay duoi ngon cai, nha tay la an), keo ngon tay de di 4 huong
  * (game chi co len/xuong/trai/phai). Gui phim mui ten J2ME (-1 len, -2 xuong, -3 trai, -4 phai) nhu ban phim that.
  * Chi hien khi dang o man choi thuong (DCanvas.joystickWanted), an khi mo menu / popup.
  */
@@ -35,19 +35,18 @@ public final class Joystick {
   static float cy(int w, int h) { return fx >= 0 ? fy : h * 0.53f; }
 
   /**
-   * Vung cham de goi joystick noi: ca nua trai man, tru cac nut that (thanh HP/MP tren trai, khung chat + o nhap
-   * duoi trai, thanh ky nang duoi giua, thanh mau muc tieu tren giua) - cham vao do van cho game.
+   * Vung cham de goi joystick noi: o gon phia trai, giua thanh HP/MP va khung chat (truoc la ca nua trai man,
+   * cham dau cung bat ra phim di chuyen). Ngoai vung nay cham van cho game (chon quai, NPC, di toi cho cham).
    */
   static boolean inZone(int sx, int sy, int w, int h) {
     float x = sx / (float) w, y = sy / (float) h;
-    if (x >= 0.5f) return false;
-    if (y < 0.20f && x < 0.30f) return false;     // HP/MP, cap do, VIP
-    if (y < 0.12f) return false;                  // thanh mau muc tieu / ten ban do
-    if (y > 0.66f && x < 0.33f) return false;     // khung chat va o nhap
-    if (y > 0.80f) return false;                  // thanh ky nang / kinh nghiem
+    if (x >= 0.30f) return false;                 // chi phan trai man
+    if (y < 0.22f) return false;                  // HP/MP, cap do, VIP
+    if (y > 0.68f) return false;                  // khung chat, o nhap, thanh kinh nghiem
     return true;
   }
-  static float r(int w, int h) { return h * 0.15f; }
+  /** ban kinh vong phim (truoc 15% chieu cao man, nay gon hon) */
+  static float r(int w, int h) { return h * 0.11f; }
 
   /** Goi moi khung hinh (luong GL): cap nhat an/hien. */
   static void update() {

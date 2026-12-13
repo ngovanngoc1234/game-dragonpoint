@@ -2085,7 +2085,7 @@ IDefines {
         if (this.bytDrawType == 0 && ModernHud.pickerOpen()) {
           // bang chon ky nang dang mo: phim Back / phim mem phai dong bang, cac phim khac khong dieu khien nhan vat
           DCanvas dc = DCanvas.getInstance();
-          if (dc.isKeyDown(131072) || dc.IsKeyRelease(131072)) ModernHud.closePicker();
+          if (dc.IsKeyRelease(131072)) ModernHud.closePicker();   // dong luc nha phim: lan nha khong lot xuong checkMeKey (mat lan cham sau)
           dc.clearKey();
         } else {
           this.checkMeKey();

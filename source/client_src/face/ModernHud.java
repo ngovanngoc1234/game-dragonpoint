@@ -118,6 +118,7 @@ public final class ModernHud {
   // Bo cuc gon theo mau longtinh.net: cac khoi sat mep, thanh mong, nut tron nho, khong con thanh kinh nghiem day.
   public static void draw(Graphics g, GameUI ui) {
     padTopY = -1;   // cum ky nang dat lai moi khung (drawActionPad gan lai khi co ve)
+    for (int i = 0; i < slotR.length; i++) slotR[i] = 0;
     int W0 = Macro.SCREEN_WIDTH, H0 = Macro.SCREEN_HEIGHT;
     int cx0 = g.getClipX(), cy0 = g.getClipY(), cw0 = g.getClipWidth(), ch0 = g.getClipHeight();
     if (base.HdWorld.boxBegin(g, 0, 0, W0, H0, HUD_SCALE)) {
@@ -163,6 +164,7 @@ public final class ModernHud {
     UiSkin.glass(vx, vy, vs, vs, 0x3A2A12, 200);
     g.setColor(0xD9A441);
     g.drawRect(vx, vy, vs - 1, vs - 1);
+    UiSkin.part("vip", vx, vy, vs, vs);   // bo theme co khung "vip" thi phu len vien vang
     UiSkin.text("VIP", vx + ((vs - Macro.font.stringWidth("VIP")) >> 1), vy + vs - fh - 1, 0xF2C463);
     String vipLv = "0";
     UiSkin.shadowText(vipLv, vx + ((vs - Macro.font.stringWidth(vipLv)) >> 1), vy, 0xFFFFFF);
@@ -236,6 +238,7 @@ public final class ModernHud {
         ui.hudDrawMiniMap(g, mapX + ((boxW - mapW) >> 1), ay + ((areaH - mapH) >> 1));
       }
     }
+    UiSkin.part("minimap", mapX - 4, topY - 4, boxW + 8, boxH + 8);   // khung go cua bo theme (neu co) phu len vien vang
     addBtn(mapX - 2, topY - 2, boxW + 4, boxH + 4, F_MAP);
     int mapBottom = topY + boxH + 3;
 
@@ -339,6 +342,10 @@ public final class ModernHud {
     UiSkin.roundButton(x3, baseY, rr, "Bạn", "H", true);
     addBtn(x3 - rr, baseY - rr, 2 * rr, 2 * rr + fh, F_FRIEND);
     }
+
+    // ---- giu o ky nang -> mo bang gan ky nang; bang ve tren cung ----
+    checkHold();
+    if (pickSlot >= 0) drawPicker(g, ui, W, H, fh);
   }
 
   /** Nut tron an/hien thanh phim tat: 3 gach (dong) hoac dau X (dang mo). */
@@ -383,11 +390,38 @@ public final class ModernHud {
   }
 
   /** Mot o ky nang tron: nen mo, icon + hoi chieu tu thanh phim tat, nhan phim nho. */
+  /** Tam + ban kinh cac o cum ky nang (khung vua ve), de bang gan ky nang to sang o dang gan. */
+  private static int[] slotX = new int[GameUI.HOTBAR_SLOTS], slotY = new int[GameUI.HOTBAR_SLOTS], slotR = new int[GameUI.HOTBAR_SLOTS];
+
   private static void padSlot(Graphics g, GameUI ui, int slot, int sx, int sy, int r, int s) {
+    if (slot < slotR.length) {
+      slotX[slot] = sx;
+      slotY[slot] = sy;
+      slotR[slot] = r;
+    }
+    padSlotFace(g, ui, slot, sx, sy, r);
+    if (holdSlot == slot) {
+      // dang giu: vong vang chay quanh o cho toi luc mo bang
+      int deg = (int) Math.min(360, (System.currentTimeMillis() - holdAt) * 360 / HOLD_MS);
+      g.setColor(0xFFD35A);
+      for (int i = 0; i < 3; i++) g.drawArc(sx - r + i, sy - r + i, 2 * (r - i) - 1, 2 * (r - i) - 1, 90, -deg);
+    }
+    addBtn(sx - r, sy - r, 2 * r, 2 * r, F_HOTBAR0 + slot);
+  }
+
+  /** Mat o ky nang: nen tron mo, icon + hoi chieu; o trong co dau +. */
+  private static void padSlotFace(Graphics g, GameUI ui, int slot, int sx, int sy, int r) {
+    int s = r * 2 * 3 / 4;
     g.drawImage(padCircle(r, 0x1E140C, 205, 0xF2D28A, 230, 2), sx - r, sy - r, Graphics.TOP | Graphics.LEFT);
     int is = s * 3 / 4;
     ui.drawHotbarSlot(g, slot, sx - is / 2, sy - is / 2, is);
-    addBtn(sx - r, sy - r, 2 * r, 2 * r, F_HOTBAR0 + slot);
+    if (ui.hotbarEmpty(slot)) {
+      // o trong: dau + mo de biet cham vao la gan ky nang
+      int p = Math.max(5, r / 3), t = Math.max(2, r / 9);
+      g.setColor(0xB89A62);
+      g.fillRect(sx - p, sy - t / 2, 2 * p, t);
+      g.fillRect(sx - t / 2, sy - p, t, 2 * p);
+    }
   }
 
   /** Nhan chu nho can giua tai (cx, y): ten (cat bot cho vua maxW) + [phim]. */
@@ -469,6 +503,169 @@ public final class ModernHud {
     padTopY = sc(bottom);
     padRightX = sc(right);
     padUnit = sc(unit);
+  }
+
+  // ---- bang gan ky nang vao o phim tat (giu o ky nang, hoac cham o trong) ----
+  /** Thoi gian giu o ky nang de mo bang doi ky nang (ms). */
+  private static final int HOLD_MS = 600;
+  /** O dang mo bang chon (-1 = dong). */
+  private static int pickSlot = -1;
+  private static int pickPage = 0, pickPages = 1;
+  private static int holdSlot = -1;
+  private static long holdAt;
+  /** Vung cham cua bang: x, y, w, h, ma (>=0: vi tri ky nang trong vSkillList; -1 dong; -2 trang truoc; -3 trang sau). */
+  private static int[][] pickBtn = new int[40][5];
+  private static int pickBtnCount = 0;
+  private static int pickX, pickY, pickW, pickH;
+
+  public static boolean pickerOpen() {
+    return pickSlot >= 0;
+  }
+
+  public static void openPicker(int slot) {
+    pickSlot = slot;
+    pickPage = 0;
+    holdSlot = -1;
+    pickBtnCount = 0;
+  }
+
+  public static void closePicker() {
+    pickSlot = -1;
+    pickBtnCount = 0;
+  }
+
+  /** Giu yen ngon tay tren o ky nang du HOLD_MS thi mo bang; nha tay som thi thoi. */
+  private static void checkHold() {
+    if (holdSlot < 0) return;
+    DCanvas c = DCanvas.getInstance();
+    if (!c.blnPointerPressed) {
+      holdSlot = -1;
+    } else if (System.currentTimeMillis() - holdAt >= HOLD_MS) {
+      openPicker(holdSlot);
+    }
+  }
+
+  private static void addPick(int x, int y, int w, int h, int code) {
+    if (pickBtnCount < pickBtn.length) {
+      int[] b = pickBtn[pickBtnCount++];
+      b[0] = x;
+      b[1] = y;
+      b[2] = w;
+      b[3] = h;
+      b[4] = code;
+    }
+  }
+
+  /** Ky nang chu dong da hoc (vi tri trong Param.vSkillList). */
+  private static java.util.Vector activeSkills() {
+    java.util.Vector v = new java.util.Vector();
+    java.util.Vector all = Param.getInstance().vSkillList;
+    if (all == null) return v;
+    for (int i = 0; i < all.size(); i++) {
+      model.SkillObject so = (model.SkillObject) all.elementAt(i);
+      if (so != null && !so.blnPassivity && so.intId > 0 && so.bytLv > 0) v.addElement(new Integer(i));
+    }
+    return v;
+  }
+
+  private static void drawPicker(Graphics g, GameUI ui, int W, int H, int fh) {
+    pickBtnCount = 0;
+    UiSkin.glass(0, 0, W, H, 0x000000, 140);
+    if (pickSlot < slotR.length && slotR[pickSlot] > 0) {
+      // o dang gan: ve lai sang tren lop toi + vong vang de biet dang gan cho o nao
+      int sx = slotX[pickSlot], sy = slotY[pickSlot], r = slotR[pickSlot];
+      padSlotFace(g, ui, pickSlot, sx, sy, r);
+      g.setColor(0xFFD35A);
+      for (int i = 0; i < 3; i++) g.drawArc(sx - r - 2 + i, sy - r - 2 + i, 2 * (r + 2 - i) - 1, 2 * (r + 2 - i) - 1, 0, 360);
+    }
+    java.util.Vector list = activeSkills();
+    int cur = ui.hotbarSkillIndex(pickSlot);
+    javax.microedition.lcdui.Font old = g.getFont();
+    javax.microedition.lcdui.Font small = javax.microedition.lcdui.Font.getFont(old.getFace(), javax.microedition.lcdui.Font.STYLE_PLAIN, javax.microedition.lcdui.Font.SIZE_SMALL);
+    int sh = small.getHeight();
+    // o: icon to de cham (>= ~11% canh ngan), ten nho ben duoi
+    int cs = Math.max(40, Math.min(H * 15 / 100, 64));
+    int gap = Math.max(8, cs / 5);
+    int cellW = Math.max(cs + gap * 2, small.stringWidth("Thiên Long Trả") + 8), cellH = cs + sh + gap;
+    int titleH = fh + 12, pad = 14;
+    int maxW = W * 80 / 100, maxH = H * 84 / 100;
+    int cols = Math.max(3, Math.min(6, (maxW - pad * 2) / cellW));
+    int rows = Math.max(1, Math.min(3, (maxH - titleH - pad * 2 - fh - 10) / cellH));
+    int per = cols * rows;
+    pickPages = Math.max(1, (list.size() + per - 1) / per);
+    if (pickPage >= pickPages) pickPage = pickPages - 1;
+    int usedRows = list.size() == 0 ? 1 : Math.min(rows, (list.size() + cols - 1) / cols);
+    pickW = cols * cellW + pad * 2;
+    pickH = titleH + pad + usedRows * cellH + fh + 14;
+    pickX = (W - pickW) / 2;
+    pickY = (H - pickH) / 2;
+    UiSkin.panel(pickX, pickY, pickW, pickH);
+    int tw = Math.min(pickW - 60, Math.max(Macro.font.stringWidth("Gắn kỹ năng") + 40, pickW * 2 / 3));
+    UiSkin.titlePlate(pickX + (pickW - tw) / 2, pickY + 4, tw, titleH - 6, "Gắn kỹ năng");
+    int cb = Math.max(24, titleH - 8);
+    UiSkin.closeButton(pickX + pickW - cb - 6, pickY + 6, cb);
+    addPick(pickX + pickW - cb - 12, pickY, cb + 12, cb + 12, -1);
+    int gy = pickY + titleH + pad / 2;
+    if (list.size() == 0) {
+      UiSkin.centerText("Chưa học kỹ năng chủ động nào", pickX, gy, pickW, cellH, UiSkin.TEXT);
+    }
+    g.setFont(small);
+    int start = pickPage * per;
+    for (int k = 0; k < per && start + k < list.size(); k++) {
+      int vi = ((Integer) list.elementAt(start + k)).intValue();
+      model.SkillObject so = (model.SkillObject) Param.getInstance().vSkillList.elementAt(vi);
+      int col = k % cols, row = k / cols;
+      int x = pickX + pad + col * cellW + (cellW - cs) / 2, y = gy + row * cellH;
+      UiSkin.bagSlot(x, y, cs, -1, false);
+      javax.microedition.lcdui.Image icon = ui.skillIcon(so);
+      if (icon != null) base.HdWorld.drawIcon(g, icon, x + 2, y + 2, cs - 4, 34);
+      if (vi == cur) UiSkin.focus(x, y, cs, cs);
+      String nm = so.strName == null ? "" : so.strName;
+      int lim = cellW - 4;
+      if (small.stringWidth(nm) > lim) {
+        while (nm.length() > 1 && small.stringWidth(nm + "..") > lim) nm = nm.substring(0, nm.length() - 1);
+        nm = nm + "..";
+      }
+      UiSkin.shadowText(nm, x + cs / 2 - small.stringWidth(nm) / 2, y + cs + 2, vi == cur ? 0xFFD35A : 0xFFF2D0);
+      addPick(pickX + pad + col * cellW, y - gap / 2, cellW, cs + sh + gap, vi);
+    }
+    g.setFont(old);
+    // dong duoi: goi y + chuyen trang
+    int by = pickY + pickH - fh - 10;
+    String hint = cur >= 0 ? "Chạm kỹ năng để đổi. Giữ ô kỹ năng để mở lại bảng này." : "Chạm kỹ năng để gắn vào ô. Giữ ô kỹ năng để đổi sau.";
+    if (pickPages > 1) {
+      int bw = Math.max(fh * 2, 40);
+      UiSkin.button(pickX + pad, by, bw, fh + 6, "<", false);
+      addPick(pickX + pad - 6, by - 8, bw + 12, fh + 22, -2);
+      UiSkin.button(pickX + pickW - pad - bw, by, bw, fh + 6, ">", false);
+      addPick(pickX + pickW - pad - bw - 6, by - 8, bw + 12, fh + 22, -3);
+      hint = (pickPage + 1) + "/" + pickPages;
+    }
+    g.setFont(small);
+    int hw = small.stringWidth(hint);
+    UiSkin.shadowText(hint, pickX + (pickW - hw) / 2, by + (fh + 6 - sh) / 2, 0xD8C7A0);
+    g.setFont(old);
+  }
+
+  private static void pickerTouch(GameUI ui, DCanvas c) {
+    for (int i = 0; i < pickBtnCount; i++) {
+      int[] b = pickBtn[i];
+      if (hit(c, b[0], b[1], b[2], b[3])) {
+        if (b[4] == -1) {
+          closePicker();
+        } else if (b[4] == -2) {
+          pickPage = (pickPage + pickPages - 1) % pickPages;
+        } else if (b[4] == -3) {
+          pickPage = (pickPage + 1) % pickPages;
+        } else if (b[4] >= 0) {
+          ui.hotbarBindSkill(pickSlot, b[4]);
+          closePicker();
+        }
+        return;
+      }
+    }
+    // cham ngoai bang: dong; cham trong bang (cho trong) thi thoi
+    if (pickBtnCount > 0 && !hit(c, pickX, pickY, pickW, pickH)) closePicker();
   }
 
   private static java.util.Timer DODGE_TIMER;
@@ -779,6 +976,10 @@ public final class ModernHud {
   public static boolean touch(GameUI ui) {
     if (!on()) return false;
     DCanvas c = DCanvas.getInstance();
+    if (pickSlot >= 0) {
+      pickerTouch(ui, c);
+      return true;
+    }
     // tab chat
     for (int i = 0; i < CHAT_TABS.length; i++) {
       if (chatTabX[i + 1] > chatTabX[i] && hit(c, chatTabX[i], chatTabY, chatTabX[i + 1] - chatTabX[i] - 1, Macro.FONTHEIGHT + 4)) {
@@ -808,7 +1009,14 @@ public final class ModernHud {
         } else if (f == F_DODGE) {
           dodge(c);
         } else if (f >= F_HOTBAR0 && f < F_HOTBAR0 + GameUI.HOTBAR_SLOTS) {
-          ui.hotbarPress(f - F_HOTBAR0);
+          int slot = f - F_HOTBAR0;
+          if (ui.hotbarEmpty(slot)) {
+            openPicker(slot);                 // o trong: cham la mo bang gan ky nang
+          } else {
+            ui.hotbarPress(slot);
+            holdSlot = slot;                  // giu yen ~0.6 giay: mo bang doi ky nang
+            holdAt = System.currentTimeMillis();
+          }
         } else {
           ui.doFunction(f);
           if (actionPad) topOpen = botOpen = false;   // chon xong thi thu thanh lai

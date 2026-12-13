@@ -1384,6 +1384,56 @@ IDefines {
     return skill;
   }
 
+  /** O phim tat thu slot dang trong (chua gan ky nang / vat pham / chuc nang nao). */
+  public boolean hotbarEmpty(int slot) {
+    int idx = this.hotbarShortcutIndex(slot);
+    if (idx < 0) return false;   // o khong dung duoc: khong mo bang gan
+    int[] sc = Param.getInstance().intShortcutKeys[idx];
+    if (sc == null || sc.length <= 4) return true;
+    if (sc[4] == 2) return this.hotbarSkill(idx) == null;
+    if (sc[4] == 1) return sc[0] == 0;
+    return sc[4] != 3;
+  }
+
+  /** O phim tat thu slot co the gan ky nang (co phim tuong ung tren thanh phim tat goc). */
+  public boolean hotbarBindable(int slot) {
+    return this.hotbarShortcutIndex(slot) >= 0;
+  }
+
+  /** Vi tri (trong Param.vSkillList) cua ky nang dang gan o o slot, -1 neu khong co. */
+  public int hotbarSkillIndex(int slot) {
+    int idx = this.hotbarShortcutIndex(slot);
+    if (this.hotbarSkill(idx) == null) return -1;
+    return Param.getInstance().intShortcutKeys[idx][3];
+  }
+
+  /**
+   * Gan ky nang thu vIndex (trong Param.vSkillList) vao o phim tat slot: dung lai luong goc cua man
+   * "Cai phim tat" (setSkillKey -> luu tren may + gui server 1043), nen ban J2ME / PC thay ngay.
+   */
+  public boolean hotbarBindSkill(int slot, int vIndex) {
+    int idx = this.hotbarShortcutIndex(slot);
+    Param p = Param.getInstance();
+    if (idx < 0 || p.vSkillList == null || vIndex < 0 || vIndex >= p.vSkillList.size()) return false;
+    SkillObject so = (SkillObject) p.vSkillList.elementAt(vIndex);
+    if (so == null || so.blnPassivity || so.intId <= 0 || so.bytLv <= 0) return false;
+    if (so.bytKey == idx && this.hotbarSkill(idx) == so) return true;
+    this.setSkillKey(vIndex, (byte) idx);
+    return true;
+  }
+
+  /** Icon ky nang (co cache), null neu khong co anh. */
+  public Image skillIcon(SkillObject so) {
+    if (so == null || so.shtIcon <= 0) return null;
+    Integer key = new Integer(so.shtIcon);
+    Image icon = (Image) this.skillIconCache.get(key);
+    if (icon == null) {
+      icon = ImageManager.CreateImage(String.valueOf(so.shtIcon), GameControl.STRING_IMAGE_PROP());
+      if (icon != null) this.skillIconCache.put(key, icon);
+    }
+    return icon;
+  }
+
   /** Execute the same configured shortcut as the original numeric-key bar. */
   public void hotbarPress(int i) {
     int shortcutIndex = this.hotbarShortcutIndex(i);
@@ -2032,7 +2082,14 @@ IDefines {
         } else {
           ModernHud.pendingKey = 0;
         }
-        this.checkMeKey();
+        if (this.bytDrawType == 0 && ModernHud.pickerOpen()) {
+          // bang chon ky nang dang mo: phim Back / phim mem phai dong bang, cac phim khac khong dieu khien nhan vat
+          DCanvas dc = DCanvas.getInstance();
+          if (dc.isKeyDown(131072) || dc.IsKeyRelease(131072)) ModernHud.closePicker();
+          dc.clearKey();
+        } else {
+          this.checkMeKey();
+        }
         if (DCanvas.getInstance().blnIsTouch && DCanvas.getInstance().blnPointerPressed) {
           this.pointerLogic();
         }
@@ -3480,6 +3537,11 @@ IDefines {
 
   public void pointerLogic() {
     byte _bufftype;
+    // bang chon ky nang (ban dien thoai) che len moi nut: chi bang nay nhan cham
+    if (this.bytDrawType == 0 && ModernHud.pickerOpen()) {
+      ModernHud.touch(this);
+      return;
+    }
     // nut chon/huy muc tieu (✓ ✗) ve de len khung chat cua HUD moi: xet truoc HUD de cham trung nut
     if (this.bytDrawType == 0 && (Param.getInstance().intSelectId > 0 || ORPMe.ME.blnStall)) {
       if (getInstance().bytsButtonType[2] == 2 && DCanvas.getInstance().IsPointerDown(this.ruX() - 16, this.ruY() - 16, 32, 32)) {

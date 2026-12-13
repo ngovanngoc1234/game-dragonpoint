@@ -522,6 +522,9 @@ public class NetParse implements Runnable {
     _orm.skillPoints = dis.readShort();
   }
 
+  /** true: readPlayerData chi doc du lieu, khong them nguoi choi vao ban do */
+  public static boolean lookOnly = false;
+
   public ORPlayer readPlayerData(DataInputStream dis, boolean _type) throws IOException {
     ORPlayer _orp = new ORPlayer();
     _orp.shtHaoQuangPNG = dis.readShort();
@@ -683,7 +686,9 @@ public class NetParse implements Runnable {
       DebugFrame.getInstance().logIn("玩家店名 = " + _str);
       _orp.setStall(_str);
     }
-    if (!_orp.strNickName.equals(ORPMe.ME.strNickName)) {
+    if (lookOnly) {
+      // chi de xem (Kiem tra nguoi o ban do khac): khong dat len ban do
+    } else if (!_orp.strNickName.equals(ORPMe.ME.strNickName)) {
       GameUI.getInstance().addObject(_orp);
       if (Param.getInstance().vTeam != null) {
         GameUI.getInstance().updateTeamHP(_orp, _orp.intHP, _orp.intHPMax);

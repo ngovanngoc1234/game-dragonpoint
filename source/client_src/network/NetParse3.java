@@ -1830,6 +1830,24 @@ public class NetParse3 {
                         Param.getInstance().playerColne.pushTask((byte) 0, var10002, (byte) 1);
                     }
                     break;
+                case 0x7f02: {
+                    // hinh nhan vat cua nguoi o ban do khac (Kiem tra): doc nhu tin 10755 nhung khong dat len ban do
+                    int _keepPet = model.ORPlayer.itSelectPetId;
+                    int _keepPsc = Macro.petskillcount;
+                    int[] _keepPs = Macro.petskill;
+                    ORPlayer _look;
+                    NetParse.lookOnly = true;
+                    try {
+                        _look = NetParse.getInstance().readPlayerData(dis, false);
+                    } finally {
+                        NetParse.lookOnly = false;
+                        model.ORPlayer.itSelectPetId = _keepPet;
+                        Macro.petskillcount = _keepPsc;
+                        Macro.petskill = _keepPs;
+                    }
+                    face.HandleUI.onLook(_look);
+                    break;
+                }
                 case 7442:
                     DebugFrame.getInstance().logIn("获取其他人装备数据---");
                     _attackerType = dis.readByte();

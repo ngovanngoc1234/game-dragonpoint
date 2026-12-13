@@ -8,6 +8,13 @@
 		<description>Tran Thu: cap/kinh nghiem thu, cong chi so cho chu, do doi (longtinh-pet.jar)</description>
 		<author>LongTinh</author>
 	</service>
+	<!-- Kiem tra nguoi choi o ban do khac: hinh nhan vat + do dang mac (longtinh.view, chay ca khi Tran Thu tat) -->
+	<clientprocesses>
+		<clientprocess id="0x7f01">longtinh.view.ViewOthersAny</clientprocess>
+	</clientprocesses>
+	<messages>
+		<message id="0x7f02">longtinh.view.LookNotify</message>
+	</messages>
 	<para>
 		<!-- true = bat; false = tat -->
 		<enabled>false</enabled>

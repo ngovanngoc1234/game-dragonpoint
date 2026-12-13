@@ -2964,14 +2964,44 @@ public class HandleUI implements UIbase {
         break;
       }
     }
-    if (hit == null) return false;
+    if (hit == null) {
+      // khong cung ban do: hoi server (longtinh.view); man chu hien truoc, co hinh + do thi thay bang man day du
+      lookWantId = id;
+      lookWantName = name;
+      lookWantAt = System.currentTimeMillis();
+      NetSend.getInstance().sendViewAny(id, name);
+      return false;
+    }
+    openFullSee(hit);
+    return true;
+  }
+
+  static int lookWantId;
+  static String lookWantName;
+  static long lookWantAt;
+  /** nguoi choi "ao" chi de xem (khong o tren ban do): dong man xem thi bo chon */
+  public static ORPlayer lookGhost;
+
+  /** tin 0x7f02: hinh nhan vat cua nguoi minh vua Kiem tra (o ban do khac) */
+  public static void onLook(ORPlayer p) {
+    if (p == null || System.currentTimeMillis() - lookWantAt > 15000L) return;
+    if (!((lookWantId != 0 && p.intUserId == lookWantId) || (lookWantName != null && lookWantName.equals(p.strNickName)))) return;
+    lookWantAt = 0;
+    if (FullInfo.getInstance() != null && MenuUI.STRING_SEE_ROLE_BASIC.equals(FullInfo.getInstance().getTitleName())) {
+      FullInfo.getInstance().clear();
+    }
+    p.newPlayer(ORPMe.ME.bytTileX, ORPMe.ME.bytTileY);
+    lookGhost = p;
+    openFullSee(p);
+  }
+
+  private static void openFullSee(ORPlayer hit) {
     Param.getInstance().oSelectRole = hit;
     PowerHub.requestView(hit.intUserId);
     GameControl.getInstance().CreateState((byte) 3);
     MenuUI.getInstance().setState((byte) - 6, hit.strNickName);
     DCanvas.getInstance().setNetLoad(true);
-    NetSend.getInstance().sendRoleEQUIP(hit.intUserId);
-    return true;
+    if (hit != lookGhost) NetSend.getInstance().sendRoleEQUIP(hit.intUserId);   // nguoi o xa: server da gui do kem hinh
   }
 
   public void setPointer() {

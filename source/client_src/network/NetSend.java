@@ -1435,6 +1435,18 @@ public class NetSend {
         }
     }
 
+    /** Kiem tra nguoi choi o ban do bat ky (server longtinh.view, 0x7f01): tra ve hinh nhan vat 0x7f02 + do 7442. */
+    public void sendViewAny(int _id, String _name) {
+        try {
+            DataOutputStream dos = NetManager.getDOS((short) 0x7f01);
+            dos.writeInt(_id);
+            dos.writeUTF(_name == null ? "" : _name);
+            NetManager.getInstance().addPacket();
+        } catch (IOException var3) {
+            var3.printStackTrace();
+        }
+    }
+
     public void sendRoleEQUIP(int _id) {
         try {
             DataOutputStream dos = NetManager.getDOS((short) 7441);

@@ -389,6 +389,11 @@ public class GameControl {
     try {
       // dong man nao cung tat o mo ta vat pham dang hien (truoc day o mo ta cua tui do con dinh len hop thoai NPC)
       if (Param.popupDialogInstance != null && _state != 7) Param.popupDialogInstance.setShow(false);
+      if (_state == 3 && face.HandleUI.lookGhost != null) {
+        // dong man Kiem tra nguoi o ban do khac: bo chon nguoi "ao" (khong co tren ban do)
+        if (Param.getInstance().oSelectRole == face.HandleUI.lookGhost) Param.getInstance().oSelectRole = null;
+        face.HandleUI.lookGhost = null;
+      }
       DCanvas.getInstance().clearKey();
       DCanvas.getInstance().clearPointerKey();
       synchronized(this.bytGamePaint) {

@@ -67,7 +67,7 @@ public final class PowerHub {
     if (infoBase != null) sb.append(infoBase);
     if (infoPower >= 0) {
       if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
-      sb.append(LABEL).append(infoPower).append('\n');
+      sb.append(LABEL).append(fmt(infoPower)).append('\n');
       if (infoStats != null) sb.append(infoStats);
     } else if (infoWaiting) {
       if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') sb.append('\n');
@@ -79,7 +79,7 @@ public final class PowerHub {
   /** Dong them vao man "Kiem tra" (MenuUI state -6). */
   public static void appendView(StringBuffer sb) {
     if (viewPower >= 0) {
-      sb.append(LABEL).append(viewPower).append('\n');
+      sb.append(LABEL).append(fmt(viewPower)).append('\n');
       if (viewStats != null) sb.append(viewStats);
     } else if (viewWaiting) {
       sb.append(LABEL).append("...\n");
@@ -87,7 +87,19 @@ public final class PowerHub {
   }
 
   public static String myPowerText() {
-    return myPower >= 0 ? String.valueOf(myPower) : "...";
+    return myPower >= 0 ? fmt(myPower) : "...";
+  }
+
+  /** 1234567 -> "1.234.567" */
+  public static String fmt(long v) {
+    String s = String.valueOf(Math.abs(v));
+    StringBuffer sb = new StringBuffer();
+    int n = s.length();
+    for (int i = 0; i < n; ++i) {
+      if (i > 0 && (n - i) % 3 == 0) sb.append('.');
+      sb.append(s.charAt(i));
+    }
+    return v < 0 ? "-" + sb.toString() : sb.toString();
   }
 
   /** Tin 32258 kind 6: int id da hoi, UTF ten, int luc chien (-1 = khong online), UTF thuoc tinh. */

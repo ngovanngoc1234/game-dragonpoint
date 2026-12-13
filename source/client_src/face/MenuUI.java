@@ -89,13 +89,13 @@ public class MenuUI implements UIbase {
   private final String STRING_SAY_HP = "HP：";
   private final String STRING_SAY_MP = "MP：";
   private final String STRING_SAY_HARM = "Tấn công vật lý：";
-  private final String STRING_SAY_CRIT = "Cấp bạo kích vật lý：";
-  private final String STRING_SAY_BUMB = "Cấp bạo kích phép thuật：";
-  private final String STRING_SAY_HIT = "Chính xác phép thuật：";
+  private final String STRING_SAY_CRIT = "Bạo kích vật lý：";
+  private final String STRING_SAY_BUMB = "Bạo kích phép：";
+  private final String STRING_SAY_HIT = "Chính xác phép：";
   private final String STRING_SAY_HITRATE = "Chính xác vật lý：";
-  private final String STRING_SAY_PHYSICS_MAX = "Nhanh nhẹn vật lý：";
+  private final String STRING_SAY_PHYSICS_MAX = "Tốc độ đánh：";
   private final String STRING_SAY_RECOVERY = "Phòng ngự vật lý：";
-  private final String STRING_SAY_MAGICATTRACK = "Công kích phép thuật：";
+  private final String STRING_SAY_MAGICATTRACK = "Tấn công phép：";
   private final String STRING_SAY_JINK = "Né tránh vật lý：";
   private final String STRING_SAY_TRANSIENT = "Tạm chưa có";
   private final String STRING_SAY_ShadowRecovery = "Kháng Ám Ảnh：";
@@ -5389,10 +5389,7 @@ public class MenuUI implements UIbase {
       }
       sb.append("\n");
       sb.append(STRING_SAY_GOLD);
-      sb.append(ORPMe.Gold);
-      sb.append("\n");
-      sb.append(PowerHub.LABEL);
-      sb.append(PowerHub.myPowerText());
+      sb.append(PowerHub.fmt(ORPMe.Gold));
       sb.append("\n");
       this.RoleProperty(sb, ORPMe.ME);
       this.getText = sb.toString();
@@ -5402,13 +5399,11 @@ public class MenuUI implements UIbase {
         ORole.getVocName(ORPMe.ME.bytOccupation),
         "" + ORPMe.ME.shtLevel,
         ORPMe.ME.bytIsMale == 1 ? "Nam": "Nữ",
-        ORPMe.ME.bytCountry == 1 ? "Truyền Nhân Rồng": "Ác Ma"
+        ORPMe.ME.bytCountry == 1 ? "Truyền Nhân Rồng": "Ác Ma",
+        PowerHub.myPowerText()
       };
       break;
     case 1:
-      sb.append(PowerHub.LABEL);
-      sb.append(PowerHub.myPowerText());
-      sb.append("\n");
       sb.append(STRING_SAY_AP);
       sb.append(ORPMe.ME.Strength);
       sb.append("\n");
@@ -5434,7 +5429,7 @@ public class MenuUI implements UIbase {
       sb.append("\n");
       sb.append(STRING_SAY_PHYSICS_MAX);
       sb.append(ORPMe.ME.strAttrick);
-      sb.append("\n");
+      sb.append(" giây/đòn\n");
       sb.append(STRING_SAY_CRIT);
       sb.append(ORPMe.ME.ArmLuckOdds);
       sb.append("\n");
@@ -9621,11 +9616,13 @@ public class MenuUI implements UIbase {
       // do bang Ten/Phai/Cap... theo co chu that (truoc co dinh 282 -> chu to thi bang tran ra ngoai khung)
       this.role_framex = (short)(this.riX() + 12);
       LayoutStyle.getInstance().setFont(IDefines.PRORERTY_UI_BASICDATE, this.PRORERTY_UI_EXPLAIN, this.riX(), this.role_framey + 2);
+      LayoutStyle.getInstance().highlightRow = 5;   // dong Luc Chien
       int _tableX = this.riX() + this.riW() - 14 - LayoutStyle.getInstance().FontFramWidth;
       this.role_framew = (short) Math.max(120, _tableX - 10 - this.role_framex);
     }
     this.role_frameh = (short)Math.max(105 > LayoutStyle.getInstance().FontFramHeight ? 113 : LayoutStyle.getInstance().FontFramHeight + 8, Macro.SCREEN_HEIGHT >= 460 ? 150 : 113);
     LayoutStyle.getInstance().setFont(IDefines.PRORERTY_UI_BASICDATE, this.PRORERTY_UI_EXPLAIN, this.role_framex + this.role_framew + (this.blnRoleInfo ? 2 : 10), this.role_framey + 2);
+    LayoutStyle.getInstance().highlightRow = 5;   // dong Luc Chien (vang tren nen do)
     if (this.blnRoleInfo) {
       this.scrolltext = new ScrollText(this.getText, this.role_framex + this.role_framew, this.role_framey, Macro.SCREEN_WIDTH - this.role_framex - this.role_framew - 10, this.bytWordMaxH * Macro.FONTHEIGHT, 16762434, (byte) 0);
     } else {
@@ -9647,12 +9644,33 @@ public class MenuUI implements UIbase {
     return Math.max(Macro.FONTHEIGHT + 8, bottom - this.roleInfoBoxY());
   }
 
+  /** Dai "Luc Chien" tren dau tab chi so: cao 1 dong chu + le. */
+  private int powerBannerH() {
+    return Macro.FONTHEIGHT + 10;
+  }
+
+  /** Dai Luc Chien: nen do son vien vang, chu vang dam (giong o dang chon cua giao dien cu). */
+  private void drawPowerBanner(int x, int y, int w) {
+    int h = this.powerBannerH() - 4;
+    DrawBase.drawBox(x, y, w, h, new int[] {
+      IDefines.UI_THEME_GOLD,
+      IDefines.UI_THEME_WINE
+    },
+    true);
+    int ty = y + (h - Macro.FONTHEIGHT >> 1);
+    DrawBase.drawString("LỰC CHIẾN", x + 10, ty, IDefines.UI_THEME_TEXT, 20);
+    DrawBase.drawString(PowerHub.myPowerText(), x + w - 10, ty, IDefines.UI_THEME_GOLD, 24);
+  }
+
   private void initFrightingDate() {
     this.clearMove();
     this.setRoleAttribute(1);
-    this.bytWordMaxH = (byte)((Macro.SCREEN_HEIGHT - this.tabStyleInstance.GettabBottomY - 31) / Macro.FONTHEIGHT);
+    int _top = this.tabStyleInstance.GettabBottomY + 6 - 2 + this.powerBannerH();   // duoi dai Luc Chien
+    int _h = Macro.SCREEN_HEIGHT - 31 - 2 - _top;
+    this.bytWordMaxH = (byte) Math.max(1, _h / Macro.FONTHEIGHT);
     this.shtMenuMoveLength = (short) this.strOneDescribeChar.length;
-    this.scrolltext = new ScrollText(this.getText, this.riX() + 12, this.tabStyleInstance.GettabBottomY + 6 - 2, this.riW() - 24, Macro.SCREEN_HEIGHT - this.tabStyleInstance.GettabBottomY - 31, 16777215, (byte) 0);
+    // chu kem (cream) tren soc nau dam: truoc la chu trang tren soc nau sang -> choi, kho doc
+    this.scrolltext = new ScrollText(this.getText, this.riX() + 12 + 6, _top, this.riW() - 24 - 12, _h, IDefines.UI_THEME_TEXT, (byte) 0);
     this.setButton(1, 100, 2);
   }
 
@@ -9737,10 +9755,12 @@ public class MenuUI implements UIbase {
           IDefines.UI_THEME_PANEL_DARK,
           IDefines.UI_THEME_PANEL
         });
-        DrawBase.setClip(_frameX, i, _fonty, Macro.SCREEN_HEIGHT - this.tabStyleInstance.GettabBottomY - 31 - 2);
-        for (_timex = 0; _timex < this.bytWordMaxH; ++_timex) {
+        this.drawPowerBanner(_frameX, i, _fonty);
+        i += this.powerBannerH();
+        DrawBase.setClip(_frameX, i, _fonty, Macro.SCREEN_HEIGHT - 31 - 2 - i);
+        for (_timex = 0; _timex < this.bytWordMaxH + 1; ++_timex) {
           DrawBase.drawBox(_frameX, i + _timex * Macro.FONTHEIGHT, _fonty, Macro.FONTHEIGHT, new int[] {
-            _timex % 2 == 0 ? IDefines.UI_THEME_PANEL : IDefines.UI_THEME_PANEL_LIGHT
+            _timex % 2 == 0 ? IDefines.UI_THEME_PANEL_DARK : IDefines.UI_THEME_PANEL
           },
           true);
         }

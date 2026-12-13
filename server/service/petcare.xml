@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<include>
+	<service>
+		<id>0x7f</id>
+		<name>LongTinhPetCare</name>
+		<class>longtinh.pet.PetCareServiceImpl</class>
+		<version>1.0.0</version>
+		<description>Tran Thu: cap/kinh nghiem thu, cong chi so cho chu, do doi (longtinh-pet.jar)</description>
+		<author>LongTinh</author>
+	</service>
+	<para>
+		<!-- true = bat; false = tat -->
+		<enabled>true</enabled>
+		<!-- nhip tinh (ms) -->
+		<tickMs>3000</tickMs>
+		<!-- % chi so cong cho chu moi cap thu; truong thanh x1.5; an thit: cong x2, an co: mau + phong thu x2 -->
+		<pctPerLevel>0.2</pctPerLevel>
+		<maxLevel>100</maxLevel>
+		<!-- he so kinh nghiem thu: moi 3 giay chu dang danh = 1 diem (an thit truong thanh 1.5); cap L can 2L+3 diem -->
+		<expRate>1</expRate>
+		<!-- 1 cap exp cua chu = bao nhieu lan luong diem 1 cap cua thu -->
+		<ownerExpFactor>2</ownerExpFactor>
+		<fightWindowMs>6000</fightWindowMs>
+		<!-- do doi: moi feedIntervalSec giay mat feedDrop (toi da 300); an thit dang danh mat x1.5; ve 0 tu thu hoi -->
+		<feedIntervalSec>120</feedIntervalSec>
+		<feedDrop>5</feedDrop>
+	</para>
+</include>

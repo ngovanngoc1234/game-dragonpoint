@@ -1595,13 +1595,11 @@ public class ORPMe extends ORPlayer {
         this.pushTask((byte) 2, d);
         this.shtImmobilityTime = this.shtImmobilityTimeMax;
 
-        /*
-                 if (this.isPetDoAttack()) {
-                 super.playerFollowPet.pushTask((byte) 2, d);
-                 NetSend.getInstance().sendPetAttack(super.playerFollowPet.intUserId, Param.getInstance().oSelectRole.bytType, Param.getInstance().oSelectRole.intUserId);
-                 Macro.blnAtc = true;
-                 }
-                 */
+        // Tran Thu chien dau (an thit truong thanh, shtType 2) danh cung chu; server tu tinh sat thuong va thoi gian hoi
+        if (this.isPetDoAttack() && super.playerFollowPet.shtType == 2) {
+          super.playerFollowPet.pushTask((byte) 2, d);
+          NetSend.getInstance().sendPetAttack(super.playerFollowPet.intUserId, Param.getInstance().oSelectRole.bytType, Param.getInstance().oSelectRole.intUserId);
+        }
         return true;
       }
       if (_type == 1) {

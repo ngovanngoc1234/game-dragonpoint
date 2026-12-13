@@ -92,4 +92,9 @@
 		bot.xml
 	</service>
 
+	<!-- Long Tinh: Tran Thu (cap thu, cong chi so cho chu, do doi) - lib/longtinh-pet.jar -->
+	<service id="0x7f" index="41" class="longtinh.pet.PetCareServiceImpl">
+		petcare.xml
+	</service>
+
 </include>

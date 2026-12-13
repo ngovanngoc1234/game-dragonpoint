@@ -2073,6 +2073,10 @@ IDefines {
     HandleUI.getInstance().setHandleOption(_gamestate, _state, _str);
   }
 
+  /** Phim Back vua dong bang chon ky nang luc nhan: nuot lan nha cua no. */
+  private boolean eatBackRelease;
+  private long eatBackAt;
+
   public void logic(int _time) {
     try {
       Map.getInstance().logic(_time);
@@ -2082,10 +2086,22 @@ IDefines {
         } else {
           ModernHud.pendingKey = 0;
         }
+        DCanvas dc = DCanvas.getInstance();
         if (this.bytDrawType == 0 && ModernHud.pickerOpen()) {
           // bang chon ky nang dang mo: phim Back / phim mem phai dong bang, cac phim khac khong dieu khien nhan vat
-          DCanvas dc = DCanvas.getInstance();
-          if (dc.IsKeyRelease(131072)) ModernHud.closePicker();   // dong luc nha phim: lan nha khong lot xuong checkMeKey (mat lan cham sau)
+          if (this.eatBackRelease && dc.IsKeyRelease(131072)) {
+            this.eatBackRelease = false;          // lan nha cua phim Back da dong bang truoc: khong dong bang moi mo lai
+          } else if (dc.isKeyDown(131072)) {
+            ModernHud.closePicker();              // dong ngay luc nhan; lan nha den sau se bi nuot
+            this.eatBackRelease = true;
+            this.eatBackAt = System.currentTimeMillis();
+          } else if (dc.IsKeyRelease(131072)) {
+            ModernHud.closePicker();
+          }
+          dc.clearKey();
+        } else if (this.eatBackRelease && (dc.IsKeyRelease(131072) || System.currentTimeMillis() - this.eatBackAt > 1500L)) {
+          // lan nha phim Back cua lan dong bang: khong cho lot xuong checkMeKey (se mo menu he thong, chan cac lan cham sau)
+          this.eatBackRelease = false;
           dc.clearKey();
         } else {
           this.checkMeKey();

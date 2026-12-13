@@ -879,6 +879,24 @@ public final class UiSkin {
   /** Thanh HP/MP: nen toi, than mau 2 tong, chu "a / b" can phai, nhan can trai. */
   public static void statBar(int x, int y, int w, int h, int value, int max, int cTop, int cBottom, String label) {
     Graphics g = g();
+    // bo theme co anh thanh (bar_back + bar_hp/bar_mp): ve anh, phan day cat theo ti le
+    String fillPart = "MP".equals(label) ? "bar_mp" : "bar_hp";
+    if (part("bar_back", x, y, w, h)) {
+      int fw = max > 0 ? (int) ((long) Math.max(0, Math.min(value, max)) * w / max) : 0;
+      if (fw > 0) {
+        int cx0 = g.getClipX(), cy0 = g.getClipY(), cw0 = g.getClipWidth(), ch0 = g.getClipHeight();
+        g.clipRect(x, y, fw, h);
+        part(fillPart, x, y, w, h);
+        g.setClip(cx0, cy0, cw0, ch0);
+      }
+      if (label != null) shadowText(label, x + h / 2, y + ((h - Macro.FONTHEIGHT) >> 1), 0xFFFFFF);
+      int room = w - h - (label != null ? Macro.font.stringWidth(label) + 8 : 3);
+      String num = value + " / " + max;
+      if (Macro.font.stringWidth(num) > room) num = shortNum(value) + "/" + shortNum(max);
+      if (Macro.font.stringWidth(num) > room) num = shortNum(value);
+      shadowText(num, x + w - h / 2 - Macro.font.stringWidth(num), y + ((h - Macro.FONTHEIGHT) >> 1), 0xFFFFFF);
+      return;
+    }
     g.setColor(0x0E0A07);
     g.fillRect(x, y, w, h);
     int fill = max > 0 ? (int) ((long) Math.max(0, Math.min(value, max)) * (w - 2) / max) : 0;

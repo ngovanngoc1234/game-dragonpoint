@@ -137,6 +137,7 @@ public class TabStyle {
   }
 
   public void drawTabStyle(Graphics g) {
+    if (drawThemedTabs(g)) return;
     DrawBase.drawBox(this.tabTopX, this.tabTopY, this.tabTopWidth, this.tabTopHeight, new int[] {
       this.tabBorderColour,
       this.tabBackgroundColour
@@ -184,6 +185,39 @@ public class TabStyle {
         DCanvas.getInstance().drawSpriteFram(g, this.sprPaging[6], -1, 6, this.tabLayoutGlobl.getCell(this.tabrow, 1).getCellX() + (this.tabTopWidth - (this.TriangleWidth << 1)), this.tabLayoutGlobl.getCell(this.tabrow, 1).getCenterY());
       }
     }
+  }
+
+  /** Bo theme co anh tab (tab_bar, tab, tab_on): ve tab bang anh; false = ve kieu cu. */
+  private boolean drawThemedTabs(Graphics g) {
+    if (!UiSkin.part("tab_bar", this.tabTopX, this.tabTopY, this.tabTopWidth, this.tabTopHeight)) return false;
+    this.replaceindex = this.tabCurrentIndex - this.tabindex;
+    int on = UiSkin.themeColor("tab_text_on", 0x3A2410), off = UiSkin.themeColor("tab_text", 0xF1E4C8);
+    for (int i = 0; i < Math.min(this.default_row_count, this.getStringArrayLength); ++i) {
+      boolean sel = this.replaceindex == i;
+      int bw = this.cellwidtharray[i] - this.spaceWidth, bh = Macro.FONTHEIGHT + this.fontoff;
+      int bx = this.tabLayoutGlobl.getCell(this.tabrow, i + 1).getCenterX() - (bw >> 1);
+      int by = this.tabLayoutGlobl.getCell(this.tabrow, i + 1).getCenterY() - (bh >> 1) + 1 - (sel ? this.ChooseFrameChange : 0);
+      UiSkin.part(sel ? "tab_on" : "tab", bx, by, bw, bh);
+      int k = this.tabindex + i;
+      if (k < this.strtabname.length) {
+        String t = this.strtabname[k];
+        g.setColor(sel ? on : off);
+        g.drawString(t, bx + ((bw - Macro.font.stringWidth(t)) >> 1), by + ((bh - Macro.FONTHEIGHT) >> 1), 0);
+      }
+      if (sel && this.TabFocuse) {
+        LayoutStyle.getInstance().drawChooseFrame(g, bx, by, bw, bh);
+      }
+    }
+    this.ShowTriangle = this.getStringArrayLength > this.default_row_count;
+    if (this.ShowTriangle && this.sprPaging != null) {
+      if (this.tabCurrentIndex > 0) {
+        DCanvas.getInstance().drawSpriteFram(g, this.sprPaging[4], -1, 4, this.tabLayoutGlobl.getCell(this.tabrow, 1).getCenterX() - (this.cellwidtharray[0] - this.spaceWidth >> 1) - this.TriangleTopHeight, this.tabLayoutGlobl.getCell(this.tabrow, 1).getCenterY());
+      }
+      if (this.tabCurrentIndex < this.getStringArrayLength - 1) {
+        DCanvas.getInstance().drawSpriteFram(g, this.sprPaging[6], -1, 6, this.tabLayoutGlobl.getCell(this.tabrow, 1).getCellX() + (this.tabTopWidth - (this.TriangleWidth << 1)), this.tabLayoutGlobl.getCell(this.tabrow, 1).getCenterY());
+      }
+    }
+    return true;
   }
 
   public void cleanTabStyle() {

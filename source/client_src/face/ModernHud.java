@@ -241,7 +241,9 @@ public final class ModernHud {
 
     // ---- nut tron Menu / Thu / Tin hang ngang ben trai ban do, BXH duoi Tin ----
     int r = radiusFor("Menu", Math.max(9, fh - 3));
-    int step = 2 * r + 4;
+    // ban dien thoai: nut tron to ~52dp (r 32 don vi HUD ~ 160 diem anh tren man 480dpi) cho de cham
+    if (actionPad) r = Math.max(r, 32);
+    int step = 2 * r + (actionPad ? 8 : 4);
     int bx3 = mapX - 6 - r;
     int by1 = topY + r;
     if (actionPad) {

@@ -2090,7 +2090,9 @@ IDefines {
         } else {
           this.checkMeKey();
         }
-        if (DCanvas.getInstance().blnIsTouch && DCanvas.getInstance().blnPointerPressed) {
+        // lan nhan moi (CurPressedX >= 0) luon duoc xu ly, ke ca khi tay da nha truoc nhip logic nay
+        // (khung hinh cham hon MIN_PRESS): truoc day lan cham do bi bo qua.
+        if (DCanvas.getInstance().blnIsTouch && (DCanvas.getInstance().blnPointerPressed || DCanvas.getInstance().CurPressedX >= 0)) {
           this.pointerLogic();
         }
       }

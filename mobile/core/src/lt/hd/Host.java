@@ -386,19 +386,30 @@ public final class Host {
   static int lx(int sx) { return (int) (sx / Hd.scale); }
   static int ly(int sy) { return (int) (sy / Hd.scale); }
 
-  static void pointerDown(int x, int y) {
+  /** Lan nha tay dang bi hoan (MIN_PRESS) cua lan cham truoc; null = khong co. */
+  static ScheduledFuture<?> pendingUp;
+  static Runnable pendingUpRun;
+
+  static synchronized void pointerDown(int x, int y) {
     Displayable d = current;
     if (!(d instanceof Canvas)) return;
+    // cham moi den khi lan nha cua lan cham truoc con dang hoan: gui lan nha do NGAY (truoc lan nhan moi).
+    // Neu de no den sau, no xoa co "dang nhan" cua lan cham moi -> game bo qua lan cham moi (cham nhanh bi mat).
+    if (pendingUp != null && pendingUp.cancel(false)) pendingUpRun.run();
+    pendingUp = null;
+    pendingUpRun = null;
     pressAt = System.currentTimeMillis();
     EVENTS.execute(() -> ((Canvas) d).hdPointerPressed(x, y));
   }
 
-  static void pointerUp(int x, int y) {
+  static synchronized void pointerUp(int x, int y) {
     Displayable d = current;
     if (!(d instanceof Canvas)) return;
     long wait = pressAt + MIN_PRESS - System.currentTimeMillis();
     Runnable r = () -> EVENTS.execute(() -> ((Canvas) d).hdPointerReleased(x, y));
-    if (wait <= 0) r.run(); else LATER.schedule(r, wait, TimeUnit.MILLISECONDS);
+    if (wait <= 0) { r.run(); return; }
+    pendingUpRun = r;
+    pendingUp = LATER.schedule(r, wait, TimeUnit.MILLISECONDS);
   }
 
   static volatile long keyAt;

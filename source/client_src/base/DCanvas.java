@@ -1458,6 +1458,7 @@ public class DCanvas extends Canvas implements Runnable {
   }
 
   public void drawSoftkey(Graphics g, byte _wordtype, byte _wordL, byte _wordR, boolean _type) {
+    if (_type && common.UiSkin.enabled() && hideSoftFrame == frameCount) return;   // man tu ve dau X, cham thang vao lua chon
     if (_type && common.UiSkin.enabled()) {
       // nut Xac Nhan / Tro Ve kieu moi: nut vang to, de bam
       int h = Macro.FONTHEIGHT + 8;
@@ -1474,11 +1475,15 @@ public class DCanvas extends Canvas implements Runnable {
         softAnchorFrame = -10;   // popup da dong: vung cham cua nut tro lai goc ngay
         softL = softR = null;
       }
+      centerL = null;
+      boolean rHidden = _wordR == 2 && !anch;   // Tro Ve da thanh dau X -> nut chuc nang dat giua, to ro
       if (_wordL != 100) {
-        wl = Math.max(92, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL]) + 28);
-        int lx = anch ? softAnchorCX - SOFT_GAP / 2 - wl : edge;
-        common.UiSkin.goldButton(lx, y, wl, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], this.buttonLeftFlash != 0);
+        String lt = softLabelFrame == frameCount && softLabelL != null ? softLabelL : Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL];
+        wl = Math.max(rHidden ? 150 : 92, Macro.font.stringWidth(lt) + 28);
+        int lx = anch ? softAnchorCX - SOFT_GAP / 2 - wl : rHidden ? (Macro.SCREEN_WIDTH - wl) / 2 : edge;
+        common.UiSkin.goldButton(lx, y, wl, h, lt, this.buttonLeftFlash != 0);
         if (anch) softL = new int[] { lx, y, wl, h };
+        else if (rHidden) centerL = new int[] { lx, y, wl, h };
       }
       closeX = null;
       if (_wordR == 2 && !anch && frameCount - common.UiSkin.ownCloseFrame > 2) {
@@ -1739,6 +1744,22 @@ public class DCanvas extends Canvas implements Runnable {
   private static int[] softL, softR;
   /** dau X thay nut "Tro Ve" (goc tren phai): {x, y, canh}; null = khong co */
   private static int[] closeX;
+  /** nut chuc nang dat giua day man khi Tro Ve da thanh dau X */
+  private static int[] centerL;
+  /** Man dat nhan rieng cho nut trai trong khung hinh nay (vd "Nhận nhiệm vụ") */
+  public static String softLabelL;
+  public static long softLabelFrame = -10;
+  public static long hideSoftFrame = -10;
+  /** Popup tu ve dau X (x, y, canh) thay 2 nut: an ca hang nut mem trong khung hinh nay, dau X = phim phai. */
+  public static void closeOnly(int x, int y, int s) {
+    common.UiSkin.softClose = true;
+    common.UiSkin.closeButton(x, y, s);
+    common.UiSkin.softClose = false;
+    softRect(true, 0, 0, 0, 0);
+    softRect(false, x - 10, y - 8, s + 20, s + 16);
+    hideSoftFrame = frameCount;
+  }
+  public static void labelLeft(String t) { softLabelL = t; softLabelFrame = frameCount; }
 
   /** Popup dat 2 nut giua theo cx, mep tren y (chi co hieu luc trong khung hinh hien tai). */
   public static void anchorSoftkeys(int cx, int y) {
@@ -1757,6 +1778,7 @@ public class DCanvas extends Canvas implements Runnable {
   }
 
   public boolean PointerDwonSoftKey_Left() {
+    if (centerL != null && common.UiSkin.enabled() && !softAnchored()) return this.IsPointerDown(centerL[0] - 10, centerL[1] - 8, centerL[2] + 20, centerL[3] + 16);
     if (softAnchored()) return softL != null && this.IsPointerDown(softL[0] - 10, softL[1] - 6, softL[2] + 20, softL[3] + 16);
     if (softCornerW > 0 && common.UiSkin.enabled()) return this.IsPointerDown(0, Macro.SCREEN_HEIGHT - softCornerH, softCornerW, softCornerH);
     return this.IsPointerDown(0, Macro.SCREEN_HEIGHT - this.pointer_LRKeyH, this.pointer_LRKeyW, this.pointer_LRKeyH);

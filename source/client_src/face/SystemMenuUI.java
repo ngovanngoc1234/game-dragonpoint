@@ -137,7 +137,7 @@ public class SystemMenuUI implements UIbase {
       break;
     case -12:
       this.setOption(Pram.STRING_SERVE_LIST);
-      this.setTitle("Máy chủ");
+      this.setTitle("Hỗ Trợ");
       break;
     case -9:
       this.setOption(Pram.STRING_MENU_EXIT);

@@ -1774,9 +1774,11 @@ public class MenuUI implements UIbase {
       }
       if (DCanvas.getInstance().UHandle == null && !this.waitingNpcMenu()) {
         if (DCanvas.getInstance().UDialog == null || DCanvas.getInstance().UDialog != null && this.bytDelState == 9 && this.bytButtonType != null) {
-          // ban cam ung: "Thao Tac" thua (cham vao dong da mo menu thao tac) -> an
-          byte lw = this.bytButtonType[1] == 4 && UiSkin.enabled() ? (byte) 100 : this.bytButtonType[1];
-          DCanvas.getInstance().drawSoftkey(g, this.bytButtonType[0], lw, this.bytButtonType[2], this.blnIsThis);
+          // "Thao Tac" giu lai: danh sach trong (vd Thu chua co thu) chi vao duoc menu thao tac qua nut nay
+          // nhan nut theo dung viec: nhan / tra nhiem vu
+          if (this.bytButtonType[1] == 12 && this.bytButtonType[2] == 2) DCanvas.labelLeft("Nhận nhiệm vụ");
+          else if (this.bytButtonType[1] == 13 && this.bytButtonType[2] == 2) DCanvas.labelLeft("Trả nhiệm vụ");
+          DCanvas.getInstance().drawSoftkey(g, this.bytButtonType[0], this.bytButtonType[1], this.bytButtonType[2], this.blnIsThis);
         }
         if (Param.popupDialogInstance.getIsShow() && (this.bytMenuState == 1 || this.bytMenuState == 10 || this.bytMenuState == 39 || this.bytMenuState == -70 || this.bytMenuState == 36 || this.bytMenuState == 38 || this.bytMenuState == 37 || this.bytMenuState == -72 || this.bytMenuState == -35 || this.bytMenuState == 37 || this.bytMenuState == 11 || this.bytMenuState == -11 || this.bytMenuState == -127 || this.bytMenuState == -81 || this.bytMenuState == -39 || this.bytMenuState == -43 || this.bytMenuState == -6)) {
           Param.popupDialogInstance.drawPopupDialog(g);
@@ -2836,7 +2838,13 @@ public class MenuUI implements UIbase {
       String t = this.strOneTitlestr == null ? "" : this.strOneTitlestr;
       int pw = Macro.font.stringWidth(t) + 60;
       UiSkin.titlePlate((w - pw) >> 1, 6, pw, Macro.FONTHEIGHT + 10, t);
-      DCanvas.anchorSoftkeys(w >> 1, h - Macro.FONTHEIGHT - 18);
+      if (this.strOneMenuOption != null && this.strOneMenuOption.length > 0 || this.bytButtonType[1] == 100) {
+        // hoi thoai NPC: cham thang vao lua chon; chi con dau X de dong
+        int cs = Macro.FONTHEIGHT + 6;   // goc tren phai khung hoi thoai
+        DCanvas.closeOnly(w - cs - 12, 12, cs);
+      } else {
+        DCanvas.anchorSoftkeys(w >> 1, h - Macro.FONTHEIGHT - 18);
+      }
     } else {
       DCanvas.getInstance().drawTitleFullsee(g, this.strOneTitlestr, 16762434, this.strOneMenuOption == null ? 0 : this.strOneMenuOption.length, this.getOneMove(), this.bytWordMaxH);
     }

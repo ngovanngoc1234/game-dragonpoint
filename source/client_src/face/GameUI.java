@@ -1755,7 +1755,9 @@ IDefines {
         }
       }
       if (DCanvas.getInstance().UHandle == null) {   // menu Thao Tac dang mo ve nut cua no o cung cho
-        DCanvas.getInstance().drawSoftkey(g, this.bytsButtonType[0], this.bytsButtonType[1], this.bytsButtonType[2], this.blnIsThis);
+        // ban cam ung: an "Thao Tac" (cham vao dia danh da mo menu), Tro Ve = dau X
+        byte lw = this.bytsButtonType[1] == 4 && common.UiSkin.enabled() ? (byte) 100 : this.bytsButtonType[1];
+        DCanvas.getInstance().drawSoftkey(g, this.bytsButtonType[0], lw, this.bytsButtonType[2], this.blnIsThis);
       }
     }
   }
@@ -3485,6 +3487,15 @@ IDefines {
         int failDistance = (int) Common.pow(7, 2);
         if (this.checkPosInView(_xy[0], _xy[1], false)) {
           _type = ORPMe.ME.find_Role(_xy[0], _xy[1], true, false, (byte) 0);
+          // ban cam ung: cham vao NPC / ruong / vat nhiem vu la di toi va noi chuyen / nhat luon (khong can bam them nut xac nhan)
+          if (_type && common.UiSkin.enabled()) {
+            byte st = Param.getInstance().bytSelectType;
+            if (st == 1 || st == 4 || st == 5) {
+              ORPMe.ME.bytSelectPos = null;
+              ORPMe.ME.doLeftKey();
+              return;
+            }
+          }
           if (ORPMe.ME.bytSelectPos != null && _type) {
             _xy = ORPMe.ME.bytSelectPos;
             _type = false;
@@ -3663,6 +3674,8 @@ IDefines {
                 this.strsMapPlaceName[this.bytMoveMapPointXY]
               },
               (short) popupX, (short) popupY);
+              // ban cam ung: cham 1 lan vao dia danh la mo luon menu (Di chuyen / Xem...)
+              if (common.UiSkin.enabled()) this.mapCheckKey(65536);
             } else {
               this.mapCheckKey(65536);
             }

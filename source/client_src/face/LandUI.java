@@ -548,9 +548,10 @@ public class LandUI implements UIbase {
     Graphics g = DCanvas.gameG;
     int cx = g.getClipX(), cy = g.getClipY(), cw = g.getClipWidth(), ch = g.getClipHeight();
     double k = 1.8;
-    // logo thuong hieu Dragon Point (bo theme co "logo.img", ti le anh 1200x571); khong co thi dung logo hoat hinh cu
-    int lw = Math.min(Macro.SCREEN_WIDTH * 2 / 5, 400), lh = lw * 571 / 1200;
-    int ly = Math.max(4, Macro.SCREEN_HEIGHT / 5 - lh / 2);
+    // logo thuong hieu Dragon Point (bo theme co "logo.img", ti le anh 1000x1110); khong co thi dung logo hoat hinh cu.
+    // vua khung rong 2/5 man hinh, cao toi da ~1/2 man hinh (khong che hang nut dang nhap)
+    int lh = Math.min(Macro.SCREEN_HEIGHT * 50 / 100, Macro.SCREEN_WIDTH * 2 / 5 * 1110 / 1000), lw = lh * 1000 / 1110;
+    int ly = 4;
     if (common.UiSkin.part("logo", (Macro.SCREEN_WIDTH - lw) >> 1, ly, lw, lh)) {
       // da ve logo moi
     } else if (base.HdWorld.boxBegin(g, 0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, k)) {

@@ -55,7 +55,8 @@ public final class PlayerPower {
      *   HP x 1 + MP x 0.5
      *   cong vat ly trung binh x 50 + cong phep x 50 + phong ngu x 30
      *   (suc + nhanh + the luc + tri + tinh than) x 10 + may man x 20
-     *   (bao kich vat ly % + bao kich phep %) x 800 + (chinh xac vat ly % + chinh xac phep %) x 150 + ne tranh % x 800
+     *   (bao kich vat ly % + bao kich phep %) x 800 + ne tranh % x 800
+     *   (bo chinh xac %: nhan vat nao cung ~95%, cong ~28 nghin goc cho ca bot cap thap)
      *   tong 5 khang phep x 5
      * Tat ca nhan them SCALE (10). Nhan vat cap 100 do tot: khoang vai trieu; cap 1: vai chuc nghin.
      */
@@ -71,7 +72,6 @@ public final class PlayerPower {
         v += (a.getStrength() + a.getAgility() + a.getStamina() + a.getInte() + a.getSpirit()) * 10.0;
         v += a.getLucky() * 20.0;
         v += (pct(a.getPhysicsDeathblowOdds()) + pct(a.getMagicDeathblowOdds())) * 800.0;
-        v += (pct(a.getPhysicsHitOdds()) + pct(a.getMagicHitOdds())) * 150.0;
         v += pct(a.getPhysicsDuckOdds()) * 800.0;
         int res = 0;
         EMagic[] five = {EMagic.UMBRA, EMagic.SANCTITY, EMagic.FIRE, EMagic.WATER, EMagic.SOIL};

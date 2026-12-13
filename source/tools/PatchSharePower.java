@@ -1,65 +1,49 @@
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.InputStream;
+import java.lang.classfile.ClassFile;
+import java.lang.classfile.ClassModel;
+import java.lang.classfile.MethodModel;
+import java.lang.constant.ClassDesc;
+import java.lang.constant.MethodTypeDesc;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
-
-import org.objectweb.asm.ClassReader;
-import org.objectweb.asm.ClassVisitor;
-import org.objectweb.asm.ClassWriter;
-import org.objectweb.asm.MethodVisitor;
-import org.objectweb.asm.Opcodes;
 
 /**
  * Va hero.share.service.ShareServiceImpl (trong xjGameServer.jar): ham
  *   calPlayerPower(Lhero/player/HeroPlayer;)I -> longtinh.ext.PlayerPower.calc(HeroPlayer)
  * de LUC CHIEN moi (ma nguon doc duoc o server_ext_src) duoc dung o MOI CHO: cot player.power_value khi luu
  * nhan vat va Bang Xep Hang tab "Luc Chien". Cac ham khac giu nguyen. Class da va dat vao longtinh-ext.jar
- * (dung truoc xjGameServer.jar tren classpath, giong CEService).
- *
- * Chay (JDK 8+, can ASM 9: org.ow2.asm:asm):
- *   javac -cp asm.jar PatchSharePower.java
- *   java -cp asm.jar;. PatchSharePower <xjGameServer.jar> <thu_muc_classes_ra>
+ * (dung truoc xjGameServer.jar tren classpath, giong CEService / Trade).
+ * Chay (JDK 24+, khong can thu vien ngoai): java PatchSharePower.java <xjGameServer.jar> <thu_muc_classes_ra>
+ * (QuanLyServer.ps1 -Action Update tu chay buoc nay khi build longtinh-ext.jar.)
  */
 public class PatchSharePower {
     public static void main(String[] a) throws Exception {
         byte[] src;
-        ZipFile z = new ZipFile(a[0]);
-        try {
+        try (ZipFile z = new ZipFile(a[0])) {
             ZipEntry e = z.getEntry("hero/share/service/ShareServiceImpl.class");
-            InputStream in = z.getInputStream(e);
-            ByteArrayOutputStream bo = new ByteArrayOutputStream();
-            byte[] buf = new byte[8192];
-            int n;
-            while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
-            src = bo.toByteArray();
-        } finally {
-            z.close();
+            src = z.getInputStream(e).readAllBytes();
         }
-        final boolean[] done = {false};
-        ClassReader cr = new ClassReader(src);
-        ClassWriter cw = new ClassWriter(cr, 0);
-        cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
-            @Override
-            public MethodVisitor visitMethod(int acc, String name, String desc, String sig, String[] ex) {
-                MethodVisitor mv = super.visitMethod(acc, name, desc, sig, ex);
-                if (!name.equals("calPlayerPower") || !desc.equals("(Lhero/player/HeroPlayer;)I")) return mv;
-                done[0] = true;
-                mv.visitCode();
-                mv.visitVarInsn(Opcodes.ALOAD, 1);
-                mv.visitMethodInsn(Opcodes.INVOKESTATIC, "longtinh/ext/PlayerPower", "calc", "(Lhero/player/HeroPlayer;)I", false);
-                mv.visitInsn(Opcodes.IRETURN);
-                mv.visitMaxs(1, 2);
-                mv.visitEnd();
-                return null;   // bo than ham goc
+        ClassDesc owner = ClassDesc.of("longtinh.ext.PlayerPower");
+        MethodTypeDesc mt = MethodTypeDesc.ofDescriptor("(Lhero/player/HeroPlayer;)I");
+        ClassFile cf = ClassFile.of();
+        ClassModel cm = cf.parse(src);
+        int[] hit = {0};
+        byte[] out = cf.transformClass(cm, (clb, ce) -> {
+            if (ce instanceof MethodModel mm
+                    && mm.methodName().stringValue().equals("calPlayerPower")
+                    && mm.methodType().stringValue().equals("(Lhero/player/HeroPlayer;)I")) {
+                hit[0]++;
+                clb.withMethod(mm.methodName(), mm.methodType(), mm.flags().flagsMask(),
+                        mb -> mb.withCode(cob -> cob.aload(1).invokestatic(owner, "calc", mt).ireturn()));
+            } else {
+                clb.with(ce);
             }
-        }, 0);
-        if (!done[0]) throw new IllegalStateException("Khong tim thay calPlayerPower(HeroPlayer)");
-        File out = new File(a[1], "hero/share/service/ShareServiceImpl.class");
-        out.getParentFile().mkdirs();
-        FileOutputStream fo = new FileOutputStream(out);
-        try { fo.write(cw.toByteArray()); } finally { fo.close(); }
-        System.out.println("Da ghi " + out);
+        });
+        if (hit[0] != 1) throw new IllegalStateException("khong tim thay calPlayerPower(HeroPlayer) trong ShareServiceImpl");
+        Path p = Path.of(a[1], "hero", "share", "service", "ShareServiceImpl.class");
+        Files.createDirectories(p.getParent());
+        Files.write(p, out);
+        System.out.println("Da va ShareServiceImpl.calPlayerPower -> PlayerPower.calc -> " + p);
     }
 }

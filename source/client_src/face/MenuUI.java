@@ -3547,7 +3547,8 @@ public class MenuUI implements UIbase {
     StringManager.drawWordRightToLeft("" + _rank, _x - 2, _y, this.rankingShowW - 1, _color, 0, _move == index);
     StringManager.drawWordRightToLeft(_name, _x + this.rankingShowW - 1, _y, this.nameShowW - 4, _color, 1, _move == index);
     StringManager.drawWordRightToLeft(_occ, _x + this.rankingShowW + this.nameShowW - 2, _y, this.occShowW - 2, _color, 1, _move == index);
-    StringManager.drawWordRightToLeft("" + _rankvalue, _x + this.rankingShowW + this.nameShowW + this.occShowW - 2 + this.valueShow, _y, this.valueShow - 1, _color, 2, _move == index);
+    // so lon (luc chien, tien...) co dau cham ngan cach hang nghin
+    StringManager.drawWordRightToLeft(PowerHub.fmt(_rankvalue), _x + this.rankingShowW + this.nameShowW + this.occShowW - 2 + this.valueShow, _y, this.valueShow - 1, _color, 2, _move == index);
   }
 
   public void cleanRankList() {

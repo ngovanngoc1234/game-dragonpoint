@@ -11,6 +11,9 @@ import hero.share.ObjectProperty;
  */
 public final class PlayerPower {
 
+    /** He so nhan chung cho luc chien (Rubi 2026-12-13: nhan vat manh tam vai trieu). */
+    public static final double SCALE = 10.0;
+
     private PlayerPower() {}
 
     /** objectId = 0: chinh minh; khac 0: id doi tuong tren cung ban do (giong goi xem trang bi 7441). */
@@ -52,7 +55,8 @@ public final class PlayerPower {
      *   (suc + nhanh + the luc + tri + tinh than) x 10 + may man x 20
      *   (bao kich vat ly % + bao kich phep %) x 500 + (chinh xac vat ly % + chinh xac phep %) x 150 + ne tranh % x 500
      *   tong 5 khang phep x 5
-     * Nhan vat cap 100 do tot: khoang vai tram nghin; cap 1: vai nghin.
+     *   Tat ca nhan them SCALE (10) de so nam o muc vai trieu (theo yeu cau Rubi)
+     * Nhan vat cap 100 do tot: khoang vai trieu; cap 1: vai chuc nghin.
      */
     public static int calc(HeroPlayer p) {
         ObjectProperty a = p.getActualProperty();
@@ -72,6 +76,7 @@ public final class PlayerPower {
         EMagic[] five = {EMagic.UMBRA, EMagic.SANCTITY, EMagic.FIRE, EMagic.WATER, EMagic.SOIL};
         for (int i = 0; i < five.length; i++) res += a.getMagicFastnessList().getEMagicFastnessValue(five[i]);
         v += res * 5.0;
+        v *= SCALE;
         if (v < 0) v = 0;
         return v > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) Math.round(v);
     }

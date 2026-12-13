@@ -6,7 +6,7 @@ import java.io.IOException;
 import network.NetSend;
 
 /**
- * Luc chien + thuoc tinh nhan vat (may chu Long Tinh, tin 32257 op 20/21/22 -> 32258 kind 5).
+ * Luc chien + thuoc tinh nhan vat (may chu Long Tinh, tin 32257 op 40/41/42 -> 32258 kind 6).
  * Luc chien = cong thuc goc cua may chu (cung so voi Bang Xep Hang tab "Luc Chien").
  */
 public final class PowerHub {
@@ -31,7 +31,7 @@ public final class PowerHub {
   private PowerHub() {}
 
   public static void requestSelf() {
-    NetSend.getInstance().sendPowerView((byte) 20, 0, null);
+    NetSend.getInstance().sendPowerView((byte) 40, 0, null);
   }
 
   /** Man "Kiem tra" nguoi choi tren ban do. */
@@ -40,7 +40,7 @@ public final class PowerHub {
     viewPower = -1;
     viewStats = null;
     viewWaiting = true;
-    NetSend.getInstance().sendPowerView((byte) 20, objectId, null);
+    NetSend.getInstance().sendPowerView((byte) 40, objectId, null);
   }
 
   /** Popup "Thong tin nhan vat": type 1 = theo user id, khac = theo ten. */
@@ -50,9 +50,9 @@ public final class PowerHub {
     infoStats = null;
     infoWaiting = true;
     if (type == 1) {
-      NetSend.getInstance().sendPowerView((byte) 22, userId, null);
+      NetSend.getInstance().sendPowerView((byte) 42, userId, null);
     } else {
-      NetSend.getInstance().sendPowerView((byte) 21, 0, name);
+      NetSend.getInstance().sendPowerView((byte) 41, 0, name);
     }
   }
 
@@ -90,7 +90,7 @@ public final class PowerHub {
     return myPower >= 0 ? String.valueOf(myPower) : "...";
   }
 
-  /** Tin 32258 kind 5: int id da hoi, UTF ten, int luc chien (-1 = khong online), UTF thuoc tinh. */
+  /** Tin 32258 kind 6: int id da hoi, UTF ten, int luc chien (-1 = khong online), UTF thuoc tinh. */
   static void recv(DataInputStream dis) throws IOException {
     int reqId = dis.readInt();
     dis.readUTF();

@@ -13,8 +13,8 @@ import yoyo.core.queue.ResponseMessageQueue;
  *  3 lap bang (UTF ten)
  *  4 thong tin bang chien
  *  10 danh sach boss khieu chien, 11 vao khieu chien (UTF ma boss), 12 roi khu khieu chien
- *  20 luc chien + thuoc tinh theo id doi tuong tren ban do (int; 0 = chinh minh), 21 theo ten (UTF),
- *  22 theo user id (int) -> tra kind 5 (21/22 tra id = -1)
+ *  40 luc chien + thuoc tinh theo id doi tuong tren ban do (int; 0 = chinh minh), 41 theo ten (UTF),
+ *  42 theo user id (int) -> tra kind 6 (41/42 tra id = -1)
  */
 public class GuildExtOperation extends AbsClientProcess {
 
@@ -58,15 +58,15 @@ public class GuildExtOperation extends AbsClientProcess {
             case 12:
                 SoloBoss.leave(p);
                 break;
-            case 20:
-            case 21:
-            case 22: {
+            case 40:
+            case 41:
+            case 42: {
                 int reqId = -1;
                 HeroPlayer o;
-                if (op == 20) {
+                if (op == 40) {
                     reqId = yis.readInt();
                     o = PlayerPower.find(p, reqId);
-                } else if (op == 21) {
+                } else if (op == 41) {
                     o = PlayerPower.findByName(yis.readUTF());
                 } else {
                     o = PlayerPower.findByUserId(yis.readInt());

@@ -1367,12 +1367,12 @@ public class NetSend {
         }
     }
 
-    /** Luc chien + thuoc tinh (may chu Long Tinh): op 20 id doi tuong (0 = minh), 21 ten, 22 user id. */
+    /** Luc chien + thuoc tinh (may chu Long Tinh): op 40 id doi tuong (0 = minh), 41 ten, 42 user id. */
     public void sendPowerView(byte _op, int _id, String _name) {
         try {
             DataOutputStream dos = NetManager.getDOS((short) 32257);
             dos.writeByte(_op);
-            if (_op == 21) {
+            if (_op == 41) {
                 dos.writeUTF(_name == null ? "" : _name);
             } else {
                 dos.writeInt(_id);

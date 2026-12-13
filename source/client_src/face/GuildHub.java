@@ -146,7 +146,7 @@ public final class GuildHub {
   /** Tin 32258 tu may chu. */
   public static void recv(DataInputStream dis) throws IOException {
     byte kind = dis.readByte();
-    if (kind == 5) {   // luc chien + thuoc tinh (PowerHub)
+    if (kind == 6) {   // luc chien + thuoc tinh (PowerHub)
       PowerHub.recv(dis);
       return;
     }

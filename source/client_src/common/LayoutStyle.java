@@ -220,7 +220,11 @@ public class LayoutStyle {
     this.FontFrameBottom = this.fonty + this.MaxHeight * this.GetTitleArrayLength;
     this.FontFramWidth = this.TitleMaxWidth + this.explainFramWidth;
     this.FontFramHeight = this.MaxHeight * this.GetTitleArrayLength + 2;
+    this.highlightRow = -1;
   }
+
+  /** Dong (tu 0) cua bang nhan/gia tri ve noi bat (nen do son, chu vang); -1 = khong. Dat sau setFont. */
+  public int highlightRow = -1;
 
   public void drawFontFrame(Graphics g) {
     DrawBase.drawBox(this.fontx, this.fonty - 1, this.TitleMaxWidth + this.explainFramWidth, this.MaxHeight * this.GetTitleArrayLength + 2, new int[] {
@@ -232,13 +236,13 @@ public class LayoutStyle {
     for (i = 1; i < this.GetTitleArrayLength + 1; ++i) {
       DrawBase.DrawString(this.TitleFont[i - 1], this.FontFrameGlobl.getCell(i, 1).getCellX(), this.FontFrameGlobl.getCell(i, 1).getCellY(), this.FontFrameGlobl.getCell(i, 1).getCenterX(), this.FontFrameGlobl.getCell(i, 1).getCenterY(), this.FontFrameGlobl.getCell(i, 1).getCellW(), this.FontFrameGlobl.getCell(i, 1).getCellH(), (short) 0, this.fontcolour);
       DrawBase.drawBox(this.FontFrameGlobl.getCell(i, 2).getCellX(), this.FontFrameGlobl.getCell(i, 2).getCellY() + 1, this.FontFrameGlobl.getCell(i, 2).getCellW() - 2, this.FontFrameGlobl.getCell(i, 2).getCellH() - 2, new int[] {
-        IDefines.UI_THEME_PANEL_LIGHT,
-        IDefines.UI_THEME_PANEL
+        i - 1 == this.highlightRow ? IDefines.UI_THEME_GOLD : IDefines.UI_THEME_PANEL_LIGHT,
+        i - 1 == this.highlightRow ? IDefines.UI_THEME_WINE : IDefines.UI_THEME_PANEL
       },
       true);
     }
     for (i = 1; i < this.GetExplainArrayLength + 1; ++i) {
-      StringManager.drawWordRightToLeft(this.ExplainFont[i - 1], this.FontFrameGlobl.getCell(i, 2).getCellX(), this.FontFrameGlobl.getCell(i, 2).getCellY() + 1, this.FontFrameGlobl.getCell(i, 2).getCellW() - 3, this.fontcolour, 0, true);
+      StringManager.drawWordRightToLeft(this.ExplainFont[i - 1], this.FontFrameGlobl.getCell(i, 2).getCellX(), this.FontFrameGlobl.getCell(i, 2).getCellY() + 1, this.FontFrameGlobl.getCell(i, 2).getCellW() - 3, i - 1 == this.highlightRow ? IDefines.UI_THEME_GOLD : this.fontcolour, 0, true);
     }
   }
 

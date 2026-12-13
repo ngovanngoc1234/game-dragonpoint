@@ -145,8 +145,12 @@ public final class GuildHub {
 
   /** Tin 32258 tu may chu. */
   public static void recv(DataInputStream dis) throws IOException {
-    DCanvas.getInstance().setNetLoad(false);
     byte kind = dis.readByte();
+    if (kind == 6) {   // luc chien + thuoc tinh (PowerHub)
+      PowerHub.recv(dis);
+      return;
+    }
+    DCanvas.getInstance().setNetLoad(false);
     if (kind == 1) {
       listMode = dis.readByte();
       int n = dis.readByte() & 0xff;

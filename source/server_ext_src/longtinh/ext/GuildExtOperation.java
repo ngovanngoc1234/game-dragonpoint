@@ -14,6 +14,8 @@ import yoyo.core.queue.ResponseMessageQueue;
  *  4 thong tin bang chien
  *  10 danh sach boss khieu chien, 11 vao khieu chien (UTF ma boss), 12 roi khu khieu chien
  *  20-33 su kien Hoa Long / Tan Xuan ghep chu / Diem danh + qua online (LongTinhEvents.handle)
+ *  40 luc chien + thuoc tinh theo id doi tuong tren ban do (int; 0 = chinh minh), 41 theo ten (UTF),
+ *  42 theo user id (int) -> tra kind 6 (41/42 tra id = -1)
  */
 public class GuildExtOperation extends AbsClientProcess {
 
@@ -57,6 +59,27 @@ public class GuildExtOperation extends AbsClientProcess {
             case 12:
                 SoloBoss.leave(p);
                 break;
+            case 40:
+            case 41:
+            case 42: {
+                int reqId = -1;
+                HeroPlayer o;
+                if (op == 40) {
+                    reqId = yis.readInt();
+                    o = PlayerPower.find(p, reqId);
+                } else if (op == 41) {
+                    o = PlayerPower.findByName(yis.readUTF());
+                } else {
+                    o = PlayerPower.findByUserId(yis.readInt());
+                }
+                if (o == null) {
+                    ResponseMessageQueue.getInstance().put(p.getMsgQueueIndex(), GuildExtResponse.power(reqId, "", -1, ""));
+                } else {
+                    ResponseMessageQueue.getInstance().put(p.getMsgQueueIndex(),
+                            GuildExtResponse.power(reqId, o.getName(), PlayerPower.power(o), PlayerPower.statsText(o)));
+                }
+                break;
+            }
             default:
                 LongTinhEvents.handle(p, op, BotServiceImpl.getInstance().cfg());
                 break;

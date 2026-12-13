@@ -13,6 +13,7 @@ import yoyo.core.packet.AbsResponseMessage;
  *  2 = da vao bang: UTF ten, byte chuc vu, byte cap
  *  3 = thong tin: UTF tieu de, UTF noi dung
  *  5 = menu su kien: UTF tieu de, UTF dong tom tat, byte n, [byte op, UTF nhan] (client chon dong -> gui lai op)
+ *  6 = luc chien: int id da hoi (0 = minh, -1 = theo ten), UTF ten, int luc chien (-1 = khong online), UTF thuoc tinh
  */
 public class GuildExtResponse extends AbsResponseMessage {
 
@@ -38,6 +39,14 @@ public class GuildExtResponse extends AbsResponseMessage {
     public static GuildExtResponse bossList(List<SoloBoss.Boss> list, int left, int max) {
         GuildExtResponse r = new GuildExtResponse((byte) 4);
         r.bosses = list; r.left = left; r.max = max;
+        return r;
+    }
+
+    private int power, reqId;
+
+    public static GuildExtResponse power(int reqId, String name, int power, String stats) {
+        GuildExtResponse r = new GuildExtResponse((byte) 6);
+        r.reqId = reqId; r.a = name; r.power = power; r.b = stats;
         return r;
     }
 
@@ -102,6 +111,11 @@ public class GuildExtResponse extends AbsResponseMessage {
             yos.writeUTF(a);
             yos.writeByte(rank);
             yos.writeByte(level);
+        } else if (kind == 6) {
+            yos.writeInt(reqId);
+            yos.writeUTF(a == null ? "" : a);
+            yos.writeInt(power);
+            yos.writeUTF(b == null ? "" : b);
         } else {
             yos.writeUTF(a);
             yos.writeUTF(b);

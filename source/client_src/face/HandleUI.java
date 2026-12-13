@@ -1005,6 +1005,7 @@ public class HandleUI implements UIbase {
       } else {
         GameUI.getInstance().getClass();
         if (_option.indexOf(MenuUI.STRING_OPTION_SEE) != -1) {
+          PowerHub.requestView(Param.getInstance().oSelectRole.intUserId);   // luc chien + thuoc tinh (truoc setState de khong hien so cua nguoi xem lan truoc)
           GameControl.getInstance().CreateState((byte) 3);
           MenuUI.getInstance().setState((byte) - 6, Param.getInstance().oSelectRole.strNickName);
           DCanvas.getInstance().setNetLoad(true);

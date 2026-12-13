@@ -553,7 +553,9 @@ public class NetParse3 {
                     break;
                 case 1043:
                     strPath = dis.readUTF();
-                    FullInfo.getInstance().setFullRectMenu(strPath);
+                    if (FullInfo.getInstance() != null) {
+                        FullInfo.getInstance().setFullRectMenu(face.PowerHub.onInfoBase(strPath));
+                    }
                     break;
                 case 1058:
                     _attackerType = dis.readByte();

@@ -394,6 +394,14 @@ function Build-Module([string]$name, $jdk, [string[]]$releaseArgs, [string]$work
                 Write-Host "[$name] CANH BAO: khong va duoc Trade. Tab cua hang giap se de trong." -ForegroundColor Yellow
             }
         }
+        # va ShareServiceImpl.calPlayerPower -> PlayerPower.calc: Luc chien moi cho cot power_value + Bang Xep Hang
+        $patcher3 = Join-Path $srcRoot "tools\PatchSharePower.java"
+        if (Test-Path $patcher3) {
+            $code = Invoke-NativeTool -Executable $jdk.Java -ArgumentText ("{0} {1} {2}" -f (Quote-Arg $patcher3), (Quote-Arg (Join-Path $serverRoot "xjGameServer.jar")), (Quote-Arg $classes))
+            if ($code -ne 0 -or -not (Test-Path (Join-Path $classes "hero\share\service\ShareServiceImpl.class"))) {
+                Write-Host "[$name] CANH BAO: khong va duoc ShareServiceImpl. Bang Xep Hang Luc Chien se tinh theo cong thuc goc." -ForegroundColor Yellow
+            }
+        }
     }
 
     # Dong goi jar MOI tu dau (khong dung 'jar uf' -> khong sot class cu da xoa khoi ma nguon)

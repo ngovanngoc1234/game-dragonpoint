@@ -16,6 +16,10 @@ Cac lenh duoi day chi de lam tay / tham khao. Luon dung "jar cf" (tao moi), khon
 3) May chu dang nhap + dich vu diem + trang quan tri localhost:
    javac --release 8 -encoding UTF-8 -cp "server/xjGameServer.jar;server/lib/*" -d out_login (login_src)
    jar cf server/lib/longtinh-login.jar -C out_login longtinh
+3b) Tran Thu (cap thu, cong chi so cho chu, do doi) - jar rieng, khong dung chung voi longtinh-ext:
+   javac --release 8 -encoding UTF-8 -cp "server/xjGameServer.jar;server/lib/*" -d out_pet (pet_src)
+   jar cf server/lib/longtinh-pet.jar -C out_pet longtinh
+   Dang ky o server/conf/loadorder.xml (service 0x7f) + server/service/petcare.xml (chinh he so o the para).
 4) Client J2ME:
    javac --release 8 -d stubs_out (tools/midp_stubs_src)
    javac --release 8 -encoding UTF-8 -cp stubs_out -d client_cls (client_src)

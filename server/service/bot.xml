@@ -112,6 +112,25 @@
 		<solo_boss_arena_map_id>415</solo_boss_arena_map_id>
 		<solo_boss_gold_per_level>2000</solo_boss_gold_per_level>
 		<!-- true = chay luon may chu dang nhap (cong 7000) + dich vu diem (cong 999) trong game server -->
+		<!-- SU KIEN MOI (LongTinhEvents): mo trong game qua Menu > Hoat Dong -->
+		<!-- Hoa Long Thuc Tinh: boss the gioi xuat hien theo gio (HH:MM, cach nhau dau phay), thuong theo diem dong gop -->
+		<fire_dragon_enabled>true</fire_dragon_enabled>
+		<fire_dragon_times>12:30,21:30</fire_dragon_times>
+		<fire_dragon_map_id>415</fire_dragon_map_id>
+		<fire_dragon_model_id>m700010</fire_dragon_model_id>
+		<fire_dragon_hp>8000000</fire_dragon_hp>
+		<fire_dragon_minutes>30</fire_dragon_minutes>
+		<fire_dragon_gold_top>1000000</fire_dragon_gold_top>
+		<fire_dragon_gold_high>400000</fire_dragon_gold_high>
+		<fire_dragon_gold>100000</fire_dragon_gold>
+		<!-- Le hoi Tan Xuan ghep chu: chu roi tu quai + online + diem danh + Hoa Long, trong khoang ngay duoi day -->
+		<tet_enabled>true</tet_enabled>
+		<tet_start>2026-12-13</tet_start>
+		<tet_end>2027-02-28</tet_end>
+		<tet_online_letters_per_day>6</tet_online_letters_per_day>
+		<!-- Diem danh 7 ngay (cong don) + qua online moc 15/30/60/120 phut -->
+		<daily_gift_enabled>true</daily_gift_enabled>
+		<checkin_gold_per_day>20000</checkin_gold_per_day>
 		<embedded_login>true</embedded_login>
 		<login_config>conf/gateway.properties</login_config>
 	</para>

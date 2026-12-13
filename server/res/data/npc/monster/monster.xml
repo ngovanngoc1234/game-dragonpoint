@@ -22978,5 +22978,46 @@
     <faceID>282</faceID>
     <animationID>282</animationID>
   </data>
+  <!-- Boss the gioi su kien Hoa Long Thuc Tinh (longtinh ext FireDragon) -->
+  <data>
+   <id>m700010</id>
+   <name>Hỏa Long Thức Tỉnh</name>
+   <level>80</level>
+   <clan>龙之传人</clan>
+   <vocation>Lực sĩ</vocation>
+   <type>神灵</type>
+   <activeOrPassive>主动</activeOrPassive>
+   <existsTime>1800</existsTime>
+   <isInDungeon>否</isInDungeon>
+   <normalOrBoss>首领</normalOrBoss>
+   <atkRange>4</atkRange>
+   <immobilityTime>1</immobilityTime>
+   <strength>120</strength>
+   <agility>120</agility>
+   <stamina>82</stamina>
+   <inte>49</inte>
+   <spirit>49</spirit>
+   <lucky>66</lucky>
+   <defense>10000</defense>
+   <sanctity>255</sanctity>
+   <umbra>255</umbra>
+   <fire>255</fire>
+   <water>255</water>
+   <soil>255</soil>
+   <minPhysicsAttack>1500</minPhysicsAttack>
+   <maxPhysicsAttack>2500</maxPhysicsAttack>
+   <aiID>7</aiID>
+   <money>20000</money>
+   <legacyTypeNums>4</legacyTypeNums>
+   <legacyTypeSmallestNums>1</legacyTypeSmallestNums>
+   <legacyTypeMostNums>2</legacyTypeMostNums>
+   <item1>340155</item1>
+   <itemname1>Rương Hỏa Long</itemname1>
+   <item1Odds>1.0</item1Odds>
+   <item1nums>1</item1nums>
+   <retime>0</retime>
+   <faceID>279</faceID>
+   <animationID>279</animationID>
+  </data>
 </include>
 

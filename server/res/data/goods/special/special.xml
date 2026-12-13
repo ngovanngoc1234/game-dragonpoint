@@ -2442,4 +2442,165 @@
     <icon>98</icon>
   </data>
   
+  <!-- QUA SU KIEN: HOA LONG / TAN XUAN / DIEM DANH / ONLINE (longtinh ext) -->
+  <data>
+    <id>340152</id>
+    <name>Túi Lì Xì Tân Xuân</name>
+    <type>礼包</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Quà ghép chữ TÂN XUÂN. Mở túi để nhận vật phẩm.</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340153</id>
+    <name>Túi Quà Phúc Lộc Thọ</name>
+    <type>礼包</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Quà ghép chữ PHÚC LỘC THỌ. Mở túi để nhận vật phẩm.</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340154</id>
+    <name>Hộp Quà Tân Xuân Như Ý</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Quà cao nhất lễ hội Tân Xuân (ghép đủ TÂN XUÂN PHÚC LỘC THỌ). Mở túi để nhận vật phẩm.</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340155</id>
+    <name>Rương Hỏa Long</name>
+    <type>礼包</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Thưởng tham gia đánh Hỏa Long Thức Tỉnh. Mở túi để nhận vật phẩm.</description>
+    <icon>142</icon>
+  </data>
+  <data>
+    <id>340156</id>
+    <name>Rương Hỏa Long Thượng Phẩm</name>
+    <type>礼包</type>
+    <trait>史诗</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Thưởng top 2-5 đóng góp khi hạ Hỏa Long Thức Tỉnh. Mở túi để nhận vật phẩm.</description>
+    <icon>142</icon>
+  </data>
+  <data>
+    <id>340157</id>
+    <name>Rương Hỏa Long Chí Tôn</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Thưởng cao nhất: top 1 đóng góp khi hạ Hỏa Long Thức Tỉnh. Mở túi để nhận vật phẩm.</description>
+    <icon>142</icon>
+  </data>
+  <data>
+    <id>340158</id>
+    <name>Túi Quà Điểm Danh</name>
+    <type>礼包</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Quà điểm danh ngày 1 đến ngày 6. Mở túi để nhận vật phẩm.</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340159</id>
+    <name>Hộp Quà Điểm Danh Ngày 7</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Quà cao nhất: điểm danh đủ 7 ngày. Mở túi để nhận vật phẩm.</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340160</id>
+    <name>Túi Quà Online</name>
+    <type>礼包</type>
+    <trait>精良</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Quà online mốc 15, 30, 60 phút. Mở túi để nhận vật phẩm.</description>
+    <icon>98</icon>
+  </data>
+  <data>
+    <id>340161</id>
+    <name>Rương Quà Online 120 Phút</name>
+    <type>礼包</type>
+    <trait>传说</trait>
+    <levelLimit>1</levelLimit>
+    <stackNumber>50</stackNumber>
+    <useable>是</useable>
+    <disappear>是</disappear>
+    <isOnlyInBag>否</isOnlyInBag>
+    <exchangeable>否</exchangeable>
+    <sellable>否</sellable>
+    <price>0</price>
+    <description>Quà online cao nhất: online đủ 120 phút trong ngày. Mở túi để nhận vật phẩm.</description>
+    <icon>142</icon>
+  </data>
 </include>

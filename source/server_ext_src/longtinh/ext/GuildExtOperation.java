@@ -13,6 +13,7 @@ import yoyo.core.queue.ResponseMessageQueue;
  *  3 lap bang (UTF ten)
  *  4 thong tin bang chien
  *  10 danh sach boss khieu chien, 11 vao khieu chien (UTF ma boss), 12 roi khu khieu chien
+ *  20-33 su kien Hoa Long / Tan Xuan ghep chu / Diem danh + qua online (LongTinhEvents.handle)
  */
 public class GuildExtOperation extends AbsClientProcess {
 
@@ -57,6 +58,7 @@ public class GuildExtOperation extends AbsClientProcess {
                 SoloBoss.leave(p);
                 break;
             default:
+                LongTinhEvents.handle(p, op, BotServiceImpl.getInstance().cfg());
                 break;
         }
     }

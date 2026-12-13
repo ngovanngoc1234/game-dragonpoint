@@ -183,6 +183,8 @@ public final class GuildHub {
       DCanvas.getInstance().addInformation("Đã vào bang " + name, 12368827);
     } else if (kind == 4) {
       EventHub.recvBossList(dis);
+    } else if (kind == 5) {
+      EventHub.recvMenu(dis);
     } else if (kind == 3) {
       String title = dis.readUTF();
       String text = dis.readUTF();

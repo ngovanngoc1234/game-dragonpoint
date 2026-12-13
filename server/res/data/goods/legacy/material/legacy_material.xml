@@ -31,4 +31,16 @@
   </data>
   
   
+  <!-- Tan Xuan: chu roi tu moi quai (TetLetters tat dong nay khi het dot le hoi) -->
+  <data>
+    <startLevel>1</startLevel>
+    <endLevel>120</endLevel>
+    <number>1</number>
+    <itemStartID>320016</itemStartID>
+    <itemEndID>320020</itemEndID>
+    <startItemLevel>0</startItemLevel>
+    <endItemLevel>200</endItemLevel>
+    <trait>优秀</trait>
+    <odds>0.03</odds>
+  </data>
 </include>

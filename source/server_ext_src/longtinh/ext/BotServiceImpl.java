@@ -178,6 +178,7 @@ public class BotServiceImpl extends AbsServiceAdaptor<BotConfig> {
         registerShutdownHook();
         try { GuildWar.loadHistory(); } catch (Throwable t) { System.out.println("[GuildWar] " + t); }
         startScheduledEvents();
+        try { LongTinhEvents.start(config); } catch (Throwable t) { System.out.println("[Event] khong khoi dong duoc su kien moi: " + t); }
         if (!config.enabled) {
             System.out.println("[Bot] Bot dang tat (bot.xml enabled=false)");
             return;
@@ -295,7 +296,7 @@ public class BotServiceImpl extends AbsServiceAdaptor<BotConfig> {
         boss.setOrgMap(map);
         boss.setOrgX(x);
         boss.setOrgY(y);
-        boss.setExistsTime(3600);
+        boss.setExistsTime(3600 * 1000);   // mili giay: 3600 = 3,6 giay la boss bien mat ngay
         boss.live(map);
         if (!map.getMonsterList().add(boss)) {
             throw new IllegalStateException("Khong the them boss vao map " + map.getID());

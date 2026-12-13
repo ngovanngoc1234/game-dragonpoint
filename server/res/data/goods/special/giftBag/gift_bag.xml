@@ -518,4 +518,141 @@
     <goods1Num>1</goods1Num>
   </data>
   
+  <!-- QUA SU KIEN: HOA LONG / TAN XUAN / DIEM DANH / ONLINE (longtinh ext) -->
+  <data>
+    <id>340152</id>
+    <name>Túi Lì Xì Tân Xuân</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340026</goods1ID>
+    <goods1Num>2</goods1Num>
+    <goods2ID>340028</goods2ID>
+    <goods2Num>20</goods2Num>
+    <goods3ID>340001</goods3ID>
+    <goods3Num>3</goods3Num>
+  </data>
+  <data>
+    <id>340153</id>
+    <name>Túi Quà Phúc Lộc Thọ</name>
+    <goodsSum>4</goodsSum>
+    <goods1ID>340027</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340009</goods2ID>
+    <goods2Num>5</goods2Num>
+    <goods3ID>340001</goods3ID>
+    <goods3Num>5</goods3Num>
+    <goods4ID>340038</goods4ID>
+    <goods4Num>1</goods4Num>
+  </data>
+  <data>
+    <id>340154</id>
+    <name>Hộp Quà Tân Xuân Như Ý</name>
+    <goodsSum>6</goodsSum>
+    <goods1ID>340131</goods1ID>
+    <goods1Num>2</goods1Num>
+    <goods2ID>340019</goods2ID>
+    <goods2Num>3</goods2Num>
+    <goods3ID>340018</goods3ID>
+    <goods3Num>5</goods3Num>
+    <goods4ID>340009</goods4ID>
+    <goods4Num>10</goods4Num>
+    <goods5ID>340040</goods5ID>
+    <goods5Num>1</goods5Num>
+    <goods6ID>340041</goods6ID>
+    <goods6Num>1</goods6Num>
+  </data>
+  <data>
+    <id>340155</id>
+    <name>Rương Hỏa Long</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340026</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340001</goods2ID>
+    <goods2Num>3</goods2Num>
+    <goods3ID>340008</goods3ID>
+    <goods3Num>3</goods3Num>
+  </data>
+  <data>
+    <id>340156</id>
+    <name>Rương Hỏa Long Thượng Phẩm</name>
+    <goodsSum>4</goodsSum>
+    <goods1ID>340009</goods1ID>
+    <goods1Num>8</goods1Num>
+    <goods2ID>340001</goods2ID>
+    <goods2Num>8</goods2Num>
+    <goods3ID>340015</goods3ID>
+    <goods3Num>3</goods3Num>
+    <goods4ID>340027</goods4ID>
+    <goods4Num>1</goods4Num>
+  </data>
+  <data>
+    <id>340157</id>
+    <name>Rương Hỏa Long Chí Tôn</name>
+    <goodsSum>6</goodsSum>
+    <goods1ID>340140</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340019</goods2ID>
+    <goods2Num>5</goods2Num>
+    <goods3ID>340018</goods3ID>
+    <goods3Num>10</goods3Num>
+    <goods4ID>340009</goods4ID>
+    <goods4Num>20</goods4Num>
+    <goods5ID>340143</goods5ID>
+    <goods5Num>5</goods5Num>
+    <goods6ID>340131</goods6ID>
+    <goods6Num>2</goods6Num>
+  </data>
+  <data>
+    <id>340158</id>
+    <name>Túi Quà Điểm Danh</name>
+    <goodsSum>4</goodsSum>
+    <goods1ID>340025</goods1ID>
+    <goods1Num>2</goods1Num>
+    <goods2ID>340028</goods2ID>
+    <goods2Num>10</goods2Num>
+    <goods3ID>340001</goods3ID>
+    <goods3Num>2</goods3Num>
+    <goods4ID>340032</goods4ID>
+    <goods4Num>1</goods4Num>
+  </data>
+  <data>
+    <id>340159</id>
+    <name>Hộp Quà Điểm Danh Ngày 7</name>
+    <goodsSum>6</goodsSum>
+    <goods1ID>340019</goods1ID>
+    <goods1Num>2</goods1Num>
+    <goods2ID>340009</goods2ID>
+    <goods2Num>10</goods2Num>
+    <goods3ID>340001</goods3ID>
+    <goods3Num>10</goods3Num>
+    <goods4ID>340131</goods4ID>
+    <goods4Num>1</goods4Num>
+    <goods5ID>340040</goods5ID>
+    <goods5Num>1</goods5Num>
+    <goods6ID>340041</goods6ID>
+    <goods6Num>1</goods6Num>
+  </data>
+  <data>
+    <id>340160</id>
+    <name>Túi Quà Online</name>
+    <goodsSum>3</goodsSum>
+    <goods1ID>340025</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340028</goods2ID>
+    <goods2Num>5</goods2Num>
+    <goods3ID>340001</goods3ID>
+    <goods3Num>1</goods3Num>
+  </data>
+  <data>
+    <id>340161</id>
+    <name>Rương Quà Online 120 Phút</name>
+    <goodsSum>4</goodsSum>
+    <goods1ID>340027</goods1ID>
+    <goods1Num>1</goods1Num>
+    <goods2ID>340009</goods2ID>
+    <goods2Num>5</goods2Num>
+    <goods3ID>340001</goods3ID>
+    <goods3Num>5</goods3Num>
+    <goods4ID>340015</goods4ID>
+    <goods4Num>2</goods4Num>
+  </data>
 </include>

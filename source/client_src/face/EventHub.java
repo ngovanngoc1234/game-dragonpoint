@@ -8,19 +8,26 @@ import java.io.IOException;
 import network.NetSend;
 
 /**
- * Menu Hoat Dong: Khieu chien Boss mot minh, bang chien, huong dan su kien.
- * Dung chung tin 32257/32258 voi GuildHub (op 10/11/12, kind 4).
+ * Menu Hoat Dong: Khieu chien Boss mot minh, bang chien, Hoa Long Thuc Tinh, Tan Xuan ghep chu,
+ * diem danh + qua online, huong dan su kien.
+ * Dung chung tin 32257/32258 voi GuildHub (op 10/11/12, kind 4; su kien moi op 20-33, menu may chu kind 5).
  */
 public final class EventHub {
 
   public static final byte STATE_EVENT = -122;   // popup HandleUI: menu hoat dong
   public static final byte STATE_BOSS = -123;    // popup HandleUI: danh sach boss
   public static final byte DIALOG_BOSS = -66;    // DialogUI: xac nhan khieu chien
+  public static final byte STATE_SRV = -124;     // popup HandleUI: menu do may chu gui (kind 5)
 
   static final String OPT_BOSS = "Khiêu chiến Boss (một mình)";
   static final String OPT_LEAVE = "Rời khu khiêu chiến";
   static final String OPT_WAR = "Bang chiến tuần";
   static final String OPT_GUIDE = "Hướng dẫn sự kiện";
+  static final String OPT_DRAGON = "Hỏa Long Thức Tỉnh";
+  static final String OPT_TET = "Tân Xuân ghép chữ";
+  static final String OPT_DAILY = "Điểm danh & quà online";
+
+  private static byte[] srvOps;
 
   private static String[] ids, names;
   private static short[] levels;
@@ -30,12 +37,21 @@ public final class EventHub {
   private EventHub() {}
 
   public static void open() {
-    GameUI.getInstance().setTwoMenu(STATE_EVENT, new String[] {OPT_BOSS, OPT_LEAVE, OPT_WAR, OPT_GUIDE}, (byte) 5);
+    GameUI.getInstance().setTwoMenu(STATE_EVENT, new String[] {OPT_DAILY, OPT_DRAGON, OPT_TET, OPT_BOSS, OPT_LEAVE, OPT_WAR, OPT_GUIDE}, (byte) 5);
   }
 
   static void onOption(byte state, String option, int index) {
     if (state == STATE_EVENT) {
-      if (option.endsWith(OPT_BOSS)) {
+      if (option.endsWith(OPT_DAILY)) {
+        DCanvas.getInstance().setNetLoad(true);
+        NetSend.getInstance().sendGuildExt((byte) 30, null, 0);
+      } else if (option.endsWith(OPT_DRAGON)) {
+        DCanvas.getInstance().setNetLoad(true);
+        NetSend.getInstance().sendGuildExt((byte) 20, null, 0);
+      } else if (option.endsWith(OPT_TET)) {
+        DCanvas.getInstance().setNetLoad(true);
+        NetSend.getInstance().sendGuildExt((byte) 21, null, 0);
+      } else if (option.endsWith(OPT_BOSS)) {
         DCanvas.getInstance().setNetLoad(true);
         NetSend.getInstance().sendGuildExt((byte) 10, null, 0);
       } else if (option.endsWith(OPT_LEAVE)) {
@@ -48,6 +64,12 @@ public final class EventHub {
         DCanvas.getInstance().setNetLoad(true);
         NetSend.getInstance().sendNotice((byte) 0);
       }
+      return;
+    }
+    if (state == STATE_SRV) {
+      if (srvOps == null || index < 0 || index >= srvOps.length) return;
+      DCanvas.getInstance().setNetLoad(true);
+      NetSend.getInstance().sendGuildExt(srvOps[index], null, 0);
       return;
     }
     if (state == STATE_BOSS) {
@@ -90,5 +112,20 @@ public final class EventHub {
     }
     DCanvas.getInstance().addInformation("Còn " + left + "/" + max + " lượt khiêu chiến hôm nay");
     GameUI.getInstance().setTwoMenu(STATE_BOSS, rows, (byte) 5);
+  }
+
+  /** kind 5 tu may chu: menu su kien (tieu de, dong tom tat, cac dong chon -> op). */
+  static void recvMenu(DataInputStream dis) throws IOException {
+    dis.readUTF();   // tieu de: popup chi hien danh sach, dong tom tat dua len thong bao
+    String summary = dis.readUTF();
+    int n = dis.readByte() & 0xff;
+    srvOps = new byte[n];
+    String[] rows = new String[n];
+    for (int i = 0; i < n; ++i) {
+      srvOps[i] = dis.readByte();
+      rows[i] = dis.readUTF();
+    }
+    if (summary.length() > 0) DCanvas.getInstance().addInformation(summary);
+    if (n > 0) GameUI.getInstance().setTwoMenu(STATE_SRV, rows, (byte) 5);
   }
 }

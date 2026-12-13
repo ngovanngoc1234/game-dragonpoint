@@ -387,6 +387,8 @@ public class GameControl {
 
   public void delUIbase(int _state) {
     try {
+      // dong man nao cung tat o mo ta vat pham dang hien (truoc day o mo ta cua tui do con dinh len hop thoai NPC)
+      if (Param.popupDialogInstance != null && _state != 7) Param.popupDialogInstance.setShow(false);
       DCanvas.getInstance().clearKey();
       DCanvas.getInstance().clearPointerKey();
       synchronized(this.bytGamePaint) {

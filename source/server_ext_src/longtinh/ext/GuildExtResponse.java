@@ -12,6 +12,7 @@ import yoyo.core.packet.AbsResponseMessage;
  *  1 = danh sach bang: byte mode, byte n, [int id, UTF ten, byte cap, short tv, short max, UTF bang chu, byte online, short thang]
  *  2 = da vao bang: UTF ten, byte chuc vu, byte cap
  *  3 = thong tin: UTF tieu de, UTF noi dung
+ *  5 = menu su kien: UTF tieu de, UTF dong tom tat, byte n, [byte op, UTF nhan] (client chon dong -> gui lai op)
  */
 public class GuildExtResponse extends AbsResponseMessage {
 
@@ -22,6 +23,16 @@ public class GuildExtResponse extends AbsResponseMessage {
     private byte rank, level;
     private List<SoloBoss.Boss> bosses;
     private int left, max;
+    private byte[] menuOps;
+    private String[] menuLabels;
+
+    /** kind 5: menu do may chu dung; client hien danh sach, chon dong nao thi gui tin 0x7e01 voi op tuong ung. */
+    public static GuildExtResponse menu(String title, String summary, byte[] ops, String[] labels) {
+        GuildExtResponse r = new GuildExtResponse((byte) 5);
+        r.a = title; r.b = summary == null ? "" : summary;
+        r.menuOps = ops; r.menuLabels = labels;
+        return r;
+    }
 
     /** kind 4: danh sach boss khieu chien: byte con lai, byte toi da, byte n, [UTF id, UTF ten, short cap] */
     public static GuildExtResponse bossList(List<SoloBoss.Boss> list, int left, int max) {
@@ -77,6 +88,15 @@ public class GuildExtResponse extends AbsResponseMessage {
                 yos.writeUTF(b.id);
                 yos.writeUTF(b.name);
                 yos.writeShort(b.level);
+            }
+        } else if (kind == 5) {
+            yos.writeUTF(a);
+            yos.writeUTF(b);
+            int n = Math.min(menuOps.length, 20);
+            yos.writeByte(n);
+            for (int i = 0; i < n; i++) {
+                yos.writeByte(menuOps[i]);
+                yos.writeUTF(menuLabels[i]);
             }
         } else if (kind == 2) {
             yos.writeUTF(a);

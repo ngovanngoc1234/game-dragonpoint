@@ -61,6 +61,21 @@ public class BotConfig extends AbsConfig {
     public int soloBossMinLevel = 15;
     public int soloBossArenaMapId = 415;
     public int soloBossGoldPerLevel = 2000;
+    /** Hoa Long Thuc Tinh: boss the gioi theo gio (HH:MM cach nhau dau phay). */
+    public boolean fireDragonEnabled = true;
+    public String fireDragonTimes = "12:30,21:30";
+    public int fireDragonMapId = 415;
+    public String fireDragonModelId = "m700010";
+    public int fireDragonHp = 8000000;
+    public int fireDragonMinutes = 30;
+    public int fireDragonGoldTop = 1000000, fireDragonGoldHigh = 400000, fireDragonGold = 100000;
+    /** Le hoi Tan Xuan ghep chu (ngay yyyy-mm-dd theo event_timezone). */
+    public boolean tetEnabled = true;
+    public String tetStart = "2026-12-13", tetEnd = "2027-02-28";
+    public int tetOnlineLettersPerDay = 6;
+    /** Diem danh 7 ngay + qua online. */
+    public boolean dailyGiftEnabled = true;
+    public int checkinGoldPerDay = 20000;
     public boolean embeddedLogin = true;
     public String loginConfig = "conf/gateway.properties";
 
@@ -143,6 +158,21 @@ public class BotConfig extends AbsConfig {
         soloBossMinLevel = Math.max(1, Math.min(100, num(p, "solo_boss_min_level", soloBossMinLevel)));
         soloBossArenaMapId = Math.max(1, num(p, "solo_boss_arena_map_id", soloBossArenaMapId));
         soloBossGoldPerLevel = Math.max(0, Math.min(1000000, num(p, "solo_boss_gold_per_level", soloBossGoldPerLevel)));
+        fireDragonEnabled = bool(p, "fire_dragon_enabled", fireDragonEnabled);
+        fireDragonTimes = text(p, "fire_dragon_times", fireDragonTimes);
+        fireDragonMapId = Math.max(1, num(p, "fire_dragon_map_id", fireDragonMapId));
+        fireDragonModelId = text(p, "fire_dragon_model_id", fireDragonModelId);
+        fireDragonHp = Math.max(10000, num(p, "fire_dragon_hp", fireDragonHp));
+        fireDragonMinutes = Math.max(5, Math.min(180, num(p, "fire_dragon_minutes", fireDragonMinutes)));
+        fireDragonGoldTop = Math.max(0, num(p, "fire_dragon_gold_top", fireDragonGoldTop));
+        fireDragonGoldHigh = Math.max(0, num(p, "fire_dragon_gold_high", fireDragonGoldHigh));
+        fireDragonGold = Math.max(0, num(p, "fire_dragon_gold", fireDragonGold));
+        tetEnabled = bool(p, "tet_enabled", tetEnabled);
+        tetStart = text(p, "tet_start", tetStart);
+        tetEnd = text(p, "tet_end", tetEnd);
+        tetOnlineLettersPerDay = Math.max(0, Math.min(48, num(p, "tet_online_letters_per_day", tetOnlineLettersPerDay)));
+        dailyGiftEnabled = bool(p, "daily_gift_enabled", dailyGiftEnabled);
+        checkinGoldPerDay = Math.max(0, Math.min(10000000, num(p, "checkin_gold_per_day", checkinGoldPerDay)));
         embeddedLogin = bool(p, "embedded_login", embeddedLogin);
         String lc = p.elementTextTrim("login_config");
         if (lc != null && lc.length() > 0) loginConfig = lc;
@@ -152,6 +182,11 @@ public class BotConfig extends AbsConfig {
         String v = p.elementTextTrim(k);
         if (v == null || v.length() == 0) return def;
         try { return Integer.parseInt(v); } catch (Exception e) { return def; }
+    }
+
+    private static String text(Element p, String k, String def) {
+        String v = p.elementTextTrim(k);
+        return v == null || v.length() == 0 ? def : v;
     }
 
     private static boolean bool(Element p, String k, boolean def) {

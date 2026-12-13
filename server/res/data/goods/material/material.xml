@@ -151,5 +151,56 @@
     <icon>251</icon>
 <description>Dùng để đổi trang bị, hãy giữ nó lại</description>
   </data>
+  <!-- SU KIEN TAN XUAN GHEP CHU (longtinh ext TetLetters) -->
+  <data>
+    <id>320016</id>
+<name>Chữ Tân</name>
+    <trait>优秀</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>10</price>
+    <stackNums>999</stackNums>
+    <icon>300</icon>
+<description>Lễ hội Tân Xuân: gom đủ chữ rồi vào Menu > Hoạt Động > Tân Xuân ghép chữ để đổi quà.</description>
+  </data>
+  <data>
+    <id>320017</id>
+<name>Chữ Xuân</name>
+    <trait>优秀</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>10</price>
+    <stackNums>999</stackNums>
+    <icon>300</icon>
+<description>Lễ hội Tân Xuân: gom đủ chữ rồi vào Menu > Hoạt Động > Tân Xuân ghép chữ để đổi quà.</description>
+  </data>
+  <data>
+    <id>320018</id>
+<name>Chữ Phúc</name>
+    <trait>优秀</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>10</price>
+    <stackNums>999</stackNums>
+    <icon>300</icon>
+<description>Lễ hội Tân Xuân: gom đủ chữ rồi vào Menu > Hoạt Động > Tân Xuân ghép chữ để đổi quà.</description>
+  </data>
+  <data>
+    <id>320019</id>
+<name>Chữ Lộc</name>
+    <trait>优秀</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>10</price>
+    <stackNums>999</stackNums>
+    <icon>300</icon>
+<description>Lễ hội Tân Xuân: gom đủ chữ rồi vào Menu > Hoạt Động > Tân Xuân ghép chữ để đổi quà.</description>
+  </data>
+  <data>
+    <id>320020</id>
+<name>Chữ Thọ</name>
+    <trait>优秀</trait>
+    <exchangeable>可交易</exchangeable>
+    <price>10</price>
+    <stackNums>999</stackNums>
+    <icon>300</icon>
+<description>Lễ hội Tân Xuân: gom đủ chữ rồi vào Menu > Hoạt Động > Tân Xuân ghép chữ để đổi quà.</description>
+  </data>
 </include>
 

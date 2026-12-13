@@ -280,7 +280,7 @@ public class HandleUI implements UIbase {
     switch (this.bytState) {
     case - 121 : case - 120 : GuildHub.onOption(this.bytState, _option, _move);
       break;
-    case - 123 : case - 122 : EventHub.onOption(this.bytState, _option, _move);
+    case - 124 : case - 123 : case - 122 : EventHub.onOption(this.bytState, _option, _move);
       break;
     case - 127 : MenuUI.getInstance().getClass();
       if (_option.indexOf(MenuUI.STRING_OPTION_ACCEPT_TASK) != -1) {

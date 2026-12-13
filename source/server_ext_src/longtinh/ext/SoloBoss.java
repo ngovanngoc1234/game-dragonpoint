@@ -201,7 +201,7 @@ public final class SoloBoss {
         short bx = (short) spot[0], by = (short) spot[1];
         boss.setCellX(bx); boss.setCellY(by);
         boss.setOrgMap(arena); boss.setOrgX(bx); boss.setOrgY(by);
-        boss.setExistsTime(cfg.soloBossMinutes * 60 + 120);
+        boss.setExistsTime((cfg.soloBossMinutes * 60 + 120) * 1000);   // mili giay
         boss.live(arena);
         arena.getMonsterList().add(boss);
         boss.active();

@@ -514,7 +514,7 @@ public class HandleUI implements UIbase {
         MenuUI.getInstance().getClass();
         if (_option.indexOf(MenuUI.STRING_OPTION_SEE) != -1) {
           MenuUI.getInstance().getClass();
-          new FullInfo(MenuUI.STRING_SEE_ROLE_BASIC, 0, this.bytState);
+          if (!seeRoleFull(_tempTeam.intId, _tempTeam.strName)) new FullInfo(MenuUI.STRING_SEE_ROLE_BASIC, 0, this.bytState);
           DCanvas.getInstance().setNetLoad(true);
           if (_tempTeam.blnIsOnLine) {
             NetSend.getInstance().sendRoleSee((byte) 1, _tempTeam.intId, "");
@@ -854,7 +854,7 @@ public class HandleUI implements UIbase {
       MenuUI.getInstance().getClass();
       if (_option.indexOf(MenuUI.STRING_OPTION_SEE) != -1) {
         MenuUI.getInstance().getClass();
-        new FullInfo(MenuUI.STRING_SEE_ROLE_BASIC, 0, this.bytState);
+        if (!seeRoleFull(((TeamObject) Param.getInstance().vCommonList.elementAt(_move00)).intId, ((TeamObject) Param.getInstance().vCommonList.elementAt(_move00)).strName)) new FullInfo(MenuUI.STRING_SEE_ROLE_BASIC, 0, this.bytState);
         DCanvas.getInstance().setNetLoad(true);
         ifLine = ((TeamObject) Param.getInstance().vCommonList.elementAt(_move00)).blnIsOnLine;
         if (ifLine) {
@@ -1522,7 +1522,7 @@ public class HandleUI implements UIbase {
         MenuUI.getInstance().getClass();
         if (_option.indexOf(MenuUI.STRING_OPTION_SEE) != -1) {
           MenuUI.getInstance().getClass();
-          new FullInfo(MenuUI.STRING_SEE_ROLE_BASIC, 0, this.bytState);
+          if (!seeRoleFull(_to.intId, _to.strName)) new FullInfo(MenuUI.STRING_SEE_ROLE_BASIC, 0, this.bytState);
           ifLine = _to.blnIsOnLine;
           if (ifLine) {
             NetSend.getInstance().sendRoleSee((byte) 1, _to.intId, "");
@@ -1649,7 +1649,7 @@ public class HandleUI implements UIbase {
       MenuUI.getInstance().getClass();
       if (_option.indexOf(MenuUI.STRING_OPTION_SEE) != -1) {
         MenuUI.getInstance().getClass();
-        new FullInfo(MenuUI.STRING_SEE_ROLE_BASIC, 0, this.bytState);
+        if (!seeRoleFull(_troopto.intId, _troopto.strName)) new FullInfo(MenuUI.STRING_SEE_ROLE_BASIC, 0, this.bytState);
         DCanvas.getInstance().setNetLoad(true);
         NetSend.getInstance().sendRoleSee((byte) 1, _troopto.intId, "");
       } else {
@@ -2462,7 +2462,7 @@ public class HandleUI implements UIbase {
                                 }
                               }
                               MenuUI.getInstance().getClass();
-                              new FullInfo(MenuUI.STRING_SEE_ROLE_BASIC, 0, this.bytState);
+                              if (!seeRoleFull(0, _tempname)) new FullInfo(MenuUI.STRING_SEE_ROLE_BASIC, 0, this.bytState);
                               DCanvas.getInstance().setNetLoad(true);
                               NetSend.getInstance().sendRoleSee((byte) 2, 0, _tempname);
                             } else {
@@ -2944,6 +2944,34 @@ public class HandleUI implements UIbase {
       }
     }
     DCanvas.getInstance().clearScreen();
+  }
+
+  /**
+   * Kiem tra tu chat / ban be / doi ngu: neu nguoi do dang o cung ban do thi mo man xem day du
+   * (hinh nhan vat + do dang mac + luc chien) giong nhu cham vao nguoi do tren ban do.
+   * Khong o cung ban do: tra false, giu man thong tin chu nhu cu.
+   */
+  static boolean seeRoleFull(int id, String name) {
+    Hashtable ht = Param.getInstance().htRolePlayer;
+    if (ht == null) return false;
+    ORPlayer hit = null;
+    for (java.util.Enumeration e = ht.elements(); e.hasMoreElements();) {
+      Object o = e.nextElement();
+      if (!(o instanceof ORPlayer) || o == ORPMe.ME) continue;
+      ORPlayer p = (ORPlayer) o;
+      if ((id != 0 && p.intUserId == id) || (name != null && name.length() > 0 && name.equals(p.strNickName))) {
+        hit = p;
+        break;
+      }
+    }
+    if (hit == null) return false;
+    Param.getInstance().oSelectRole = hit;
+    PowerHub.requestView(hit.intUserId);
+    GameControl.getInstance().CreateState((byte) 3);
+    MenuUI.getInstance().setState((byte) - 6, hit.strNickName);
+    DCanvas.getInstance().setNetLoad(true);
+    NetSend.getInstance().sendRoleEQUIP(hit.intUserId);
+    return true;
   }
 
   public void setPointer() {

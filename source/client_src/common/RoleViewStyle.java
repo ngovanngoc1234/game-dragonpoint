@@ -129,7 +129,7 @@ public class RoleViewStyle {
       if (po != null && po.bytQuality > 1 && po.bytQuality < Macro.INT_PROP_COLOR.length) q = Macro.INT_PROP_COLOR[po.bytQuality];
       UiSkin.equipSlot(slotX(i), slotY(i), s, q, false);
       if (po != null) {
-        Image img = i == item8 ? GameUI.getInstance().getObjectImg(po.shtIcon) : (Image) Param.getInstance().hImgObject.get(new Integer(po.shtIcon));
+        Image img = i == item8 ? GameUI.getInstance().getObjectImg(po.shtIcon) : (Param.getInstance().hImgObject == null ? null : (Image) Param.getInstance().hImgObject.get(new Integer(po.shtIcon)));
         if (img != null) {
           base.HdWorld.drawIcon(g, img, slotX(i), slotY(i), s, 40);
         }

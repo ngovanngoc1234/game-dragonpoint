@@ -1774,7 +1774,9 @@ public class MenuUI implements UIbase {
       }
       if (DCanvas.getInstance().UHandle == null && !this.waitingNpcMenu()) {
         if (DCanvas.getInstance().UDialog == null || DCanvas.getInstance().UDialog != null && this.bytDelState == 9 && this.bytButtonType != null) {
-          DCanvas.getInstance().drawSoftkey(g, this.bytButtonType[0], this.bytButtonType[1], this.bytButtonType[2], this.blnIsThis);
+          // ban cam ung: "Thao Tac" thua (cham vao dong da mo menu thao tac) -> an
+          byte lw = this.bytButtonType[1] == 4 && UiSkin.enabled() ? (byte) 100 : this.bytButtonType[1];
+          DCanvas.getInstance().drawSoftkey(g, this.bytButtonType[0], lw, this.bytButtonType[2], this.blnIsThis);
         }
         if (Param.popupDialogInstance.getIsShow() && (this.bytMenuState == 1 || this.bytMenuState == 10 || this.bytMenuState == 39 || this.bytMenuState == -70 || this.bytMenuState == 36 || this.bytMenuState == 38 || this.bytMenuState == 37 || this.bytMenuState == -72 || this.bytMenuState == -35 || this.bytMenuState == 37 || this.bytMenuState == 11 || this.bytMenuState == -11 || this.bytMenuState == -127 || this.bytMenuState == -81 || this.bytMenuState == -39 || this.bytMenuState == -43 || this.bytMenuState == -6)) {
           Param.popupDialogInstance.drawPopupDialog(g);
@@ -5806,11 +5808,8 @@ public class MenuUI implements UIbase {
       _ye = (short)((Param.bytChatSubMasterNumCount[this.intRelation] > this.bytWordMaxH ? this.bytWordMaxH: Param.bytChatSubMasterNumCount[this.intRelation]) * Macro.FONTHEIGHT);
       if (DCanvas.getInstance().IsPointerDown(12, this.tabStyleInstance.GettabBottomY + 8, StringManager.getNewLineW(), _ye - 2)) {
         _index = (short)((DCanvas.getInstance().CurPressedY - this.tabStyleInstance.GettabBottomY - 8) / Macro.FONTHEIGHT);
-        if (this.shtOneMenuMove == _index) {
-          this.keyLeftSoftEvent();
-        } else {
-          this.shtOneMenuMove = _index;
-        }
+        this.shtOneMenuMove = _index;   // cham 1 lan la mo (ban cam ung)
+        this.keyLeftSoftEvent();
       }
       break;
     case - 43 : short[] fixedOursTab = this.tabStyleInstance.getTabRect();
@@ -5904,11 +5903,8 @@ public class MenuUI implements UIbase {
       Topx = (short)((this.shtMenuMoveLength > this.bytWordMaxH ? this.bytWordMaxH: this.shtMenuMoveLength) * Macro.FONTHEIGHT);
       if (DCanvas.getInstance().IsPointerDown(12, _y, StringManager.getNewLineW(), Topx - 2)) {
         _index = (short)((DCanvas.getInstance().CurPressedY - _y) / Macro.FONTHEIGHT);
-        if (this.shtOneMenuMove == _index) {
-          this.keyLeftSoftEvent();
-        } else {
-          this.shtOneMenuMove = _index;
-        }
+        this.shtOneMenuMove = _index;   // cham 1 lan la mo (ban cam ung)
+        this.keyLeftSoftEvent();
       }
       break;
     case - 26 : case - 25 : if (getInstance().scrolltext != null) {
@@ -5973,11 +5969,8 @@ public class MenuUI implements UIbase {
       Topx = (short)((this.shtMenuMoveLength > this.bytWordMaxH ? this.bytWordMaxH: this.shtMenuMoveLength) * Macro.FONTHEIGHT);
       if (DCanvas.getInstance().IsPointerDown(12, _y, StringManager.getNewLineW(), Topx - 2)) {
         _index = (short)((DCanvas.getInstance().CurPressedY - _y) / Macro.FONTHEIGHT);
-        if (this.shtOneMenuMove == _index) {
-          this.keyLeftSoftEvent();
-        } else {
-          this.shtOneMenuMove = _index;
-        }
+        this.shtOneMenuMove = _index;   // cham 1 lan la mo (ban cam ung)
+        this.keyLeftSoftEvent();
       }
       break;
     case 64:
@@ -5986,11 +5979,8 @@ public class MenuUI implements UIbase {
       Topx = (short)((this.shtMenuMoveLength > this.bytWordMaxH ? this.bytWordMaxH: this.shtMenuMoveLength) * Macro.FONTHEIGHT);
       if (DCanvas.getInstance().IsPointerDown(12, _y, StringManager.getNewLineW(), Topx - 2)) {
         _index = (short)((DCanvas.getInstance().CurPressedY - _y) / Macro.FONTHEIGHT);
-        if (this.shtOneMenuMove == _index) {
-          this.keyLeftSoftEvent();
-        } else {
-          this.shtOneMenuMove = _index;
-        }
+        this.shtOneMenuMove = _index;   // cham 1 lan la mo (ban cam ung)
+        this.keyLeftSoftEvent();
       }
     }
     byte arrowhead_height;
@@ -6018,32 +6008,23 @@ public class MenuUI implements UIbase {
           _index = (short)((this.shtMenuMoveLength > this.bytWordMaxH ? this.bytWordMaxH: this.shtMenuMoveLength) * Macro.FONTHEIGHT);
           if (DCanvas.getInstance().IsPointerDown(12, pressX, StringManager.getNewLineW(), _index - 2)) {
             _index = (short)((DCanvas.getInstance().CurPressedY - pressX) / Macro.FONTHEIGHT);
-            if (this.shtOneMenuMove == _index) {
-              this.keyLeftSoftEvent();
-            } else {
-              this.shtOneMenuMove = _index;
-            }
+            this.shtOneMenuMove = _index;   // cham 1 lan la mo (ban cam ung)
+            this.keyLeftSoftEvent();
           }
           break;
         case - 91 : pressX = Macro.FONTHEIGHT / 2 + 38;
           _index = (short)((this.shtMenuMoveLength > this.bytWordMaxH ? this.bytWordMaxH: this.shtMenuMoveLength) * Macro.FONTHEIGHT);
           if (DCanvas.getInstance().IsPointerDown(12, pressX, StringManager.getNewLineW(), _index - 2)) {
             _index = (short)((DCanvas.getInstance().CurPressedY - pressX) / Macro.FONTHEIGHT);
-            if (this.shtOneMenuMove == _index) {
-              this.keyLeftSoftEvent();
-            } else {
-              this.shtOneMenuMove = _index;
-            }
+            this.shtOneMenuMove = _index;   // cham 1 lan la mo (ban cam ung)
+            this.keyLeftSoftEvent();
           }
           break;
         case - 82 : _ye = (short)((this.shtMenuMoveLength > this.bytWordMaxH ? this.bytWordMaxH: this.shtMenuMoveLength) * Macro.FONTHEIGHT);
           if (DCanvas.getInstance().IsPointerDown(12, 43, StringManager.getNewLineW(), _ye - 2)) {
             _index = (short)((DCanvas.getInstance().CurPressedY - 38 - 5) / Macro.FONTHEIGHT);
-            if (this.shtOneMenuMove == _index) {
-              this.keyLeftSoftEvent();
-            } else {
-              this.shtOneMenuMove = _index;
-            }
+            this.shtOneMenuMove = _index;   // cham 1 lan la mo (ban cam ung)
+            this.keyLeftSoftEvent();
           }
           break;
         case - 81 : this.tabStyleInstance.getTabCurrentIndexByPointer();
@@ -6069,12 +6050,10 @@ public class MenuUI implements UIbase {
         case - 80 : case - 10 : case 1:
           if (this.strOneMenuOption != null && DCanvas.getInstance().IsPointerDown(12, this.shtNDialogY, StringManager.getNewLineW(), this.strOneMenuOption.length * Macro.FONTHEIGHT - 2)) {
             _index = (short)((DCanvas.getInstance().CurPressedY - this.shtNDialogY) / Macro.FONTHEIGHT);
-            if (this.shtOneMenuMove == _index) {
-              this.keyLeftSoftEvent();
-            } else {
-              this.shtOneMenuMove = _index;
-              this.initWordRoll(this.strOneMenuOption[this.getOneMove()], (short)(Macro.SCREEN_WIDTH - 38));
-            }
+            // hop thoai NPC: cham 1 lan vao lua chon la chon luon (ban cam ung)
+            this.shtOneMenuMove = _index;
+            this.initWordRoll(this.strOneMenuOption[this.getOneMove()], (short)(Macro.SCREEN_WIDTH - 38));
+            this.keyLeftSoftEvent();
           }
           break;
         case - 51 : case 34:
@@ -6082,11 +6061,8 @@ public class MenuUI implements UIbase {
           _index = (short)((this.shtMenuMoveLength > this.bytWordMaxH ? this.bytWordMaxH: this.shtMenuMoveLength) * Macro.FONTHEIGHT);
           if (DCanvas.getInstance().IsPointerDown(12, pressX, StringManager.getNewLineW(), _index - 2)) {
             _index = (short)((DCanvas.getInstance().CurPressedY - pressX) / Macro.FONTHEIGHT);
-            if (this.shtOneMenuMove == _index) {
-              this.keyLeftSoftEvent();
-            } else {
-              this.shtOneMenuMove = _index;
-            }
+            this.shtOneMenuMove = _index;   // cham 1 lan la mo (ban cam ung)
+            this.keyLeftSoftEvent();
           }
           break;
         case - 50 : this.scrolltext.Point();
@@ -6127,11 +6103,8 @@ public class MenuUI implements UIbase {
           Topx = (short)((this.shtMenuMoveLength > this.bytWordMaxH ? this.bytWordMaxH: this.shtMenuMoveLength) * arrowhead_height);
           if (DCanvas.getInstance().IsPointerDown(12, _ye, StringManager.getNewLineW(), Topx - 2)) {
             _index = (short)((DCanvas.getInstance().CurPressedY - _ye) / arrowhead_height);
-            if (this.shtOneMenuMove == _index) {
-              this.keyLeftSoftEvent();
-            } else {
-              this.shtOneMenuMove = _index;
-            }
+            this.shtOneMenuMove = _index;   // cham 1 lan la mo (ban cam ung)
+            this.keyLeftSoftEvent();
           }
           break;
         case - 11 : lineHeight = this.tabStyleInstance.getTabCurrentIndex();
@@ -6159,11 +6132,8 @@ public class MenuUI implements UIbase {
             _index = (short)((this.shtMenuMoveLength > this.bytWordMaxH ? this.bytWordMaxH: this.shtMenuMoveLength) * Macro.FONTHEIGHT);
             if (DCanvas.getInstance().IsPointerDown(12, this.pointY, StringManager.getNewLineW(), _index - 2)) {
               _index = (short)((DCanvas.getInstance().CurPressedY - this.pointY) / Macro.FONTHEIGHT);
-              if (this.shtOneMenuMove == _index) {
-                this.keyLeftSoftEvent();
-              } else {
-                this.shtOneMenuMove = _index;
-              }
+              this.shtOneMenuMove = _index;   // cham 1 lan la mo (ban cam ung)
+              this.keyLeftSoftEvent();
             }
           } else {
             this.scrolltext.Point();
@@ -6210,11 +6180,8 @@ public class MenuUI implements UIbase {
           _index = (short)((Param.bytChatSubTeamNumCount[this.bytChatTeam] > this.bytWordMaxH ? this.bytWordMaxH: Param.bytChatSubTeamNumCount[this.bytChatTeam]) * Macro.FONTHEIGHT);
           if (DCanvas.getInstance().IsPointerDown(12, this.tabStyleInstance.GettabBottomY + 8, StringManager.getNewLineW(), _index - 2)) {
             _index = (short)((DCanvas.getInstance().CurPressedY - this.tabStyleInstance.GettabBottomY - 8) / Macro.FONTHEIGHT);
-            if (this.shtOneMenuMove == _index) {
-              this.keyLeftSoftEvent();
-            } else {
-              this.shtOneMenuMove = _index;
-            }
+            this.shtOneMenuMove = _index;   // cham 1 lan la mo (ban cam ung)
+            this.keyLeftSoftEvent();
           }
           break;
         case 42:
@@ -6279,11 +6246,8 @@ public class MenuUI implements UIbase {
             _index = (short)((this.shtMenuMoveLength > this.bytWordMaxH ? this.bytWordMaxH: this.shtMenuMoveLength) * lineHeight);
             if (DCanvas.getInstance().IsPointerDown(12, pressX, StringManager.getNewLineW(), _index - 2)) {
               _index = (short)((DCanvas.getInstance().CurPressedY - pressX) / lineHeight);
-              if (this.shtOneMenuMove == _index) {
-                this.keyLeftSoftEvent();
-              } else {
-                this.shtOneMenuMove = _index;
-              }
+              this.shtOneMenuMove = _index;   // cham 1 lan la mo (ban cam ung)
+              this.keyLeftSoftEvent();
             }
           }
         }

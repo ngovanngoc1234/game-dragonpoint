@@ -1483,10 +1483,9 @@ public class DCanvas extends Canvas implements Runnable {
       closeX = null;
       if (_wordR == 2 && !anch && frameCount - common.UiSkin.ownCloseFrame > 2) {
         // kieu game dien thoai: "Tro Ve" thanh dau X nho o goc tren ben phai man
-        int cs = Macro.FONTHEIGHT + 4;
-        closeX = new int[] { Macro.SCREEN_WIDTH - edge - cs, 6, cs };
+        closeX = common.UiSkin.closeSpot();
         common.UiSkin.softClose = true;
-        common.UiSkin.closeButton(closeX[0], closeX[1], cs);
+        common.UiSkin.closeButton(closeX[0], closeX[1], closeX[2]);
         common.UiSkin.softClose = false;
       } else if (_wordR != 100 && !(_wordR == 2 && !anch)) {
         wr = Math.max(92, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 28);

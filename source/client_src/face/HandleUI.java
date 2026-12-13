@@ -135,6 +135,17 @@ public class HandleUI implements UIbase {
       DCanvas.anchorSoftkeys(this.tblX + this.tblW / 2, this.tblY + this.tblH - 14 - (Macro.FONTHEIGHT + 10));
     } else if (this.shtOptionPlace != null && this.shtOptionPlace.length >= 4) {
       short[] f = this.getFrameRect();
+      if (common.UiSkin.enabled()) {
+        // ban cam ung: cham thang vao dong la chon; bo 2 nut Xac Nhan / Tro Ve, chi them dau X nho o goc khung
+        int cs = Macro.FONTHEIGHT + 2;
+        int cx = f[0] + f[2] - cs / 2 - 2, cy = f[1] - cs / 2 + 2;
+        common.UiSkin.softClose = true;
+        common.UiSkin.closeButton(cx, cy, cs);
+        common.UiSkin.softClose = false;
+        DCanvas.softRect(true, 0, 0, 0, 0);
+        DCanvas.softRect(false, cx - 8, cy - 8, cs + 16, cs + 16);
+        return;
+      }
       DCanvas.anchorSoftkeys(f[0] + f[2] / 2, f[1] + f[3] + 8);
     }
     DCanvas.getInstance().drawSoftkey(g, this.bytButtonType[0], this.bytButtonType[1], this.bytButtonType[2], this.blnIsThis);
@@ -282,7 +293,7 @@ public class HandleUI implements UIbase {
     switch (this.bytState) {
     case - 121 : case - 120 : GuildHub.onOption(this.bytState, _option, _move);
       break;
-    case - 123 : case - 122 : EventHub.onOption(this.bytState, _option, _move);
+    case - 124 : case - 123 : case - 122 : EventHub.onOption(this.bytState, _option, _move);
       break;
     case - 127 : MenuUI.getInstance().getClass();
       if (_option.indexOf(MenuUI.STRING_OPTION_ACCEPT_TASK) != -1) {

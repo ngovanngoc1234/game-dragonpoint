@@ -288,6 +288,15 @@ public final class UiSkin {
   public static long ownCloseFrame = -10;
   public static boolean softClose;
 
+  /** Dau X dong o mep phai bang tieu de vua ve (neu co trong 2 khung hinh gan day), khong thi o goc tren phai man. {x, y, canh} */
+  public static int[] closeSpot() {
+    int s = Macro.FONTHEIGHT + 4;
+    if (base.DCanvas.frameCount - lastTitleFrame <= 2 && lastTitle[2] > s * 3) {
+      return new int[] { lastTitle[0] + lastTitle[2] - s - 6, lastTitle[1] + (lastTitle[3] - s) / 2, s };
+    }
+    return new int[] { Macro.SCREEN_WIDTH - Math.max(30, Macro.SCREEN_WIDTH / 30) - s, 6, s };
+  }
+
   public static void closeButton(int x, int y, int s) {
     if (!softClose) ownCloseFrame = base.DCanvas.frameCount;
     Graphics g = g();
@@ -661,7 +670,12 @@ public final class UiSkin {
   }
 
   /** Bang ten (tieu de) tren cung menu: dai do ruou, vien vang, chu vang co bong, hai hinh thoi hai ben. */
+  /** bang tieu de ve gan nhat {x, y, w, h} va khung hinh ve (de dat dau X dong vao mep phai bang tieu de) */
+  public static int[] lastTitle = new int[4];
+  public static long lastTitleFrame = -10;
+
   public static void titlePlate(int x, int y, int w, int h, String title) {
+    lastTitle[0] = x; lastTitle[1] = y; lastTitle[2] = w; lastTitle[3] = h; lastTitleFrame = base.DCanvas.frameCount;
     Graphics g = g();
     if (part("banner", x, y, w, h)) {
       if (title != null) {

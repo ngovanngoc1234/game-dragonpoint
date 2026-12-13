@@ -1177,13 +1177,11 @@ public class LandUI implements UIbase {
               for (int c = 0; c < 2; ++c) {
                 int[] b = this.mainMenuCell(r, c);
                 if (DCanvas.getInstance().IsPointerDown(b[0], b[1], b[2], b[3])) {
-                  if (this.menuItemIndex_row == r && this.menuItemIndex_list == c) {
-                    DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
-                  } else {
-                    this.menuItemIndex_row = (byte) r;
-                    this.menuItemIndex_list = (byte) c;
-                  }
+                  // cham 1 lan la vao (kieu game dien thoai)
+                  this.menuItemIndex_row = (byte) r;
+                  this.menuItemIndex_list = (byte) c;
                   this.Menuindex = 2 * this.menuItemIndex_row + this.menuItemIndex_list;
+                  DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
                 }
               }
             }
@@ -1263,11 +1261,8 @@ public class LandUI implements UIbase {
               break label229;
             }
             if (DCanvas.getInstance().IsPointerDown(this.gridtable.getCell(i + 1, 1).getCellX(), this.gridtable.getCell(i + 1, 1).getCellY(), this.gridtable.getCell(i + 1, 1).getCellW(), this.gridtable.getCell(i + 1, 1).getCellH())) {
-              if (this.shtLandMove == i) {
-                DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
-              } else {
-                this.shtLandMove = (short) i;
-              }
+              this.shtLandMove = (short) i;   // cham 1 lan la vao server
+              DCanvas.getInstance().keyReleased(DCanvas.getInstance().GAME_KEY_SOFT_LEFT);
             }++i;
           }
           case 4:
@@ -2725,16 +2720,39 @@ public class LandUI implements UIbase {
     this.bytButtonType[2] = _right;
   }
 
+  /** Nhan nut theo dung chuc nang tung man (ban cam ung); "" = an (cham thang vao muc la chon). */
+  private String[] touchLabels(byte[] b) {
+    String[] l = new String[3];
+    for (int i = 0; i < 2; i++) {
+      if (b[i] < 0) continue;
+      switch (this.landState) {
+      case 3: if (b[i] == 0) l[i] = ""; break;                       // cham server la vao
+      case 4: if (b[i] == 0) l[i] = ""; break;                       // the da co nut VAO GAME to
+      case 9: if (b[i] == 0) l[i] = "Đăng ký"; break;
+      case 10:
+        if (b[i] == 0) l[i] = "Vào game";
+        else if (b[i] == 2) l[i] = "Tạo nhân vật";
+        else if (b[i] == 3) l[i] = "Xóa nhân vật";
+        break;
+      case 11: if (b[i] == 2) l[i] = "Tạo nhân vật"; else if (b[i] == 0) l[i] = "Tiếp tục"; break;
+      default: break;
+      }
+    }
+    return l;
+  }
+
   private void drawButton(byte[] _button) {
     DrawBase.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
     if ((this.landState == 4 || this.landState == 9) && this.twodialog == null) {
       // nut nam trong the dang nhap, giua, sat day the
-      this.skin.drawKeyRow(_button, this.skin.cardX + this.skin.cardW / 2, this.skin.cardY + this.skin.cardH - LoginSkin.keyH() - 12);
+      int s = Macro.FONTHEIGHT + 4;
+      int[] close = { this.skin.cardX + this.skin.cardW - s - 8, this.skin.cardY + 8, s };
+      this.skin.drawKeyRow(_button, this.touchLabels(_button), this.skin.cardX + this.skin.cardW / 2, this.skin.cardY + this.skin.cardH - LoginSkin.keyH() - 12, close);
       return;
     }
     if (common.UiSkin.enabled() && this.twodialog == null) {
-      // cac man khac (chon nhan vat, tao nhan vat...): hang nut giua, trong khung
-      this.skin.drawKeyRow(_button, Macro.SCREEN_WIDTH / 2, Macro.SCREEN_HEIGHT - LoginSkin.keyH() - 12);
+      // cac man khac (chon server, chon / tao nhan vat...): nut dat ten theo chuc nang, Tro ve = dau X tren bang tieu de
+      this.skin.drawKeyRow(_button, this.touchLabels(_button), Macro.SCREEN_WIDTH / 2, Macro.SCREEN_HEIGHT - LoginSkin.keyH() - 12, common.UiSkin.closeSpot());
       return;
     }
     if (_button[0] != -1) {

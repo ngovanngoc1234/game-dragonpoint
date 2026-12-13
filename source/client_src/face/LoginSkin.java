@@ -185,17 +185,34 @@ final class LoginSkin {
   }
 
   /** Hang nut (trai / giua / phai) dat giua theo cx, dinh hang y; dang ky vung cham cho tung nut. */
-  void drawKeyRow(byte[] b, int cx, int y) {
+  void drawKeyRow(byte[] b, int cx, int y) { drawKeyRow(b, null, cx, y, null); }
+
+  /**
+   * Ban cam ung: lab[i] != null thay nhan nut thu i theo dung chuc nang man ("" = an nut, van giu phim cung);
+   * close != null ({x, y, canh}): nut phai (Tro ve) thanh dau X nho o vi tri do.
+   */
+  void drawKeyRow(byte[] b, String[] lab, int cx, int y, int[] close) {
     int h = keyH(), total = 0, n = 0, kw = 0;
     String[] t = new String[3];
     for (int i = 0; i < 3; i++) {
-      if (b[i] >= 0 && b[i] < KEY_LABEL.length) { t[i] = KEY_LABEL[b[i]]; kw = Math.max(kw, keyW(t[i])); n++; }
+      if (b[i] >= 0 && b[i] < KEY_LABEL.length) {
+        t[i] = lab != null && lab[i] != null ? lab[i] : KEY_LABEL[b[i]];
+        if (i == 2 && close != null) t[i] = null;
+        if (t[i] != null && t[i].length() == 0) t[i] = null;
+        if (t[i] != null) { kw = Math.max(kw, keyW(t[i])); n++; }
+      }
+    }
+    if (close != null && b[2] >= 0) {
+      common.UiSkin.softClose = true;
+      common.UiSkin.closeButton(close[0], close[1], close[2]);
+      common.UiSkin.softClose = false;
     }
     // cac nut cung rong, cach nhau thoang (truoc: gap 16, nut dinh sat nhau)
     int gap = Math.max(40, Macro.SCREEN_WIDTH / (n >= 3 ? 14 : 9));
     total = kw * n;
     if (t[0] == null) base.DCanvas.softRect(true, 0, 0, 0, 0);
-    if (t[2] == null) base.DCanvas.softRect(false, 0, 0, 0, 0);
+    if (close != null && b[2] >= 0) base.DCanvas.softRect(false, close[0] - 10, close[1] - 6, close[2] + 20, close[2] + 12);
+    else if (t[2] == null) base.DCanvas.softRect(false, 0, 0, 0, 0);
     if (n == 0) { midRect = null; return; }
     total += (n - 1) * gap;
     int x = cx - total / 2;

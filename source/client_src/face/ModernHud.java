@@ -648,6 +648,9 @@ public final class ModernHud {
   }
 
   private static void pickerTouch(GameUI ui, DCanvas c) {
+    // chi xu ly lan cham moi: ngon tay con giu (tu lan cham mo bang) thi khong duoc tinh la "cham ngoai bang"
+    // (getPointer bat blsTouchEvent moi khung; lan cham moi la khi co toa do nhan CurPressedX >= 0)
+    if (!c.blsTouchEvent || c.CurPressedX < 0) return;
     for (int i = 0; i < pickBtnCount; i++) {
       int[] b = pickBtn[i];
       if (hit(c, b[0], b[1], b[2], b[3])) {
@@ -665,7 +668,10 @@ public final class ModernHud {
       }
     }
     // cham ngoai bang: dong; cham trong bang (cho trong) thi thoi
-    if (pickBtnCount > 0 && !hit(c, pickX, pickY, pickW, pickH)) closePicker();
+    if (pickBtnCount > 0 && !hit(c, pickX, pickY, pickW, pickH)) {
+      c.blsTouchEvent = false;
+      closePicker();
+    }
   }
 
   private static java.util.Timer DODGE_TIMER;

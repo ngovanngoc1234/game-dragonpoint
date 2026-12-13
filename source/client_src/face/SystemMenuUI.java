@@ -914,7 +914,7 @@ public class SystemMenuUI implements UIbase {
       break;
     case 1:
       // Tran Thu: mo danh sach thu cung (truoc day bi tat, chuyen sang Tui do)
-      GameUI.getInstance().setNextMenu((byte) 33, Pram.INGAME_MAINMENU_PET);
+      GameUI.getInstance().setNextMenu((byte) 33, "Sủng vật");   // MenuUI so sanh dung chuoi nay de bat tab thu cung
       Param.getInstance().packageBoxMaxNum = Param.getInstance().bytPetBag;
       MenuUI.getInstance().setPetList();
       DCanvas.getInstance().setNetLoad(true);

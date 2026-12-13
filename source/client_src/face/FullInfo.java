@@ -54,6 +54,10 @@ public class FullInfo {
     }
   }
 
+  public String getTitleName() {
+    return this.strTitleName;
+  }
+
   public void clear() {
     full = null;
     this.bytButtonType = null;

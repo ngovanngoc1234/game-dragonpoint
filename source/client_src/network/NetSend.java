@@ -1191,10 +1191,12 @@ public class NetSend {
         } catch (IOException var5) {
             var5.printStackTrace();
         }
+        face.PowerHub.requestInfo(type, _userid, usename);
     }
 
     public void sendRoleOffLineSee(String usename) {
         try {
+            face.PowerHub.clearInfo();
             DataOutputStream dos = NetManager.getDOS((short) 1047);
             dos.writeUTF(usename);
             NetManager.getInstance().addPacket();
@@ -1357,6 +1359,22 @@ public class NetSend {
             if (_op == 1 || _op == 3) {
                 dos.writeUTF(_text == null ? "" : _text);
             } else if (_op == 2) {
+                dos.writeInt(_id);
+            }
+            NetManager.getInstance().addPacket();
+        } catch (IOException var5) {
+            var5.printStackTrace();
+        }
+    }
+
+    /** Luc chien + thuoc tinh (may chu Long Tinh): op 20 id doi tuong (0 = minh), 21 ten, 22 user id. */
+    public void sendPowerView(byte _op, int _id, String _name) {
+        try {
+            DataOutputStream dos = NetManager.getDOS((short) 32257);
+            dos.writeByte(_op);
+            if (_op == 21) {
+                dos.writeUTF(_name == null ? "" : _name);
+            } else {
                 dos.writeInt(_id);
             }
             NetManager.getInstance().addPacket();

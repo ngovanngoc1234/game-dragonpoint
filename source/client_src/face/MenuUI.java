@@ -5391,6 +5391,9 @@ public class MenuUI implements UIbase {
       sb.append(STRING_SAY_GOLD);
       sb.append(ORPMe.Gold);
       sb.append("\n");
+      sb.append(PowerHub.LABEL);
+      sb.append(PowerHub.myPowerText());
+      sb.append("\n");
       this.RoleProperty(sb, ORPMe.ME);
       this.getText = sb.toString();
       this.strOneDescribeChar = StringManager.wenZi(sb.toString(), this.Font_Show_Width);
@@ -5403,6 +5406,9 @@ public class MenuUI implements UIbase {
       };
       break;
     case 1:
+      sb.append(PowerHub.LABEL);
+      sb.append(PowerHub.myPowerText());
+      sb.append("\n");
       sb.append(STRING_SAY_AP);
       sb.append(ORPMe.ME.Strength);
       sb.append("\n");
@@ -5507,8 +5513,10 @@ public class MenuUI implements UIbase {
       sb.append(STRING_SAY_CLAN);
       sb.append(Param.getInstance().oSelectRole.bytCountry == 1 ? "Truyền Nhân Rồng": "Ác Ma");
       sb.append("\n");
+      PowerHub.appendView(sb);
       this.RoleProperty(sb, Param.getInstance().oSelectRole);
-      this.strOneDescribeChar = StringManager.wenZi(sb.toString(), Macro.SCREEN_WIDTH);
+      // chu nam trong khung drawORoleInfo (rong SCREEN_WIDTH - 24, le trong 12): truoc day ngat dong theo ca man hinh nen tran khung
+      this.strOneDescribeChar = StringManager.wenZi(sb.toString(), Macro.SCREEN_WIDTH - 48);
       this.setButton(1, 4, 2);
     }
   }
@@ -9498,6 +9506,19 @@ public class MenuUI implements UIbase {
     Param.getInstance().playerColne = ORPMe.ME.colnePlayerBaseData();
     Param.getInstance().playerColne.pushTask((byte) 0, Param.getInstance().playerColne.bytDirection, (byte) 1);
     this.setButton(1, 100, 2);
+    PowerHub.requestSelf();
+  }
+
+  /** May chu tra luc chien cua minh: ve lai tab dang mo (Co ban / Chien dau) neu dang o man thuoc tinh. */
+  public void refreshPower() {
+    if (this.bytMenuState != -7) {
+      return;
+    }
+    if (this.bytTitleMove == 0) {
+      this.initBase();
+    } else if (this.bytTitleMove == 1) {
+      this.initFrightingDate();
+    }
   }
 
   /** Be rong / vi tri khung noi dung man hinh thuoc tinh nhan vat: gioi han ~700 diem va can giua (man lon khong bi keo gian). */

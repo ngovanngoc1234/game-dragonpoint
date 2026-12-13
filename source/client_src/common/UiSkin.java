@@ -284,7 +284,12 @@ public final class UiSkin {
   }
 
   /** Nut dong (x) do. */
+  /** khung hinh gan nhat co man tu ve dau X rieng (DCanvas khi do khong ve them dau X thay nut Tro Ve) */
+  public static long ownCloseFrame = -10;
+  public static boolean softClose;
+
   public static void closeButton(int x, int y, int s) {
+    if (!softClose) ownCloseFrame = base.DCanvas.frameCount;
     Graphics g = g();
     g.setColor(0x5A100C);
     g.fillRoundRect(x, y, s, s, 5, 5);

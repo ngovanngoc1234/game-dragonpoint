@@ -258,7 +258,8 @@ public class SystemMenuUI implements UIbase {
     int gridW = cols * (itemW + 10) - 10;
     int gridH = this.bytVItemRow * (this.shtMainMenuItem_h + 8) - 8;
     int w = Math.max(gridW, itemW * 2 + 24) + pad * 2;
-    int h = titleH + 10 + gridH + 14 + this.shtMainMenuItem_h + 12;
+    // kieu game dien thoai: cham 1 lan vao o la mo, dau X tren thanh tieu de de dong -> khong con hang nut duoi
+    int h = titleH + 10 + gridH + 16;
     if (h > Macro.SCREEN_HEIGHT - 8) h = Macro.SCREEN_HEIGHT - 8;
     this.shtMainMenu_w = (short) w;
     this.shtMainMenu_h = (short) h;
@@ -302,9 +303,45 @@ public class SystemMenuUI implements UIbase {
         common.UiSkin.centerText(this.strOption[idx], nx + numW, y, iw - numW - 14, ih, color);
       }
     }
-    int by = this.shtMainMenu_y + this.shtMainMenu_h - ih - 4 - 5;
-    common.UiSkin.button(this.shtMainMenu_x + 4 + 6, by, iw - 12, ih, "Xác Nhận", false);
-    common.UiSkin.button(this.shtMainMenu_x + this.shtMainMenu_w - iw - 4 + 6, by, iw - 12, ih, "Quay Lại", false);
+    int[] c = closeRect();
+    common.UiSkin.closeButton(c[0], c[1], c[2]);
+  }
+
+  /** O dau X (dong) o mep phai thanh tieu de: {x, y, canh}. */
+  private int[] closeRect() {
+    int cs = Math.max(14, this.shtMainTitle_h - 8);
+    return new int[] { this.shtMainTitle_x + this.shtMainTitle_w - cs - 4, this.shtMainTitle_y + (this.shtMainTitle_h - cs) / 2, cs };
+  }
+
+  /** Quay lai / dong (nhu nut Quay Lai cu). */
+  private void goBack() {
+    DCanvas.getInstance().buttonRightFlash = 0;
+    if (this.bytState == 0) {
+      GameControl.getInstance().delUIbase(4);
+      Param.getInstance().vOptionPlace = null;
+    } else {
+      this.keyMenuFee();
+    }
+  }
+
+  /** Cham kieu dien thoai: dau X = dong, cham vao o = mo ngay. */
+  private void setPointerModern() {
+    int[] c = closeRect();
+    if (DCanvas.getInstance().IsPointerDown(c[0] - 8, c[1] - 8, c[2] + 16, c[2] + 16)) {
+      this.goBack();
+      return;
+    }
+    int px = this.shtMainMenuItem_x, py = this.shtMainMenuItem_y;
+    int cw = this.shtMainMenuItem_w + this.shtMainMenuitemHspace, rh = this.shtMainMenuItem_h + this.shtMainMenuitemVspace;
+    if (DCanvas.getInstance().IsPointerDown(px, py, this.bytHItemCol * cw, this.bytVItemRow * rh)) {
+      int col = (DCanvas.getInstance().CurPressedX - px) / cw;
+      int row = (DCanvas.getInstance().CurPressedY - py) / rh;
+      if (col < 0 || col >= this.bytHItemCol || row < 0) return;
+      byte _move = (byte) (row * this.bytHItemCol + col);
+      if (_move > this.strOption.length - 1) return;
+      this.bytOptionMove = _move;
+      this.keyAnswer(_move, this.bytOptionRoll, (byte) 0);
+    }
   }
 
   private void setButton(int _type, int _leftword, int _rightword) {
@@ -967,6 +1004,10 @@ public class SystemMenuUI implements UIbase {
   }
 
   private void setPointer() {
+    if (this.strOption != null && common.UiSkin.enabled()) {
+      this.setPointerModern();
+      return;
+    }
     if (this.strOption != null) {
       int pointer_x = this.shtMainMenuItem_x;
       int pointer_y = this.shtMainMenuItem_y;

@@ -106,6 +106,12 @@ public class Font {
    */
   public static String ascii(String s) {
     if (s == null) return null;
+    // chu tieng Viet dang tach dau (NFD: "Đo" + dau nang rieng) -> ghep lai thanh ky tu co san dau (NFC),
+    // neu khong phong ve dau thanh ky tu rieng lech sang phai ("Cấp Độ" thanh "Câp Đô.")
+    for (int i = 0; i < s.length(); i++) {
+      char a = s.charAt(i);
+      if (a >= 0x0300 && a <= 0x036F) { s = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFC); break; }
+    }
     char[] c = null;
     for (int i = 0; i < s.length(); i++) {
       char a = s.charAt(i), b = asciiChar(a);

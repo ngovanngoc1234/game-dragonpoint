@@ -1480,7 +1480,15 @@ public class DCanvas extends Canvas implements Runnable {
         common.UiSkin.goldButton(lx, y, wl, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL], this.buttonLeftFlash != 0);
         if (anch) softL = new int[] { lx, y, wl, h };
       }
-      if (_wordR != 100) {
+      closeX = null;
+      if (_wordR == 2 && !anch && frameCount - common.UiSkin.ownCloseFrame > 2) {
+        // kieu game dien thoai: "Tro Ve" thanh dau X nho o goc tren ben phai man
+        int cs = Macro.FONTHEIGHT + 4;
+        closeX = new int[] { Macro.SCREEN_WIDTH - edge - cs, 6, cs };
+        common.UiSkin.softClose = true;
+        common.UiSkin.closeButton(closeX[0], closeX[1], cs);
+        common.UiSkin.softClose = false;
+      } else if (_wordR != 100 && !(_wordR == 2 && !anch)) {
         wr = Math.max(92, Macro.font.stringWidth(Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR]) + 28);
         int rx = anch ? (_wordL != 100 ? softAnchorCX + SOFT_GAP / 2 : softAnchorCX - wr / 2) : Macro.SCREEN_WIDTH - edge - wr;
         common.UiSkin.goldButton(rx, y, wr, h, Pram.STR_RIGHTLEFT_KEY_WORDS[_wordR], this.buttonRightFlash != 0);
@@ -1730,6 +1738,8 @@ public class DCanvas extends Canvas implements Runnable {
   private static int softCornerW, softCornerH;
   private static long softAnchorFrame = -10;
   private static int[] softL, softR;
+  /** dau X thay nut "Tro Ve" (goc tren phai): {x, y, canh}; null = khong co */
+  private static int[] closeX;
 
   /** Popup dat 2 nut giua theo cx, mep tren y (chi co hieu luc trong khung hinh hien tai). */
   public static void anchorSoftkeys(int cx, int y) {
@@ -1754,6 +1764,7 @@ public class DCanvas extends Canvas implements Runnable {
   }
 
   public boolean PointerDwonSoftKey_Right() {
+    if (closeX != null && common.UiSkin.enabled() && !softAnchored()) return this.IsPointerDown(closeX[0] - 12, closeX[1] - 6, closeX[2] + 18, closeX[2] + 16);
     if (softAnchored()) return softR != null && this.IsPointerDown(softR[0] - 10, softR[1] - 6, softR[2] + 20, softR[3] + 16);
     if (softCornerW > 0 && common.UiSkin.enabled()) return this.IsPointerDown(Macro.SCREEN_WIDTH - softCornerW, Macro.SCREEN_HEIGHT - softCornerH, softCornerW, softCornerH);
     return this.IsPointerDown(Macro.SCREEN_WIDTH - this.pointer_LRKeyW, Macro.SCREEN_HEIGHT - this.pointer_LRKeyH, this.pointer_LRKeyW, this.pointer_LRKeyH);

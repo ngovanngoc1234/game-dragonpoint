@@ -295,12 +295,9 @@ public class SystemMenuUI implements UIbase {
           g.setColor(0xFFE29A);
           g.drawRect(x + 1, y + 1, iw - 3, ih - 3);
         }
-        String num = idx < Pram.strMenuNum.length ? Pram.strMenuNum[idx] : "";
-        int nx = x + 8;
-        common.UiSkin.text(num.trim(), nx, y + (ih - Macro.FONTHEIGHT) / 2, sel ? 0xFFE29A : 0xB59A6E);
+        // APK: bo so phim tat (1., *., #.) cua may phim cung
         int color = off ? 0x7D6F5E : (sel ? 0xFFFFFF : common.UiSkin.TEXT);
-        int numW = Macro.font.stringWidth(num.trim()) + 6;
-        common.UiSkin.centerText(this.strOption[idx], nx + numW, y, iw - numW - 14, ih, color);
+        common.UiSkin.centerText(this.strOption[idx], x, y, iw, ih, color);
       }
     }
     int[] c = closeRect();

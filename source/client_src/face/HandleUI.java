@@ -2919,13 +2919,8 @@ public class HandleUI implements UIbase {
         }
         String[] p = optParts(this.strHandleOption[idx]);
         int ty = y + ((rh - Macro.FONTHEIGHT) >> 1);
-        // huy hieu so thu tu
-        int d = rh - 8, bx = x + 8, by = y + 4;
-        g.setColor(sel ? 0x7A5222 : 0x8A6A3E);
-        g.fillArc(bx, by, d, d, 0, 360);
-        g.setColor(sel ? 0xFFF0C8 : 0x3A2B1E);
-        g.fillArc(bx + 2, by + 2, d - 4, d - 4, 0, 360);
-        common.UiSkin.smallCenterText(String.valueOf(idx + 1), bx, by, d, d, sel ? common.UiSkin.BTN_TEXT : common.UiSkin.TEXT_GOLD, 0.8);
+        // APK: bo huy hieu so thu tu (phim so cua may phim cung)
+        int d = 0, bx = x + 6;
         int main = sel ? common.UiSkin.BTN_TEXT : common.UiSkin.TEXT;
         int sub = sel ? 0x5A3A18 : common.UiSkin.TEXT_MUTED;
         common.UiSkin.text(p[0], bx + d + 10, ty, main);

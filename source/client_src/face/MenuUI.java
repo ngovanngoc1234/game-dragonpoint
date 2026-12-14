@@ -2291,7 +2291,7 @@ public class MenuUI implements UIbase {
     this.pkBtn1X = lx;
     this.pkBtn2X = lx;
     this.pkStatsY = this.pkBtnY - 3 * (fh + 4);
-    int ringTop = this.pkY + 12 + fh + 4;
+    int ringTop = this.pkY + this.pkCloseS + 18;   // duoi thanh tieu de do
     int ringBottom = this.pkStatsY - 8;
     int ringH = Math.max(80, ringBottom - ringTop);
     // o trang bi to, xep sat quanh nhan vat (giong ban web), khong dat sat mep khung
@@ -2349,6 +2349,8 @@ public class MenuUI implements UIbase {
     // khung keo xuong tan day: nut Thao Tac / Tro Ve nam gon trong khung
     UiSkin.panel(this.pkX, this.pkY, this.pkW, Math.max(this.pkH, Macro.SCREEN_HEIGHT - 4 - this.pkY));
     int fh = Macro.FONTHEIGHT;
+    // Rubi: thanh tieu de do chung kieu voi bang Ky nang / Menu Chinh (Cap, Tui do, Sap xep, X nam tren thanh)
+    UiSkin.titlePlate(this.pkX + 10, this.pkY + 4, this.pkW - 20, this.pkCloseS + 8, null);
     int lx = this.pkX + 10;
     int lw = this.pkLeftW - 16;
     // ---- cot trai ----

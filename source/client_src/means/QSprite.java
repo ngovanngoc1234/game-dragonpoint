@@ -211,6 +211,28 @@ public class QSprite {
     }
   }
 
+  /** Tam khung hinh dang chieu {cx, cy} (cung he toa do voi xoff/yoff = 0), null neu khong co anh. */
+  public int[] frameCenter() {
+    try {
+      if (this.m_data == null || this.m_data.m_animationTable == null) return null;
+      int idx = this.m_currAnim << 1;
+      if (idx < 0 || idx >= this.m_data.m_animationTable.length - 1) return null;
+      int fp = this.m_data.m_frameTable[(this.m_data.m_animationTable[idx] + this.m_currFrame) << 2];
+      int s = this.m_data.m_framePoolTableIndex[fp << 1], e = this.m_data.m_framePoolTableIndex[(fp << 1) + 1];
+      int x0 = Integer.MAX_VALUE, y0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, y1 = Integer.MIN_VALUE;
+      for (; s < e; s += 4) {
+        int clip = this.m_data.m_framePoolTable[s], x = this.m_data.m_framePoolTable[s + 1], y = this.m_data.m_framePoolTable[s + 2];
+        if ((this.m_data.m_framePoolTable[s + 3] & 1) != 0) continue;
+        int w = this.m_data.m_imageClipPool[clip * 4 + 2], h = this.m_data.m_imageClipPool[clip * 4 + 3];
+        x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h);
+      }
+      if (x0 > x1) return null;
+      return new int[] { (x0 + x1) >> 1, (y0 + y1) >> 1 };
+    } catch (Exception ex) {
+      return null;
+    }
+  }
+
   public void drawAnimation(Graphics iG, int xoff, int yoff) {
     this.drawAnimationFrame(iG, this.m_currAnim, this.m_currFrame, xoff, yoff);
   }

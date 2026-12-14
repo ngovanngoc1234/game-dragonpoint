@@ -1493,7 +1493,7 @@ IDefines {
     }
     long now = System.currentTimeMillis();
     if (now < this.autoNext) return;
-    this.autoNext = now + 450;
+    this.autoNext = now + 300;
     if (me.blnStall || me.bytState == 5) return;
     Param p = Param.getInstance();
     if (!(p.oSelectRole instanceof ORMonster) || !me.hasAttackTarget()) {
@@ -1511,18 +1511,30 @@ IDefines {
     } else if (t.intHP < this.autoTgtHp) {
       this.autoTgtHp = t.intHP;
       this.autoTgtSince = now;
-    } else if (now - this.autoTgtSince > 7000) {
-      ORPMe.autoSkipId = t.intUserId;   // 7 giay khong gay duoc sat thuong: bo quai nay
+    } else if (now - this.autoTgtSince > 2500 && !me.checkTask((byte) 1)) {
+      ORPMe.autoSkipId = t.intUserId;   // 2.5 giay dung yen khong gay duoc sat thuong: doi quai ngay
       this.autoTgtId = -1;
       me.autoTargetMonster();
       return;
     }
     if (!me.autoCanHit()) {
-      if (me.bytState == 1 && !me.blnAstarMove && !this.setAStar(t.bytTileX, t.bytTileY)) {
-        ORPMe.autoSkipId = t.intUserId;   // khong co duong toi: doi quai
+      // bi che: di ngay toi gan quai (tim duong vong vat can), toi noi tu danh; dang di thi doi
+      if (me.checkTask((byte) 1)) return;
+      Macro.blnDistanceFarAStar = true;
+      me.bytSelectPosArea = 2;
+      me.intSelectSkillNum = -1;
+      if (!this.setAStar(t.bytTileX, t.bytTileY)) {
+        Macro.blnDistanceFarAStar = false;
+        ORPMe.autoSkipId = t.intUserId;   // khong co duong toi: doi quai ngay
         this.autoTgtId = -1;
+        me.autoTargetMonster();
       }
       return;
+    }
+    if (me.checkTask((byte) 1) && me.blnAstarMove) {
+      me.delTask((byte) 1);   // da thay quai tren duong di: dung lai danh luon
+      me.blnAstarMove = false;
+      Macro.blnDistanceFarAStar = false;
     }
     for (int i = 0; i < HOTBAR_SLOTS; i++) {
       if (this.hotbarSkillReady(i) == 2) {

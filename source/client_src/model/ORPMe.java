@@ -1109,7 +1109,15 @@ public class ORPMe extends ORPlayer {
       addTarget(cand, keys, o, 0, (o.bytTileX & 0xFF) - mx, (o.bytTileY & 0xFF) - my, 24);
     }
     if (cand.isEmpty()) return;
-    this.setSelectRole((ORole) cand.elementAt(0));
+    Object pick = cand.elementAt(0);
+    if (face.GameUI.autoFight) {
+      // AUTO: uu tien con gan nhat khong bi cay / vat can che (danh duoc ngay)
+      for (int i = 0; i < cand.size(); i++) {
+        ORole o = (ORole) cand.elementAt(i);
+        if (this.checkAttack(o.bytTileX, o.bytTileY, o.bytPicSize)) { pick = o; break; }
+      }
+    }
+    this.setSelectRole((ORole) pick);
     this.pointFrame = true;
   }
 

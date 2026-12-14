@@ -49,6 +49,8 @@ public class PackageBox {
   private boolean modern = false;
   /** Tui toi da 64 o (may chu da nang tu 40). */
   public static final int BAG_MAX = 64;
+  private boolean gridDrag;
+  private int gridDragStart;
   private int lockedRows = 0;     // so hang o khoa ve them phia sau (o chua mo)
 
   /** Bat giao dien moi: o canh _cell, tu dat so cot vua khung, ve them hang o khoa. */
@@ -128,14 +130,19 @@ public class PackageBox {
     int maxLine = this.lockedRows < 0 ? this.boxLineNum
         : Math.max(this.boxLineNum, Math.min(this.boxLineNum + this.lockedRows, (BAG_MAX + this.boxColumnsNum - 1) / this.boxColumnsNum));
     int maxScroll = Math.max(0, maxLine - rowsVisible);
-    if (DCanvas.isDragging() && DCanvas.dragX0() >= this.packageX && DCanvas.dragX0() < this.packageX + this.boxColumnsNum * p
-        && DCanvas.dragY0() >= this.packageY && DCanvas.dragY0() < this.packageY + rowsVisible * p) {
-      int n = DCanvas.dragSteps(p);
-      if (n != 0) {
-        int sc = Math.max(0, Math.min(maxScroll, this.upDownScrollIndex + n));
+    // keo nhu Bang Xep Hang: giu tay trong luoi, cuon theo do dai keo (moi hang = 1 o)
+    int x0 = DCanvas.dragX0(), y0 = DCanvas.dragY0();
+    if (DCanvas.isDown() && x0 >= this.packageX && x0 < this.packageX + this.boxColumnsNum * p
+        && y0 >= this.packageY && y0 < this.packageY + rowsVisible * p) {
+      if (!this.gridDrag) { this.gridDrag = true; this.gridDragStart = this.upDownScrollIndex; }
+      int dy = DCanvas.dragY() - y0;
+      int sc = Math.max(0, Math.min(maxScroll, this.gridDragStart - (dy > 0 ? (dy + p / 2) / p : -((-dy + p / 2) / p))));
+      if (sc != this.upDownScrollIndex) {
         if (this.getFocal()) { this.setFocal(false); Param.popupDialogInstance.setShow(false); }   // setFocal(false) dua cuon ve 0
         this.upDownScrollIndex = (byte) sc;
       }
+    } else {
+      this.gridDrag = false;
     }
     if (this.upDownScrollIndex > maxScroll) this.upDownScrollIndex = (byte) maxScroll;
     for (int r = 0; r < rowsVisible; ++r) {

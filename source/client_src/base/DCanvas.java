@@ -1552,6 +1552,11 @@ public class DCanvas extends Canvas implements Runnable {
         String lt = softLabelFrame == frameCount && softLabelL != null ? softLabelL : Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL];
         wl = Math.max(rHidden ? 150 : 92, Macro.font.stringWidth(lt) + 28);
         int lx = anch ? (_wordR == 100 ? softAnchorCX - wl / 2 : softAnchorCX - SOFT_GAP / 2 - wl) : rHidden ? (Macro.SCREEN_WIDTH - wl) / 2 : edge;
+        if (rHidden && !anch) {
+          // nut chuc nang giua day man (Thao Tac / Tim Kiem...): nam gon trong dai duoi cung, duoi vach ke chan khung
+          h = Macro.FONTHEIGHT + 4;
+          y = Macro.SCREEN_HEIGHT - h - 5;
+        }
         if (rHidden && frameCount - common.PopupDialog.richFrame <= 2) {
           // dang hien bang chi tiet do: nut nho dat sat canh bang (ben phai, khong du cho thi ben trai), khong bi che
           int[] r = common.PopupDialog.richRect;

@@ -53,7 +53,11 @@ public class Intensify {
 			try {
 				synchronized(Param.getInstance().imgIntensify) {
 					if(Param.getInstance().imgIntensify[this.byteIntensifyIndex] != null) {
+						short[][] xy = Param.getInstance().shtIntensifyXY[this.byteIntensifyIndex];
+						int gx = _drawx + xy[_frame * 2 + this.bytNowIndex][0] + Param.getInstance().bytWeaponXY[_frame][_WeaponId * 2] + xy[8][0] / 2;
+						int gy = _drawy + xy[_frame * 2 + this.bytNowIndex][1] - 29 + Param.getInstance().bytWeaponXY[_frame][_WeaponId * 2 + 1] + xy[8][1] / 2;
 						DrawBase.drawRegion(Param.getInstance().imgIntensify[this.byteIntensifyIndex], _drawx + Param.getInstance().shtIntensifyXY[this.byteIntensifyIndex][_frame * 2 + this.bytNowIndex][0] + Param.getInstance().bytWeaponXY[_frame][_WeaponId * 2] + Param.getInstance().shtIntensifyXY[this.byteIntensifyIndex][8][0] / 2, _drawy + Param.getInstance().shtIntensifyXY[this.byteIntensifyIndex][_frame * 2 + this.bytNowIndex][1] - 29 + Param.getInstance().bytWeaponXY[_frame][_WeaponId * 2 + 1] + Param.getInstance().shtIntensifyXY[this.byteIntensifyIndex][8][1] / 2, this.bytNowFrame / 2 * Param.getInstance().shtIntensifyXY[this.byteIntensifyIndex][8][0], 0, Param.getInstance().shtIntensifyXY[this.byteIntensifyIndex][8][0], Param.getInstance().shtIntensifyXY[this.byteIntensifyIndex][8][1], 0, 3);
+						this.drawSparkles(g, gx, gy, xy[8][0], xy[8][1]);
 					}
 				}
 			} catch (Exception var9) {
@@ -61,6 +65,36 @@ public class Intensify {
 			}
 		}
 	}
+	/**
+	 * Lap lanh net (diem anh vuong, khong nhoe) quanh vu khi theo cap phat sang: +8/9 it, +10/11 vua, +12 nhieu.
+	 * Moi ngoi sao: tam trang + 4 tia mau theo bac, nhap nhay so le.
+	 */
+	private void drawSparkles(Graphics g, int x, int y, int w, int h) {
+		int n, c;
+		switch(this.bytIntensifyId) {
+		case 8: case 9: n = 2; c = 0x7FE3FF; break;
+		case 10: case 11: n = 3; c = 0xC58BFF; break;
+		case 12: n = 5; c = 0xFFD24A; break;
+		default: return;
+		}
+		if(w <= 4 || h <= 4) return;
+		long f = base.DCanvas.frameCount;
+		for(int i = 0; i < n; ++i) {
+			int period = 14 + i * 3;
+			int ph = (int)((f + i * 7) % period);
+			if(ph >= 8) continue;                         // nghi giua cac lan lap lanh
+			long seed = (f + i * 7) / period * 31L + i * 977L + this.bytIntensifyId;
+			int sx = x + (int)((seed * 1103515245L + 12345L >>> 8) % w);
+			int sy = y + (int)((seed * 214013L + 2531011L >>> 8) % h);
+			int r = ph < 4 ? ph / 2 + 1 : (8 - ph) / 2;  // to dan roi nho dan
+			g.setColor(c);
+			g.fillRect(sx - r, sy, r * 2 + 1, 1);
+			g.fillRect(sx, sy - r, 1, r * 2 + 1);
+			g.setColor(0xFFFFFF);
+			g.fillRect(sx, sy, 1, 1);
+		}
+	}
+
 	public void addImg(byte _Id) {
 		this.bytNowFrame = 0;
 		if(Param.getInstance().imgIntensify == null) {
@@ -88,6 +122,9 @@ public class Intensify {
 			}
 			if(Param.getInstance().imgIntensify[this.byteIntensifyIndex] == null) {
 				Param.getInstance().imgIntensify[this.byteIntensifyIndex] = ImageManager.CreateImage("i" + _Id, "role");
+				if(Param.getInstance().imgIntensify[this.byteIntensifyIndex] != null) {
+					/*HD-NEAREST*/
+				}
 				if(Param.getInstance().bytWeaponXY == null) {
 					Param.getInstance().bytWeaponXY = new byte[][]{{-2, 2, -2, 2, -3, 2, 1, -4, -2, -1, -1, -1}, {10, 5, 10, 6, 12, 1, 3, -3, 15, 3, 4, -1}, {5, 5, -3, 2, -1, 3, -5, -6, 1, 5, -4, -6}, {-11, 4, -11, 3, -16, 1, -10, -7, -12, 1, -11, -2}};
 				}

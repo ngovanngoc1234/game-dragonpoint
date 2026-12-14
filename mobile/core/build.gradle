@@ -16,6 +16,10 @@ tasks.register('prepClient', Sync) {
     filter { String l -> l.replace('/*HD-ICON*/', 'if (g.hdIcon(icon, x, y, s)) return;')
                           .replace('/*HD-ICONF*/', 'if (g.hdIcon(icon, x, y, s, fillPct / 100.0)) return;') }
   }
+  filesMatching('model/Intensify.java') {
+    // hieu ung phat sang vu khi: phong to giu net (khong nhoe)
+    filter { String l -> l.replace('/*HD-NEAREST*/', 'Param.getInstance().imgIntensify[this.byteIntensifyIndex].setNearest(true);') }
+  }
 }
 
 // Tai nguyen game (anh, du lieu) lay tu jar J2ME, bo lop .class cu

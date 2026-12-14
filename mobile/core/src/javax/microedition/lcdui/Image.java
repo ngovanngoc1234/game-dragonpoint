@@ -15,6 +15,10 @@ import lt.hd.Host;
 public class Image {
   Pixmap px;                 // ban x1 (anh bat bien)
   private Texture tex1;      // texture cua px
+  private boolean nearest;   // anh pixel nho (vd hieu ung phat sang vu khi): phong to giu net, khong nhoe
+
+  /** Lay mau diem gan nhat khi phong to (goi truoc lan ve dau). */
+  public void setNearest(boolean b) { nearest = b; }
   final int w, h;
   String sha;
   /** vung cat khong xoay cua anh co ban HD: ve bang texture HD cua anh cha */
@@ -188,7 +192,8 @@ public class Image {
     }
     if (tex1 == null) {
       tex1 = new Texture(px);
-      tex1.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+      Texture.TextureFilter tf = nearest ? Texture.TextureFilter.Nearest : Texture.TextureFilter.Linear;
+      tex1.setFilter(tf, tf);
     }
     s.t = tex1; s.f = 1;
     return s;

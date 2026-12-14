@@ -1547,9 +1547,9 @@ public class DCanvas extends Canvas implements Runnable {
       centerL = null;
       boolean rHidden = _wordR == 2 && !anch;   // Tro Ve da thanh dau X -> nut chuc nang dat giua, to ro
       // APK: da dong bang thong tin do (dau X / cham ra ngoai) -> khong hien nut Thao Tac to o day man
-      if (rHidden && common.PopupDialog.dismissed && frameCount - common.PopupDialog.richFrame > 2) _wordL = 100;
+      if (rHidden && common.PopupDialog.dismissed && frameCount - common.PopupDialog.richFrame > 2 && softPaneFrame != frameCount) _wordL = 100;
       // Rubi: bo han phim cung "Thao Tac" o day man (moi man): thao tac nam trong bang thong tin khi cham o / cham dong
-      if ((hideSoftLFrame == frameCount || (rHidden && _wordL == 4)) && frameCount - common.PopupDialog.richFrame > 2) _wordL = 100;   // man cham thang vao o la thao tac: khong hien nut Thao Tac
+      if ((hideSoftLFrame == frameCount || (rHidden && _wordL == 4)) && frameCount - common.PopupDialog.richFrame > 2 && softPaneFrame != frameCount) _wordL = 100;   // man cham thang vao o la thao tac: khong hien nut Thao Tac
       if (_wordL != 100) {
         String lt = softLabelFrame == frameCount && softLabelL != null ? softLabelL : Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL];
         wl = Math.max(rHidden ? 150 : 92, Macro.font.stringWidth(lt) + 28);
@@ -1558,6 +1558,12 @@ public class DCanvas extends Canvas implements Runnable {
           // nut chuc nang giua day man (Thao Tac / Tim Kiem...): nam gon trong dai duoi cung, duoi vach ke chan khung
           h = Macro.FONTHEIGHT + 4;
           y = Macro.SCREEN_HEIGHT - h - 5;
+          if (softPaneFrame == frameCount) {
+            // man co khung mo ta (cua hang): nut nam trong khung, goc duoi phai
+            wl = Math.max(92, Macro.font.stringWidth(lt) + 28);
+            lx = softPaneRX - wl - 8;
+            y = softPaneBY - h - 6;
+          }
         }
         if (rHidden && frameCount - common.PopupDialog.richFrame <= 2) {
           // dang hien bang chi tiet do: nut nho dat sat canh bang (ben phai, khong du cho thi ben trai), khong bi che
@@ -1857,6 +1863,9 @@ public class DCanvas extends Canvas implements Runnable {
   public static long softLabelFrame = -10;
   public static long hideSoftFrame = -10;
   public static long hideSoftLFrame = -10;
+  /** Man co khung mo ta tu khai bao cho dat nut Thao Tac ben trong (goc duoi phai). */
+  public static long softPaneFrame = -10;
+  public static int softPaneRX, softPaneBY;
   /** Popup tu ve dau X (x, y, canh) thay 2 nut: an ca hang nut mem trong khung hinh nay, dau X = phim phai. */
   public static void closeOnly(int x, int y, int s) {
     common.UiSkin.softClose = true;

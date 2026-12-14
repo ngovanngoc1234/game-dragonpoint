@@ -2676,6 +2676,12 @@ public class MenuUI implements UIbase {
     }
     StringManager.drawWordRightToLeft(Param.strNotice, 14, this.tabStyleInstance.GettabBottomY + 2 + (boxH >> 1) + 2 - (Macro.FONTHEIGHT >> 1), this.fromTable.getCell(2, 1).getCellW() - 12 - 16, UiSkin.enabled() ? 0xF2C463 : 16711680, 0, true);
     StringManager.drawWordMove(g, this.strOneDescribeChar, 22, boxY + 4, (boxH >> 1) - 6 - Macro.FONTHEIGHT, fontcolour, 20);
+    if (UiSkin.enabled() && this.strOneDescribeChar != null) {
+      // Rubi: da chon vat pham thi nut Thao Tac (Mua) nam goc duoi phai khung mo ta
+      DCanvas.softPaneFrame = DCanvas.frameCount;
+      DCanvas.softPaneRX = 14 + this.fromTable.getCell(2, 1).getCellW() - 12 - 16;
+      DCanvas.softPaneBY = boxY + (boxH >> 1) - 6 - (Macro.FONTHEIGHT >> 1);
+    }
     this.drawPoint(g, Macro.FEE_POINT, -1, this.MENU_HEIGHT, false);
   }
 

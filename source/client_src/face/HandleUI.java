@@ -40,7 +40,7 @@ public class HandleUI implements UIbase {
   private final String STRING_CUE_NO_LV = "Cấp độ không đủ!";
   private final String STRING_CUE_NO_MAGIC = "Không thể sử dụng kỹ năng!";
   private final String STRING_CUE_BAG_FILL = "Hành trang đã đầy!";
-  public static final String UP_BAG_ASK = "Dùng 1 Túi Mở Rộng (mua trong Cửa hàng) để thêm 8 ô cho túi này?";
+  public static final String UP_BAG_ASK = "Dùng 1 Túi Mở Rộng (mua trong Cửa hàng) để mở thêm 1 ô cho túi này?";
   private final String STRING_CUE_UP_BAG0 = UP_BAG_ASK;
   private final String STRING_CUE_UP_BAG1 = "";
   private final String STRING_CUE_MATERIAL_LACK = "Vật liệu không đủ!";

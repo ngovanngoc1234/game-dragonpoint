@@ -1023,7 +1023,7 @@
     <exchangeable>否</exchangeable>
     <sellable>否</sellable>
     <price>1</price>
-    <description>Chạm vào ô khóa trong túi để mở thêm 8 ô (tối đa 64 ô mỗi túi). Mỗi lần dùng 1 cái.</description>
+    <description>Chạm vào ô khóa trong túi để mở thêm 1 ô (tối đa 64 ô mỗi túi). Mỗi lần dùng 1 cái.</description>
     <icon>1</icon>
   </data>
   <data>

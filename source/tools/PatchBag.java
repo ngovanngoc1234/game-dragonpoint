@@ -14,7 +14,7 @@ import java.util.zip.ZipFile;
 
 /**
  * Tui do 64 o, mo rong bang vat pham "Tui Mo Rong" thay vi tru diem.
- *  - SingleGoodsBag/EquipmentBag.upgrade: tran 40 -> 64.
+ *  - SingleGoodsBag/EquipmentBag.upgrade: tran 40 -> 64, moi lan +1 o (thay vi +8).
  *  - GoodsServiceImpl.searchUpgradeBag/upgradeBag: so lan mo rong toi da 3 -> 6; cau hoi/bao loi noi ve vat pham;
  *    reducePoint(...) -> longtinh.ext.BagExpanUse.consume(...) (tru 1 Tui Mo Rong).
  * Chay (JDK 24+): java PatchBag.java <xjGameServer.jar> <thu_muc_classes_ra>
@@ -34,9 +34,15 @@ public class PatchBag {
                         cb.bipush(64);
                         return true;
                     }
+                    if (m.equals("upgrade") && el instanceof ConstantInstruction ci && ci.opcode() == Opcode.BIPUSH
+                            && ((Number) ci.constantValue()).intValue() == 8) {
+                        hits++;
+                        cb.iconst_1();   // moi lan mo rong 1 o (Rubi: 1 phieu = 1 o)
+                        return true;
+                    }
                     return false;
                 });
-                need(c, 1);
+                need(c, c.endsWith("SingleGoodsBag") ? 4 : 3);
                 write(a[1], c, out);
             }
             String c = "hero/item/service/GoodsServiceImpl";
@@ -51,7 +57,7 @@ public class PatchBag {
                 }
                 if (el instanceof ConstantInstruction ci && ci.constantValue() instanceof String s) {
                     String r = null;
-                    if (s.contains("%fn") && s.contains("%fy")) r = "Dùng 1 Túi Mở Rộng (mua trong Cửa hàng) để thêm 8 ô cho %fn?";
+                    if (s.contains("%fn") && s.contains("%fy")) r = "Dùng 1 Túi Mở Rộng (mua trong Cửa hàng) để mở thêm 1 ô cho %fn?";
                     else if (s.contains("KNB")) r = "Bạn cần 1 Túi Mở Rộng, mua trong Cửa hàng";
                     else if (s.startsWith(", vui l")) r = "";
                     if (r != null) { hits++; cb.ldc(r); return true; }

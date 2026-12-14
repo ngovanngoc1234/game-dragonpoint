@@ -1501,7 +1501,16 @@ public class ORole {
     }
   }
 
+  /**
+   * May chu gui ma phai EVocation (1-4 phai goc, 5-20 phai chuyen chuc); bang kiem tra trang bi ben duoi
+   * dung danh so cu (5 = Hien Gia, chuyen chuc tu 6) nen ma 5..20 phai +1, khong thi do phai goc bao do.
+   */
+  public static byte equipCareer(byte career) {
+    return career >= 5 && career <= 20 ? (byte) (career + 1) : career;
+  }
+
   public static boolean canEquipEquipment(byte career, byte equipment) {
+    career = equipCareer(career);
     boolean can = false;
     int canEquipmentType = 0;
     if (equipment == 1) {
@@ -1550,6 +1559,7 @@ public class ORole {
   }
 
   public static boolean canEquipWeapon(byte career, byte weapon) {
+    career = equipCareer(career);
     boolean can = false;
     switch (weapon) {
     case 10:

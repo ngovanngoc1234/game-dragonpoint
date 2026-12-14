@@ -410,6 +410,13 @@ function Build-Module([string]$name, $jdk, [string[]]$releaseArgs, [string]$work
                 Write-Host "[$name] CANH BAO: khong va duoc ShareDAO. Bang Xep Hang giu top 20." -ForegroundColor Yellow
             }
         }
+        $patcher5 = Join-Path $srcRoot "tools\PatchBag.java"
+        if (Test-Path $patcher5) {
+            $code = Invoke-NativeTool -Executable $jdk.Java -ArgumentText ("{0} {1} {2}" -f (Quote-Arg $patcher5), (Quote-Arg (Join-Path $serverRoot "xjGameServer.jar")), (Quote-Arg $classes))
+            if ($code -ne 0 -or -not (Test-Path (Join-Path $classes "hero\item\service\GoodsServiceImpl.class"))) {
+                Write-Host "[$name] CANH BAO: khong va duoc tui 64 o. Tui giu cach mo rong cu." -ForegroundColor Yellow
+            }
+        }
     }
 
     # Dong goi jar MOI tu dau (khong dung 'jar uf' -> khong sot class cu da xoa khoi ma nguon)

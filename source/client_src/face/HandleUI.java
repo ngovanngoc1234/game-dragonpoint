@@ -40,8 +40,9 @@ public class HandleUI implements UIbase {
   private final String STRING_CUE_NO_LV = "Cấp độ không đủ!";
   private final String STRING_CUE_NO_MAGIC = "Không thể sử dụng kỹ năng!";
   private final String STRING_CUE_BAG_FILL = "Hành trang đã đầy!";
-  private final String STRING_CUE_UP_BAG0 = "Nâng cấp sẽ sử dụng ";
-  private final String STRING_CUE_UP_BAG1 = " Xu, số ô túi trong ba lô sẽ tăng thêm 8 ô. Bạn có muốn nâng cấp không?";
+  public static final String UP_BAG_ASK = "Dùng 1 Túi Mở Rộng (mua trong Cửa hàng) để thêm 8 ô cho túi này?";
+  private final String STRING_CUE_UP_BAG0 = UP_BAG_ASK;
+  private final String STRING_CUE_UP_BAG1 = "";
   private final String STRING_CUE_MATERIAL_LACK = "Vật liệu không đủ!";
   private final String STRING_OPTION_EXCHANGE = "Giao Dịch";
   private final String STRING_CONFIRM_DIVE_EQUIP = "Bạn có chắc chắn muốn vứt bỏ";
@@ -1301,8 +1302,6 @@ public class HandleUI implements UIbase {
                   if (_option.indexOf(MenuUI.STRING_OPTION_UP_BAG) != -1) {
                     _sb = new StringBuffer();
                     _sb.append(STRING_CUE_UP_BAG0);
-                    _presentHole = ((Param.getInstance().packageBoxMaxNum - 16) / 8 + 1) * ((Param.getInstance().packageBoxMaxNum - 16) / 8 + 1) * 200;
-                    _sb.append(_presentHole);
                     _sb.append(STRING_CUE_UP_BAG1);
                     MenuUI.getInstance().setTwoRect(_sb.toString(), 0, _move, (byte) 1, 1);
                   } else {
@@ -1750,8 +1749,6 @@ public class HandleUI implements UIbase {
                   if (_option.indexOf(MenuUI.STRING_OPTION_UP_BAG) != -1) {
                     _sb = new StringBuffer();
                     _sb.append(STRING_CUE_UP_BAG0);
-                    _presentHole = ((Param.getInstance().packageBoxMaxNum - 16) / 8 + 1) * ((Param.getInstance().packageBoxMaxNum - 16) / 8 + 1) * 200;
-                    _sb.append(_presentHole);
                     _sb.append(STRING_CUE_UP_BAG1);
                     MenuUI.getInstance().setTwoRect(_sb.toString(), 0, _move, (byte) 1, 1);
                   } else {
@@ -1816,8 +1813,6 @@ public class HandleUI implements UIbase {
               if (_option.indexOf(MenuUI.STRING_OPTION_UP_BAG) != -1) {
                 _sb = new StringBuffer();
                 _sb.append(STRING_CUE_UP_BAG0);
-                _presentHole = ((Param.getInstance().packageBoxMaxNum - 16) / 8 + 1) * ((Param.getInstance().packageBoxMaxNum - 16) / 8 + 1) * 200;
-                _sb.append(_presentHole);
                 _sb.append(STRING_CUE_UP_BAG1);
                 MenuUI.getInstance().setTwoRect(_sb.toString(), 0, _move, (byte) 1, 1);
               } else {
@@ -1955,8 +1950,6 @@ public class HandleUI implements UIbase {
                   if (_option.indexOf(MenuUI.STRING_OPTION_UP_BAG) != -1) {
                     _sb = new StringBuffer();
                     _sb.append(STRING_CUE_UP_BAG0);
-                    _presentHole = ((Param.getInstance().packageBoxMaxNum - 16) / 8 + 1) * ((Param.getInstance().packageBoxMaxNum - 16) / 8 + 1) * 200;
-                    _sb.append(_presentHole);
                     _sb.append(STRING_CUE_UP_BAG1);
                     MenuUI.getInstance().setTwoRect(_sb.toString(), 0, _move, (byte) 1, 1);
                   } else {

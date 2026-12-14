@@ -2468,6 +2468,12 @@ public class MenuUI implements UIbase {
       return true;
     }
     if (this.ChooseJewel) return false;
+    if (this.bytMenuState >= 36 && this.bytMenuState <= 39 && Param.getInstance().personalPackage != null
+        && Param.getInstance().personalPackage.hitLocked()) {
+      Param.popupDialogInstance.setShow(false);
+      this.setTwoRect(HandleUI.UP_BAG_ASK, 0, (short) 0, (byte) 1, 1);   // xac nhan -> sendUpdatePacket(1, tui hien tai)
+      return true;
+    }
     if (this.pkSortable() && this.pkSortW > 0 && UiSkin.hit(this.pkSortX, this.pkCloseY, this.pkSortW, this.pkCloseS)) {
       Param.popupDialogInstance.setShow(false);
       DCanvas.getInstance().setNetLoad(true);
@@ -7290,7 +7296,7 @@ public class MenuUI implements UIbase {
       case 36:
         if (Param.getInstance().bytPropBagType == 0) {
           _num = 0;
-          if (Param.getInstance().packageBoxMaxNum <= 40) {
+          if (Param.getInstance().packageBoxMaxNum < PackageBox.BAG_MAX) {
             _num = 1;
           }
           if (Param.getInstance().hPackage != null && !Param.getInstance().hPackage.isEmpty()) {
@@ -7323,7 +7329,7 @@ public class MenuUI implements UIbase {
       case 38:
         if (Param.getInstance().bytPropBagType == 0) {
           _num = 0;
-          if (Param.getInstance().packageBoxMaxNum <= 40) {
+          if (Param.getInstance().packageBoxMaxNum < PackageBox.BAG_MAX) {
             _num = 1;
           }
           if (Param.getInstance().hPackage != null && !Param.getInstance().hPackage.isEmpty()) {
@@ -7367,7 +7373,7 @@ public class MenuUI implements UIbase {
         } else {
           if (Param.getInstance().bytPropBagType == 0) {
             _num = 0;
-            if (Param.getInstance().packageBoxMaxNum <= 40) {
+            if (Param.getInstance().packageBoxMaxNum < PackageBox.BAG_MAX) {
               _num = 1;
             }
             if (Param.getInstance().hPackage != null && !Param.getInstance().hPackage.isEmpty()) {

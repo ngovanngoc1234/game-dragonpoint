@@ -1185,5 +1185,18 @@
     <goods1ID>340147</goods1ID>
     <goods1Num>1</goods1Num>
   </data>
+  <data>
+    <id>91</id>
+    <name>Túi Mở Rộng</name>
+    <hot>是</hot>
+    <type>4</type>
+    <trait>普通</trait>
+    <price>20</price>
+    <icon>1</icon>
+    <description>Chạm vào ô khóa trong túi để mở thêm 8 ô (tối đa 64 ô mỗi túi). Mỗi lần dùng 1 cái.</description>
+    <goodsTypeNumber>1</goodsTypeNumber>
+    <goods1ID>340065</goods1ID>
+    <goods1Num>1</goods1Num>
+  </data>
   
 </include>

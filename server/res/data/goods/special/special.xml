@@ -1012,18 +1012,18 @@
   </data>
   <data>
     <id>340065</id>
-    <name>Mở Rộng Túi</name>
+    <name>Túi Mở Rộng</name>
     <type>背包扩展</type>
     <trait>普通</trait>
     <levelLimit>1</levelLimit>
-    <stackNumber>1</stackNumber>
+    <stackNumber>99</stackNumber>
     <useable>否</useable>
     <disappear>是</disappear>
     <isOnlyInBag>否</isOnlyInBag>
     <exchangeable>否</exchangeable>
     <sellable>否</sellable>
     <price>1</price>
-    <description>Không bán được, sử dụng tăng độ rộng túi</description>
+    <description>Chạm vào ô khóa trong túi để mở thêm 8 ô (tối đa 64 ô mỗi túi). Mỗi lần dùng 1 cái.</description>
     <icon>1</icon>
   </data>
   <data>

@@ -47,9 +47,21 @@ public class PackageBox {
   private int cell = 22;          // canh o
   private int pitch = 24;         // canh o + khe
   private boolean modern = false;
+  /** Tui toi da 64 o (may chu da nang tu 40). */
+  public static final int BAG_MAX = 64;
   private int lockedRows = 0;     // so hang o khoa ve them phia sau (o chua mo)
 
   /** Bat giao dien moi: o canh _cell, tu dat so cot vua khung, ve them hang o khoa. */
+  /** Che do moi: vua cham vao mot o khoa (o chua mo) dang hien. */
+  public boolean hitLocked() {
+    if (!this.modern || this.lockedRows <= 0 || this.boxColumnsNum <= 0) return false;
+    int p = this.pitch;
+    if (!DCanvas.getInstance().IsPointerDown(this.packageX, this.packageY, this.boxColumnsNum * p, this.boxShowLineNum * p)) return false;
+    int line = (DCanvas.getInstance().CurPressedY - this.packageY) / p + this.upDownScrollIndex;
+    int idx = line * this.boxColumnsNum + (DCanvas.getInstance().CurPressedX - this.packageX) / p;
+    return idx >= this.boxNum && idx < BAG_MAX && line < this.boxLineNum + this.lockedRows;
+  }
+
   public void setModern(int _cell, int _columns, int _lockedRows) {
     this.modern = true;
     this.cell = _cell;
@@ -112,6 +124,20 @@ public class PackageBox {
     int p = this.pitch, s = this.cell;
     boolean skillMode = MenuUI.getInstance().getState() == -81 && MenuUI.TabState == 0;
     int rowsVisible = this.boxShowLineNum;
+    // keo len/xuong trong luoi de cuon (ca hang o khoa, toi da 64 o)
+    int maxLine = this.lockedRows < 0 ? this.boxLineNum
+        : Math.max(this.boxLineNum, Math.min(this.boxLineNum + this.lockedRows, (BAG_MAX + this.boxColumnsNum - 1) / this.boxColumnsNum));
+    int maxScroll = Math.max(0, maxLine - rowsVisible);
+    if (DCanvas.isDragging() && DCanvas.dragX0() >= this.packageX && DCanvas.dragX0() < this.packageX + this.boxColumnsNum * p
+        && DCanvas.dragY0() >= this.packageY && DCanvas.dragY0() < this.packageY + rowsVisible * p) {
+      int n = DCanvas.dragSteps(p);
+      if (n != 0) {
+        int sc = Math.max(0, Math.min(maxScroll, this.upDownScrollIndex + n));
+        if (this.getFocal()) { this.setFocal(false); Param.popupDialogInstance.setShow(false); }   // setFocal(false) dua cuon ve 0
+        this.upDownScrollIndex = (byte) sc;
+      }
+    }
+    if (this.upDownScrollIndex > maxScroll) this.upDownScrollIndex = (byte) maxScroll;
     for (int r = 0; r < rowsVisible; ++r) {
       int line = r + this.upDownScrollIndex;
       for (int c = 0; c < this.boxColumnsNum; ++c) {
@@ -120,11 +146,8 @@ public class PackageBox {
         int y = this.packageY + r * p;
         if (idx >= this.boxNum) {
           // o chua mo: chi ve them toi het hang hien tai + lockedRows hang
-          if (this.lockedRows >= 0 && line < this.boxLineNum + this.lockedRows) {
-            // gia mo theo cong thuc nang cap tui (HandleUI): moi 8 o = 1 lan nang cap
-            int n = this.boxNum + ((idx - this.boxNum) / 8) * 8;
-            int step = (n - 16) / 8 + 1;
-            UiSkin.lockedSlot(x, y, s, n >= 16 ? step * step * 200 : 0);
+          if (this.lockedRows >= 0 && line < this.boxLineNum + this.lockedRows && idx < BAG_MAX) {
+            UiSkin.lockedSlot(x, y, s);   // mo bang vat pham Tui Mo Rong (cham o khoa)
           }
           continue;
         }
@@ -151,9 +174,8 @@ public class PackageBox {
         Param.popupDialogInstance.setShow(false);
       }
     }
-    int totalLines = this.boxLineNum + Math.max(0, this.lockedRows);
-    if (totalLines > rowsVisible) {
-      this.spoolr.setOptionSpoolr(DCanvas.gameG, this.packageX + this.boxColumnsNum * p + 4, this.packageY - 4, this.packageY + rowsVisible * p + 2, rowsVisible, this.boxLineNum, this.boxShowLineIndex + this.upDownScrollIndex, false);
+    if (maxLine > rowsVisible) {
+      this.spoolr.setOptionSpoolr(DCanvas.gameG, this.packageX + this.boxColumnsNum * p + 4, this.packageY - 4, this.packageY + rowsVisible * p + 2, rowsVisible, maxLine, this.upDownScrollIndex, false);
     }
   }
 

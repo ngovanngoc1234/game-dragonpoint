@@ -1538,6 +1538,15 @@ public class DCanvas extends Canvas implements Runnable {
         String lt = softLabelFrame == frameCount && softLabelL != null ? softLabelL : Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL];
         wl = Math.max(rHidden ? 150 : 92, Macro.font.stringWidth(lt) + 28);
         int lx = anch ? (_wordR == 100 ? softAnchorCX - wl / 2 : softAnchorCX - SOFT_GAP / 2 - wl) : rHidden ? (Macro.SCREEN_WIDTH - wl) / 2 : edge;
+        if (rHidden && frameCount - common.PopupDialog.richFrame <= 2) {
+          // dang hien bang chi tiet do: nut nho dat sat canh bang (ben phai, khong du cho thi ben trai), khong bi che
+          int[] r = common.PopupDialog.richRect;
+          wl = Math.max(92, Macro.font.stringWidth(lt) + 28);
+          lx = r[0] + r[2] + 10;
+          if (lx + wl > Macro.SCREEN_WIDTH - 4) lx = r[0] - 10 - wl;
+          if (lx < 4) lx = Math.max(4, Math.min(Macro.SCREEN_WIDTH - wl - 4, r[0] + r[2] - wl));
+          y = Math.max(4, Math.min(Macro.SCREEN_HEIGHT - h - 4, r[1] + r[3] - h));
+        }
         common.UiSkin.goldButton(lx, y, wl, h, lt, this.buttonLeftFlash != 0);
         if (anch) softL = new int[] { lx, y, wl, h };
         else if (rHidden) centerL = new int[] { lx, y, wl, h };

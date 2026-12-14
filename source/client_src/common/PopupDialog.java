@@ -205,6 +205,13 @@ public class PopupDialog {
   public static final double RICH_K = 0.78;
   /** Vi tri co dinh cho bang chi tiet (toa do man hinh), -1 = theo o vua cham. Dat lai moi khung hinh. */
   public static int anchorX = -1, anchorY = -1;
+  /** Khung bang chi tiet vua ve (toa do man hinh) va khung hinh ve: nut Thao Tac dat canh khung, khong bi che. */
+  public static int[] richRect = new int[4];
+  public static long richFrame = -10;
+
+  private static void noteRich(int x, int y, int w, int h) {
+    richRect[0] = x; richRect[1] = y; richRect[2] = w; richRect[3] = h;
+  }
 
   public void drawPopupDialog(Graphics g) {
     if (this.blnShow && UiSkin.enabled() && this.richLines != null) {
@@ -219,6 +226,8 @@ public class PopupDialog {
         popupPositionY = (short) (py / RICH_K);
         try {
           this.drawRich(g);
+          for (int i = 0; i < 4; i++) richRect[i] = (int) (richRect[i] * RICH_K);
+          richFrame = base.DCanvas.frameCount;
         } finally {
           popupPositionX = (short) px;
           popupPositionY = (short) py;
@@ -229,6 +238,7 @@ public class PopupDialog {
         }
       } else {
         this.drawRich(g);
+        richFrame = base.DCanvas.frameCount;
       }
       anchorX = anchorY = -1;
       return;
@@ -266,6 +276,7 @@ public class PopupDialog {
           int y = Math.min(popupPositionY - 12, Macro.SCREEN_HEIGHT - 2 - Math.max(ha, hb));
           UiSkin.tooltipRich(x, y, w, a, this.richTitleColor, icon);
           UiSkin.tooltipRich(x + w + 4, y, w, b, this.richTitleColor, null);
+          noteRich(x, y, total, Math.max(ha, hb));
           return;
         }
       }
@@ -277,6 +288,7 @@ public class PopupDialog {
         y = (int) (anchorY / RICH_K);
       }
       UiSkin.tooltipRich(x, y, w, this.richLines, this.richTitleColor, icon);
+      noteRich(x, y, w, h);
       return;
     }
   }

@@ -4655,7 +4655,48 @@ public class MenuUI implements UIbase {
           DCanvas.getInstance().buttonLeftFlash = 0;
           this.keyLeftSoftEvent();
         }
-        if (DCanvas.getInstance().blnIsTouch && DCanvas.getInstance().blnPointerPressed) {
+        if (DCanvas.getInstance().blnIsTouch && this.bytTwoMenuState == 0 && UiSkin.enabled()) {
+          // keo len/xuong de cuon moi danh sach (thay mui ten), vuot ngang de doi tab
+          int st = DCanvas.dragSteps(Macro.FONTHEIGHT + 4);
+          for (; st > 0; st--) this.keyDwonEvent();
+          for (; st < 0; st++) this.keyUpEvent();
+          int sw = DCanvas.takeSwipe();
+          if (sw != 0 && this.tabStyleInstance != null && this.tabStyleInstance.tabLayoutGlobl != null) {
+            int[] pt = this.tabStyleInstance.neighborTabPoint(sw);
+            if (pt != null) {
+              DCanvas c = DCanvas.getInstance();
+              c.CurPressedX = pt[0];
+              c.CurPressedY = pt[1];
+              c.blsTouchEvent = true;
+              this.pointerOption();
+            }
+          }
+        }
+        boolean pressNow = DCanvas.getInstance().blnPointerPressed;
+        if (DCanvas.getInstance().blnIsTouch && UiSkin.enabled()) {
+          // cham chi tinh khi nhac tay ma khong keo: keo de cuon khong mo nham muc duoi ngon tay
+          DCanvas c = DCanvas.getInstance();
+          if (c.CurPressedX >= 0) {
+            this.pendX = c.CurPressedX;
+            this.pendY = c.CurPressedY;
+            this.pendOn = true;
+            c.CurPressedX = -1;
+            c.CurPressedY = -1;
+            pressNow = false;
+          }
+          if (this.pendOn) {
+            if (DCanvas.isDragging()) {
+              this.pendOn = false;
+            } else if (!DCanvas.isDown()) {
+              c.CurPressedX = this.pendX;
+              c.CurPressedY = this.pendY;
+              c.blsTouchEvent = true;
+              this.pendOn = false;
+              pressNow = true;
+            }
+          }
+        }
+        if (DCanvas.getInstance().blnIsTouch && pressNow) {
           if (DCanvas.getInstance().PointerDwonSoftKey_Left()) {
             if (this.bytButtonType[1] != 100) {
               if (FullInfo.getInstance() != null) {
@@ -5401,8 +5442,7 @@ public class MenuUI implements UIbase {
         ORole.getVocName(ORPMe.ME.bytOccupation),
         "" + ORPMe.ME.shtLevel,
         ORPMe.ME.bytIsMale == 1 ? "Nam": "Nữ",
-        ORPMe.ME.bytCountry == 1 ? "Truyền Nhân Rồng": "Ác Ma",
-        PowerHub.myPowerText()
+        ORPMe.ME.bytCountry == 1 ? "Truyền Nhân Rồng": "Ác Ma"
       };
       break;
     case 1:
@@ -9632,13 +9672,13 @@ public class MenuUI implements UIbase {
       // do bang Ten/Phai/Cap... theo co chu that (truoc co dinh 282 -> chu to thi bang tran ra ngoai khung)
       this.role_framex = (short)(this.riX() + 12);
       LayoutStyle.getInstance().setFont(IDefines.PRORERTY_UI_BASICDATE, this.PRORERTY_UI_EXPLAIN, this.riX(), this.role_framey + 2);
-      LayoutStyle.getInstance().highlightRow = 5;   // dong Luc Chien
+      LayoutStyle.getInstance().highlightRow = -1;   // luc chien ve rieng duoi nhan vat
       int _tableX = this.riX() + this.riW() - 14 - LayoutStyle.getInstance().FontFramWidth;
       this.role_framew = (short) Math.max(120, _tableX - 10 - this.role_framex);
     }
     this.role_frameh = (short)Math.max(105 > LayoutStyle.getInstance().FontFramHeight ? 113 : LayoutStyle.getInstance().FontFramHeight + 8, Macro.SCREEN_HEIGHT >= 460 ? 150 : 113);
     LayoutStyle.getInstance().setFont(IDefines.PRORERTY_UI_BASICDATE, this.PRORERTY_UI_EXPLAIN, this.role_framex + this.role_framew + (this.blnRoleInfo ? 2 : 10), this.role_framey + 2);
-    LayoutStyle.getInstance().highlightRow = 5;   // dong Luc Chien (vang tren nen do)
+    LayoutStyle.getInstance().highlightRow = -1;
     if (this.blnRoleInfo) {
       this.scrolltext = new ScrollText(this.getText, this.role_framex + this.role_framew, this.role_framey, Macro.SCREEN_WIDTH - this.role_framex - this.role_framew - 10, this.bytWordMaxH * Macro.FONTHEIGHT, 16762434, (byte) 0);
     } else {
@@ -9678,10 +9718,31 @@ public class MenuUI implements UIbase {
     DrawBase.drawString(PowerHub.myPowerText(), x + w - 10, ty, IDefines.UI_THEME_GOLD, 24);
   }
 
+  /** Huy hieu Luc chien canh giua (cx), dinh y: nen toi vien vang, kiem cheo + so vang. */
+  private void drawPowerBadge(int cx, int y) {
+    String lab = "Lực chiến";
+    String val = PowerHub.myPowerText();
+    int fh = Macro.FONTHEIGHT;
+    int w = Macro.font.stringWidth(lab) + Macro.font.stringWidth(val) + 40;
+    int h = fh + 6;
+    int x = cx - (w >> 1);
+    UiSkin.glass(x, y, w, h, 0x1A0E06, 210);
+    Graphics g = DCanvas.gameG;
+    g.setColor(0xD9A441);
+    g.drawRoundRect(x, y, w - 1, h - 1, h >> 1, h >> 1);
+    // bieu tuong vien ngoc do nho (Dragon Point Ruby)
+    int ix = x + 9, iy = y + (h >> 1);
+    DrawBase.fillTriangle(ix, iy, ix + 6, iy - 6, ix + 12, iy, 0xFF5A4A);
+    DrawBase.fillTriangle(ix, iy, ix + 6, iy + 6, ix + 12, iy, 0xB0201A);
+    int tx = ix + 18;
+    UiSkin.text(lab, tx, y + 3, UiSkin.TEXT_MUTED);
+    UiSkin.shadowText(val, tx + Macro.font.stringWidth(lab) + 6, y + 3, 0xFFD45A);
+  }
+
   private void initFrightingDate() {
     this.clearMove();
     this.setRoleAttribute(1);
-    int _top = this.tabStyleInstance.GettabBottomY + 6 - 2 + this.powerBannerH();   // duoi dai Luc Chien
+    int _top = this.tabStyleInstance.GettabBottomY + 6 - 2;   // luc chien da o tab Co Ban
     int _h = Macro.SCREEN_HEIGHT - 31 - 2 - _top;
     this.bytWordMaxH = (byte) Math.max(1, _h / Macro.FONTHEIGHT);
     this.shtMenuMoveLength = (short) this.strOneDescribeChar.length;
@@ -9737,9 +9798,11 @@ public class MenuUI implements UIbase {
       if (ORPMe.ME.blnPlayerResOK) {
         int var10002 = this.role_framex + (this.role_framew >> 1);
         // chan nhan vat cach day khung 1 khoang (truoc dat sat day -> vu khi/chan bi cat)
-        int var10003 = this.role_framey + (this.role_frameh >> 1) + (this.role_frameh >> 2) - Math.max(8, this.role_frameh / 12);
+        int var10003 = this.role_framey + (this.role_frameh >> 1) + (this.role_frameh >> 2) - Math.max(8, this.role_frameh / 12) - ((Macro.FONTHEIGHT + 6) >> 1);   // chua cho huy hieu luc chien
         this.drawRoleBig(g, Param.getInstance().playerColne, var10002, var10003, this.role_frameh);
       }
+      // luc chien noi bat ngay duoi chan nhan vat (kieu game mobile): huy hieu vang, so to
+      this.drawPowerBadge(this.role_framex + (this.role_framew >> 1), this.role_framey + this.role_frameh - Macro.FONTHEIGHT - 8);
       if (this.blnRoleInfo) {
         for (i = 0; i < this.bytWordMaxH; ++i) {
           DrawBase.drawBox(this.role_framex + this.role_framew, this.role_framey + i * Macro.FONTHEIGHT, Macro.SCREEN_WIDTH - this.role_framex - this.role_framew - 10, Macro.FONTHEIGHT, new int[] {
@@ -9771,8 +9834,6 @@ public class MenuUI implements UIbase {
           IDefines.UI_THEME_PANEL_DARK,
           IDefines.UI_THEME_PANEL
         });
-        this.drawPowerBanner(_frameX, i, _fonty);
-        i += this.powerBannerH();
         DrawBase.setClip(_frameX, i, _fonty, Macro.SCREEN_HEIGHT - 31 - 2 - i);
         for (_timex = 0; _timex < this.bytWordMaxH + 1; ++_timex) {
           DrawBase.drawBox(_frameX, i + _timex * Macro.FONTHEIGHT, _fonty, Macro.FONTHEIGHT, new int[] {
@@ -10127,6 +10188,9 @@ public class MenuUI implements UIbase {
       this.setButton(1, 100, 2);
     }
   }
+
+  private int pendX, pendY;
+  private boolean pendOn;
 
   // ---- man Kiem tra kieu moi: trai = vong trang bi + nhan vat to, phai = thuoc tinh ----
   private String[] ovLines;

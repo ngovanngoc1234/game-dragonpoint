@@ -570,8 +570,7 @@ public interface IDefines {
     "Phái:",
     "Cấp Độ:",
     "Giới Tính:",
-    "Tộc:",
-    "Lực Chiến:"
+    "Tộc:"
   };
   String PRORERTY_STATE_NAME = "Hiệu Ứng";
   String PRORERTY_STATE_TIME = "Thời Gian Còn Lại";

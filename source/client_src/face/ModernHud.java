@@ -169,9 +169,19 @@ public final class ModernHud {
     String vipLv = "0";
     UiSkin.shadowText(vipLv, vx + ((vs - Macro.font.stringWidth(vipLv)) >> 1), vy, 0xFFFFFF);
     addBtn(vx, vy, vs, vs, F_RECHARGE);
+    // luc chien ngay duoi MP: so vang, tang/giam hien +/- xanh do vai giay
+    int py = sy + 3 * barH + 3;
+    PowerHub.tickHud();
+    String pw = "LC " + PowerHub.myPowerText();
+    UiSkin.glass(sx, py, sw - barH / 2, barH, 0x000000, 140);
+    UiSkin.shadowText(pw, sx + 4, py, 0xF2C463);
+    if (PowerHub.hudDelta != 0 && System.currentTimeMillis() - PowerHub.hudDeltaAt < 4000) {
+      String d = (PowerHub.hudDelta > 0 ? "+" : "-") + PowerHub.fmt(Math.abs((long) PowerHub.hudDelta));
+      UiSkin.shadowText(d, sx + 8 + Macro.font.stringWidth(pw), py, PowerHub.hudDelta > 0 ? 0x6BE38F : 0xF06A5A);
+    }
     // hieu ung (buff/debuff) ngay duoi
     Param.GAME_UI_ME_DRAWBUFFX = (short) sx;
-    Param.GAME_UI_ME_DRAWBUFFY = (short) (sy + 3 * barH + 4);
+    Param.GAME_UI_ME_DRAWBUFFY = (short) (py + barH + 2);
     try {
       ORPMe.ME.drawEffect(g, Param.GAME_UI_ME_DRAWBUFFX, Param.GAME_UI_ME_DRAWBUFFY);
     } catch (Exception e) {

@@ -30,6 +30,26 @@ public final class PowerHub {
 
   private PowerHub() {}
 
+  // ---- luc chien tren HUD: hoi lai khi chi so/do mac doi (toi da 1 lan/2 giay), va 30 giay/lan ----
+  public static int hudDelta = 0;
+  public static long hudDeltaAt = 0;
+  private static long hudSig = Long.MIN_VALUE, hudAskAt = 0, hudCheckAt = 0;
+
+  public static void tickHud() {
+    long now = System.currentTimeMillis();
+    if (now - hudCheckAt < 1000) return;
+    hudCheckAt = now;
+    model.ORPMe me = model.ORPMe.ME;
+    if (me == null) return;
+    java.util.Hashtable eq = base.Param.getInstance().hPackageEquip;
+    long sig = ((long) me.intHPMax * 31 + me.intMPMax) * 131 + me.shtLevel * 7 + (eq != null ? eq.size() : 0) + (eq != null ? eq.hashCode() : 0);
+    if ((sig != hudSig || now - hudAskAt > 30000) && now - hudAskAt > 2000) {
+      hudSig = sig;
+      hudAskAt = now;
+      requestSelf();
+    }
+  }
+
   public static void requestSelf() {
     NetSend.getInstance().sendPowerView((byte) 40, 0, null);
   }
@@ -109,7 +129,13 @@ public final class PowerHub {
     int power = dis.readInt();
     String stats = dis.readUTF();
     if (reqId == 0) {
-      if (power >= 0) myPower = power;
+      if (power >= 0) {
+        if (myPower >= 0 && power != myPower) {
+          hudDelta = power - myPower;
+          hudDeltaAt = System.currentTimeMillis();
+        }
+        myPower = power;
+      }
       if (MenuUI.menu != null && MenuUI.getInstance().getState() == -7) {
         MenuUI.getInstance().refreshPower();
       }

@@ -419,7 +419,40 @@ public class DCanvas extends Canvas implements Runnable {
     this.PressedY = y;
     this.HoldX = x;
     this.HoldY = y;
+    dsDown = true;
+    dsMoved = false;
+    dsX0 = dsX = x;
+    dsY0 = dsY = dsAccY = y;
     wakeLoop();   // sau khi ghi xong toa do
+  }
+
+  // ---- keo de cuon / vuot ngang doi tab (theo doi rieng, khong an su kien cham) ----
+  private static volatile boolean dsDown, dsMoved;
+  private static volatile int dsX0, dsY0, dsX, dsY, dsAccY, swipeDir;
+
+  /** So buoc cuon tu lan goi truoc (moi buoc = step diem): duong = ngon tay keo len (xem tiep phia duoi). */
+  public static int dragSteps(int step) {
+    if (!dsDown || !dsMoved || step <= 0) return 0;
+    if (Math.abs(dsY - dsY0) < Math.abs(dsX - dsX0)) return 0;   // dang vuot ngang
+    int n = (dsAccY - dsY) / step;
+    dsAccY -= n * step;
+    return n;
+  }
+
+  public static boolean isDown() {
+    return dsDown;
+  }
+
+  /** Dang keo (khong phai cham). */
+  public static boolean isDragging() {
+    return dsDown && dsMoved;
+  }
+
+  /** Lan vuot ngang vua xong: 1 = sang tab sau (vuot trai), -1 = tab truoc, 0 = khong. */
+  public static int takeSwipe() {
+    int r = swipeDir;
+    swipeDir = 0;
+    return r;
   }
 
   protected void pointerReleased(int x, int y) {
@@ -431,6 +464,11 @@ public class DCanvas extends Canvas implements Runnable {
     this.ReleasedY = y;
     this.HoldX = -1;
     this.HoldY = -1;
+    if (dsDown) {
+      int dx = x - dsX0, dy = y - dsY0;
+      if (Math.abs(dx) > 70 && Math.abs(dy) * 2 < Math.abs(dx)) swipeDir = dx < 0 ? 1 : -1;
+      dsDown = false;
+    }
     wakeLoop();
   }
 
@@ -443,6 +481,9 @@ public class DCanvas extends Canvas implements Runnable {
     this.ReleasedY = y;
     this.HoldX = -1;
     this.HoldY = -1;
+    dsX = x;
+    dsY = y;
+    if (Math.abs(x - dsX0) > 12 || Math.abs(y - dsY0) > 12) dsMoved = true;
   }
 
   private void getPointer() {

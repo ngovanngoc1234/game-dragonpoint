@@ -1000,6 +1000,11 @@ public class TwoDialogUI {
     if (this.bytType != 4 && this.bytType != -19) {
       if (this.bytType == 2 && this.setKeyModern()) {
         this.layoutSetKeyModern();
+        int cs = this.skCloseS();
+        if (DCanvas.getInstance().IsPointerDown(this.skPanelX + this.skPanelW - cs - 10, this.skPanelY + 2, cs + 8, cs + 8)) {
+          this.clearTwoRect();   // nut X: dong bang gan phim tat
+          return;
+        }
         for (int i = 0; i < this.ShortcutKeysBox_count; i++) {
           int sx = this.skX + i * (this.skS + this.skGap);
           if (DCanvas.getInstance().IsPointerDown(sx - 2, this.skY - 2, this.skS + 4, this.skS + 4)) {
@@ -1126,6 +1131,10 @@ public class TwoDialogUI {
     return common.UiSkin.enabled();
   }
 
+  private int skCloseS() {
+    return Math.max(18, Macro.FONTHEIGHT + 2);
+  }
+
   private void layoutSetKeyModern() {
     int fh = Macro.FONTHEIGHT;
     int n = this.ShortcutKeysBox_count;
@@ -1189,6 +1198,8 @@ public class TwoDialogUI {
     // goi y
     String hint = "Chọn ô rồi bấm Xác nhận · ô đã có sẽ bị thay";
     common.UiSkin.centerText(hint, this.skPanelX, this.skY + this.skS + 6, this.skPanelW, fh, common.UiSkin.TEXT_MUTED);
+    int cs = this.skCloseS();
+    common.UiSkin.closeButton(this.skPanelX + this.skPanelW - cs - 6, this.skPanelY + 6, cs);
     DCanvas.getInstance().clearScreen();
   }
 

@@ -136,7 +136,11 @@ public class TabStyle {
     this.tabCurrentIndex = currentindex;
   }
 
+  /** Khung hinh cuoi cung bang tab nay duoc ve (de biet man dang mo co tab that khong). */
+  public long lastDrawFrame = -10;
+
   public void drawTabStyle(Graphics g) {
+    this.lastDrawFrame = DCanvas.frameCount;
     if (drawThemedTabs(g)) return;
     DrawBase.drawBox(this.tabTopX, this.tabTopY, this.tabTopWidth, this.tabTopHeight, new int[] {
       this.tabBorderColour,
@@ -294,6 +298,24 @@ public class TabStyle {
       if (this.tabCurrentIndex - this.tabindex + 1 > this.default_row_count) {++this.tabindex;
       }
     }
+  }
+
+  /** Vuot ngang: toa do giua o tab ke ben (dir = 1 sau, -1 truoc), cuon thanh tab neu o do dang an; null = het tab. */
+  public int[] neighborTabPoint(int dir) {
+    if (this.tabLayoutGlobl == null || this.strtabname == null || DCanvas.frameCount - this.lastDrawFrame > 3) return null;
+    int t = this.tabCurrentIndex + dir;
+    if (t < 0 || t >= this.getStringArrayLength) return null;
+    int rows = Math.min(this.default_row_count, this.getStringArrayLength);
+    if (t < this.tabindex) {
+      this.tabindex = t;
+      if (this.index > 0) --this.index;
+    } else if (t - this.tabindex + 1 > rows) {
+      ++this.tabindex;
+      ++this.index;
+    }
+    int i = t - this.tabindex;
+    if (i < 0 || i >= rows) return null;
+    return new int[] { this.tabLayoutGlobl.getCell(1, i + 1).getCenterX(), this.tabLayoutGlobl.getCell(1, i + 1).getCenterY() };
   }
 
   public byte getTabCurrentIndex() {

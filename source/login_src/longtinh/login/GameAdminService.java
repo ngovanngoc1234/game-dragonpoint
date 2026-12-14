@@ -70,10 +70,75 @@ final class GameAdminService implements HttpHandler {
         return secret.isEmpty() ? DEFAULT_ADMIN_TOKEN : secret;
     }
 
+    /** Token du manh de mo trang quan tri ra Internet: >= 12 ky tu va khong phai mat khau mac dinh. */
+    static boolean strongSecret(String secret) {
+        return secret != null && secret.trim().length() >= 12 && !DEFAULT_ADMIN_TOKEN.equals(secret.trim());
+    }
+
+    /** Ten mien cong khai (qua HTTPS reverse proxy cung may, vd Caddy) - de trong = chi localhost. */
+    private String publicHost() {
+        return gw.c("admin_host", "").trim().toLowerCase();
+    }
+
+    /** Yeu cau den qua ten mien cong khai (reverse proxy) chu khong phai go truc tiep 127.0.0.1. */
+    private boolean viaPublicHost(HttpExchange ex) {
+        String ph = publicHost();
+        String host = ex.getRequestHeaders().getFirst("Host");
+        return !ph.isEmpty() && host != null && host.equalsIgnoreCase(ph);
+    }
+
+    /** IP that cua nguoi dung: qua proxy cung may thi lay X-Forwarded-For (proxy tin cay vi cong chi nghe 127.0.0.1). */
+    private String clientIp(HttpExchange ex) {
+        if (viaPublicHost(ex)) {
+            String xff = ex.getRequestHeaders().getFirst("X-Forwarded-For");
+            if (xff != null && !xff.trim().isEmpty()) {
+                String[] parts = xff.split(",");
+                return truncate(parts[parts.length - 1].trim(), 45);
+            }
+        }
+        InetAddress a = ex.getRemoteAddress().getAddress();
+        return a == null ? "?" : a.getHostAddress();
+    }
+
+    /** Chong do mat khau: 5 lan sai / IP -> khoa 15 phut; 30 lan sai toan he thong / 15 phut -> khoa chung. */
+    private static final int LOGIN_MAX_FAILS = 5;
+    private static final int LOGIN_MAX_GLOBAL_FAILS = 30;
+    private static final long LOGIN_LOCK_MS = 15L * 60L * 1000L;
+    private final Map<String, long[]> loginFails = new ConcurrentHashMap<String, long[]>();
+    private final long[] globalFails = new long[2];
+    private static final ThreadLocal<String> ACTOR = new ThreadLocal<String>();
+
+    private boolean loginLocked(String ip) {
+        long now = System.currentTimeMillis();
+        synchronized (globalFails) {
+            if (now - globalFails[1] > LOGIN_LOCK_MS) { globalFails[0] = 0; globalFails[1] = now; }
+            if (globalFails[0] >= LOGIN_MAX_GLOBAL_FAILS) return true;
+        }
+        long[] f = loginFails.get(ip);
+        if (f == null) return false;
+        if (now - f[1] > LOGIN_LOCK_MS) { loginFails.remove(ip); return false; }
+        return f[0] >= LOGIN_MAX_FAILS;
+    }
+
+    private void loginFailed(String ip) {
+        long now = System.currentTimeMillis();
+        synchronized (globalFails) { globalFails[0]++; }
+        if (loginFails.size() > 10000) loginFails.clear();
+        long[] f = loginFails.get(ip);
+        if (f == null || now - f[1] > LOGIN_LOCK_MS) loginFails.put(ip, new long[] { 1, now });
+        else f[0]++;
+    }
+
     public void handle(HttpExchange ex) {
         try {
             if (!isLocalRequest(ex)) {
                 send(ex, 403, loginPage("Chỉ cho phép truy cập trên máy chủ."));
+                return;
+            }
+            ACTOR.set("admin@" + clientIp(ex));
+            if (viaPublicHost(ex) && !strongSecret(adminSecret())) {
+                send(ex, 503, loginPage("Trang quản trị đang mở qua tên miền công khai nhưng token còn yếu. "
+                        + "Đặt topup_admin_token dài ít nhất 12 ký tự (không dùng mật khẩu mặc định) trong gateway.properties rồi khởi động lại."));
                 return;
             }
             String path = ex.getRequestURI().getPath();
@@ -105,8 +170,9 @@ final class GameAdminService implements HttpHandler {
                     send(ex, 403, layout(session, "dashboard", "Phiên biểu mẫu hết hạn. Hãy tải lại trang."));
                     return;
                 }
+                session.flash = "";
                 String page = handleAction(path, form, session);
-                session.flash = "Thao tác đã hoàn tất.";
+                if (session.flash == null || session.flash.isEmpty()) session.flash = "Thao tác đã hoàn tất.";
                 redirect(ex, "/admin?page=" + page);
                 return;
             }
@@ -135,6 +201,7 @@ final class GameAdminService implements HttpHandler {
                 System.out.println("[Admin] khong gui duoc loi: " + sendError.getMessage());
             }
         } finally {
+            ACTOR.remove();
             ex.close();
         }
     }
@@ -162,18 +229,28 @@ final class GameAdminService implements HttpHandler {
             send(ex, 503, loginPage("Trang quản trị đang khóa. Hãy đặt topup_admin_token trong gateway.properties."));
             return;
         }
+        String ip = clientIp(ex);
+        if (loginLocked(ip)) {
+            send(ex, 429, loginPage("Sai mật khẩu quá nhiều lần. Hãy thử lại sau 15 phút."));
+            return;
+        }
         Map<String, String> form = readForm(ex);
         if (!constantTimeEquals(form.get("password"), secret)) {
-            System.out.println("[Admin] tu choi dang nhap localhost");
+            loginFailed(ip);
+            System.out.println("[Admin] tu choi dang nhap tu " + ip);
+            try { logAction("login_fail", 0, "ip=" + ip); } catch (Exception ignore) {}
             send(ex, 403, loginPage("Mật khẩu quản trị không đúng."));
             return;
         }
+        loginFails.remove(ip);
+        try { logAction("login_ok", 0, "ip=" + ip); } catch (Exception ignore) {}
         expireSessions();
         String id = UUID.randomUUID().toString().replace("-", "") + UUID.randomUUID().toString().replace("-", "");
         AdminSession session = new AdminSession(UUID.randomUUID().toString(), System.currentTimeMillis());
         sessions.put(id, session);
         ex.getResponseHeaders().set("Set-Cookie",
-                "LT_ADMIN_SESSION=" + id + "; Path=/admin; HttpOnly; SameSite=Strict; Max-Age=1800");
+                "LT_ADMIN_SESSION=" + id + "; Path=/admin; HttpOnly; SameSite=Strict; Max-Age=1800"
+                        + (viaPublicHost(ex) ? "; Secure" : ""));
         redirect(ex, "/admin");
     }
 
@@ -210,6 +287,14 @@ final class GameAdminService implements HttpHandler {
         }
         if ("/admin/action/gift-send".equals(path)) {
             sendGift(form);
+            return "gifts";
+        }
+        if ("/admin/action/gift-one".equals(path)) {
+            session.flash = giftOne(form);
+            return "gifts";
+        }
+        if ("/admin/action/gift-all".equals(path)) {
+            session.flash = giftAll(form);
             return "gifts";
         }
         if ("/admin/action/item-send".equals(path)) {
@@ -344,6 +429,7 @@ final class GameAdminService implements HttpHandler {
                 .append(escape(query.getOrDefault("item_q", ""))).append("\" maxlength=\"60\"><button>Tìm vật phẩm</button></form>");
         String itemQuery = query.getOrDefault("item_q", "").trim();
         if (!itemQuery.isEmpty()) html.append(goodsSearch(itemQuery));
+        html.append(giftForms(query, session));
 
         html.append("<h3>Tạo / cập nhật gói quà</h3><form method=\"post\" action=\"/admin/action/package-save\">")
                 .append(csrfInput(session)).append("<label>Mã gói (để trống để tạo mới)</label><input name=\"package_id\" type=\"number\" min=\"1\">")
@@ -659,7 +745,7 @@ final class GameAdminService implements HttpHandler {
         }
         if (items.isEmpty()) throw new AdminException(400, "Giỏ quà đang trống.");
         if ("/admin/action/cart-send".equals(path)) {
-            PlayerRow player = requireOfflinePlayer(form);
+            PlayerRow player = requirePlayer(form);
             parseItems(spec.toString(), true);   // kiem tra lai ma vat pham
             ensureMailRecipient(player);
             sendMailRows(player.userId, player.nickname, directItemGift(), items);
@@ -891,7 +977,7 @@ final class GameAdminService implements HttpHandler {
 
     private String loginPage(String message) {
         StringBuilder body = new StringBuilder();
-        body.append("<h1>Đăng nhập quản trị</h1><p class=\"muted\">Chỉ truy cập được từ chính máy chủ (localhost).</p>");
+        body.append("<h1>Đăng nhập quản trị</h1><p class=\"muted\">Chỉ truy cập từ máy chủ (localhost) hoặc tên miền quản trị HTTPS đã cấu hình (admin_host).</p>");
         if (message != null && !message.isEmpty()) {
             body.append("<p class=\"msg err\">").append(AdminTheme.icon("alert")).append("<span>")
                     .append(escape(message)).append("</span></p>");
@@ -1124,8 +1210,36 @@ final class GameAdminService implements HttpHandler {
                         + "created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(id), "
                         + "KEY ix_admin_action_time(created_at), KEY ix_admin_action_target(target_user_id)"
                         + ") ENGINE=InnoDB DEFAULT CHARSET=utf8");
+                seedDefaultPackages(c);
             }
             adminSchemaReady = true;
+        }
+    }
+
+    /** Goi qua mau (ma vat pham that trong res/data/goods), chi them khi bang goi qua con trong. */
+    private static final String[][] DEFAULT_PACKAGES = {
+        { "Tân thủ", "Qua Tan Thu", "Chao mung ban den voi Long Tinh!", "340084:1;310003:50;310014:50;340025:2;340028:5" },
+        { "Hồi phục", "Qua Hoi Phuc", "Binh HP/MP cho hanh trinh cua ban.", "310006:99;310017:99;340034:1;340035:1" },
+        { "Cường hóa", "Qua Cuong Hoa", "Da duc lo va bao thach cuong hoa.", "340001:10;340009:5;340015:5;340018:5;340012:3" },
+        { "Túi mở rộng", "Qua Mo Rong Tui", "Mo them o tui do.", "340065:5" },
+        { "Thú cưỡi", "Qua Thu Cuoi", "Thu cuoi tang ban.", "340048:1;340044:1" },
+        { "VIP", "Qua VIP", "Cam on ban da ung ho Long Tinh!", "340091:1;340092:1;340027:2;340042:5;340065:2" },
+        { "Sự kiện", "Qua Su Kien", "Qua su kien tu Admin.", "340153:1;340160:2;340155:1" },
+        { "Kinh nghiệm x2", "Qua Nhan Doi EXP", "Nhan doi kinh nghiem.", "340026:3;340027:1" },
+        { "Đền bù bảo trì", "Qua Den Bu", "Xin loi vi bao tri, mong ban thong cam.", "340028:5;340025:2;310006:20;310017:20" },
+    };
+
+    private void seedDefaultPackages(Connection c) throws Exception {
+        try (Statement q = c.createStatement(); ResultSet rs = q.executeQuery("SELECT COUNT(*) FROM admin_gift_package")) {
+            rs.next();
+            if (rs.getInt(1) > 0) return;
+        }
+        try (PreparedStatement ps = c.prepareStatement(
+                "INSERT IGNORE INTO admin_gift_package (name,title,content,items_spec) VALUES (?,?,?,?)")) {
+            for (String[] p : DEFAULT_PACKAGES) {
+                for (int i = 0; i < 4; i++) ps.setString(i + 1, p[i]);
+                ps.executeUpdate();
+            }
         }
     }
 
@@ -1144,7 +1258,8 @@ final class GameAdminService implements HttpHandler {
         ensureAdminSchema();
         try (Connection c = gw.game(); PreparedStatement ps = c.prepareStatement(
                 "INSERT INTO game_admin_action_log (actor,action,target_user_id,detail) VALUES (?,?,?,?)")) {
-            ps.setString(1, "localhost-admin");
+            String actor = ACTOR.get();
+            ps.setString(1, truncate(actor == null ? "localhost-admin" : actor, 32));
             ps.setString(2, action);
             ps.setInt(3, userId);
             ps.setString(4, truncate(detail, 255));
@@ -1234,6 +1349,184 @@ final class GameAdminService implements HttpHandler {
         logAction("gift_package_delete", 0, "package_id=" + id);
     }
 
+    // ------------------------------------------------------------------ tang qua 1 nhan vat / toan server
+
+    private String packageOptions() throws Exception {
+        StringBuilder h = new StringBuilder("<option value=\"\">— Không dùng gói, nhập vật phẩm bên dưới —</option>");
+        for (GiftPackage gift : loadPackages()) {
+            h.append("<option value=\"").append(gift.id).append("\">").append(escape(gift.name))
+                    .append(" — ").append(escape(truncate(describeSpec(gift.itemsSpec), 140))).append("</option>");
+        }
+        return h.toString();
+    }
+
+    private String giftFields() throws Exception {
+        return "<label>Gói quà có sẵn (tùy chọn)</label><select name=\"package_id\">" + packageOptions() + "</select>"
+                + "<label>Vật phẩm <small>mã:số_lượng; tối đa 10 loại, vd 340001:2;340002:1</small></label>"
+                + "<input name=\"items_spec\" maxlength=\"1000\" placeholder=\"340001:2;340002:1\">"
+                + "<label>Vàng (0 - " + MAX_GIFT_GOLD + ")</label><input name=\"gold\" type=\"number\" min=\"0\" max=\"" + MAX_GIFT_GOLD + "\" value=\"0\">"
+                + "<label>Điểm (0 - " + MAX_GIFT_POINTS + ")</label><input name=\"points\" type=\"number\" min=\"0\" max=\"" + MAX_GIFT_POINTS + "\" value=\"0\">"
+                + "<label>Tiêu đề thư <small>(để trống = Qua tang Admin)</small></label><input name=\"title\" maxlength=\"20\">"
+                + "<label>Nội dung thư</label><input name=\"content\" maxlength=\"200\">";
+    }
+
+    private String giftForms(Map<String, String> query, AdminSession session) throws Exception {
+        StringBuilder h = new StringBuilder();
+        h.append("<h2>Tặng quà</h2><p>Quà đi qua <b>thư trong game</b> (người đang online nhận ngay, không cần thoát). ")
+                .append("Mỗi vật phẩm, vàng, điểm là một thư; hộp thư tối đa ").append(GameMail.MAX_MAIL)
+                .append(" thư, nhân vật không đủ chỗ sẽ bị bỏ qua (không gửi dở dang).</p>");
+        if (!inGame()) {
+            h.append(messageBox("Lưu ý: trang quản trị không chạy chung tiến trình với máy chủ game, chỉ gửi được khi game server đã tắt."));
+        }
+        h.append("<h3>Tặng cho 1 nhân vật</h3><form method=\"post\" action=\"/admin/action/gift-one\">").append(csrfInput(session))
+                .append("<label>Mã nhân vật, tên nhân vật hoặc tên tài khoản</label><input name=\"target\" maxlength=\"40\" required>")
+                .append(giftFields()).append("<button>Gửi quà</button></form>");
+
+        int minLevel = 0;
+        try { minLevel = Math.max(0, Integer.parseInt(query.getOrDefault("min_level", "0").trim())); } catch (Exception ignore) {}
+        boolean onlineOnly = "1".equals(query.get("online"));
+        h.append("<h3>Tặng toàn server</h3>")
+                .append("<form method=\"get\" action=\"/admin\" class=\"inline\"><input type=\"hidden\" name=\"page\" value=\"gifts\">")
+                .append("<label>Cấp tối thiểu <input name=\"min_level\" type=\"number\" min=\"0\" max=\"200\" value=\"").append(minLevel).append("\"></label> ")
+                .append("<label><input type=\"checkbox\" name=\"online\" value=\"1\"").append(onlineOnly ? " checked" : "")
+                .append("> Chỉ người đang online</label> <button class=\"secondary\">Đếm người nhận</button></form>");
+        if (query.containsKey("min_level")) {
+            h.append("<p>Sẽ gửi cho <b>").append(allRecipients(minLevel, onlineOnly).size())
+                    .append("</b> nhân vật (không tính bot).</p>");
+        }
+        h.append("<form method=\"post\" action=\"/admin/action/gift-all\">").append(csrfInput(session))
+                .append("<label>Cấp tối thiểu</label><input name=\"min_level\" type=\"number\" min=\"0\" max=\"200\" value=\"").append(minLevel).append("\">")
+                .append("<label><input type=\"checkbox\" name=\"online\" value=\"1\"").append(onlineOnly ? " checked" : "")
+                .append("> Chỉ người đang online</label>")
+                .append(giftFields())
+                .append("<label><input type=\"checkbox\" name=\"announce\" value=\"1\" checked> Thông báo trên kênh hệ thống cho người đang online</label>")
+                .append("<label>Gõ <code>TANG TOAN SERVER</code> để xác nhận</label><input name=\"confirm\" maxlength=\"30\" required autocomplete=\"off\">")
+                .append("<button>Gửi cho toàn server</button></form>");
+        return h.toString();
+    }
+
+    /** Doc qua tu form: goi + vat pham tu nhap (gop), vang, diem, tieu de, noi dung. */
+    private static final class GiftSpec {
+        List<GiftItem> items = new ArrayList<GiftItem>();
+        int gold, points;
+        String title, content, summary;
+    }
+
+    private GiftSpec readGiftSpec(Map<String, String> form) throws Exception {
+        GiftSpec g = new GiftSpec();
+        StringBuilder spec = new StringBuilder();
+        String pkgId = form.getOrDefault("package_id", "").trim();
+        GiftPackage pkg = null;
+        if (!pkgId.isEmpty()) {
+            pkg = findPackage(parseId(pkgId, "Mã gói không hợp lệ."));
+            if (pkg == null) throw new AdminException(404, "Không tìm thấy gói quà.");
+            spec.append(pkg.itemsSpec);
+        }
+        String extra = form.getOrDefault("items_spec", "").trim();
+        if (!extra.isEmpty()) {
+            if (spec.length() > 0) spec.append(';');
+            spec.append(extra);
+        }
+        if (spec.length() > 0) g.items = parseItems(spec.toString(), true);
+        g.gold = parseRange(form.getOrDefault("gold", "0").trim().isEmpty() ? "0" : form.get("gold"), 0, MAX_GIFT_GOLD, "Vàng không hợp lệ.");
+        g.points = parseRange(form.getOrDefault("points", "0").trim().isEmpty() ? "0" : form.get("points"), 0, MAX_GIFT_POINTS, "Điểm không hợp lệ.");
+        if (g.items.isEmpty() && g.gold == 0 && g.points == 0) throw new AdminException(400, "Chưa chọn quà (gói, vật phẩm, vàng hoặc điểm).");
+        String title = form.getOrDefault("title", "").trim();
+        String content = form.getOrDefault("content", "").trim();
+        g.title = truncate(title.isEmpty() ? (pkg != null ? pkg.title : "Qua tang Admin") : title, 20);
+        g.content = truncate(content.isEmpty() ? (pkg != null ? pkg.content : "Qua tang tu Admin, chuc ban choi vui!") : content, 200);
+        g.summary = "items=" + formatItems(g.items) + ";gold=" + g.gold + ";points=" + g.points;
+        return g;
+    }
+
+    /** Tim nhan vat theo ma nhan vat (so), ten nhan vat, hoac ten tai khoan (tai khoan chi co 1 nhan vat). */
+    private PlayerRow resolveTarget(String raw) throws Exception {
+        String t = raw == null ? "" : raw.trim();
+        if (t.isEmpty()) throw new AdminException(400, "Hãy nhập mã nhân vật, tên nhân vật hoặc tên tài khoản.");
+        if (t.matches("\\d{1,9}")) {
+            PlayerRow p = findPlayer(Integer.parseInt(t));
+            if (p != null) return p;
+        }
+        String base = "SELECT a.account_id,a.username,a.game_point_amount,a.ban,p.user_id,p.nickname,p.lvl,p.exp,p.money,p.where_id,p.last_login_time,p.last_logout_time,p.bag_size "
+                + "FROM " + db("account_db", "xj_account") + ".account a JOIN "
+                + db("game_db", "xj_gameserver_9") + ".player p ON p.account_id=a.account_id WHERE ";
+        for (String where : new String[] { "p.nickname=?", "a.username=?" }) {
+            List<PlayerRow> rows = new ArrayList<PlayerRow>();
+            try (Connection c = gw.acc(); PreparedStatement ps = c.prepareStatement(base + where + " ORDER BY p.user_id LIMIT 5")) {
+                ps.setString(1, t);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) rows.add(playerRow(rs));
+                }
+            }
+            if (rows.size() == 1) return rows.get(0);
+            if (rows.size() > 1) {
+                StringBuilder ids = new StringBuilder();
+                for (PlayerRow r : rows) ids.append(ids.length() > 0 ? ", " : "").append(r.nickname).append(" #").append(r.userId);
+                throw new AdminException(400, "Tài khoản có nhiều nhân vật, hãy nhập mã nhân vật: " + ids + ".");
+            }
+        }
+        throw new AdminException(404, "Không tìm thấy nhân vật \"" + t + "\".");
+    }
+
+    private String giftOne(Map<String, String> form) throws Exception {
+        PlayerRow p = resolveTarget(form.get("target"));
+        GiftSpec g = readGiftSpec(form);
+        String err = deliver(p.userId, p.nickname, g.title, g.content, g.items, g.gold, g.points);
+        if (err != null) throw new AdminException(409, "Không gửi được cho " + p.nickname + ": " + err + ".");
+        logAction("gift_one", p.userId, g.summary);
+        return "Đã gửi quà cho " + p.nickname + " (#" + p.userId + ").";
+    }
+
+    /** Nhan vat that (khong phai bot), cap >= minLevel, tuy chon chi nguoi dang online. {user_id, nickname} */
+    private List<String[]> allRecipients(int minLevel, boolean onlineOnly) throws Exception {
+        List<String[]> out = new ArrayList<String[]>();
+        String sql = "SELECT user_id,nickname FROM player WHERE lvl>=? "
+                + "AND user_id NOT IN (SELECT user_id FROM bot_player) "
+                + (onlineOnly ? "AND last_login_time IS NOT NULL AND (last_logout_time IS NULL OR last_login_time>last_logout_time) " : "")
+                + "ORDER BY user_id";
+        try (Connection c = gw.game(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, minLevel);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) out.add(new String[] { String.valueOf(rs.getInt(1)), rs.getString(2) });
+            }
+        }
+        return out;
+    }
+
+    private String giftAll(Map<String, String> form) throws Exception {
+        if (!"TANG TOAN SERVER".equals(form.getOrDefault("confirm", "").trim().toUpperCase(Locale.ROOT))) {
+            throw new AdminException(400, "Chưa gõ đúng TANG TOAN SERVER để xác nhận.");
+        }
+        int minLevel = parseRange(form.getOrDefault("min_level", "0").trim().isEmpty() ? "0" : form.get("min_level"), 0, 200, "Cấp tối thiểu không hợp lệ.");
+        boolean onlineOnly = "1".equals(form.get("online"));
+        GiftSpec g = readGiftSpec(form);
+        List<String[]> list = allRecipients(minLevel, onlineOnly);
+        int ok = 0;
+        StringBuilder skipped = new StringBuilder();
+        int skippedCount = 0;
+        for (String[] r : list) {
+            int uid = Integer.parseInt(r[0]);
+            String err;
+            try {
+                err = deliver(uid, r[1], g.title, g.content, g.items, g.gold, g.points);
+            } catch (Exception e) {
+                err = e.getMessage();
+            }
+            if (err == null) ok++;
+            else {
+                skippedCount++;
+                if (skipped.length() < 400) skipped.append(r[1]).append(" #").append(uid).append(" (").append(err).append("); ");
+            }
+        }
+        if (ok > 0 && "1".equals(form.get("announce")) && inGame()) {
+            GameMail.broadcast("Admin vừa gửi quà cho toàn server, hãy vào hộp thư để nhận!");
+        }
+        logAction("gift_all", 0, "ok=" + ok + ";skip=" + skippedCount + ";min_lv=" + minLevel + ";online=" + onlineOnly + ";" + g.summary);
+        if (skippedCount > 0) logAction("gift_all_skip", 0, skipped.toString());
+        return "Đã gửi quà cho " + ok + "/" + list.size() + " nhân vật."
+                + (skippedCount > 0 ? " Bỏ qua " + skippedCount + ": " + skipped : "");
+    }
+
     private void sendGift(Map<String, String> form) throws Exception {
         int userId = parseId(form.get("user_id"), "Mã nhân vật không hợp lệ.");
         int packageId = parseId(form.get("package_id"), "Mã gói không hợp lệ.");
@@ -1250,7 +1543,7 @@ final class GameAdminService implements HttpHandler {
     }
 
     private int sendCatalogItem(Map<String, String> form) throws Exception {
-        PlayerRow player = requireOfflinePlayer(form);
+        PlayerRow player = requirePlayer(form);
         int itemId = parseId(form.get("item_id"), "Mã vật phẩm không hợp lệ.");
         int count = parseId(form.get("count"), "Số lượng vật phẩm không hợp lệ.");
         if (count > 999) throw new AdminException(400, "Mỗi vật phẩm tối đa 999 đơn vị.");
@@ -1532,6 +1825,13 @@ final class GameAdminService implements HttpHandler {
         return userId;
     }
 
+    /** Gui qua thu: nhan vat online van nhan duoc (thu di qua MailService cua game server). */
+    private PlayerRow requirePlayer(Map<String, String> form) throws Exception {
+        PlayerRow player = findPlayer(parseId(form.get("user_id"), "Mã nhân vật không hợp lệ."));
+        if (player == null) throw new AdminException(404, "Không tìm thấy nhân vật.");
+        return player;
+    }
+
     private PlayerRow requireOfflinePlayer(Map<String, String> form) throws Exception {
         int userId = parseId(form.get("user_id"), "Mã nhân vật không hợp lệ.");
         PlayerRow player = findPlayer(userId);
@@ -1600,6 +1900,76 @@ final class GameAdminService implements HttpHandler {
     }
 
     private void sendMailRows(int userId, String nickname, GiftPackage gift, List<GiftItem> items) throws Exception {
+        String err = deliver(userId, nickname, gift.title, gift.content, items, 0, 0);
+        if (err != null) throw new AdminException(409, err);
+    }
+
+    private static final int MAX_GIFT_GOLD = 100000000;
+    private static final int MAX_GIFT_POINTS = 1000000;
+
+    /** Gateway dang chay ben trong game server (nhung qua BotServiceImpl) va game server da nap xong. */
+    private boolean inGame() {
+        try {
+            Class.forName("hero.npc.function.system.postbox.MailService");
+            return GameMail.ready();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private int mailCount(int userId) throws Exception {
+        try (Connection c = gw.game(); PreparedStatement ps = c.prepareStatement("SELECT COUNT(*) FROM mail WHERE receiver_uid=?")) {
+            ps.setInt(1, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
+            }
+        }
+    }
+
+    /**
+     * Gui 1 bo qua (vat pham + vang + diem) cho 1 nhan vat qua thu trong game. Tra ve null = da gui, nguoc lai ly do.
+     * Kiem tra cho trong hop thu truoc (30 thu) de khong gui nua chung.
+     */
+    private String deliver(int userId, String nickname, String title, String content,
+                           List<GiftItem> items, int gold, int points) throws Exception {
+        if (nickname == null || nickname.isEmpty() || nickname.length() > 12) return "tên nhân vật dài hơn 12 ký tự";
+        Map<Integer, GearEntry> gear = loadGearCatalog();
+        int need = (gold > 0 ? 1 : 0) + (points > 0 ? 1 : 0);
+        for (GiftItem it : items) need += gear.containsKey(it.id) ? it.count : 1;
+        if (need == 0) return "không có gì để gửi";
+        int free = GameMail.MAX_MAIL - mailCount(userId);
+        if (need > free) return "hộp thư còn " + Math.max(0, free) + " chỗ, cần " + need;
+        if (inGame()) {
+            String err = null;
+            for (GiftItem it : items) {
+                err = GameMail.sendGoods(userId, nickname, it.id, it.count, title, content);
+                if (err != null) break;
+            }
+            if (err == null && gold > 0) err = GameMail.sendValue(userId, nickname, (byte) 0, gold, title, content);
+            if (err == null && points > 0) err = GameMail.sendValue(userId, nickname, (byte) 1, points, title, content);
+            GameMail.notifyOnline(userId);
+            return err;
+        }
+        if (socketOpen(gw.c("game_socket_port", "6751"))) {
+            return "máy chủ game đang chạy ở tiến trình khác; ghi thẳng DB sẽ trùng mã thư. Hãy bật embedded_login hoặc tắt game server rồi gửi";
+        }
+        for (GiftItem it : items) {
+            if (gear.containsKey(it.id)) return "khi game server tắt chỉ gửi được vật phẩm thường, không gửi trang bị " + it.id;
+        }
+        GiftPackage gift = new GiftPackage();
+        gift.title = title;
+        gift.content = content;
+        sendMailRowsSql(userId, nickname, gift, items, gold, points);
+        return null;
+    }
+
+    /** Chi dung khi game server TAT (MailService doc MAX(mail_id) luc khoi dong nen khong trung ma). */
+    private void sendMailRowsSql(int userId, String nickname, GiftPackage gift, List<GiftItem> items, int gold, int points) throws Exception {
+        List<int[]> rows = new ArrayList<int[]>();   // {type, money, point, goods, number}
+        for (GiftItem it : items) rows.add(new int[] { 2, 0, 0, it.id, it.count });
+        if (gold > 0) rows.add(new int[] { 0, gold, 0, 0, 0 });
+        if (points > 0) rows.add(new int[] { 1, 0, points, 0, 0 });
         try (Connection c = gw.game(); Statement lock = c.createStatement()) {
             boolean locked = false;
             try {
@@ -1610,28 +1980,28 @@ final class GameAdminService implements HttpHandler {
                     rs.next();
                     lastId = rs.getInt(1);
                 }
-                if ((long) lastId + items.size() > Integer.MAX_VALUE) {
+                if ((long) lastId + rows.size() > Integer.MAX_VALUE) {
                     throw new AdminException(409, "Không còn mã thư khả dụng.");
                 }
                 StringBuilder sql = new StringBuilder("INSERT INTO mail "
                         + "(mail_id,receiver_uid,receiver,sender,type,money,freight_point,goods_id,number,content,title,read_finish,social) VALUES ");
-                for (int i = 0; i < items.size(); i++) {
+                for (int i = 0; i < rows.size(); i++) {
                     if (i > 0) sql.append(",");
                     sql.append("(?,?,?,?,?,?,?,?,?,?,?,?,?)");
                 }
                 try (PreparedStatement ps = c.prepareStatement(sql.toString())) {
                     int index = 1;
-                    for (int i = 0; i < items.size(); i++) {
-                        GiftItem item = items.get(i);
+                    for (int i = 0; i < rows.size(); i++) {
+                        int[] r = rows.get(i);
                         ps.setInt(index++, lastId + i + 1);
                         ps.setInt(index++, userId);
                         ps.setString(index++, nickname);
                         ps.setString(index++, "Admin");
-                        ps.setInt(index++, 0);
-                        ps.setInt(index++, 0);
-                        ps.setInt(index++, 0);
-                        ps.setInt(index++, item.id);
-                        ps.setInt(index++, item.count);
+                        ps.setInt(index++, r[0]);   // 0 vang, 1 diem, 2 vat pham (truoc day ghi 0 -> mat vat pham)
+                        ps.setInt(index++, r[1]);
+                        ps.setInt(index++, r[2]);
+                        ps.setInt(index++, r[3]);
+                        ps.setInt(index++, r[4]);
                         ps.setString(index++, gift.content);
                         ps.setString(index++, gift.title);
                         ps.setInt(index++, 0);
@@ -2036,15 +2406,18 @@ final class GameAdminService implements HttpHandler {
         String host = ex.getRequestHeaders().getFirst("Host");
         if (host == null) return false;
         int port = ex.getLocalAddress().getPort();
-        return host.equalsIgnoreCase("127.0.0.1:" + port) || host.equalsIgnoreCase("localhost:" + port);
+        return host.equalsIgnoreCase("127.0.0.1:" + port) || host.equalsIgnoreCase("localhost:" + port)
+                || viaPublicHost(ex);
     }
 
     private boolean sameOrigin(HttpExchange ex) {
         String origin = ex.getRequestHeaders().getFirst("Origin");
         if (origin == null) return true;
         int port = ex.getLocalAddress().getPort();
+        String ph = publicHost();
         return origin.equalsIgnoreCase("http://127.0.0.1:" + port)
-                || origin.equalsIgnoreCase("http://localhost:" + port);
+                || origin.equalsIgnoreCase("http://localhost:" + port)
+                || (!ph.isEmpty() && viaPublicHost(ex) && origin.equalsIgnoreCase("https://" + ph));
     }
 
     private boolean constantTimeEquals(String supplied, String expected) throws Exception {

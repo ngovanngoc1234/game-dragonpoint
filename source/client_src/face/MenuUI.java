@@ -3496,6 +3496,8 @@ public class MenuUI implements UIbase {
   }
 
   public void RecvRankValue() {
+    this.rkScroll = 0;
+    this.rkVel = 0;
     if (Param.getInstance().Tab_Name != null && Param.getInstance().Member_List != null) {
       this.shtMenuMoveLength = (short) Param.getInstance().Member_List.size();
       int backH = Macro.SCREEN_HEIGHT - 38 - 31 - 12 - Macro.FONTHEIGHT + 4;
@@ -3533,12 +3535,71 @@ public class MenuUI implements UIbase {
       DrawBase.drawString(Param.getInstance().Tab_Name[3], 12 + this.rankingShowW + this.nameShowW + this.occShowW + this.valueShow, 41, 16762434, 24);
     }
     if (Param.getInstance().Member_List != null) {
-      this.drawOption(g, this.bytMenuState, Param.getInstance().Member_List, (short) 12, (short)(_fonty + 1), this.shtOneMenuMove, this.shtOneMenuRoll, this.bytWordMaxH);
+      if (UiSkin.enabled()) {
+        this.drawRankSmooth(g, _fonty + 1);
+      } else {
+        this.drawOption(g, this.bytMenuState, Param.getInstance().Member_List, (short) 12, (short)(_fonty + 1), this.shtOneMenuMove, this.shtOneMenuRoll, this.bytWordMaxH);
+      }
     }
     if (UiSkin.enabled()) {
       // cham thang vao dong de thao tac: bo nut Thao Tac, chi giu dau X
       int[] c = UiSkin.closeSpot();
       DCanvas.closeOnly(c[0], c[1], c[2]);
+    }
+  }
+
+  // ---- APK: bang xep hang cuon muot theo ngon tay (theo diem anh, co quan tinh) ----
+  private int rkScroll, rkStart, rkTop, rkVisH;
+  private float rkVel;
+  private int rkLastDY;
+  private boolean rkDrag;
+
+  private void drawRankSmooth(Graphics g, int top) {
+    java.util.Vector v = Param.getInstance().Member_List;
+    int rowH = Macro.FONTHEIGHT;
+    int visH = this.bytWordMaxH * rowH;
+    this.rkTop = top;
+    this.rkVisH = visH;
+    int maxS = Math.max(0, v.size() * rowH - visH);
+    int y0 = DCanvas.dragY0();
+    if (DCanvas.isDown() && y0 >= top && y0 <= top + visH) {
+      int dy = DCanvas.dragY() - y0;
+      if (!this.rkDrag) {
+        this.rkDrag = true;
+        this.rkStart = this.rkScroll;
+        this.rkLastDY = dy;
+        this.rkVel = 0;
+      }
+      this.rkVel = this.rkVel * 0.5f + (this.rkLastDY - dy) * 0.5f;
+      this.rkLastDY = dy;
+      this.rkScroll = this.rkStart - dy;
+    } else {
+      this.rkDrag = false;
+      if (Math.abs(this.rkVel) > 0.5f) {
+        this.rkScroll += (int) this.rkVel;
+        this.rkVel *= 0.92f;
+      } else {
+        this.rkVel = 0;
+      }
+    }
+    if (this.rkScroll < 0) { this.rkScroll = 0; this.rkVel = 0; }
+    if (this.rkScroll > maxS) { this.rkScroll = maxS; this.rkVel = 0; }
+    int cx = g.getClipX(), cy = g.getClipY(), cw = g.getClipWidth(), ch = g.getClipHeight();
+    g.setClip(8, top, Macro.SCREEN_WIDTH - 16, visH);
+    int sel = this.getOneMove();
+    int first = this.rkScroll / rowH, last = Math.min(v.size() - 1, (this.rkScroll + visH) / rowH);
+    for (int k = first; k <= last; k++) {
+      int y = top + k * rowH - this.rkScroll;
+      if (y < top - rowH / 2 || y + rowH > top + visH + rowH / 2) continue;   // chu ve de len tieu de / day khung
+      if (k == sel) UiSkin.glass(10, y, Macro.SCREEN_WIDTH - 22, rowH, 0xC9A45C, 110);
+      this.drawRankMemberList(g, (TeamObject) v.elementAt(k), (short) 12, (short) y, (short) k, (short) sel);
+    }
+    g.setClip(cx, cy, cw, ch);
+    // thanh vi tri mong ben phai
+    if (maxS > 0) {
+      int bh = Math.max(20, visH * visH / (v.size() * rowH));
+      int by = top + (visH - bh) * this.rkScroll / maxS;
+      UiSkin.glass(Macro.SCREEN_WIDTH - 14, by, 3, bh, 0xC9A45C, 160);
     }
   }
 
@@ -4663,7 +4724,7 @@ public class MenuUI implements UIbase {
         if (DCanvas.getInstance().blnIsTouch && this.bytTwoMenuState == 0 && UiSkin.enabled()) {
           // keo len/xuong de cuon moi danh sach (thay mui ten), vuot ngang de doi tab
           int st = DCanvas.dragSteps(Macro.FONTHEIGHT + 4);
-          if ((this.bytMenuState == -51 || this.bytMenuState == 34) && this.shtMenuMoveLength <= this.bytWordMaxH) st = 0;   // ca danh sach da hien du: keo khong nhay dong chon
+          if ((this.bytMenuState == -51 || this.bytMenuState == 34) && (this.shtMenuMoveLength <= this.bytWordMaxH || this.bytMenuState == -51)) st = 0;   // xep hang: cuon muot rieng (drawRankSmooth)   // ca danh sach da hien du: keo khong nhay dong chon
           for (; st > 0; st--) this.keyDwonEvent();
           for (; st < 0; st++) this.keyUpEvent();
           int sw = DCanvas.takeSwipe();
@@ -6130,6 +6191,17 @@ public class MenuUI implements UIbase {
           }
           break;
         case - 51 : case 34:
+          if (this.bytMenuState == -51 && UiSkin.enabled() && Param.getInstance().Member_List != null && this.rkVisH > 0) {
+            if (DCanvas.getInstance().IsPointerDown(12, this.rkTop, Macro.SCREEN_WIDTH - 24, this.rkVisH)) {
+              int k = (DCanvas.getInstance().CurPressedY - this.rkTop + this.rkScroll) / Macro.FONTHEIGHT;
+              if (k >= 0 && k < Param.getInstance().Member_List.size()) {
+                this.shtOneMenuRoll = 0;
+                this.shtOneMenuMove = (short) k;
+                this.keyLeftSoftEvent();
+              }
+            }
+            break;
+          }
           pressX = 38 + Macro.FONTHEIGHT + 5;
           _index = (short)((this.shtMenuMoveLength > this.bytWordMaxH ? this.bytWordMaxH: this.shtMenuMoveLength) * Macro.FONTHEIGHT);
           if (DCanvas.getInstance().IsPointerDown(12, pressX, StringManager.getNewLineW(), _index - 2)) {

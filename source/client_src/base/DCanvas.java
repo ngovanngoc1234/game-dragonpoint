@@ -451,6 +451,7 @@ public class DCanvas extends Canvas implements Runnable {
   public static int dragX0() { return dsX0; }
   public static int dragY0() { return dsY0; }
   public static int dragX() { return dsX; }
+  public static int dragY() { return dsY; }
 
   /** Lan vuot ngang vua xong: 1 = sang tab sau (vuot trai), -1 = tab truoc, 0 = khong. */
   public static int takeSwipe() {

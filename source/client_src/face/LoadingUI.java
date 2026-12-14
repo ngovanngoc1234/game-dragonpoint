@@ -100,25 +100,30 @@ public class LoadingUI implements UIbase {
         // logo nho o tren
         int lh = Math.min(H * 36 / 100, W * 2 / 7 * 1110 / 1000), lw = lh * 1000 / 1110;
         if (!art) common.UiSkin.part("logo", ox + ((W - lw) >> 1), oy + 6, lw, lh);
-        // tien do: con hac bay tu phai sang trai theo % tai (khong con so %)
+        // tien do: thanh chay % (kieu anh mau): chu trai, % vang phai, vach manh, dau sang chay theo
         int pct = Math.max(0, Math.min(100, this.intSpeed));
-        int trackL = ox + W / 6, trackR = ox + W - W / 6;
-        int ty = oy + H * (art ? 74 : 70) / 100;
         long t = System.currentTimeMillis();
-        // vet bay: cham mo phia sau con hac
-        int hx = trackR - (trackR - trackL) * pct / 100;
-        for (int x = trackR; x > hx + 24; x -= 18) {
-            common.UiSkin.glass(x - 2, ty - 2, 4, 4, 0xFFFFFF, 150);
-        }
-        if (this.crane != null) {
-            int bob = (int) ((t / 120) % 8);
-            bob = bob < 4 ? bob : 8 - bob;   // nhap nho len xuong
-            // sprite neo goc phai duoi (giong man dang nhap): dat sao cho than hac o hx
-            this.crane.drawAnimation(g, hx + this.craneDX, ty + this.craneDY - bob);
-        }
+        int fhh = Macro.FONTHEIGHT;
+        int bx = ox + W / 5, bw = W - 2 * (W / 5);
+        int by = oy + H * 86 / 100;
         String dots = ((t / 400) % 4 == 0) ? "" : ((t / 400) % 4 == 1) ? "." : ((t / 400) % 4 == 2) ? ".." : "...";
-        common.UiSkin.centerText("Đang tải" + dots, ox, ty + (art ? 56 : 72), W, Macro.FONTHEIGHT, 0xFFFFFF);
-        this.drawTipModern(ox, W, ty + (art ? 60 : 76) + Macro.FONTHEIGHT);
+        String lab = "Đang tải dữ liệu" + dots;
+        DrawBase.drawString(lab, bx, by - fhh - 6, 0xE8DCC8, 20);
+        String ps = pct + "%";
+        DrawBase.drawString(ps, bx + bw, by - fhh - 6, 0xE0B050, 24);
+        common.UiSkin.glass(bx, by, bw, 2, 0xC9A45C, 110);                 // vach nen
+        int fx = bw * pct / 100;
+        common.UiSkin.glass(bx, by - 1, fx, 4, 0xD8442A, 230);              // phan da tai
+        common.UiSkin.glass(bx, by, fx, 1, 0xFF9A6A, 200);
+        // diem sang o dau thanh
+        int gx = bx + fx;
+        common.UiSkin.glass(gx - 9, by - 7, 18, 16, 0xFF7040, 60);
+        common.UiSkin.glass(gx - 5, by - 4, 10, 10, 0xFFB080, 140);
+        common.UiSkin.glass(gx - 2, by - 2, 4, 6, 0xFFFFFF, 230);
+        // hat thoi vang 2 dau
+        common.UiSkin.glass(bx - 8, by - 2, 5, 5, 0xE0B050, 230);
+        common.UiSkin.glass(bx + bw + 3, by - 2, 5, 5, 0xE0B050, 230);
+        this.drawTipModern(ox, W, by + 12);
         // mo dan tu den trong 300ms dau (noi tiep man chon nhan vat, khong giat)
         long a = t - this.openAt;
         if (a < 300) {

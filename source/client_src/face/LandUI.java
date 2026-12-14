@@ -547,7 +547,7 @@ public class LandUI implements UIbase {
   private void drawSplash() {
     int colour = 4574703;
     DrawBase.fillRect(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, colour);
-    if (common.UiSkin.enabled() && common.UiSkin.scene(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT)) {
+    if (false && common.UiSkin.enabled() && common.UiSkin.scene(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT)) {   // Rubi: giu man dang nhap cu
       // nen anh canh (co san chu DragonPoint Ruby goc trai): bo dao bay, may, hac, logo rong hoat hinh
       if (this.landState == 1 && (System.currentTimeMillis() / 600) % 3 != 0) {
         common.UiSkin.centerText("Chạm màn hình để bắt đầu", 0, Macro.SCREEN_HEIGHT - Macro.FONTHEIGHT - 24, Macro.SCREEN_WIDTH, Macro.FONTHEIGHT, 0xFFE08A);

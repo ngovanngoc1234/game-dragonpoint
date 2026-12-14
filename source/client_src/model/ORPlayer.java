@@ -685,8 +685,6 @@ public class ORPlayer extends ORole implements IRoleDefine {
             if (sprite != null && sprite.getAnimation() != -1) {
               if (partsId == ROLE_EFFECT_SKILL_UP_LAYER || partsId == ROLE_EFFECT_SKILL_DOWN_LAYER) {
                 ORole.drawFx(g, sprite, xoff, yoff);   // hieu ung ky nang nguoi choi: phong cho ro
-              } else if (partsId == 9) {
-                this.drawWeaponFx(g, sprite, xoff, yoff);   // Rubi: vong sang vu khi dat giua than
               } else {
                 sprite.drawAnimation(g, xoff, yoff);
               }
@@ -712,7 +710,7 @@ public class ORPlayer extends ORole implements IRoleDefine {
         while (enumSprite.hasMoreElements()) {
           sprite = (QSprite) enumSprite.nextElement();
           if (sprite != null && sprite.getAnimation() != -1) {
-            this.drawWeaponFx(g, sprite, xoff, yoff);
+            sprite.drawAnimation(g, xoff, yoff);
           }
         }
       }
@@ -726,24 +724,6 @@ public class ORPlayer extends ORole implements IRoleDefine {
       }
     default:
     }
-  }
-
-  /** Hieu ung phat sang vu khi (lop 9): dich cho tam hieu ung trung tam than (lop giap 2), khong lech theo tay cam. */
-  private void drawWeaponFx(Graphics g, QSprite fx, int xoff, int yoff) {
-    int[] fc = fx.frameCenter();
-    int[] bc = null;
-    Hashtable body = (Hashtable) this.s_htRoleParts.get(new Integer(2));
-    if (body != null) {
-      for (Enumeration e = body.elements(); e.hasMoreElements() && bc == null;) {
-        QSprite b = (QSprite) e.nextElement();
-        if (b != null && b.getAnimation() != -1) bc = b.frameCenter();
-      }
-    }
-    if (fc == null || bc == null) {
-      fx.drawAnimation(g, xoff, yoff);
-      return;
-    }
-    fx.drawAnimation(g, xoff + bc[0] - fc[0], yoff + bc[1] - fc[1]);
   }
 
   public void update() {

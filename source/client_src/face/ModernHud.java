@@ -42,8 +42,7 @@ public final class ModernHud {
   /** So o ky nang quanh nut danh (lay tu thanh phim tat Q W E R ...). */
   public static final int PAD_SKILLS = 5;
   public static final int F_TOGGLE_TOP = 301, F_TOGGLE_BOT = 302;
-  public static final int F_DODGE = 303;
-  public static final int F_RIDE = 304;         // Rubi: cuoi / xuong thu cuoi (canh duoi vien)        // nut ne: lui nhanh nguoc huong dang nhin
+  public static final int F_DODGE = 303;        // nut ne: lui nhanh nguoc huong dang nhin
   /**
    * Neo cho nut xac nhan (v) / huy (x) tren dien thoai (toa do man hinh, cap nhat moi khung): dat 2 nut canh nhau,
    * mep phai = padRightX, mep duoi = padTopY, duong kinh goi y = padUnit. padTopY < 0: chua co cum ky nang.
@@ -564,13 +563,6 @@ public final class ModernHud {
     for (int i = 0; i < n; i++) {
       padSlot(g, ui, i, sx0 + PAD_POS[i][0] * k1000 / 1000, sy0 + PAD_POS[i][1] * k1000 / 1000, r, s);
     }
-    // nut Cuoi / Xuong: tron nho sat canh duoi, ben trai o phu 7
-    if (ORPMe.ME != null) {
-      if (ORPMe.ME.intPetId != 0) rideId = ORPMe.ME.intPetId;
-      boolean riding = ORPMe.ME.blnSelectedRide || ORPMe.ME.intPetId != 0;
-      int rr = Math.max(16, r * 4 / 5);
-      padSmall(g, sx0 - 205 * k1000 / 1000, sy0 + 62 * k1000 / 1000, rr, riding ? "Xuống" : "Cưỡi", null, F_RIDE);
-    }
     // nhom nut nho (muc tieu / xac nhan / huy - phan ve rieng) dat o goc phai, sat mep, ngay tren cum:
     // duoi bang nhiem vu neu du cho, khong thi canh trai bang nhiem vu. Khong de gi giua man choi.
     int unit = Math.max(18, A * 2 / 3);
@@ -599,47 +591,6 @@ public final class ModernHud {
   private static int[][] pickBtn = new int[40][5];
   private static int pickBtnCount = 0;
   private static int pickX, pickY, pickW, pickH;
-
-  /** Thu cuoi gan nhat (de cuoi lai sau khi xuong). */
-  private static int rideId;
-
-  /** Tim thu cuoi trong danh sach Tran Thu (uu tien con da truong thanh - giai doan 2). */
-  private static int findMount() {
-    ORPMe me = ORPMe.ME;
-    if (me == null) return 0;
-    int any = 0;
-    java.util.Hashtable[] lists = { me.hPackagePet, base.Param.getInstance().hPackage };
-    for (int k = 0; k < lists.length; ++k) {
-      if (lists[k] == null) continue;
-      for (java.util.Enumeration e = lists[k].elements(); e.hasMoreElements();) {
-        Object o = e.nextElement();
-        if (!(o instanceof model.PackageObject)) continue;
-        model.PackageObject p = (model.PackageObject) o;
-        if (p.petKey <= 0) continue;   // ma thu cuoi that la petKey (khong phai value = diem nuoi)
-        if (p.shtStage == 2) return p.petKey;
-        if (any == 0) any = p.petKey;
-      }
-    }
-    return any;
-  }
-
-  /** Cuoi / xuong thu cuoi: giong Trieu hoan / Thu hoi trong Tran Thu. */
-  private static void toggleRide() {
-    ORPMe me = ORPMe.ME;
-    if (me == null) return;
-    // ma Tran Thu tren may chu danh so theo tung nhan vat tu 1 (bang pet.pet_id); danh sach tui Tran Thu co the rong
-    int id = rideId != 0 ? rideId : findMount();
-    if (id == 0) id = 1;
-    rideId = id;
-    if (me.blnSelectedRide || me.intPetId != 0) {
-      me.delPet();
-      me.intPetId = 0;
-      network.NetSend.getInstance().sendPetHandle((byte) 3, id);   // may chu: hidePet + xuong thu cuoi
-      return;
-    }
-    me.intPetId = id;
-    network.NetSend.getInstance().sendPetHandle((byte) 2, id);     // may chu: showPet + hieu ung cuoi
-  }
 
   public static boolean pickerOpen() {
     return pickSlot >= 0;
@@ -1185,8 +1136,6 @@ public final class ModernHud {
         } else if (f == F_ATTACK) {
           // danh thuong = phim OK: chua chon muc tieu thi chon quai gan nhat, da chon thi danh
           c.keyReleased(c.GAME_KEY_OK);
-        } else if (f == F_RIDE) {
-          toggleRide();
         } else if (f == F_DODGE) {
           dodge(c);
         } else if (f >= F_HOTBAR0 && f < F_HOTBAR0 + GameUI.HOTBAR_SLOTS) {

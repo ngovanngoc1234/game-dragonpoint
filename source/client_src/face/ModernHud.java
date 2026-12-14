@@ -567,7 +567,7 @@ public final class ModernHud {
     // nut Cuoi / Xuong: tron nho sat canh duoi, ben trai o phu 7
     if (ORPMe.ME != null) {
       if (ORPMe.ME.intPetId != 0) rideId = ORPMe.ME.intPetId;
-      boolean riding = ORPMe.ME.intPetId != 0;
+      boolean riding = ORPMe.ME.blnSelectedRide || ORPMe.ME.intPetId != 0;
       int rr = Math.max(16, r * 4 / 5);
       padSmall(g, sx0 - 205 * k1000 / 1000, sy0 + 62 * k1000 / 1000, rr, riding ? "Xuống" : "Cưỡi", null, F_RIDE);
     }
@@ -603,26 +603,42 @@ public final class ModernHud {
   /** Thu cuoi gan nhat (de cuoi lai sau khi xuong). */
   private static int rideId;
 
+  /** Tim thu cuoi trong danh sach Tran Thu (uu tien con da truong thanh - giai doan 2). */
+  private static int findMount() {
+    ORPMe me = ORPMe.ME;
+    if (me == null) return 0;
+    int any = 0;
+    java.util.Hashtable[] lists = { me.hPackagePet, base.Param.getInstance().hPackage };
+    for (int k = 0; k < lists.length; ++k) {
+      if (lists[k] == null) continue;
+      for (java.util.Enumeration e = lists[k].elements(); e.hasMoreElements();) {
+        Object o = e.nextElement();
+        if (!(o instanceof model.PackageObject)) continue;
+        model.PackageObject p = (model.PackageObject) o;
+        if (p.petKey <= 0) continue;   // ma thu cuoi that la petKey (khong phai value = diem nuoi)
+        if (p.shtStage == 2) return p.petKey;
+        if (any == 0) any = p.petKey;
+      }
+    }
+    return any;
+  }
+
   /** Cuoi / xuong thu cuoi: giong Trieu hoan / Thu hoi trong Tran Thu. */
   private static void toggleRide() {
     ORPMe me = ORPMe.ME;
     if (me == null) return;
-    if (me.intPetId != 0) {
-      rideId = me.intPetId;
-      int id = me.intPetId;
+    // ma Tran Thu tren may chu danh so theo tung nhan vat tu 1 (bang pet.pet_id); danh sach tui Tran Thu co the rong
+    int id = rideId != 0 ? rideId : findMount();
+    if (id == 0) id = 1;
+    rideId = id;
+    if (me.blnSelectedRide || me.intPetId != 0) {
       me.delPet();
       me.intPetId = 0;
-      MenuUI.getInstance().setPetList();
-      network.NetSend.getInstance().sendPetHandle((byte) 3, id);
+      network.NetSend.getInstance().sendPetHandle((byte) 3, id);   // may chu: hidePet + xuong thu cuoi
       return;
     }
-    if (rideId == 0) {
-      DCanvas.getInstance().addInformation("Chưa có thú cưỡi, mở Trân Thú để triệu hoán");
-      return;
-    }
-    me.intPetId = rideId;
-    MenuUI.getInstance().setPetList();
-    network.NetSend.getInstance().sendPetHandle((byte) 2, rideId);
+    me.intPetId = id;
+    network.NetSend.getInstance().sendPetHandle((byte) 2, id);     // may chu: showPet + hieu ung cuoi
   }
 
   public static boolean pickerOpen() {

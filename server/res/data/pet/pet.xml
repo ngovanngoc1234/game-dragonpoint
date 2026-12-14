@@ -46,6 +46,7 @@
     <iconID>131</iconID>
     <imageID>902</imageID>
     <animationID>902</animationID>
+    <mountFunction>110164</mountFunction>
     <fun>2</fun>
     <atk>0</atk>
     <speed>100</speed>
@@ -123,6 +124,7 @@
     <iconID>134</iconID>
     <imageID>905</imageID>
     <animationID>905</animationID>
+    <mountFunction>110162</mountFunction>
     <fun>2</fun>
     <atk>0</atk>
     <speed>100</speed>
@@ -200,6 +202,7 @@
     <iconID>132</iconID>
     <imageID>908</imageID>
     <animationID>908</animationID>
+    <mountFunction>110162</mountFunction>
     <fun>2</fun>
     <atk>0</atk>
     <speed>100</speed>
@@ -277,6 +280,7 @@
     <iconID>130</iconID>
     <imageID>923</imageID>
     <animationID>923</animationID>
+    <mountFunction>110162</mountFunction>
     <fun>2</fun>
     <atk>0</atk>
     <speed>100</speed>
@@ -354,6 +358,7 @@
     <iconID>136</iconID>
     <imageID>914</imageID>
     <animationID>914</animationID>
+    <mountFunction>110163</mountFunction>
     <fun>2</fun>
     <atk>0</atk>
     <speed>100</speed>
@@ -431,6 +436,7 @@
     <iconID>130</iconID>
     <imageID>917</imageID>
     <animationID>917</animationID>
+    <mountFunction>110162</mountFunction>
     <fun>2</fun>
     <atk>0</atk>
     <speed>100</speed>
@@ -508,6 +514,7 @@
     <iconID>166</iconID>
     <imageID>920</imageID>
     <animationID>920</animationID>
+    <mountFunction>110162</mountFunction>
     <fun>2</fun>
     <atk>0</atk>
     <speed>100</speed>
@@ -585,6 +592,7 @@
     <iconID>133</iconID>
     <imageID>923</imageID>
     <animationID>923</animationID>
+    <mountFunction>110162</mountFunction>
     <fun>2</fun>
     <atk>0</atk>
     <speed>100</speed>
@@ -664,6 +672,7 @@
     <iconID>131</iconID>
     <imageID>902</imageID>
     <animationID>902</animationID>
+    <mountFunction>110164</mountFunction>
     <fun>2</fun>
     <atk>0</atk>
     <speed>100</speed>

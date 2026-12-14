@@ -320,9 +320,9 @@ public class TwoDialogUI {
       tw = this.bytRectWidth + Macro.FONTW;
     }
     int textH = n > 0 ? n * fh : (n < 0 ? fh : Math.max(fh, this.shtRectHeight - 16));
-    int btnH = fh + 8;
+    int btnH = Math.max(fh + 8, LoginSkin.keyH());
     // vua chu: rong theo dong chu dai nhat, toi thieu du 2 nut
-    this.ynW = Math.min(Macro.SCREEN_WIDTH - 40, Math.max(tw + 56, 2 * Macro.font.stringWidth("Xác Nhận") + 120));
+    this.ynW = Math.min(Macro.SCREEN_WIDTH - 40, Math.max(tw + 56, 2 * Math.max(80, Macro.font.stringWidth("Xác nhận") + 28) + Math.max(40, Macro.SCREEN_WIDTH / 9) + 40));
     this.ynH = 20 + textH + 18 + btnH + 16;
     this.ynX = (Macro.SCREEN_WIDTH - this.ynW) >> 1;
     this.ynY = (Macro.SCREEN_HEIGHT - this.ynH) >> 1;

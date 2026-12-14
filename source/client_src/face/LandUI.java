@@ -2770,6 +2770,12 @@ public class LandUI implements UIbase {
       this.skin.drawKeyRow(_button, this.touchLabels(_button), this.skin.cardX + this.skin.cardW / 2, this.skin.cardY + this.skin.cardH - LoginSkin.keyH() - 12, close);
       return;
     }
+    if (common.UiSkin.enabled() && this.twodialog != null && this.twodialog.ynW > 0) {
+      // hop xac nhan gon: 2 nut nam trong hop, sat day hop
+      TwoDialogUI t = this.twodialog;
+      this.skin.drawKeyRow(_button, this.touchLabels(_button), t.ynX + t.ynW / 2, t.ynY + t.ynH - LoginSkin.keyH() - 10, null);
+      return;
+    }
     if (common.UiSkin.enabled() && this.twodialog == null) {
       // cac man khac (chon server, chon / tao nhan vat...): nut dat ten theo chuc nang, Tro ve = dau X tren bang tieu de
       this.skin.drawKeyRow(_button, this.touchLabels(_button), Macro.SCREEN_WIDTH / 2, Macro.SCREEN_HEIGHT - LoginSkin.keyH() - 12, common.UiSkin.closeSpot());

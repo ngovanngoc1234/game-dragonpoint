@@ -3535,6 +3535,11 @@ public class MenuUI implements UIbase {
     if (Param.getInstance().Member_List != null) {
       this.drawOption(g, this.bytMenuState, Param.getInstance().Member_List, (short) 12, (short)(_fonty + 1), this.shtOneMenuMove, this.shtOneMenuRoll, this.bytWordMaxH);
     }
+    if (UiSkin.enabled()) {
+      // cham thang vao dong de thao tac: bo nut Thao Tac, chi giu dau X
+      int[] c = UiSkin.closeSpot();
+      DCanvas.closeOnly(c[0], c[1], c[2]);
+    }
   }
 
   private void drawRankMemberList(Graphics g, TeamObject _to, short _x, short _y, short index, short _move) {
@@ -4658,6 +4663,7 @@ public class MenuUI implements UIbase {
         if (DCanvas.getInstance().blnIsTouch && this.bytTwoMenuState == 0 && UiSkin.enabled()) {
           // keo len/xuong de cuon moi danh sach (thay mui ten), vuot ngang de doi tab
           int st = DCanvas.dragSteps(Macro.FONTHEIGHT + 4);
+          if ((this.bytMenuState == -51 || this.bytMenuState == 34) && this.shtMenuMoveLength <= this.bytWordMaxH) st = 0;   // ca danh sach da hien du: keo khong nhay dong chon
           for (; st > 0; st--) this.keyDwonEvent();
           for (; st < 0; st++) this.keyUpEvent();
           int sw = DCanvas.takeSwipe();

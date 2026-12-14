@@ -2468,16 +2468,24 @@ public class MenuUI implements UIbase {
       return true;
     }
     if (this.ChooseJewel) return false;
-    if (this.bytMenuState >= 36 && this.bytMenuState <= 39 && Param.getInstance().personalPackage != null
-        && Param.getInstance().personalPackage.hitLocked()) {
+    if ((this.bytMenuState == 10 || this.bytMenuState == 36 || this.bytMenuState == 37 || this.bytMenuState == 39)
+        && Param.getInstance().personalPackage != null && Param.getInstance().personalPackage.hitLocked()) {
       Param.popupDialogInstance.setShow(false);
+      if (this.bytMenuState == 10) this.bytMoveType = 1;   // TwoDialogUI case 10: mo rong tui trang bi (56) khi dang o luoi tui
       this.setTwoRect(HandleUI.UP_BAG_ASK, 0, (short) 0, (byte) 1, 1);   // xac nhan -> sendUpdatePacket(1, tui hien tai)
       return true;
     }
     if (this.pkSortable() && this.pkSortW > 0 && UiSkin.hit(this.pkSortX, this.pkCloseY, this.pkSortW, this.pkCloseS)) {
       Param.popupDialogInstance.setShow(false);
       DCanvas.getInstance().setNetLoad(true);
-      network.NetSend.getInstance().sendFrameEquip((byte) 5, Param.getInstance().personalPackage.getCellBoxIndex(), 0);
+      // gui lenh sap xep dung tui dang mo (truoc day luon gui tui trang bi)
+      switch (this.bytMenuState) {
+      case 36: network.NetSend.getInstance().sendFrameLeechdom((byte) 5, (byte) 0, 0); break;
+      case 37: network.NetSend.getInstance().sendFrameStuff((byte) 3, (byte) 0, 0); break;
+      case 38: network.NetSend.getInstance().sendFrameTaskprop((byte) 5, (byte) 0, 0); break;
+      case 39: network.NetSend.getInstance().sendFramePeculiar((byte) 5, (byte) 0, 0, -1, (byte) 0); break;
+      default: network.NetSend.getInstance().sendFrameEquip((byte) 5, Param.getInstance().personalPackage.getCellBoxIndex(), 0);
+      }
       return true;
     }
     if (this.pkBtnW > 0 && UiSkin.hit(this.pkBtn1X, this.pkBtnY, this.pkBtnW, this.pkBtnH)) {

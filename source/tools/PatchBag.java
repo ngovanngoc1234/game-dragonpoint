@@ -45,6 +45,27 @@ public class PatchBag {
                 need(c, c.endsWith("SingleGoodsBag") ? 4 : 3);
                 write(a[1], c, out);
             }
+            // Nut Sap xep: cau "Chuc nang nay tam chua mo" -> longtinh.ext.BagSort.xxx(player) (tra ve cau thong bao)
+            String[][] sorts = {{"OperateEquipmentBag", "equipment"}, {"OperateMedicamentBag", "medicament"},
+                    {"OperateMaterialBag", "material"}, {"OperateSpecialGoodsBag", "special"}};
+            for (String[] so : sorts) {
+                String hc = "hero/item/clienthandler/" + so[0];
+                byte[] hs = z.getInputStream(z.getEntry(hc + ".class")).readAllBytes();
+                hits = 0;
+                byte[] ho = patch(hs, (m, cb, el) -> {
+                    if (el instanceof ConstantInstruction ci && ci.constantValue() instanceof String s
+                            && s.length() < 40 && s.contains("ch\u01b0a m\u1edf")) {   // "Chuc nang nay tam chua mo"
+                        hits++;
+                        cb.aload(1);
+                        cb.invokestatic(ClassDesc.of("longtinh.ext.BagSort"), so[1],
+                                MethodTypeDesc.ofDescriptor("(Lhero/player/HeroPlayer;)Ljava/lang/String;"));
+                        return true;
+                    }
+                    return false;
+                });
+                need(hc, 1);
+                write(a[1], hc, ho);
+            }
             String c = "hero/item/service/GoodsServiceImpl";
             byte[] src = z.getInputStream(z.getEntry(c + ".class")).readAllBytes();
             hits = 0;

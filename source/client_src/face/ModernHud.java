@@ -189,37 +189,62 @@ public final class ModernHud {
     } else if (ORPMe.ME.ShowEXP < 0 || ORPMe.ME.ShowNextEXP <= 0) {
       expPct = 1000;
     }
-    String lv = "Cấp " + ORPMe.ME.shtLevel + " · " + (expPct / 10) + "." + (expPct % 10) + "%";
-    UiSkin.glass(sx, sy, sw, barH, 0x000000, 150);
-    UiSkin.glass(sx, sy + barH - 2, sw * expPct / 1000, 2, 0xE0B050, 220);    // vach kinh nghiem mong
-    UiSkin.shadowText(lv, sx + ((sw - Macro.font.stringWidth(lv)) >> 1), sy, 0xFFFFFF);
-    UiSkin.statBar(sx, sy + barH + 1, sw, barH, ORPMe.ME.intHP, ORPMe.ME.intHPMax, 0x5BE38F, 0x1F9A55, "HP");
-    UiSkin.statBar(sx, sy + 2 * barH + 2, sw - barH / 2, barH, ORPMe.ME.intMP, ORPMe.ME.intMPMax, 0x63B5F5, 0x1F6FC0, "MP");
-    addBtn(sx, sy, sw, 3 * barH + 2, F_ROLE);
-    // o VIP vuong nho ben phai thanh
-    int vs = 2 * barH + 1;
-    int vx = sx + sw + 3, vy = sy + barH + 1;
-    UiSkin.glass(vx, vy, vs, vs, 0x3A2A12, 200);
-    g.setColor(0xD9A441);
-    g.drawRect(vx, vy, vs - 1, vs - 1);
-    UiSkin.part("vip", vx, vy, vs, vs);   // bo theme co khung "vip" thi phu len vien vang
-    UiSkin.text("VIP", vx + ((vs - Macro.font.stringWidth("VIP")) >> 1), vy + vs - fh - 1, 0xF2C463);
-    String vipLv = "0";
-    UiSkin.shadowText(vipLv, vx + ((vs - Macro.font.stringWidth(vipLv)) >> 1), vy, 0xFFFFFF);
-    addBtn(vx, vy, vs, vs, F_RECHARGE);
-    // luc chien ngay duoi MP: so vang, tang/giam hien +/- xanh do vai giay
-    int py = sy + 3 * barH + 3;
+    // khung nhan vat gon (kieu game mobile): huy hieu cap tron + VIP ben trai, HP/MP/luc chien thang hang ben phai
+    int D = 2 * barH + 2;                  // huy hieu cap
+    int pad = 4;
+    int bx0 = sx + pad + D + 6;            // cot thanh
+    int bw = sw - D / 2;                   // HP/MP cung do rong
+    int pH = 3 * barH + 2 * 2 + pad * 2;   // cao khung
+    int pW = bx0 + bw + pad - sx;
+    UiSkin.glass(sx, sy, pW, pH, 0x000000, 150);
+    UiSkin.glass(sx, sy, pW, 1, 0xC9A45C, 170);
+    UiSkin.glass(sx, sy + pH - 1, pW, 1, 0xC9A45C, 170);
+    UiSkin.glass(sx, sy, 1, pH, 0xC9A45C, 170);
+    UiSkin.glass(sx + pW - 1, sy, 1, pH, 0xC9A45C, 170);
+    // huy hieu cap: vong vang, so cap, vong kinh nghiem mong ben trong
+    int cx = sx + pad, cy = sy + pad;
+    g.setColor(0x6E4E1E);
+    g.fillArc(cx, cy, D, D, 0, 360);
+    g.setColor(0xE0B050);
+    g.fillArc(cx, cy, D, D, 90, -(int) (360L * expPct / 1000));   // phan kinh nghiem
+    g.setColor(0x1E150C);
+    g.fillArc(cx + 3, cy + 3, D - 6, D - 6, 0, 360);
+    String lvs = String.valueOf(ORPMe.ME.shtLevel);
+    UiSkin.shadowText(lvs, cx + ((D - Macro.font.stringWidth(lvs)) >> 1), cy + ((D - fh) >> 1), 0xFFE08A);
+    // VIP: the nho duoi huy hieu
+    int vh = barH - 2, vy = cy + D + 3, vw = D;
+    UiSkin.glass(cx, vy, vw, vh, 0x7A1E1E, 220);
+    g.setColor(0xE0B050);
+    g.drawRect(cx, vy, vw - 1, vh - 1);
+    String vip = "VIP 0";
+    UiSkin.smallCenterText(vip, cx, vy, vw, vh, 0xFFE08A, 0.8);
+    addBtn(cx, vy - 2, vw, vh + 6, F_RECHARGE);
+    // HP / MP
+    int ry = sy + pad;
+    UiSkin.statBar(bx0, ry, bw, barH, ORPMe.ME.intHP, ORPMe.ME.intHPMax, 0x5BE38F, 0x1F9A55, "HP");
+    UiSkin.statBar(bx0, ry + barH + 2, bw, barH, ORPMe.ME.intMP, ORPMe.ME.intMPMax, 0x63B5F5, 0x1F6FC0, "MP");
+    // luc chien: kim cuong do + so vang; ben phai % kinh nghiem
+    int py = ry + 2 * (barH + 2);
     PowerHub.tickHud();
-    String pw = "LC " + PowerHub.myPowerText();
-    UiSkin.glass(sx, py, sw - barH / 2, barH, 0x000000, 140);
-    UiSkin.shadowText(pw, sx + 4, py, 0xF2C463);
+    int dc = py + barH / 2, gx = bx0 + 6, dr = Math.max(4, barH / 3);
+    g.setColor(0xE0503A);
+    g.fillTriangle(gx - dr, dc, gx, dc - dr, gx + dr, dc);
+    g.setColor(0xA02A1E);
+    g.fillTriangle(gx - dr, dc, gx + dr, dc, gx, dc + dr);
+    String pw = PowerHub.myPowerText();
+    UiSkin.shadowText(pw, gx + dr + 5, py, 0xF2C463);
     if (PowerHub.hudDelta != 0 && System.currentTimeMillis() - PowerHub.hudDeltaAt < 4000) {
       String d = (PowerHub.hudDelta > 0 ? "+" : "-") + PowerHub.fmt(Math.abs((long) PowerHub.hudDelta));
-      UiSkin.shadowText(d, sx + 8 + Macro.font.stringWidth(pw), py, PowerHub.hudDelta > 0 ? 0x6BE38F : 0xF06A5A);
+      UiSkin.shadowText(d, gx + dr + 9 + Macro.font.stringWidth(pw), py, PowerHub.hudDelta > 0 ? 0x6BE38F : 0xF06A5A);
+    } else {
+      String ep = (expPct / 10) + "." + (expPct % 10) + "%";
+      UiSkin.text(ep, bx0 + bw - Macro.font.stringWidth(ep) - 2, py, 0xB8A27A);
     }
+    addBtn(sx, sy, pW, pH, F_ROLE);
+    int barBottom = sy + pH;
     // hieu ung (buff/debuff) ngay duoi
     Param.GAME_UI_ME_DRAWBUFFX = (short) sx;
-    Param.GAME_UI_ME_DRAWBUFFY = (short) (py + barH + 2);
+    Param.GAME_UI_ME_DRAWBUFFY = (short) (barBottom + 2);
     try {
       ORPMe.ME.drawEffect(g, Param.GAME_UI_ME_DRAWBUFFX, Param.GAME_UI_ME_DRAWBUFFY);
     } catch (Exception e) {

@@ -214,6 +214,10 @@ public class PopupDialog {
   public static long richFrame = -10;
   /** Khung hinh cuoi nut Thao Tac duoc ve trong bang (de chua cho o chan bang). */
   public static long richBtnFrame = -10;
+  /** Goc duoi phai cua cot chua nut Thao Tac (toa do man hinh). */
+  public static int[] richFoot = new int[2];
+  public static String richBtnLabel;
+  public static int[] richBtnRect = new int[4];
   /** APK: nguoi choi da dong bang (dau X / cham ra ngoai); cham lai o do thi mo lai. */
   public static boolean dismissed;
   public static Object lastPo, dismissedPo;
@@ -247,6 +251,7 @@ public class PopupDialog {
         try {
           this.drawRich(g);
           for (int i = 0; i < 4; i++) richRect[i] = (int) (richRect[i] * RICH_K);
+          for (int i = 0; i < 2; i++) richFoot[i] = (int) (richFoot[i] * RICH_K);
           richFrame = base.DCanvas.frameCount;
         } finally {
           popupPositionX = (short) px;
@@ -265,6 +270,11 @@ public class PopupDialog {
       richClose[0] = richRect[0] + richRect[2] + 6; richClose[1] = richRect[1];   // ngoai mep phai, khong de len icon do
       if (richClose[0] + cs > Macro.SCREEN_WIDTH - 2) { richClose[0] = richRect[0] - cs - 6; } richClose[2] = cs;
       UiSkin.closeButton(richClose[0], richClose[1], cs);
+      if (base.DCanvas.frameCount - richBtnFrame <= 3 && richBtnLabel != null) {
+        int[] b = richBtnRect;
+        int bx = richFoot[0] - b[2] - 10, by = richFoot[1] - b[3] - 7;   // vi tri moi nhat (khop vung cham khung sau)
+        UiSkin.goldButton(bx, by, b[2], b[3], richBtnLabel, false);
+      }
       anchorX = anchorY = -1;
       return;
     }
@@ -311,6 +321,7 @@ public class PopupDialog {
           UiSkin.tooltipRich(x, y, w, a, this.richTitleColor, icon);
           UiSkin.tooltipRich(x + w + 4, y, w, b, this.richTitleColor, null);
           noteRich(x, y, total, Math.max(ha, hb));
+          richFoot[0] = x + total; richFoot[1] = y + hb;   // nut Thao Tac o chan cot phai
           return;
         }
       }
@@ -321,8 +332,10 @@ public class PopupDialog {
         x = (int) (anchorX / RICH_K);
         y = (int) (anchorY / RICH_K);
       }
+      if (y + h > Macro.SCREEN_HEIGHT - 2) y = Math.max(2, Macro.SCREEN_HEIGHT - 2 - h);   // khong lo chan bang (va nut Thao Tac) ra ngoai man
       UiSkin.tooltipRich(x, y, w, L, this.richTitleColor, icon);
       noteRich(x, y, w, h);
+      richFoot[0] = x + w; richFoot[1] = y + h;
       return;
     }
   }

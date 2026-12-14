@@ -6320,7 +6320,7 @@ public class MenuUI implements UIbase {
         }
       }
     }
-    if (DCanvas.getInstance().blnSpoolr) {
+    if (DCanvas.getInstance().blnSpoolr && !UiSkin.enabled()) {   // APK: keo de cuon, khong con mui ten
       DCanvas.getInstance().blsTouchEvent = true;
       byte arrowhead_width = ScrollText.arrowhead_width;
       arrowhead_height = ScrollText.arrowhead_height;
@@ -7905,7 +7905,8 @@ public class MenuUI implements UIbase {
 
     switch (this.bytMenuState) {
 
-    case - 127 : if (Param.getInstance().blnTaskType) {
+    case - 127 : 
+      if (Param.getInstance().blnTaskType) {
         this.setState((byte) 63, STRING_TITLE_TASK);
         this.shtOneMenuMove = this.bytTaskTempMove;
         this.shtOneMenuRoll = this.bytTaskTempRoll;

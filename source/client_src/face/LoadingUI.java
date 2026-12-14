@@ -86,38 +86,65 @@ public class LoadingUI implements UIbase {
         int fh = DCanvas.fullH > 0 ? DCanvas.fullH : Macro.SCREEN_HEIGHT;
         int ox = -DCanvas.trX, oy = -DCanvas.trY;
         g.setClip(ox, oy, fw, fh);
-        // nen gradient toi (xanh dem -> tim) phu ca vien man
-        int steps = 24;
-        for (int i = 0; i < steps; ++i) {
-            int r = 0x10 + (0x2A - 0x10) * i / steps, gg = 0x14 + (0x12 - 0x14) * i / steps, b = 0x26 + (0x30 - 0x26) * i / steps;
-            DrawBase.fillRect(ox, oy + fh * i / steps, fw, fh / steps + 2, (r << 16) | (gg << 8) | b);
-        }
         int W = fw, H = fh;   // bo cuc theo ca khung man that, khong nhay khi kich thuoc logic doi
-        int lw = Math.min(W * 2 / 5, 400), lh = lw * 571 / 1200;
-        int ly = Math.max(4, H / 3 - lh / 2 - 10);
-        if (!common.UiSkin.part("logo", ox + ((W - lw) >> 1), oy + ly, lw, lh)) {
-            this.drawLoading(g);
+        // nen: dung anh man dang nhap (troi, dao noi, may)
+        this.loadBack();
+        DrawBase.fillRect(ox, oy, fw, fh, 4574703);
+        if (this.back != null) {
+            this.back[0].drawAnimationFrame(g, 0, 0, ox + (W >> 1), oy + (H >> 1));
+            this.back[0].drawAnimation(g, ox + (W >> 1), oy + (H >> 1));
+            this.back[1].drawAnimation(g, ox + (W >> 1), oy + (H >> 1));
         }
-        // thanh tien do
-        int bw = Math.min(W * 3 / 5, 560), bh = 14, bx = ox + ((W - bw) >> 1), by = oy + ly + lh + 30;
+        // logo nho o tren
+        int lh = Math.min(H * 36 / 100, W * 2 / 7 * 1110 / 1000), lw = lh * 1000 / 1110;
+        common.UiSkin.part("logo", ox + ((W - lw) >> 1), oy + 6, lw, lh);
+        // tien do: con hac bay tu phai sang trai theo % tai (khong con so %)
         int pct = Math.max(0, Math.min(100, this.intSpeed));
-        common.UiSkin.glass(bx, by, bw, bh, 0x000000, 150);
-        DrawBase.drawRoundRect(bx - 1, by - 1, bw + 1, bh + 1, bh, bh, 0x8A6A3A);
-        int fwid = (bw - 4) * pct / 100;
-        if (fwid > 0) {
-            DrawBase.fillRoundRect(bx + 2, by + 2, fwid, bh - 4, bh - 4, bh - 4, 0xE0A93A);
-            DrawBase.fillRect(bx + 4, by + 3, Math.max(0, fwid - 4), 2, 0xFFE08A);
-        }
+        int trackL = ox + W / 6, trackR = ox + W - W / 6;
+        int ty = oy + H * 70 / 100;
         long t = System.currentTimeMillis();
+        // vet bay: cham mo phia sau con hac
+        int hx = trackR - (trackR - trackL) * pct / 100;
+        for (int x = trackR; x > hx + 24; x -= 18) {
+            common.UiSkin.glass(x - 2, ty - 2, 4, 4, 0xFFFFFF, 150);
+        }
+        if (this.crane != null) {
+            int bob = (int) ((t / 120) % 8);
+            bob = bob < 4 ? bob : 8 - bob;   // nhap nho len xuong
+            // sprite neo goc phai duoi (giong man dang nhap): dat sao cho than hac o hx
+            this.crane.drawAnimation(g, hx + this.craneDX, ty + this.craneDY - bob);
+        }
         String dots = ((t / 400) % 4 == 0) ? "" : ((t / 400) % 4 == 1) ? "." : ((t / 400) % 4 == 2) ? ".." : "...";
-        common.UiSkin.centerText("Đang vào thế giới" + dots + "  " + pct + "%", ox, by + bh + 8, W, Macro.FONTHEIGHT, common.UiSkin.TEXT_GOLD);
-        this.drawTipModern(ox, W, by + bh + 14 + Macro.FONTHEIGHT);
+        common.UiSkin.centerText("Đang tải" + dots, ox, ty + 72, W, Macro.FONTHEIGHT, 0xFFFFFF);
+        this.drawTipModern(ox, W, ty + 76 + Macro.FONTHEIGHT);
         // mo dan tu den trong 300ms dau (noi tiep man chon nhan vat, khong giat)
         long a = t - this.openAt;
         if (a < 300) {
             common.UiSkin.glass(ox, oy, fw, fh, 0x000000, (int) (255 - 255 * a / 300));
         }
         g.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
+    }
+
+    private QSprite[] back;
+    private QSprite crane;
+    /** Do lech tu tam con hac toi diem neo cua sprite (sprite "title_he" neo goc phai duoi man dang nhap). */
+    private int craneDX = 90, craneDY = 60;
+
+    private void loadBack() {
+        if (this.back != null) return;
+        try {
+            this.back = new QSprite[2];
+            for (int i = 0; i < 2; ++i) {
+                this.back[i] = ImageManager.loadSpriteById(1, ImageManager.EncodespriteId(GameControl.STRING_IMAGE_BACK(), String.valueOf(i)), GameControl.STRING_IMAGE_BACK(), GameControl.STRING_IMAGE_BACK(), "loading");
+            }
+            this.back[0].setAnimation(1);
+            this.back[1].setAnimation(2);
+            this.crane = ImageManager.loadSpriteById(1, ImageManager.EncodespriteId("title_he", "title_he"), "title_he", "title_he", "loading");
+            this.crane.setAnimation(0);
+        } catch (Throwable e) {
+            this.back = null;
+            this.crane = null;
+        }
     }
 
     private void drawTipModern(int x, int W, int y) {
@@ -171,6 +198,11 @@ public class LoadingUI implements UIbase {
     }
 
     public void logic(int _time) {
+        if (this.back != null) {
+            this.back[0].update();
+            this.back[1].update();
+        }
+        if (this.crane != null) this.crane.update();
         this.updateLoading();
         this.updateLoadegg();
         if (this.intLoadTime > 0) {

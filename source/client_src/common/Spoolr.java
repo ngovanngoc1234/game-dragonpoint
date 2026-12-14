@@ -35,6 +35,7 @@ public class Spoolr {
   }
 
   private void drawScrollFrame(short _startDrawX, short _startDrawY, short _endDrawY, short _blockH, short _blockY) {
+    if (common.UiSkin.enabled()) return;   // APK cam ung: keo de cuon, khong ve thanh cuon mui ten
     byte arrowhead_width = ScrollText.arrowhead_width;
     byte arrowhead_height = ScrollText.arrowhead_height;
     int height = _endDrawY - _startDrawY;

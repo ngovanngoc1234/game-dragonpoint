@@ -262,12 +262,18 @@ public class FullInfo {
       this.keyLeftSoft();
       DCanvas.getInstance().buttonLeftFlash = 0;
     }
+    if (DCanvas.getInstance().blnIsTouch && common.UiSkin.enabled()) {
+      // APK: keo len/xuong de cuon bang thong tin
+      int st = DCanvas.dragSteps(Macro.FONTHEIGHT + 4);
+      for (; st > 0; st--) this.keyFullRectDown();
+      for (; st < 0; st++) this.keyFullRectUp();
+    }
     if (DCanvas.getInstance().blnIsTouch && DCanvas.getInstance().blnPointerPressed) {
       if (DCanvas.getInstance().PointerDwonSoftKey_Left()) {
         this.keyLeftSoft();
       } else if (DCanvas.getInstance().PointerDwonSoftKey_Right()) {
         this.keyRightSoft();
-      } else if (DCanvas.getInstance().blnSpoolr) {
+      } else if (DCanvas.getInstance().blnSpoolr && !common.UiSkin.enabled()) {
         byte arrowhead_width = ScrollText.arrowhead_width;
         byte arrowhead_height = ScrollText.arrowhead_height;
         short Topx = DCanvas.getInstance().shtSpoolrX;

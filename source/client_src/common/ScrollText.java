@@ -68,6 +68,7 @@ public class ScrollText {
   }
 
   private void drawBar(Graphics g, int x, int y, int width, int height, int up, int down, int current) {
+    if (common.UiSkin.enabled()) return;   // APK cam ung: keo de cuon, khong ve thanh cuon mui ten
     int selectsize = height * current / (up + down + current);
     arrowhead.drawAnimationFrame(g, 0, 0, x, y + (arrowhead_height >> 1));
     arrowhead.drawAnimationFrame(g, 0, 1, x, y + height);

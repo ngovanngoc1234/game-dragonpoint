@@ -394,6 +394,7 @@ public class RoleViewStyle {
   public void getViewCurrentIndexByPointer() {
     for (int i = 0; i < 10; ++i) {
       if (DCanvas.getInstance().IsPointerDown(slotX(i), slotY(i), slotS(), slotS())) {
+        PopupDialog.dismissed = false;   // cham o trang bi: hien lai bang thong tin
         if (MenuUI.getInstance().bytMenuState != -6) {
           MenuUI.getInstance().setFocus(0);
         }

@@ -410,7 +410,7 @@ public final class UiSkin {
   public static int tooltipRichWidth(String[] lines, javax.microedition.lcdui.Image icon) {
     int w = Math.max(190, Macro.FONTHEIGHT * 12);
     w = Math.max(w, 6 * (gemCell() + 4) + 20);
-    int iconW = icon != null ? Math.max(36, icon.getWidth() * 2 + 8) : 0;
+    int iconW = icon != null ? Math.max(54, icon.getWidth() * 3 + 8) : 0;
     for (int i = 0; lines != null && i < lines.length; i++) {
       String s = lines[i];
       if (s == null || s.length() < 2 || s.charAt(0) == 'G') continue;
@@ -440,7 +440,7 @@ public final class UiSkin {
       else if (k == 'G') h += gemsRows(s, w) * (gemD + 4) + 6;
       else h += lh;
     }
-    int iconBox = icon != null ? Math.max(34, icon.getWidth() * 2 + 6) : 0;
+    int iconBox = icon != null ? Math.max(52, icon.getWidth() * 3 + 6) : 0;
     h = Math.max(h, iconBox + 14);
     for (int i = 0; icon != null && i < lines.length; i++) {
       if (lines[i] != null && lines[i].length() > 0 && lines[i].charAt(0) == 'G') {
@@ -460,7 +460,7 @@ public final class UiSkin {
     int lh = fh;
     int gemD = gemCell();
     int h = tooltipRichHeight(w, lines, icon);
-    int iconBox = icon != null ? Math.max(34, icon.getWidth() * 2 + 6) : 0;
+    int iconBox = icon != null ? Math.max(52, icon.getWidth() * 3 + 6) : 0;
     if (x + w > Macro.SCREEN_WIDTH - 2) x = Macro.SCREEN_WIDTH - 2 - w;
     if (y + h > Macro.SCREEN_HEIGHT - 2) y = Macro.SCREEN_HEIGHT - 2 - h;
     if (x < 2) x = 2;
@@ -478,7 +478,7 @@ public final class UiSkin {
     if (icon != null) {
       int bx = x + w - iconBox - 8, by = y + 8;
       equipSlot(bx, by, iconBox, titleColor == TEXT ? -1 : titleColor, false);
-      base.HdWorld.drawIcon(g, icon, bx, by, iconBox, icon.getWidth() * 2);
+      base.HdWorld.drawIcon(g, icon, bx, by, iconBox, icon.getWidth() * 3);
     }
     int cy = y + 6;
     int tx = x + 10;

@@ -2284,17 +2284,18 @@ public class MenuUI implements UIbase {
     // cot trai: Cap / vong trang bi / chi so / 2 nut
     int lx = this.pkX + 12;
     int lw = this.pkLeftW - 18;
-    this.pkBtnH = fh + 12;
-    this.pkBtnY = this.pkY + this.pkH - 10 - this.pkBtnH;
-    this.pkBtnW = (lw - 10) >> 1;
+    // Rubi: bo 2 nut Ky nang / Thien Thu -> vong trang bi lay phan trong do
+    this.pkBtnH = 0;
+    this.pkBtnW = 0;
+    this.pkBtnY = this.pkY + this.pkH - 10;
     this.pkBtn1X = lx;
-    this.pkBtn2X = lx + this.pkBtnW + 10;
-    this.pkStatsY = this.pkBtnY - 8 - 3 * (fh + 4);
+    this.pkBtn2X = lx;
+    this.pkStatsY = this.pkBtnY - 3 * (fh + 4);
     int ringTop = this.pkY + 12 + fh + 4;
     int ringBottom = this.pkStatsY - 8;
     int ringH = Math.max(80, ringBottom - ringTop);
     // o trang bi to, xep sat quanh nhan vat (giong ban web), khong dat sat mep khung
-    int slot = Math.max(28, Math.min(42, Math.min(ringH / 5, lw / 7)));
+    int slot = Math.max(28, Math.min(54, Math.min(ringH / 5, lw / 6)));   // o trang bi to hon
     // vong tron deu (ban kinh ngang = doc) nhu ban web
     int ry = Math.min(Math.min((ringH - slot) >> 1, (lw >> 1) - (slot >> 1) - 6), slot * 5 / 2);
     // 10 o tren vong: khoang cach 2 o canh nhau = 0.618 * ban kinh, phai > canh o
@@ -2403,8 +2404,6 @@ public class MenuUI implements UIbase {
         }
       }
     }
-    UiSkin.buttonWide(this.pkBtn1X, this.pkBtnY, this.pkBtnW, this.pkBtnH, "Kỹ năng", false);
-    UiSkin.buttonWide(this.pkBtn2X, this.pkBtnY, this.pkBtnW, this.pkBtnH, "Thiên Thư", false);
     // bang chi tiet vat pham hien o cot phai (de lo vong trang bi), nhu ban web
     common.PopupDialog.anchorX = this.pkLeftW + this.pkX - 4;
     common.PopupDialog.anchorY = this.pkY + 8;
@@ -2475,13 +2474,13 @@ public class MenuUI implements UIbase {
       network.NetSend.getInstance().sendFrameEquip((byte) 5, Param.getInstance().personalPackage.getCellBoxIndex(), 0);
       return true;
     }
-    if (UiSkin.hit(this.pkBtn1X, this.pkBtnY, this.pkBtnW, this.pkBtnH)) {
+    if (this.pkBtnW > 0 && UiSkin.hit(this.pkBtn1X, this.pkBtnY, this.pkBtnW, this.pkBtnH)) {
       openSkillTab = 0;
       Param.popupDialogInstance.setShow(false);
       GameUI.getInstance().setNextMenu((byte) 61, "Kỹ Năng Chiến Đấu");
       return true;
     }
-    if (UiSkin.hit(this.pkBtn2X, this.pkBtnY, this.pkBtnW, this.pkBtnH)) {
+    if (this.pkBtnW > 0 && UiSkin.hit(this.pkBtn2X, this.pkBtnY, this.pkBtnW, this.pkBtnH)) {
       openSkillTab = 2;
       Param.popupDialogInstance.setShow(false);
       GameUI.getInstance().setNextMenu((byte) 61, "Kỹ Năng Chiến Đấu");

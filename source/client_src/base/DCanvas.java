@@ -503,6 +503,17 @@ public class DCanvas extends Canvas implements Runnable {
     this.ReleasedX = -1;
     this.ReleasedY = -1;
     this.blsTouchEvent = true;
+    // APK: bang thong tin do dang hien -> cham dau X hoac cham ra ngoai bang (tru nut Thao Tac) la an bang
+    if (this.CurPressedX >= 0 && common.UiSkin.enabled() && frameCount - common.PopupDialog.richFrame <= 3 && Param.popupDialogInstance != null) {
+      int px = this.CurPressedX, py = this.CurPressedY;
+      int[] rc = common.PopupDialog.richClose, r = common.PopupDialog.richRect;
+      if (rc[2] > 0 && px >= rc[0] - 8 && px < rc[0] + rc[2] + 8 && py >= rc[1] - 8 && py < rc[1] + rc[2] + 8) {
+        common.PopupDialog.dismiss();
+        this.blsTouchEvent = false;   // cham dau X: chi dong bang
+      } else if (!(px >= r[0] && px < r[0] + r[2] && py >= r[1] && py < r[1] + r[3]) && !onCenterKey(px, py)) {
+        common.PopupDialog.dismiss();   // cham cho khac: an bang; cham van di tiep (cham o do khac thi mo lai)
+      }
+    }
   }
 
   public void clearPointerKey() {
@@ -1535,6 +1546,8 @@ public class DCanvas extends Canvas implements Runnable {
       }
       centerL = null;
       boolean rHidden = _wordR == 2 && !anch;   // Tro Ve da thanh dau X -> nut chuc nang dat giua, to ro
+      // APK: da dong bang thong tin do (dau X / cham ra ngoai) -> khong hien nut Thao Tac to o day man
+      if (rHidden && common.PopupDialog.dismissed && frameCount - common.PopupDialog.richFrame > 2) _wordL = 100;
       if (_wordL != 100) {
         String lt = softLabelFrame == frameCount && softLabelL != null ? softLabelL : Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL];
         wl = Math.max(rHidden ? 150 : 92, Macro.font.stringWidth(lt) + 28);
@@ -1822,6 +1835,12 @@ public class DCanvas extends Canvas implements Runnable {
   private static int[] closeX;
   /** nut chuc nang dat giua day man khi Tro Ve da thanh dau X */
   private static int[] centerL;
+
+  /** Diem cham co nam tren nut chuc nang giua (vd Thao Tac canh bang do) khong. */
+  public static boolean onCenterKey(int px, int py) {
+    int[] c = centerL;
+    return c != null && px >= c[0] && px < c[0] + c[2] && py >= c[1] && py < c[1] + c[3];
+  }
   /** Man dat nhan rieng cho nut trai trong khung hinh nay (vd "Nhận nhiệm vụ") */
   public static String softLabelL;
   public static long softLabelFrame = -10;

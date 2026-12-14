@@ -179,6 +179,8 @@ public class PopupDialog {
     v.copyInto(this.richLines);
     this.richTitleColor = (q > 1 && q < Macro.INT_PROP_COLOR.length) ? Macro.INT_PROP_COLOR[q] : UiSkin.TEXT;
     this.richIcon = po.shtIcon;
+    if (po != dismissedPo) dismissed = false;   // do khac: hien lai bang
+    lastPo = po;
   }
 
   public void setShow(boolean isShow) {
@@ -207,13 +209,29 @@ public class PopupDialog {
   public static int anchorX = -1, anchorY = -1;
   /** Khung bang chi tiet vua ve (toa do man hinh) va khung hinh ve: nut Thao Tac dat canh khung, khong bi che. */
   public static int[] richRect = new int[4];
+  /** Dau X dong bang thong tin do (APK): {x, y, canh}. */
+  public static int[] richClose = new int[3];
   public static long richFrame = -10;
+  /** APK: nguoi choi da dong bang (dau X / cham ra ngoai); cham lai o do thi mo lai. */
+  public static boolean dismissed;
+  public static Object lastPo, dismissedPo;
+
+  /** Dong bang thong tin do dang hien (APK). */
+  public static void dismiss() {
+    dismissed = true;
+    dismissedPo = lastPo;
+    richFrame = -10;
+  }
 
   private static void noteRich(int x, int y, int w, int h) {
     richRect[0] = x; richRect[1] = y; richRect[2] = w; richRect[3] = h;
   }
 
   public void drawPopupDialog(Graphics g) {
+    if (this.blnShow && UiSkin.enabled() && dismissed) {
+      anchorX = anchorY = -1;
+      return;
+    }
     if (this.blnShow && UiSkin.enabled() && this.richLines != null) {
       int W = Macro.SCREEN_WIDTH, H = Macro.SCREEN_HEIGHT;
       int cx = g.getClipX(), cy = g.getClipY(), cw = g.getClipWidth(), ch = g.getClipHeight();
@@ -240,6 +258,11 @@ public class PopupDialog {
         this.drawRich(g);
         richFrame = base.DCanvas.frameCount;
       }
+      // dau X nho goc tren phai bang (ve sau cung, khong bi che)
+      int cs = Math.max(18, Macro.FONTHEIGHT);
+      richClose[0] = richRect[0] + richRect[2] + 6; richClose[1] = richRect[1];   // ngoai mep phai, khong de len icon do
+      if (richClose[0] + cs > Macro.SCREEN_WIDTH - 2) { richClose[0] = richRect[0] - cs - 6; } richClose[2] = cs;
+      UiSkin.closeButton(richClose[0], richClose[1], cs);
       anchorX = anchorY = -1;
       return;
     }

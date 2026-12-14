@@ -273,6 +273,7 @@ public class PackageBox {
     byte arrowhead_width;
     byte arrowhead_height;
     if (DCanvas.getInstance().IsPointerDown(this.packageX, this.packageY, this.getShowW(), this.getShowH())) {
+      PopupDialog.dismissed = false;   // cham o tui: hien lai bang thong tin
       arrowhead_width = (byte)((DCanvas.getInstance().CurPressedY - this.packageY) / this.pitch);
       arrowhead_height = (byte)((DCanvas.getInstance().CurPressedX - this.packageX) / this.pitch);
       if (arrowhead_width < this.boxShowLineNum && arrowhead_height < this.getColumnsNum() && arrowhead_width < this.boxLineNum) {
@@ -619,6 +620,7 @@ public class PackageBox {
     DCanvas.getInstance().blsTouchEvent = true;
     int holeR = MenuUI.getInstance().RoundHole;
     if (DCanvas.getInstance().IsPointerDown(this.packageX - (holeR >> 1), this.packageY - (holeR >> 1), this.packageW - 8, this.packageH - 3)) {
+      PopupDialog.dismissed = false;
       int var10001 = this.packageY - (holeR >> 1);
       byte li = (byte)((DCanvas.getInstance().CurPressedY - var10001) / 26);
       var10001 = this.packageX - (holeR >> 1);

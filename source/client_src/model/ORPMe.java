@@ -1080,14 +1080,14 @@ public class ORPMe extends ORPlayer {
     this.pointFrame = true;
   }
 
-  private boolean hasAttackTarget() {
+  public boolean hasAttackTarget() {
     Param p = Param.getInstance();
     return p.intSelectId > 0 && (p.bytSelectType == 2 || p.bytSelectType == 3) && p.oSelectRole != null
         && p.oSelectRole.blnIsAttack && p.oSelectRole.bytState != 5;
   }
 
   /** Chon quai gan nhat dang thay tren man hinh (cho ky nang danh khi chua chon muc tieu). */
-  private void autoTargetMonster() {
+  public void autoTargetMonster() {
     if (super.blnStall) return;
     Param p = Param.getInstance();
     if (p.htRoleMonster == null) return;

@@ -1476,9 +1476,62 @@ IDefines {
   /** Nut doi muc tieu cung hang voi xac nhan/huy, ben trai (hang nam tren ca cum ky nang). */
   private int tgY() { return this.ruY(); }
 
-  /** Nut doi muc tieu: vong tron toi + tam ngam vang, ben trai nut xac nhan. */
+  /** Tu danh quai (nut tam ngam): tu chon quai gan nhat, danh, dung ky nang o phim tat khi hoi xong. */
+  public static boolean autoFight;
+  private long autoNext;
+
+  private void autoFightTick() {
+    if (!autoFight) return;
+    ORPMe me = ORPMe.ME;
+    DCanvas c = DCanvas.getInstance();
+    if (me == null || !this.selOnPad() || !c.joystickWanted()) return;
+    // tu di chuyen bang joystick / phim mui ten: tat tu danh
+    if ((c.getKeyDown() & (Macro.KEY_UP | Macro.KEY_DOWN | Macro.KEY_LEFT | Macro.KEY_RIGHT)) != 0) {
+      autoFight = false;
+      c.addInformation("Tắt tự đánh quái");
+      return;
+    }
+    long now = System.currentTimeMillis();
+    if (now < this.autoNext) return;
+    this.autoNext = now + 450;
+    if (me.blnStall || me.bytState == 5) return;
+    Param p = Param.getInstance();
+    if (!(p.oSelectRole instanceof ORMonster) || !me.hasAttackTarget()) {
+      me.autoTargetMonster();
+      if (!(p.oSelectRole instanceof ORMonster) || !me.hasAttackTarget()) return;   // khong co quai gan
+    }
+    for (int i = 0; i < ModernHud.PAD_SKILLS; i++) {
+      if (this.hotbarSkillReady(i)) {
+        this.hotbarPress(i);
+        return;
+      }
+    }
+    c.keyReleased(c.GAME_KEY_OK);   // danh thuong (nhu nut Danh)
+  }
+
+  /** O phim tat slot la ky nang da hoi xong. */
+  private boolean hotbarSkillReady(int slot) {
+    try {
+      int idx = this.hotbarShortcutIndex(slot);
+      if (idx < 0) return false;
+      int[] sc = Param.getInstance().intShortcutKeys[idx];
+      if (sc == null || sc.length <= 4 || sc[4] != 2) return false;
+      SkillObject so = this.hotbarSkill(idx);
+      return so != null && so.intCDTime <= 0 && ORPMe.ME.intSkillCDTime <= 0;
+    } catch (Exception e) {
+      return false;
+    }
+  }
+
+  /** Nut tu danh (vi tri nut tam ngam cu): vong tron toi + tam ngam vang; dang bat: vien xanh sang nhap nhay + chu AUTO. */
   private void drawTargetButton(Graphics g) {
     int cx = this.tgX(), cy = this.tgY(), r = 18;
+    if (autoFight) {
+      int pr = r + 3 + (int) (DCanvas.frameCount / 3 % 3);
+      g.setColor(0x3CFF7A);
+      g.drawArc(cx - pr, cy - pr, pr * 2, pr * 2, 0, 360);
+      g.drawArc(cx - pr + 1, cy - pr + 1, pr * 2 - 2, pr * 2 - 2, 0, 360);
+    }
     g.setColor(0x000000);
     g.fillArc(cx - r + 1, cy - r + 2, r * 2, r * 2, 0, 360);
     g.setColor(0xF2D28A);
@@ -1493,8 +1546,14 @@ IDefines {
     g.fillRect(cx - 1, cy + r - 11, 3, 7);
     g.fillRect(cx - r + 4, cy - 1, 7, 3);
     g.fillRect(cx + r - 11, cy - 1, 7, 3);
-    g.setColor(0xFF5A3C);
+    g.setColor(autoFight ? 0x3CFF7A : 0xFF5A3C);
     g.fillArc(cx - 2, cy - 2, 5, 5, 0, 360);
+    javax.microedition.lcdui.Font old = g.getFont();
+    javax.microedition.lcdui.Font f = javax.microedition.lcdui.Font.getFont(old.getFace(), javax.microedition.lcdui.Font.STYLE_BOLD, javax.microedition.lcdui.Font.SIZE_SMALL);
+    g.setFont(f);
+    String t = "AUTO";
+    UiSkin.shadowText(t, cx - f.stringWidth(t) / 2, cy + r + 1, autoFight ? 0x3CFF7A : 0xF2D28A);
+    g.setFont(old);
   }
 
   /** Ve icon + hoi chieu cua o phim tat thu slot (0 = Q ...) tai (x, y) canh s. */
@@ -2085,6 +2144,7 @@ IDefines {
       if (this.blnIsThis && !Param.getInstance().blnTeach) {
         if (this.bytDrawType == 0) {
           ModernHud.processKey(this);   // phim tat chu cai: B tui, G bang, H ban, M ban do, N nhiem vu...
+          this.autoFightTick();
         } else {
           ModernHud.pendingKey = 0;
         }
@@ -3584,7 +3644,9 @@ IDefines {
     }
     // nut doi muc tieu (dien thoai): moi lan cham chon doi tuong ke tiep gan nhan vat
     if (this.selOnPad() && DCanvas.getInstance().IsPointerDown(this.tgX() - 20, this.tgY() - 20, 40, 40)) {
-      ORPMe.ME.cycleTarget();
+      autoFight = !autoFight;   // Rubi: nut tam ngam = bat/tat tu danh quai
+      this.autoNext = 0;
+      DCanvas.getInstance().addInformation(autoFight ? "Bật tự đánh quái" : "Tắt tự đánh quái");
       return;
     }
     if (this.bytDrawType == 0 && ModernHud.touch(this)) {

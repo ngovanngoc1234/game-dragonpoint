@@ -133,9 +133,47 @@ public final class ModernHud {
       k = 1;
       drawBody(g, ui, W0, H0);
     }
+    drawMapBanner(g, W0, H0);
     // vung cham hieu ung (GameUI doc) theo toa do man hinh
     Param.GAME_UI_ME_DRAWBUFFX = (short) sc(Param.GAME_UI_ME_DRAWBUFFX);
     Param.GAME_UI_ME_DRAWBUFFY = (short) sc(Param.GAME_UI_ME_DRAWBUFFY);
+  }
+
+  // ---- ten ban do hien giua tren khi vao map moi (3 giay, mo dan) ----
+  private static String bannerMap = null;
+  private static long bannerAt = 0;
+
+  private static void drawMapBanner(Graphics g, int W, int H) {
+    String name = Map.getInstance() != null ? Map.getInstance().strName : null;
+    if (name == null || name.length() == 0) return;
+    long now = System.currentTimeMillis();
+    if (!name.equals(bannerMap)) {
+      bannerMap = name;
+      bannerAt = now;
+    }
+    long t = now - bannerAt;
+    if (t > 4200) return;
+    int a = t < 300 ? (int) (t * 255 / 300) : t > 3400 ? (int) ((4200 - t) * 255 / 800) : 255;
+    if (a <= 0) return;
+    double kk = 1.6;   // chu to hon chu thuong
+    int cx0 = g.getClipX(), cy0 = g.getClipY(), cw0 = g.getClipWidth(), ch0 = g.getClipHeight();
+    boolean boxed = base.HdWorld.boxBegin(g, 0, 0, W, H, kk);
+    int w = boxed ? (int) (W / kk) : W, h = boxed ? (int) (H / kk) : H;
+    try {
+      int fh = Macro.FONTHEIGHT;
+      int tw = Macro.font.stringWidth(name);
+      int bw = tw + 120, bh = fh + 12;
+      int bx = (w - bw) >> 1, by = h * 22 / 100;
+      UiSkin.glass(bx + 30, by, bw - 60, bh, 0x000000, a * 150 / 255);
+      UiSkin.glass(bx, by + (bh >> 1) - 1, 30, 2, 0xE0B050, a);
+      UiSkin.glass(bx + bw - 30, by + (bh >> 1) - 1, 30, 2, 0xE0B050, a);
+      UiSkin.glass(bx + 30, by, bw - 60, 1, 0xE0B050, a * 200 / 255);
+      UiSkin.glass(bx + 30, by + bh - 1, bw - 60, 1, 0xE0B050, a * 200 / 255);
+      if (a > 90) UiSkin.shadowText(name, (w - tw) >> 1, by + 6, 0xFFE08A);
+    } finally {
+      if (boxed) base.HdWorld.boxEnd(g);
+      g.setClip(cx0, cy0, cw0, ch0);
+    }
   }
 
   private static void drawBody(Graphics g, GameUI ui, int W, int H) {

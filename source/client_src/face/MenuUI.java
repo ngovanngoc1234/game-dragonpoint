@@ -2652,6 +2652,7 @@ public class MenuUI implements UIbase {
   public void drawShopPropList(Graphics g) {
     int fontcolour = UiSkin.enabled() ? 0xF6E6C4 : 6896918;   // chu mo ta sang de doc tren nen nau
     this.drawTitlTabBackGround(g, "Cửa hàng điểm");
+    if (UiSkin.enabled()) DCanvas.hideSoftLFrame = DCanvas.frameCount;   // Rubi: khong de phim Thao Tac o day man; nut nam trong bang thong tin vat pham khi cham o
     int boxH = Macro.SCREEN_HEIGHT - 31 - (this.tabStyleInstance.GettabBottomY + 2) - 2;
     int boxY = this.tabStyleInstance.GettabBottomY + 2 + (boxH >> 1) + 2 + (Macro.FONTHEIGHT >> 1);
     if (UiSkin.enabled()) UiSkin.contentFrame(14, this.tabStyleInstance.GettabBottomY + 2 + 4, this.fromTable.getCell(2, 1).getCellW() - 12 - 16, (boxH >> 1) - 4 - (Macro.FONTHEIGHT >> 1), false);   // khung toi cung kieu tui do

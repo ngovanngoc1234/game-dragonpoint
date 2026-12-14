@@ -1548,6 +1548,7 @@ public class DCanvas extends Canvas implements Runnable {
       boolean rHidden = _wordR == 2 && !anch;   // Tro Ve da thanh dau X -> nut chuc nang dat giua, to ro
       // APK: da dong bang thong tin do (dau X / cham ra ngoai) -> khong hien nut Thao Tac to o day man
       if (rHidden && common.PopupDialog.dismissed && frameCount - common.PopupDialog.richFrame > 2) _wordL = 100;
+      if (hideSoftLFrame == frameCount && frameCount - common.PopupDialog.richFrame > 2) _wordL = 100;   // man cham thang vao o la thao tac: khong hien nut Thao Tac
       if (_wordL != 100) {
         String lt = softLabelFrame == frameCount && softLabelL != null ? softLabelL : Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL];
         wl = Math.max(rHidden ? 150 : 92, Macro.font.stringWidth(lt) + 28);
@@ -1854,6 +1855,7 @@ public class DCanvas extends Canvas implements Runnable {
   public static String softLabelL;
   public static long softLabelFrame = -10;
   public static long hideSoftFrame = -10;
+  public static long hideSoftLFrame = -10;
   /** Popup tu ve dau X (x, y, canh) thay 2 nut: an ca hang nut mem trong khung hinh nay, dau X = phim phai. */
   public static void closeOnly(int x, int y, int s) {
     common.UiSkin.softClose = true;

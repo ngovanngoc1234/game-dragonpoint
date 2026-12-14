@@ -472,7 +472,7 @@ public interface IDefines {
     "Tên",
     "Loại",
     "Cấp",
-    "Khóa"
+    "Phím"
   };
   String[] SKILL_FIGHT_BOOK_ATTRI = new String[] {
     "Thiên Thư",

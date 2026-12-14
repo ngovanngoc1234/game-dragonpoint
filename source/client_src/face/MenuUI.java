@@ -1806,9 +1806,9 @@ public class MenuUI implements UIbase {
       posY = this.tabStyleInstance.getTabFrameRect()[1];
       posTxtY = (short)(posY + 5);
       DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[0], (short)(posX + 20 - this.scroll_OFF), posTxtY, IDefines.SKILL_FIGHT_BOOK_NONE_BOX_WIDTH - 20, 20, (short) 6, 16762434);
-      DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[1], (short)(posX + IDefines.SKILL_FIGHT_SKILL_ATTRI_TYPE_X - this.scroll_OFF), posTxtY, IDefines.SKILL_FIGHT_BOOK_NONE_BOX_WIDTH - IDefines.SKILL_FIGHT_SKILL_ATTRI_TYPE_X, 20, (short) 6, 16762434);
-      DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[2], (short)(posX + IDefines.SKILL_FIGHT_SKILL_ATTRI_LEVEL_X - this.scroll_OFF), posTxtY, IDefines.SKILL_FIGHT_BOOK_NONE_BOX_WIDTH - IDefines.SKILL_FIGHT_SKILL_ATTRI_LEVEL_X, 20, (short) 6, 16762434);
-      DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[3], (short)(posX + IDefines.SKILL_FIGHT_SKILL_ATTRI_KEY_X - this.scroll_OFF), posTxtY, IDefines.SKILL_FIGHT_BOOK_NONE_BOX_WIDTH - IDefines.SKILL_FIGHT_SKILL_ATTRI_KEY_X, 20, (short) 17, 16762434);
+      DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[1], (short)(posX + skillColCX(1) - 50 - this.scroll_OFF), posTxtY, 100, 20, (short) 3, 16762434);
+      DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[2], (short)(posX + skillColCX(2) - 50 - this.scroll_OFF), posTxtY, 100, 20, (short) 3, 16762434);
+      DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[3], (short)(posX + skillColCX(3) - 50 - this.scroll_OFF), posTxtY, 100, 20, (short) 3, 16762434);
       posY = (short)(posY + 25);
       this.drawOption(g, this.bytMenuState, Param.getInstance().vSkillOccupationBefore, (short) 12, posY, this.shtOneMenuMove, this.shtOneMenuRoll, this.bytWordMaxH);
     } else if (this.bytTitleMove == 1) {
@@ -1816,9 +1816,9 @@ public class MenuUI implements UIbase {
       posY = this.tabStyleInstance.getTabFrameRect()[1];
       posTxtY = (short)(posY + 5);
       DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[0], (short)(posX + 20 - this.scroll_OFF), posTxtY, IDefines.SKILL_FIGHT_BOOK_NONE_BOX_WIDTH - 20, 20, (short) 6, 16762434);
-      DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[1], (short)(posX + IDefines.SKILL_FIGHT_SKILL_ATTRI_TYPE_X - this.scroll_OFF), posTxtY, IDefines.SKILL_FIGHT_BOOK_NONE_BOX_WIDTH - IDefines.SKILL_FIGHT_SKILL_ATTRI_TYPE_X, 20, (short) 6, 16762434);
-      DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[2], (short)(posX + IDefines.SKILL_FIGHT_SKILL_ATTRI_LEVEL_X - this.scroll_OFF), posTxtY, IDefines.SKILL_FIGHT_BOOK_NONE_BOX_WIDTH - IDefines.SKILL_FIGHT_SKILL_ATTRI_LEVEL_X, 20, (short) 6, 16762434);
-      DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[3], (short)(posX + IDefines.SKILL_FIGHT_SKILL_ATTRI_KEY_X - this.scroll_OFF), posTxtY, IDefines.SKILL_FIGHT_BOOK_NONE_BOX_WIDTH - IDefines.SKILL_FIGHT_SKILL_ATTRI_KEY_X, 20, (short) 10, 16762434);
+      DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[1], (short)(posX + skillColCX(1) - 50 - this.scroll_OFF), posTxtY, 100, 20, (short) 3, 16762434);
+      DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[2], (short)(posX + skillColCX(2) - 50 - this.scroll_OFF), posTxtY, 100, 20, (short) 3, 16762434);
+      DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_ATTRI[3], (short)(posX + skillColCX(3) - 50 - this.scroll_OFF), posTxtY, 100, 20, (short) 3, 16762434);
       posY = (short)(posY + 25);
       this.drawOption(g, this.bytMenuState, Param.getInstance().vSkillOccupationLater, (short) 12, posY, this.shtOneMenuMove, this.shtOneMenuRoll, this.bytWordMaxH);
     } else if (this.bytTitleMove == 2 && UiSkin.enabled()) {
@@ -10905,6 +10905,12 @@ public class MenuUI implements UIbase {
     }
   }
 
+  /** Tam cot bang Ky nang (Loai / Cap / Khoa): tieu de va gia tri cung can giua mot truc. */
+  private static int skillColCX(int col) {
+    int w = IDefines.SKILL_FIGHT_BOOK_NONE_BOX_WIDTH;
+    return col == 1 ? w * 58 / 100 : col == 2 ? w * 77 / 100 : w - 10;
+  }
+
   private void drawSkillImageOption(Graphics g, SkillObject _so, short _x, short _y, byte _modi, boolean _is, short _index, short _move) {
     this.scroll_OFF = DCanvas.getInstance().blnSpoolr ? ScrollText.arrowhead_width: 0;
     Image _img = GameUI.getInstance().getObjectImg(_so.shtIcon);
@@ -10916,8 +10922,8 @@ public class MenuUI implements UIbase {
     _sb.append(_so.strName);
     int _showW = (Macro.SCREEN_WIDTH >> 1) - 12 - Macro.FONTW - 20;
     StringManager.drawWordRightToLeft(_sb.toString(), (short)(_x + 20), _y, _showW, 0, 1, _move == _index);
-    DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_PASSIVITY[_so.blnPassivity ? 1 : 0], (short)(_x + IDefines.SKILL_FIGHT_SKILL_ATTRI_TYPE_X - this.scroll_OFF), _y, IDefines.SKILL_FIGHT_BOOK_NONE_BOX_WIDTH - IDefines.SKILL_FIGHT_SKILL_ATTRI_TYPE_X, 25, (short) 20, 16762434);
-    DrawBase.DrawString(String.valueOf(_so.bytLv), (short)(_x + IDefines.SKILL_FIGHT_SKILL_ATTRI_LEVEL_X - this.scroll_OFF), _y, IDefines.SKILL_FIGHT_BOOK_NONE_BOX_WIDTH - IDefines.SKILL_FIGHT_SKILL_ATTRI_LEVEL_X, 25, (short) 20, 16762434);
+    DrawBase.DrawString(IDefines.SKILL_FIGHT_SKILL_PASSIVITY[_so.blnPassivity ? 1 : 0], (short)(_x + skillColCX(1) - 50 - this.scroll_OFF), _y, 100, 25, (short) 17, 16762434);
+    DrawBase.DrawString(String.valueOf(_so.bytLv), (short)(_x + skillColCX(2) - 50 - this.scroll_OFF), _y, 100, 25, (short) 17, 16762434);
     String _temp = "";
     if (_is) {
       if (_so.bytKey == -1) {
@@ -10928,7 +10934,7 @@ public class MenuUI implements UIbase {
         _temp = GameUI.getInstance().getStringShortcutKey(_so.bytKey, true);
       }
     }
-    DrawBase.DrawString(_temp, (short)(_x + IDefines.SKILL_FIGHT_SKILL_ATTRI_KEY_X - this.scroll_OFF), _y, IDefines.SKILL_FIGHT_BOOK_NONE_BOX_WIDTH - IDefines.SKILL_FIGHT_SKILL_ATTRI_KEY_X, 25, (short) 17, 16762434);
+    DrawBase.DrawString(_temp.trim(), (short)(_x + skillColCX(3) - 50 - this.scroll_OFF), _y, 100, 25, (short) 17, 16762434);
     g.setColor(5190917);
     g.drawRect(_x, _y, 15, 15);
   }

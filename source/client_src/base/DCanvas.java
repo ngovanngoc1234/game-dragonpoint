@@ -1884,6 +1884,7 @@ public class DCanvas extends Canvas implements Runnable {
   /** Popup dat 2 nut giua theo cx, mep tren y (chi co hieu luc trong khung hinh hien tai). */
   public static void anchorSoftkeys(int cx, int y) {
     softAnchorCX = cx; softAnchorY = y; softAnchorFrame = frameCount;
+    hideSoftFrame = -10;   // hop thoai ve sau man chinh: man ben duoi da xin an nut thi hop van phai co Xac Nhan / Huy
   }
 
   /** Man tu ve nut mem (vd dang nhap): dang ky vung bam de cham dung cho nut. */

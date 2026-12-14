@@ -212,6 +212,7 @@ public class TwoDialogUI {
     }
     int bestW = Macro.SCREEN_WIDTH >> 1;
     String _tempinfo = StringManager.displaceNpcTalk(_str);
+    this.ynText = _tempinfo;
     this.WordContent.analysisChatContent(_tempinfo, _color, bestW);
     this.strContent = this.WordContent.wenZi();
     int maxH = this.strContent.length * Macro.FONTHEIGHT + 38;
@@ -303,18 +304,25 @@ public class TwoDialogUI {
   public int ynX, ynY, ynW, ynH;
 
   /** Hop xac nhan gon: khung vua chu, chu canh giua co le, 2 nut nam rieng duoi chu. */
+  private String ynText;
+
   private void paintYNModern(Graphics g) {
     int fh = Macro.FONTHEIGHT;
     int tw = 0, n = 0;
     if (this.intColor != -1 && this.strContent != null) {
       n = this.strContent.length;
       for (int i = 0; i < n; i++) tw = Math.max(tw, Macro.font.stringWidth(this.strContent[i]));
+    } else if (this.ynText != null && this.ynText.indexOf('<') < 0 && this.ynText.indexOf('#') < 0
+        && Macro.font.stringWidth(this.ynText) <= Macro.SCREEN_WIDTH - 120) {
+      tw = Macro.font.stringWidth(this.ynText);   // cau ngan mot dong: hop vua chu, chu canh giua
+      n = -1;
     } else {
       tw = this.bytRectWidth + Macro.FONTW;
     }
-    int textH = n > 0 ? n * fh : Math.max(fh, this.shtRectHeight - 16);
+    int textH = n > 0 ? n * fh : (n < 0 ? fh : Math.max(fh, this.shtRectHeight - 16));
     int btnH = fh + 8;
-    this.ynW = Math.min(Macro.SCREEN_WIDTH - 40, Math.max(tw, 2 * 92 + 60) + 64);
+    // vua chu: rong theo dong chu dai nhat, toi thieu du 2 nut
+    this.ynW = Math.min(Macro.SCREEN_WIDTH - 40, Math.max(tw + 56, 2 * Macro.font.stringWidth("Xác Nhận") + 120));
     this.ynH = 20 + textH + 18 + btnH + 16;
     this.ynX = (Macro.SCREEN_WIDTH - this.ynW) >> 1;
     this.ynY = (Macro.SCREEN_HEIGHT - this.ynH) >> 1;
@@ -325,6 +333,8 @@ public class TwoDialogUI {
       for (int i = 0; i < n; i++) {
         common.UiSkin.centerText(this.strContent[i], this.ynX, ty + i * fh, this.ynW, fh, this.intColor);
       }
+    } else if (n < 0) {
+      common.UiSkin.centerText(this.ynText, this.ynX, ty, this.ynW, fh, common.UiSkin.TEXT);
     } else if (this.WordContent != null) {
       this.WordContent.drawString(g, this.ynX + ((this.ynW - tw) >> 1), ty);
     }

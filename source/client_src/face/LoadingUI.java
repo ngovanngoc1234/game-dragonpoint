@@ -91,7 +91,8 @@ public class LoadingUI implements UIbase {
         // nen: dung anh man dang nhap (troi, dao noi, may)
         this.loadBack();
         DrawBase.fillRect(ox, oy, fw, fh, 4574703);
-        boolean art = false;   // Rubi: man tai dung nen man dang nhap goc (dao bay, may), giu thanh %
+        this.loadBack();
+        boolean art = this.back == null && common.UiSkin.scene(ox, oy, fw, fh);   // Rubi: nen dao bay; thieu anh thi dung anh canh
         if (!art && this.back != null) {
             this.back[0].drawAnimationFrame(g, 0, 0, ox + (W >> 1), oy + (H >> 1));
             this.back[0].drawAnimation(g, ox + (W >> 1), oy + (H >> 1));

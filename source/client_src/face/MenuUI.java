@@ -1849,6 +1849,11 @@ public class MenuUI implements UIbase {
     }
     g.setColor(49407);
     g.drawString("Điểm kỹ năng: " + ORPMe.ME.skillPoints, Macro.SCREEN_WIDTH / 2, Macro.SCREEN_HEIGHT - Macro.FONTHEIGHT - 4, 17);
+    if (UiSkin.enabled() && !this.isDrawSkillinfo) {
+      // cham thang vao dong ky nang de thao tac: bo nut Thao Tac, chi giu dau X
+      int[] c = UiSkin.closeSpot();
+      DCanvas.closeOnly(c[0], c[1], c[2]);
+    }
   }
 
   private void drawSkillInfo(Graphics g) {

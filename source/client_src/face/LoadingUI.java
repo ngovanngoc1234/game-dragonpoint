@@ -91,7 +91,7 @@ public class LoadingUI implements UIbase {
         // nen: dung anh man dang nhap (troi, dao noi, may)
         this.loadBack();
         DrawBase.fillRect(ox, oy, fw, fh, 4574703);
-        boolean art = common.UiSkin.scene(ox, oy, fw, fh);
+        boolean art = false;   // Rubi: man tai dung nen man dang nhap goc (dao bay, may), giu thanh %
         if (!art && this.back != null) {
             this.back[0].drawAnimationFrame(g, 0, 0, ox + (W >> 1), oy + (H >> 1));
             this.back[0].drawAnimation(g, ox + (W >> 1), oy + (H >> 1));
@@ -99,6 +99,10 @@ public class LoadingUI implements UIbase {
         }
         // logo nho o tren
         int lh = Math.min(H * 36 / 100, W * 2 / 7 * 1110 / 1000), lw = lh * 1000 / 1110;
+        if (!art) {   // dai toi mo duoi day cho chu % de doc tren nen troi sang
+            int gy0 = oy + H * 72 / 100, gh = oy + H - gy0;
+            for (int i = 0; i < gh; i++) common.UiSkin.glass(ox, gy0 + i, W, 1, 0x0B2A40, 60 * i / gh);   // nhe, hop nen troi sang
+        }
         if (!art) common.UiSkin.part("logo", ox + ((W - lw) >> 1), oy + 6, lw, lh);
         // tien do: thanh chay % (kieu anh mau): chu trai, % vang phai, vach manh, dau sang chay theo
         int pct = Math.max(0, Math.min(100, this.intSpeed));
@@ -108,9 +112,9 @@ public class LoadingUI implements UIbase {
         int by = oy + H * 86 / 100;
         String dots = ((t / 400) % 4 == 0) ? "" : ((t / 400) % 4 == 1) ? "." : ((t / 400) % 4 == 2) ? ".." : "...";
         String lab = "Đang tải dữ liệu" + dots;
-        DrawBase.drawString(lab, bx, by - fhh - 6, 0xE8DCC8, 20);
+        common.UiSkin.shadowText(lab, bx, by - fhh - 6, 0xFFFFFF);
         String ps = pct + "%";
-        DrawBase.drawString(ps, bx + bw, by - fhh - 6, 0xE0B050, 24);
+        common.UiSkin.shadowText(ps, bx + bw - Macro.font.stringWidth(ps), by - fhh - 6, 0xFFE08A);
         common.UiSkin.glass(bx, by, bw, 2, 0xC9A45C, 110);                 // vach nen
         int fx = bw * pct / 100;
         common.UiSkin.glass(bx, by - 1, fx, 4, 0xD8442A, 230);              // phan da tai

@@ -47,7 +47,8 @@ public class FullInfo {
     this.strTitleName = _name;
     this.intTitleColor = _color;
     this.bytButtonType = new byte[3];
-    if (this.bytState == -36) {
+    if (this.bytState == -36 || (common.UiSkin.enabled() && this.bytState != -47 && this.bytState != 61)) {
+      // APK: bang chi xem (Xac Nhan chi de dong) -> bo nut, dong bang dau X
       this.setButton(1, 100, 2);
     } else {
       this.setButton(1, 0, 2);

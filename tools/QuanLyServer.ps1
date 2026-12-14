@@ -402,6 +402,14 @@ function Build-Module([string]$name, $jdk, [string[]]$releaseArgs, [string]$work
                 Write-Host "[$name] CANH BAO: khong va duoc ShareServiceImpl. Bang Xep Hang Luc Chien se tinh theo cong thuc goc." -ForegroundColor Yellow
             }
         }
+        # va ShareDAO: Bang Xep Hang top 100 (truoc la limit 20/30)
+        $patcher4 = Join-Path $srcRoot "tools\PatchShareDAO.java"
+        if (Test-Path $patcher4) {
+            $code = Invoke-NativeTool -Executable $jdk.Java -ArgumentText ("{0} {1} {2}" -f (Quote-Arg $patcher4), (Quote-Arg (Join-Path $serverRoot "xjGameServer.jar")), (Quote-Arg $classes))
+            if ($code -ne 0 -or -not (Test-Path (Join-Path $classes "hero\share\service\ShareDAO.class"))) {
+                Write-Host "[$name] CANH BAO: khong va duoc ShareDAO. Bang Xep Hang giu top 20." -ForegroundColor Yellow
+            }
+        }
     }
 
     # Dong goi jar MOI tu dau (khong dung 'jar uf' -> khong sot class cu da xoa khoi ma nguon)

@@ -212,6 +212,8 @@ public class PopupDialog {
   /** Dau X dong bang thong tin do (APK): {x, y, canh}. */
   public static int[] richClose = new int[3];
   public static long richFrame = -10;
+  /** Khung hinh cuoi nut Thao Tac duoc ve trong bang (de chua cho o chan bang). */
+  public static long richBtnFrame = -10;
   /** APK: nguoi choi da dong bang (dau X / cham ra ngoai); cham lai o do thi mo lai. */
   public static boolean dismissed;
   public static Object lastPo, dismissedPo;
@@ -278,19 +280,28 @@ public class PopupDialog {
       } catch (Exception e) {
         icon = null;
       }
-      int w = Math.min(UiSkin.tooltipRichWidth(this.richLines, icon), Macro.SCREEN_WIDTH - 8);
-      int h = UiSkin.tooltipRichHeight(w, this.richLines, icon);
+      // Rubi: nut Thao Tac nam TRONG bang (chan bang, duoi vach ke) thay vi lo ra ngoai
+      String[] L = this.richLines;
+      if (base.DCanvas.frameCount - richBtnFrame <= 3) {
+        L = new String[this.richLines.length + 3];
+        System.arraycopy(this.richLines, 0, L, 0, this.richLines.length);
+        L[L.length - 3] = "-";
+        L[L.length - 2] = " ";
+        L[L.length - 1] = " ";
+      }
+      int w = Math.min(UiSkin.tooltipRichWidth(L, icon), Macro.SCREEN_WIDTH - 8);
+      int h = UiSkin.tooltipRichHeight(w, L, icon);
       if (h > Macro.SCREEN_HEIGHT - 6 && w * 2 + 6 <= Macro.SCREEN_WIDTH - 4) {
         // qua cao so voi man hinh: chia 2 cot o duong ke gan giua nhat
-        int split = -1, best = Integer.MAX_VALUE, half = this.richLines.length / 2;
-        for (int i = 2; i < this.richLines.length - 1; i++) {
-          if (this.richLines[i].charAt(0) == '-' && Math.abs(i - half) < best) { best = Math.abs(i - half); split = i; }
+        int split = -1, best = Integer.MAX_VALUE, half = L.length / 2;
+        for (int i = 2; i < L.length - 1; i++) {
+          if (L[i].charAt(0) == '-' && Math.abs(i - half) < best) { best = Math.abs(i - half); split = i; }
         }
         if (split > 0) {
           String[] a = new String[split];
-          String[] b = new String[this.richLines.length - split - 1];
-          System.arraycopy(this.richLines, 0, a, 0, a.length);
-          System.arraycopy(this.richLines, split + 1, b, 0, b.length);
+          String[] b = new String[L.length - split - 1];
+          System.arraycopy(L, 0, a, 0, a.length);
+          System.arraycopy(L, split + 1, b, 0, b.length);
           int total = w * 2 + 4;
           int x = popupPositionX + 6;
           if (x + total > Macro.SCREEN_WIDTH - 2) x = popupPositionX - total - 30;
@@ -310,7 +321,7 @@ public class PopupDialog {
         x = (int) (anchorX / RICH_K);
         y = (int) (anchorY / RICH_K);
       }
-      UiSkin.tooltipRich(x, y, w, this.richLines, this.richTitleColor, icon);
+      UiSkin.tooltipRich(x, y, w, L, this.richTitleColor, icon);
       noteRich(x, y, w, h);
       return;
     }

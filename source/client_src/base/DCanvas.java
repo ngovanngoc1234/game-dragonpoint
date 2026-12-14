@@ -1556,10 +1556,11 @@ public class DCanvas extends Canvas implements Runnable {
           // dang hien bang chi tiet do: nut nho dat sat canh bang (ben phai, khong du cho thi ben trai), khong bi che
           int[] r = common.PopupDialog.richRect;
           wl = Math.max(92, Macro.font.stringWidth(lt) + 28);
-          lx = r[0] + r[2] + 10;
-          if (lx + wl > Macro.SCREEN_WIDTH - 4) lx = r[0] - 10 - wl;
-          if (lx < 4) lx = Math.max(4, Math.min(Macro.SCREEN_WIDTH - wl - 4, r[0] + r[2] - wl));
-          y = Math.max(4, Math.min(Macro.SCREEN_HEIGHT - h - 4, r[1] + r[3] - h));
+          // Rubi: nut nam trong bang, goc duoi phai (bang da chua cho o chan, duoi vach ke)
+          h = Macro.FONTHEIGHT + 4;
+          lx = r[0] + r[2] - wl - 10;
+          y = r[1] + r[3] - h - 7;
+          common.PopupDialog.richBtnFrame = frameCount;
         }
         common.UiSkin.goldButton(lx, y, wl, h, lt, this.buttonLeftFlash != 0);
         if (anch) softL = new int[] { lx, y, wl, h };

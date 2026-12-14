@@ -2997,7 +2997,16 @@ public class HandleUI implements UIbase {
 
   private static void openFullSee(ORPlayer hit) {
     Param.getInstance().oSelectRole = hit;
-    PowerHub.requestView(hit.intUserId);
+    if (hit == lookGhost) {
+      // nguoi o ban do khac: hoi luc chien theo user id (tin 42), ket qua do vao man Kiem tra
+      PowerHub.viewId = -2;
+      PowerHub.viewPower = -1;
+      PowerHub.viewStats = null;
+      PowerHub.viewWaiting = true;
+      PowerHub.requestInfo((byte) 1, hit.intUserId, null);
+    } else {
+      PowerHub.requestView(hit.intUserId);
+    }
     GameControl.getInstance().CreateState((byte) 3);
     MenuUI.getInstance().setState((byte) - 6, hit.strNickName);
     DCanvas.getInstance().setNetLoad(true);

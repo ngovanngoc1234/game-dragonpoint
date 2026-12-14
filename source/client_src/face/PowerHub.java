@@ -121,6 +121,13 @@ public final class PowerHub {
       if (fi != null && MenuUI.STRING_SEE_ROLE_BASIC.equals(fi.getTitleName()) && infoBase != null) {
         fi.setFullRectMenu(composeInfo());
       }
+      if (HandleUI.lookGhost != null && MenuUI.menu != null && MenuUI.getInstance().getState() == -6) {
+        // man Kiem tra nguoi o ban do khac: luc chien + thuoc tinh hoi theo user id
+        viewWaiting = false;
+        viewPower = power;
+        viewStats = power >= 0 ? stats : null;
+        MenuUI.getInstance().setRoleAttribute(4);
+      }
     } else if (reqId == viewId) {
       viewWaiting = false;
       viewPower = power;

@@ -979,6 +979,7 @@ public class MenuUI implements UIbase {
       Param.getInstance().playerColne.pushTask((byte) 0, Param.getInstance().playerColne.bytDirection, (byte) 1);
       this.setRoleAttribute(4);
       this.rView = new RoleViewStyle((short)(Macro.SCREEN_WIDTH - 115 >> 1), (short) 40, true, true, true, true);
+      if (UiSkin.enabled()) this.initOtherViewModern();
       break;
     case - 5 : this.setEquipImage(Param.getInstance().hPackageEquip);
       this.bytMoveType = 0;
@@ -5513,7 +5514,12 @@ public class MenuUI implements UIbase {
       this.RoleProperty(sb, Param.getInstance().oSelectRole);
       // chu nam trong khung drawORoleInfo (rong SCREEN_WIDTH - 24, le trong 12): truoc day ngat dong theo ca man hinh nen tran khung
       this.strOneDescribeChar = StringManager.wenZi(sb.toString(), Macro.SCREEN_WIDTH - 48);
-      this.setButton(1, 4, 2);
+      this.ovLines = splitLines(sb.toString());
+      if (UiSkin.enabled()) {
+        this.setButton(1, 100, 2);   // man moi: khong con nut Thao Tac, cham o do la xem chi tiet
+      } else {
+        this.setButton(1, 4, 2);
+      }
     }
   }
 
@@ -5923,7 +5929,16 @@ public class MenuUI implements UIbase {
         getInstance().scrolltext.Point();
       }
       break;
-    case - 6 : int old = this.rView.getViewCurrentIndex();
+    case - 6 : if (UiSkin.enabled() && this.ovW > 0) {
+        if (this.touchOtherViewModern()) break;
+        // man moi: cham o la hien chi tiet, cham lai cung o la an (khong mo menu Thao Tac)
+        int oldM = this.rView.getViewCurrentIndex();
+        boolean wasShow = Param.popupDialogInstance.getIsShow();
+        this.rView.getViewCurrentIndexByPointer();
+        if (oldM == this.rView.getViewCurrentIndex() && wasShow) this.rView.togglePopup();
+        break;
+      }
+      int old = this.rView.getViewCurrentIndex();
       this.rView.getViewCurrentIndexByPointer();
       if (old == this.rView.getViewCurrentIndex()) {
         this.keyLeftSoftEvent();
@@ -10113,7 +10128,98 @@ public class MenuUI implements UIbase {
     }
   }
 
+  // ---- man Kiem tra kieu moi: trai = vong trang bi + nhan vat to, phai = thuoc tinh ----
+  private String[] ovLines;
+  private int ovX, ovY, ovW, ovH, ovLeftW, ovCloseX, ovCloseY, ovCloseS, ovRX, ovRY, ovRCX, ovRCY;
+
+  private static String[] splitLines(String t) {
+    Vector v = new Vector();
+    int st = 0;
+    for (int i = 0; i <= t.length(); i++) {
+      if (i == t.length() || t.charAt(i) == '\n') {
+        String l = t.substring(st, i).trim();
+        if (l.length() > 0) v.addElement(l);
+        st = i + 1;
+      }
+    }
+    String[] r = new String[v.size()];
+    v.copyInto(r);
+    return r;
+  }
+
+  private void initOtherViewModern() {
+    int W = Macro.SCREEN_WIDTH, H = Macro.SCREEN_HEIGHT, fh = Macro.FONTHEIGHT;
+    this.ovW = Math.min(W - 12, Math.max(560, Math.min(900, fh * 54)));
+    this.ovH = Math.min(H - 12, Math.max(320, Math.min(560, fh * 32)));
+    this.ovX = (W - this.ovW) >> 1;
+    this.ovY = Math.max(4, (H - this.ovH) >> 1);
+    this.ovLeftW = this.ovW * 46 / 100;
+    this.ovCloseS = Math.max(18, fh + 4);
+    this.ovCloseX = this.ovX + this.ovW - this.ovCloseS - 8;
+    this.ovCloseY = this.ovY + 8;
+    int lx = this.ovX + 12, lw = this.ovLeftW - 18;
+    int ringTop = this.ovY + 12 + fh + 6, ringH = this.ovY + this.ovH - 12 - ringTop;
+    int slot = Math.max(30, Math.min(48, Math.min(ringH / 5, lw / 6)));
+    int ry = Math.min(Math.min((ringH - slot) >> 1, (lw >> 1) - (slot >> 1) - 6), slot * 3);
+    if (slot * 165 > ry * 100) slot = Math.max(26, ry * 100 / 165);
+    int rx = Math.min((lw >> 1) - (slot >> 1) - 2, ry * 120 / 100);
+    this.ovRCX = lx + (lw >> 1);
+    this.ovRCY = ringTop + (ringH >> 1) - (slot >> 2);
+    this.ovRX = rx;
+    this.ovRY = ry;
+    this.rView = new RoleViewStyle((short) lx, (short) ringTop, true, true, true, true);
+    this.rView.setModernLayout(this.ovRCX, this.ovRCY, rx, ry, slot);
+  }
+
+  private void drawORoleInfoModern(Graphics g) {
+    UiSkin.dim(150);
+    UiSkin.panel(this.ovX, this.ovY, this.ovW, this.ovH);
+    int fh = Macro.FONTHEIGHT;
+    ORPlayer pc = Param.getInstance().playerColne;
+    String name = pc != null ? pc.strNickName : "";
+    UiSkin.text(clipW(name, this.ovLeftW - 24), this.ovX + 14, this.ovY + 10, UiSkin.TEXT_GOLD);
+    g.setColor(0x3A2A1C);
+    g.drawArc(this.ovRCX - this.ovRX, this.ovRCY - this.ovRY, this.ovRX * 2, this.ovRY * 2, 0, 360);
+    this.rView.drawViewStyle(g, pc);
+    // chi tiet vat pham hien o cot phai, khong che vong trang bi
+    common.PopupDialog.anchorX = this.ovX + this.ovLeftW - 4;
+    common.PopupDialog.anchorY = this.ovY + 8;
+    // cot phai: thuoc tinh
+    int rx = this.ovX + this.ovLeftW + 6, rw = this.ovW - this.ovLeftW - 16;
+    UiSkin.text("Thuộc tính", rx + 4, this.ovY + 10, UiSkin.TEXT_GOLD);
+    UiSkin.closeButton(this.ovCloseX, this.ovCloseY, this.ovCloseS);
+    int top = this.ovY + 16 + fh + 6, bottom = this.ovY + this.ovH - 12;
+    UiSkin.section(rx, top - 4, rw, bottom - top + 4);
+    String[] L = this.ovLines;
+    if (L == null) return;
+    int lh = Math.max(fh, Math.min(fh + 6, (bottom - top - 8) / Math.max(1, L.length)));
+    int y = top + 4;
+    for (int i = 0; i < L.length && y + fh <= bottom; i++, y += lh) {
+      String l = L[i];
+      int c = l.indexOf(':');
+      if (c < 0) c = l.indexOf('：');
+      if (c > 0 && c < l.length() - 1) {
+        statLine(l.substring(0, c + 1), l.substring(c + 1).trim(), rx + 10, y, rx + rw - 10);
+      } else {
+        UiSkin.text(l, rx + 10, y, UiSkin.TEXT);
+      }
+    }
+  }
+
+  /** cham man Kiem tra kieu moi: dau X dong man. */
+  private boolean touchOtherViewModern() {
+    if (UiSkin.hit(this.ovCloseX - 4, this.ovCloseY - 4, this.ovCloseS + 8, this.ovCloseS + 8)) {
+      this.keyRightSoftEvent();
+      return true;
+    }
+    return false;
+  }
+
   public void drawORoleInfo(Graphics g) {
+    if (UiSkin.enabled() && this.ovW > 0) {
+      this.drawORoleInfoModern(g);
+      return;
+    }
     LayoutStyle.getInstance().drawFullBackGround(IDefines.UI_THEME_BACKGROUND);
     DCanvas.getInstance().drawTileTextBG(g, Param.getInstance().playerColne.strNickName);
     this.rView.drawViewStyle(g, Param.getInstance().playerColne);

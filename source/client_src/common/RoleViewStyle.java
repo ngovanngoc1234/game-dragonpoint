@@ -530,6 +530,12 @@ public class RoleViewStyle {
     }
   }
 
+  /** an/hien o chi tiet vat pham dang chon (man Kiem tra: cham lai cung o la an) */
+  public void togglePopup() {
+    this.blnDrawPopup = !this.blnDrawPopup;
+    if (!this.blnDrawPopup) Param.popupDialogInstance.setShow(false);
+  }
+
   public byte getViewCurrentIndex() {
     return this.viewCurrentIndex;
   }

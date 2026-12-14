@@ -2654,20 +2654,26 @@ public class MenuUI implements UIbase {
     this.drawTitlTabBackGround(g, "Cửa hàng điểm");
     int boxH = Macro.SCREEN_HEIGHT - 31 - (this.tabStyleInstance.GettabBottomY + 2) - 2;
     int boxY = this.tabStyleInstance.GettabBottomY + 2 + (boxH >> 1) + 2 + (Macro.FONTHEIGHT >> 1);
+    if (UiSkin.enabled()) UiSkin.contentFrame(14, this.tabStyleInstance.GettabBottomY + 2 + 4, this.fromTable.getCell(2, 1).getCellW() - 12 - 16, (boxH >> 1) - 4 - (Macro.FONTHEIGHT >> 1), false);   // khung toi cung kieu tui do
+    else {
     DrawBase.drawBox(14, this.tabStyleInstance.GettabBottomY + 2 + 4, this.fromTable.getCell(2, 1).getCellW() - 12 - 16, (boxH >> 1) - 4 - (Macro.FONTHEIGHT >> 1), new int[] {
       IDefines.UI_THEME_BACKGROUND,
       IDefines.UI_THEME_GOLD,
       IDefines.UI_THEME_PANEL_LIGHT
     },
     true);
+    }
     Param.getInstance().personalPackage.draw((Hashtable) Param.getInstance().hMallPackage.get(new Integer(this.tabStyleInstance.getTabCurrentIndex())));
+    if (UiSkin.enabled()) UiSkin.contentFrame(14, boxY, this.fromTable.getCell(2, 1).getCellW() - 12 - 16, (boxH >> 1) - 6 - (Macro.FONTHEIGHT >> 1), false);   // khung toi cung kieu tui do
+    else {
     DrawBase.drawBox(14, boxY, this.fromTable.getCell(2, 1).getCellW() - 12 - 16, (boxH >> 1) - 6 - (Macro.FONTHEIGHT >> 1), new int[] {
       IDefines.UI_THEME_BACKGROUND,
       IDefines.UI_THEME_GOLD,
       IDefines.UI_THEME_PANEL_LIGHT
     },
     true);
-    StringManager.drawWordRightToLeft(Param.strNotice, 14, this.tabStyleInstance.GettabBottomY + 2 + (boxH >> 1) + 2 - (Macro.FONTHEIGHT >> 1), this.fromTable.getCell(2, 1).getCellW() - 12 - 16, 16711680, 0, true);
+    }
+    StringManager.drawWordRightToLeft(Param.strNotice, 14, this.tabStyleInstance.GettabBottomY + 2 + (boxH >> 1) + 2 - (Macro.FONTHEIGHT >> 1), this.fromTable.getCell(2, 1).getCellW() - 12 - 16, UiSkin.enabled() ? 0xF2C463 : 16711680, 0, true);
     StringManager.drawWordMove(g, this.strOneDescribeChar, 22, boxY + 4, (boxH >> 1) - 6 - Macro.FONTHEIGHT, fontcolour, 20);
     this.drawPoint(g, Macro.FEE_POINT, -1, this.MENU_HEIGHT, false);
   }

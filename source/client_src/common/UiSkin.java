@@ -69,6 +69,25 @@ public final class UiSkin {
     return Hd_FRAME && g().part(name, x, y, w, h);
   }
 
+  /** Anh nen man dang nhap / man tai dang dung (0..2), doi moi lan mo game hoac moi lan tai. */
+  public static int sceneIdx = (int) (System.currentTimeMillis() % 3);
+
+  /** Ve anh nen canh (scene0..2) phu kin khung, toi dan o day; false = theme khong co anh. */
+  public static boolean scene(int x, int y, int w, int h) {
+    int iw = 1600, ih = 720;
+    int dw = w, dh = w * ih / iw;
+    if (dh < h) { dh = h; dw = h * iw / ih; }
+    if (!part("scene" + sceneIdx, x + ((w - dw) >> 1), y + ((h - dh) >> 1), dw, dh)) return false;
+    // day toi dan: che thanh tai ve san trong anh, de chu va con hac noi ro
+    int top = y + h * 74 / 100, steps = 12, bh = (y + h - top + steps - 1) / steps;
+    for (int i = 0; i < steps; i++) glass(x, top + i * bh, w, bh, 0x000000, 40 + i * 215 / steps);
+    return true;
+  }
+
+  public static void nextScene() {
+    sceneIdx = (sceneIdx + 1) % 3;
+  }
+
   /** Mau theo theme (color.<key>), khong co thi def. */
   public static int themeColor(String key, int def) {
     return g().themeColor(key, def);

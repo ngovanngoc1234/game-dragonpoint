@@ -68,6 +68,7 @@ public class LoadingUI implements UIbase {
     }
 
     private long openAt = System.currentTimeMillis();
+    { common.UiSkin.nextScene(); }   // moi lan tai doi anh nen
 
     public void paint(Graphics g) {
         if (common.UiSkin.enabled()) {
@@ -90,18 +91,19 @@ public class LoadingUI implements UIbase {
         // nen: dung anh man dang nhap (troi, dao noi, may)
         this.loadBack();
         DrawBase.fillRect(ox, oy, fw, fh, 4574703);
-        if (this.back != null) {
+        boolean art = common.UiSkin.scene(ox, oy, fw, fh);
+        if (!art && this.back != null) {
             this.back[0].drawAnimationFrame(g, 0, 0, ox + (W >> 1), oy + (H >> 1));
             this.back[0].drawAnimation(g, ox + (W >> 1), oy + (H >> 1));
             this.back[1].drawAnimation(g, ox + (W >> 1), oy + (H >> 1));
         }
         // logo nho o tren
         int lh = Math.min(H * 36 / 100, W * 2 / 7 * 1110 / 1000), lw = lh * 1000 / 1110;
-        common.UiSkin.part("logo", ox + ((W - lw) >> 1), oy + 6, lw, lh);
+        if (!art) common.UiSkin.part("logo", ox + ((W - lw) >> 1), oy + 6, lw, lh);
         // tien do: con hac bay tu phai sang trai theo % tai (khong con so %)
         int pct = Math.max(0, Math.min(100, this.intSpeed));
         int trackL = ox + W / 6, trackR = ox + W - W / 6;
-        int ty = oy + H * 70 / 100;
+        int ty = oy + H * (art ? 74 : 70) / 100;
         long t = System.currentTimeMillis();
         // vet bay: cham mo phia sau con hac
         int hx = trackR - (trackR - trackL) * pct / 100;
@@ -115,8 +117,8 @@ public class LoadingUI implements UIbase {
             this.crane.drawAnimation(g, hx + this.craneDX, ty + this.craneDY - bob);
         }
         String dots = ((t / 400) % 4 == 0) ? "" : ((t / 400) % 4 == 1) ? "." : ((t / 400) % 4 == 2) ? ".." : "...";
-        common.UiSkin.centerText("Đang tải" + dots, ox, ty + 72, W, Macro.FONTHEIGHT, 0xFFFFFF);
-        this.drawTipModern(ox, W, ty + 76 + Macro.FONTHEIGHT);
+        common.UiSkin.centerText("Đang tải" + dots, ox, ty + (art ? 56 : 72), W, Macro.FONTHEIGHT, 0xFFFFFF);
+        this.drawTipModern(ox, W, ty + (art ? 60 : 76) + Macro.FONTHEIGHT);
         // mo dan tu den trong 300ms dau (noi tiep man chon nhan vat, khong giat)
         long a = t - this.openAt;
         if (a < 300) {

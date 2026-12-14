@@ -1549,7 +1549,7 @@ public class DCanvas extends Canvas implements Runnable {
       // APK: da dong bang thong tin do (dau X / cham ra ngoai) -> khong hien nut Thao Tac to o day man
       if (rHidden && common.PopupDialog.dismissed && frameCount - common.PopupDialog.richFrame > 2 && softPaneFrame != frameCount) _wordL = 100;
       // Rubi: bo han phim cung "Thao Tac" o day man (moi man): thao tac nam trong bang thong tin khi cham o / cham dong
-      if ((hideSoftLFrame == frameCount || (rHidden && _wordL == 4)) && frameCount - common.PopupDialog.richFrame > 2 && softPaneFrame != frameCount) _wordL = 100;   // man cham thang vao o la thao tac: khong hien nut Thao Tac
+      if (!anch && (hideSoftLFrame == frameCount || (rHidden && _wordL == 4)) && frameCount - common.PopupDialog.richFrame > 2 && softPaneFrame != frameCount) _wordL = 100;   // man cham thang vao o la thao tac: khong hien nut Thao Tac
       if (_wordL != 100) {
         String lt = softLabelFrame == frameCount && softLabelL != null ? softLabelL : Pram.STR_RIGHTLEFT_KEY_WORDS[_wordL];
         wl = Math.max(rHidden ? 150 : 92, Macro.font.stringWidth(lt) + 28);

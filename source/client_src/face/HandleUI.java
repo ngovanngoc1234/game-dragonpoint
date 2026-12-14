@@ -2747,7 +2747,7 @@ public class HandleUI implements UIbase {
     for (int j = 0; j < cols; ++j) extra += OPT_COL_GAP + this.optColW[j];
     int badge = optRowH() - 8;
     int vis = optVisible();
-    int rowW = Math.max(10 + badge + 10 + this.optNameW + extra + 12 + 14, 300);
+    int rowW = Math.max(10 + badge + 10 + this.optNameW + extra + 12 + 14, cols == 0 ? 200 : 300);   // menu ngan (Mua 1 cai / Mua nhieu): khung gon
     rowW = Math.min(rowW, Macro.SCREEN_WIDTH - 2 * OPT_PAD - 40);
     int frameW = rowW + 2 * OPT_PAD;
     int frameH = vis * optRowH() + Math.max(0, vis - 1) * OPT_GAP + 2 * OPT_PAD;
@@ -2916,18 +2916,17 @@ public class HandleUI implements UIbase {
         int d = 0, bx = x + 6;
         int main = sel ? common.UiSkin.BTN_TEXT : common.UiSkin.TEXT;
         int sub = sel ? 0x5A3A18 : common.UiSkin.TEXT_MUTED;
-        common.UiSkin.text(p[0], bx + d + 10, ty, main);
+        if (this.optColW == null || this.optColW.length == 0) {
+          common.UiSkin.text(p[0], x + ((w - Macro.font.stringWidth(p[0])) >> 1), ty, main);   // chi 1 cot: chu giua nut
+        } else {
+          common.UiSkin.text(p[0], bx + d + 10, ty, main);
+        }
         // cot phu canh phai, thang hang giua cac dong
-        int right = x + w - 12 - (sel ? 14 : 0);
+        int right = x + w - 12;
         int cols = this.optColW == null ? 0 : this.optColW.length;
         for (int j = cols - 1; j >= 0; --j) {
           if (j + 1 < p.length) common.UiSkin.textRight(p[j + 1], right, ty, sub);
           right -= this.optColW[j] + OPT_COL_GAP;
-        }
-        if (sel) {
-          int ax = x + w - 14, ay = y + rh / 2;
-          g.setColor(common.UiSkin.BTN_TEXT);
-          g.fillTriangle(ax, ay - 5, ax, ay + 5, ax + 6, ay);
         }
       }
     }

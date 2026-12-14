@@ -133,7 +133,7 @@ public final class ModernHud {
       k = 1;
       drawBody(g, ui, W0, H0);
     }
-    drawMapBanner(g, W0, H0);
+    // drawMapBanner(g, W0, H0);   // Rubi: tat ten map khi vao map
     // vung cham hieu ung (GameUI doc) theo toa do man hinh
     Param.GAME_UI_ME_DRAWBUFFX = (short) sc(Param.GAME_UI_ME_DRAWBUFFX);
     Param.GAME_UI_ME_DRAWBUFFY = (short) sc(Param.GAME_UI_ME_DRAWBUFFY);

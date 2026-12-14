@@ -401,6 +401,10 @@ public class LandUI implements UIbase {
   }
 
   private void drawLogo() {
+    if (common.UiSkin.enabled()) {
+      DrawBase.fillRect(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, 4574703);
+      return;
+    }
     DrawBase.setColor(16777215);
     DrawBase.setClip(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT);
     DrawBase.fillRect(0, 0, Macro.SCREEN_WIDTH, Macro.SCREEN_HEIGHT, 16777215);
@@ -433,6 +437,9 @@ public class LandUI implements UIbase {
     int timeMax = 6;
     if (this.channelLogo == null) {
       timeMax = 3;
+    }
+    if (common.UiSkin.enabled()) {
+      timeMax = 0;   // APK: bo man logo 17game, vao thang man dang nhap
     }
     if (this.LogoTime >= (long) timeMax) {
       this.setState((byte) 1);

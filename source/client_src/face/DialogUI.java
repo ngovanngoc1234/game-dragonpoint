@@ -174,6 +174,11 @@ public static String LOAD_RESOURCE = "Đang tải tài nguyên....";
         break;
       case 2:
         this.twodialog.paint(g);
+        if (common.UiSkin.enabled() && this.twodialog.ynW > 0 && this.blnIsThis) {
+          // 2 nut nam duoi vach ngan, cach chu
+          DCanvas.getInstance().drawSoftkey2(g, this.bytButtonType[0], this.bytButtonType[1], this.bytButtonType[2], this.blnIsThis, this.twodialog.ynX, this.twodialog.ynY + this.twodialog.ynH - 16 - (Macro.FONTHEIGHT + 8) + 8, this.twodialog.ynW);
+          break;
+        }
         DCanvas.getInstance().drawSoftkey2(g, this.bytButtonType[0], this.bytButtonType[1], this.bytButtonType[2], this.blnIsThis, (Macro.SCREEN_WIDTH - this.twodialog.bytRectWidth) / 2 - (Macro.FONTW >> 1) - 2, (Macro.SCREEN_HEIGHT - this.twodialog.shtRectHeight) / 2 + this.twodialog.shtRectHeight - Macro.FONTHEIGHT - 2, this.twodialog.bytRectWidth + Macro.FONTW + 4);
         break;
       case 3:

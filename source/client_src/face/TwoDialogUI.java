@@ -299,15 +299,48 @@ public class TwoDialogUI {
     }
   }
 
+  /** Khung hop xac nhan kieu moi (DialogUI dat 2 nut theo khung nay). */
+  public int ynX, ynY, ynW, ynH;
+
+  /** Hop xac nhan gon: khung vua chu, chu canh giua co le, 2 nut nam rieng duoi chu. */
+  private void paintYNModern(Graphics g) {
+    int fh = Macro.FONTHEIGHT;
+    int tw = 0, n = 0;
+    if (this.intColor != -1 && this.strContent != null) {
+      n = this.strContent.length;
+      for (int i = 0; i < n; i++) tw = Math.max(tw, Macro.font.stringWidth(this.strContent[i]));
+    } else {
+      tw = this.bytRectWidth + Macro.FONTW;
+    }
+    int textH = n > 0 ? n * fh : Math.max(fh, this.shtRectHeight - 16);
+    int btnH = fh + 8;
+    this.ynW = Math.min(Macro.SCREEN_WIDTH - 40, Math.max(tw, 2 * 92 + 60) + 64);
+    this.ynH = 20 + textH + 18 + btnH + 16;
+    this.ynX = (Macro.SCREEN_WIDTH - this.ynW) >> 1;
+    this.ynY = (Macro.SCREEN_HEIGHT - this.ynH) >> 1;
+    common.UiSkin.dim(110);
+    common.UiSkin.panel(this.ynX, this.ynY, this.ynW, this.ynH);
+    int ty = this.ynY + 20;
+    if (n > 0) {
+      for (int i = 0; i < n; i++) {
+        common.UiSkin.centerText(this.strContent[i], this.ynX, ty + i * fh, this.ynW, fh, this.intColor);
+      }
+    } else if (this.WordContent != null) {
+      this.WordContent.drawString(g, this.ynX + ((this.ynW - tw) >> 1), ty);
+    }
+    // vach mo ngan cach chu va nut
+    int dy = ty + textH + 8;
+    common.UiSkin.glass(this.ynX + 24, dy, this.ynW - 48, 1, 0xC9A45C, 90);
+  }
+
   public void paint(Graphics g) {
     short _y = (short)(this.shtRectWordY - 5);
     try {
       switch (this.bytType) {
       case 1:
         if (common.UiSkin.enabled()) {
-          // hop thoai xac nhan: khung toi vien vang dong bo voi menu
-          common.UiSkin.dim(90);
-          common.UiSkin.panel((Macro.SCREEN_WIDTH - (this.bytRectWidth + Macro.FONTW + 4) >> 1) - 6, (Macro.SCREEN_HEIGHT - this.shtRectHeight) / 2 - 6, this.bytRectWidth + Macro.FONTW + 16, this.shtRectHeight + 12);
+          this.paintYNModern(g);
+          break;
         } else {
         DrawBase.drawBoxInMenu(Macro.SCREEN_WIDTH - (this.bytRectWidth + Macro.FONTW + 4) >> 1, (Macro.SCREEN_HEIGHT - this.shtRectHeight) / 2, this.bytRectWidth + Macro.FONTW + 4, this.shtRectHeight, new int[] {
             79448,

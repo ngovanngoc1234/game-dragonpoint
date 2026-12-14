@@ -14,10 +14,17 @@ public class DrawBase {
   public static int GetBottomBoxY;
 
   //DRAWLUYENNGUYEN
+  /** Giao dien moi nen toi: chu mau toi (den / nau dam cua giao dien cu) doi sang mau kem de doc duoc. */
+  private static int skinText(int c) {
+    int r = (c >> 16) & 255, gg = (c >> 8) & 255, b = c & 255;
+    return (r * 3 + gg * 6 + b) / 10 < 0x50 ? IDefines.UI_THEME_TEXT : c;
+  }
+
   public static void drawString(String strCont, int x, int y, int color, int anchor) {
     if (strCont != null) {
       if (!strCont.equals("")) {
         int oldColor = getColor();
+        if (UiSkin.enabled()) color = skinText(color);
         setColor(color);
         DCanvas.gameG.drawString(strCont, x, y, anchor);
         //ADD
@@ -235,6 +242,11 @@ public class DrawBase {
   }
 
   public static void drawBox(int x, int y, int w, int h, int[] border, boolean isfill) {
+    if (isfill && border != null && border.length == 3 && border[1] == IDefines.UI_THEME_GOLD && w >= 40 && h >= 24 && UiSkin.enabled()) {
+      // khung bang kieu cu (vien vang, nen nau sang) -> khung toi thong nhat nhu tui do / cua hang
+      UiSkin.contentFrame(x, y, w, h, false);
+      return;
+    }
     for (int i = border.length - 1; i >= 0; --i) {
       drawRoundRect(x + i, y + i, w - i * 2 - 1, h - i * 2 - 1, 2, 2, border[i]);
       drawLine(x + i + 1, y + i + 1, x + i + 1, y + i + 1, border[i]);

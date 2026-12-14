@@ -1087,6 +1087,15 @@ public class ORPMe extends ORPlayer {
   }
 
   /** Chon quai gan nhat dang thay tren man hinh (cho ky nang danh khi chua chon muc tieu). */
+  /** AUTO: quai khong toi duoc (bi chan / ket) thi bo qua khi tu chon. */
+  public static int autoSkipId = -1;
+
+  /** AUTO: dung yen ban/danh trung muc tieu dang chon khong (khong bi vat can chan tam nhin). */
+  public boolean autoCanHit() {
+    ORole t = Param.getInstance().oSelectRole;
+    return t != null && this.checkAttack(t.bytTileX, t.bytTileY, t.bytPicSize);
+  }
+
   public void autoTargetMonster() {
     if (super.blnStall) return;
     Param p = Param.getInstance();
@@ -1096,7 +1105,7 @@ public class ORPMe extends ORPlayer {
     java.util.Vector keys = new java.util.Vector();
     for (Enumeration e = p.htRoleMonster.elements(); e.hasMoreElements();) {
       ORMonster o = (ORMonster) e.nextElement();
-      if (o.bytConceal == 2 || o.bytState == 5 || !o.blnIsAttack) continue;
+      if (o.bytConceal == 2 || o.bytState == 5 || !o.blnIsAttack || o.intUserId == autoSkipId) continue;
       addTarget(cand, keys, o, 0, (o.bytTileX & 0xFF) - mx, (o.bytTileY & 0xFF) - my, 24);
     }
     if (cand.isEmpty()) return;

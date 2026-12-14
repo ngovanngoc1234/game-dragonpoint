@@ -1501,6 +1501,29 @@ IDefines {
       if (!(p.oSelectRole instanceof ORMonster) || !me.hasAttackTarget()) return;   // khong co quai gan
     }
     // Rubi: buff (ky nang ban than / ho tro) truoc, roi xoay vong het cac ky nang danh tren phim tat
+    // Rubi: sua loi di chuyen - muc tieu bi cay/vat can chan tam nhin thi tu tim duong lai gan;
+    // danh mai khong mat mau (ket) thi doi sang quai khac
+    ORole t = p.oSelectRole;
+    if (t.intUserId != this.autoTgtId) {
+      this.autoTgtId = t.intUserId;
+      this.autoTgtHp = t.intHP;
+      this.autoTgtSince = now;
+    } else if (t.intHP < this.autoTgtHp) {
+      this.autoTgtHp = t.intHP;
+      this.autoTgtSince = now;
+    } else if (now - this.autoTgtSince > 7000) {
+      ORPMe.autoSkipId = t.intUserId;   // 7 giay khong gay duoc sat thuong: bo quai nay
+      this.autoTgtId = -1;
+      me.autoTargetMonster();
+      return;
+    }
+    if (!me.autoCanHit()) {
+      if (me.bytState == 1 && !me.blnAstarMove && !this.setAStar(t.bytTileX, t.bytTileY)) {
+        ORPMe.autoSkipId = t.intUserId;   // khong co duong toi: doi quai
+        this.autoTgtId = -1;
+      }
+      return;
+    }
     for (int i = 0; i < HOTBAR_SLOTS; i++) {
       if (this.hotbarSkillReady(i) == 2) {
         this.hotbarPress(i);
@@ -1519,6 +1542,8 @@ IDefines {
   }
 
   private int autoIdx;
+  private int autoTgtId = -1, autoTgtHp;
+  private long autoTgtSince;
 
   /** O phim tat slot: 0 = khong dung duoc / dang hoi, 1 = ky nang danh da hoi xong, 2 = buff da hoi xong. */
   private int hotbarSkillReady(int slot) {

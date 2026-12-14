@@ -141,6 +141,10 @@ public class TabStyle {
 
   public void drawTabStyle(Graphics g) {
     this.lastDrawFrame = DCanvas.frameCount;
+    if (UiSkin.enabled() && this.strtabname != null) {
+      this.drawScrollTabs(g);
+      return;
+    }
     if (drawThemedTabs(g)) return;
     DrawBase.drawBox(this.tabTopX, this.tabTopY, this.tabTopWidth, this.tabTopHeight, new int[] {
       this.tabBorderColour,
@@ -224,7 +228,136 @@ public class TabStyle {
     return true;
   }
 
+  // ---- APK: thanh tab keo ngang theo ngon tay (co quan tinh), khong mui ten ----
+  private int scrollPx, scrollStart, lastDX;
+  private float vel;
+  private boolean tabDrag, tabDragUsed;
+  private int lastShownTab = -1;
+  private long tabDragEnd = -100;
+
+  /** Dang keo hoac vua keo xong thanh tab (vai khung hinh): cham/vuot luc nay khong tinh. */
+  private boolean draggedBar() {
+    return this.tabDragUsed || DCanvas.frameCount - this.tabDragEnd < 8;
+  }
+
+  /** Do rong moi o tab kieu cuon: vua chu; du cho thi chia deu ca thanh. */
+  private int scrollCellW() {
+    int n = Math.max(1, this.getStringArrayLength);
+    int cw = Common.Max(this.fontwidtharray) + 28 + this.spaceWidth;
+    if (n * cw < this.tabTopWidth) cw = this.tabTopWidth / n;
+    return cw;
+  }
+
+  private int maxScroll() {
+    return Math.max(0, this.getStringArrayLength * this.scrollCellW() - this.tabTopWidth);
+  }
+
+  private void ensureVisible(int k) {
+    int cw = this.scrollCellW();
+    if (k * cw < this.scrollPx) this.scrollPx = k * cw;
+    else if ((k + 1) * cw > this.scrollPx + this.tabTopWidth) this.scrollPx = (k + 1) * cw - this.tabTopWidth;
+  }
+
+  private void updateScroll() {
+    int x0 = DCanvas.dragX0(), y0 = DCanvas.dragY0();
+    boolean inBar = x0 >= this.tabTopX && x0 <= this.tabTopX + this.tabTopWidth && y0 >= this.tabTopY - 6 && y0 <= this.tabTopY + this.tabTopHeight + 6;
+    if (DCanvas.isDown() && inBar && this.maxScroll() > 0) {
+      int dx = DCanvas.dragX() - x0;
+      if (!this.tabDrag) {
+        this.tabDrag = true;
+        this.scrollStart = this.scrollPx;
+        this.lastDX = dx;
+        this.vel = 0;
+      }
+      if (DCanvas.isDragging()) this.tabDragUsed = true;
+      this.vel = this.vel * 0.5f + (this.lastDX - dx) * 0.5f;
+      this.lastDX = dx;
+      this.scrollPx = this.scrollStart - dx;
+    } else {
+      if (this.tabDrag) {
+        this.tabDrag = false;
+        if (this.tabDragUsed) this.tabDragEnd = DCanvas.frameCount;
+        this.tabDragUsed = false;
+      }
+      if (Math.abs(this.vel) > 0.5f) {   // quan tinh sau khi nhac tay
+        this.scrollPx += (int) this.vel;
+        this.vel *= 0.9f;
+      } else {
+        this.vel = 0;
+      }
+      if (this.tabCurrentIndex != this.lastShownTab && !DCanvas.isDown()) {
+        this.ensureVisible(this.tabCurrentIndex);   // doi tab bang phim/vuot: cuon toi tab do
+        this.vel = 0;
+      }
+    }
+    this.lastShownTab = this.tabCurrentIndex;
+    int mx = this.maxScroll();
+    if (this.scrollPx < 0) { this.scrollPx = 0; this.vel = 0; }
+    if (this.scrollPx > mx) { this.scrollPx = mx; this.vel = 0; }
+  }
+
+  private void drawScrollTabs(Graphics g) {
+    this.updateScroll();
+    if (!UiSkin.part("tab_bar", this.tabTopX, this.tabTopY, this.tabTopWidth, this.tabTopHeight)) {
+      DrawBase.drawBox(this.tabTopX, this.tabTopY, this.tabTopWidth, this.tabTopHeight, new int[] { this.tabBorderColour, this.tabBackgroundColour }, true);
+    }
+    int cx = g.getClipX(), cy = g.getClipY(), cwc = g.getClipWidth(), chc = g.getClipHeight();
+    g.setClip(this.tabTopX + 2, this.tabTopY - this.ChooseFrameChange - 2, this.tabTopWidth - 4, this.tabTopHeight + this.ChooseFrameChange + 4);
+    int cw = this.scrollCellW();
+    boolean themed = UiSkin.part("tab", -9999, -9999, 1, 1);
+    int on = themed ? UiSkin.themeColor("tab_text_on", 0x3A2410) : this.tabchoosefontColour;
+    int off = themed ? UiSkin.themeColor("tab_text", 0xF1E4C8) : this.tabchoosefontdefoutColour;
+    int bh = Macro.FONTHEIGHT + this.fontoff;
+    int cyMid = this.tabTopY + (this.tabTopHeight >> 1);
+    for (int k = 0; k < this.getStringArrayLength; ++k) {
+      int bx = this.tabTopX + k * cw - this.scrollPx + (this.spaceWidth >> 1);
+      int bw = cw - this.spaceWidth;
+      if (bx + bw < this.tabTopX || bx > this.tabTopX + this.tabTopWidth) continue;
+      boolean sel = k == this.tabCurrentIndex;
+      int by = cyMid - (bh >> 1) + 1 - (sel ? this.ChooseFrameChange : 0);
+      if (!UiSkin.part(sel ? "tab_on" : "tab", bx, by, bw, bh)) {
+        DrawBase.drawBox(bx, by, bw, bh, new int[] { sel ? 12401677 : 15629861, sel ? 16618540 : 16575163 }, true);
+      }
+      String t = this.strtabname[k];
+      g.setColor(sel ? on : off);
+      g.drawString(t, bx + ((bw - Macro.font.stringWidth(t)) >> 1), by + ((bh - Macro.FONTHEIGHT) >> 1), 0);
+    }
+    g.setClip(cx, cy, cwc, chc);
+    // mep mo bao con tab an hai ben (thay cho mui ten)
+    int mx = this.maxScroll();
+    if (this.scrollPx > 0) UiSkin.glass(this.tabTopX + 2, this.tabTopY + 2, 10, this.tabTopHeight - 4, 0x000000, 90);
+    if (this.scrollPx < mx) UiSkin.glass(this.tabTopX + this.tabTopWidth - 12, this.tabTopY + 2, 10, this.tabTopHeight - 4, 0x000000, 90);
+  }
+
+  /** Cham chon tab kieu cuon; true = da xu ly. */
+  private boolean pickScrollTab() {
+    if (this.draggedBar()) {   // vua keo thanh tab: khong tinh la cham
+      DCanvas.getInstance().blsTouchEvent = false;
+      return true;
+    }
+    int cw = this.scrollCellW();
+    for (int k = 0; k < this.getStringArrayLength; ++k) {
+      int bx = this.tabTopX + k * cw - this.scrollPx;
+      int l = Math.max(bx, this.tabTopX), r = Math.min(bx + cw, this.tabTopX + this.tabTopWidth);
+      if (r <= l) continue;
+      if (DCanvas.getInstance().IsPointerDown(l, this.tabTopY, r - l, this.tabTopHeight)) {
+        this.TabFocuse = true;
+        if (Param.getInstance().personalPackage != null) {
+          Param.getInstance().personalPackage.setFocal(false);
+        }
+        this.tabCurrentIndex = (byte) k;
+        this.lastShownTab = k;
+        this.tabCurrentIndexChanged = true;
+        return true;
+      }
+    }
+    return true;
+  }
+
   public void cleanTabStyle() {
+    this.scrollPx = 0;
+    this.vel = 0;
+    this.tabDrag = this.tabDragUsed = false;
     this.tabLayoutGlobl = null;
     this.sprPaging = null;
     this.tabindex = 0;
@@ -245,6 +378,7 @@ public class TabStyle {
 
   public void getTabCurrentIndexByPointer() {
     DCanvas.getInstance().blsTouchEvent = true;
+    if (UiSkin.enabled() && this.strtabname != null && this.pickScrollTab()) return;
     for (byte i = 0; i < Math.min(this.default_row_count, this.getStringArrayLength); ++i) {
       if (DCanvas.getInstance().IsPointerDown(this.tabLayoutGlobl.getCell(1, i + 1).getCellX(), this.tabLayoutGlobl.getCell(1, i + 1).getCellY(), this.tabLayoutGlobl.getCell(1, i + 1).getCellW(), this.tabLayoutGlobl.getCell(1, i + 1).getCellH())) {
         this.TabFocuse = true;
@@ -305,6 +439,15 @@ public class TabStyle {
     if (this.tabLayoutGlobl == null || this.strtabname == null || DCanvas.frameCount - this.lastDrawFrame > 3) return null;
     int t = this.tabCurrentIndex + dir;
     if (t < 0 || t >= this.getStringArrayLength) return null;
+    if (UiSkin.enabled()) {
+      if (this.draggedBar()) {   // vuot tren chinh thanh tab = cuon thanh, khong doi tab
+        return null;
+      }
+      this.ensureVisible(t);
+      int cw = this.scrollCellW();
+      int x = this.tabTopX + t * cw - this.scrollPx + (cw >> 1);
+      return new int[] { x, this.tabTopY + (this.tabTopHeight >> 1) };
+    }
     int rows = Math.min(this.default_row_count, this.getStringArrayLength);
     if (t < this.tabindex) {
       this.tabindex = t;

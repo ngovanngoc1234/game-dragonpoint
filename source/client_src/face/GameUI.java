@@ -1500,8 +1500,17 @@ IDefines {
       me.autoTargetMonster();
       if (!(p.oSelectRole instanceof ORMonster) || !me.hasAttackTarget()) return;   // khong co quai gan
     }
-    for (int i = 0; i < ModernHud.PAD_SKILLS; i++) {
-      if (this.hotbarSkillReady(i)) {
+    // Rubi: buff (ky nang ban than / ho tro) truoc, roi xoay vong het cac ky nang danh tren phim tat
+    for (int i = 0; i < HOTBAR_SLOTS; i++) {
+      if (this.hotbarSkillReady(i) == 2) {
+        this.hotbarPress(i);
+        return;
+      }
+    }
+    for (int k = 0; k < HOTBAR_SLOTS; k++) {
+      int i = (this.autoIdx + k) % HOTBAR_SLOTS;
+      if (this.hotbarSkillReady(i) == 1) {
+        this.autoIdx = i + 1;
         this.hotbarPress(i);
         return;
       }
@@ -1509,17 +1518,22 @@ IDefines {
     c.keyReleased(c.GAME_KEY_OK);   // danh thuong (nhu nut Danh)
   }
 
-  /** O phim tat slot la ky nang da hoi xong. */
-  private boolean hotbarSkillReady(int slot) {
+  private int autoIdx;
+
+  /** O phim tat slot: 0 = khong dung duoc / dang hoi, 1 = ky nang danh da hoi xong, 2 = buff da hoi xong. */
+  private int hotbarSkillReady(int slot) {
     try {
       int idx = this.hotbarShortcutIndex(slot);
-      if (idx < 0) return false;
+      if (idx < 0) return 0;
       int[] sc = Param.getInstance().intShortcutKeys[idx];
-      if (sc == null || sc.length <= 4 || sc[4] != 2) return false;
+      if (sc == null || sc.length <= 4 || sc[4] != 2) return 0;
       SkillObject so = this.hotbarSkill(idx);
-      return so != null && so.intCDTime <= 0 && ORPMe.ME.intSkillCDTime <= 0;
+      if (so == null || so.blnPassivity || so.intCDTime > 0 || ORPMe.ME.intSkillCDTime > 0) return 0;
+      if (so.bytSelect == 1 && so.bytUserType == 1) return 1;   // can muc tieu la quai
+      if (so.bytSelect == 1 && so.bytUserType == 3) return 0;   // hoi sinh dong doi: bo qua
+      return 2;                                                 // tu buff / ho tro
     } catch (Exception e) {
-      return false;
+      return 0;
     }
   }
 
